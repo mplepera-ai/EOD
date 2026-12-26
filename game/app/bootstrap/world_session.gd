@@ -15,10 +15,17 @@ const TickValidation = preload("res://app/bootstrap/incremental_tick_validation.
 var _context_provider: RefCounted = Context.new()
 var _world: RefCounted
 var _ledger: RefCounted
+var _cadence_diagnostics: RefCounted = null
 
 func _init(seed_value: int = 1) -> void:
 	_world = WorldState.new(seed_value)
 	_ledger = EventLedger.new()
+
+func enable_cadence_diagnostics(capacity: int = 64) -> void:
+	_cadence_diagnostics = preload("res://performance/cadence_stage_diagnostics.gd").new(capacity)
+
+func cadence_diagnostics() -> Array:
+	return [] if _cadence_diagnostics == null else _cadence_diagnostics.rows()
 
 func advance_time(ticks: int) -> bool:
 	if ticks < 0 or ticks > Fixed.MAX - _world.clock.tick():
@@ -37,25 +44,56 @@ func advance_time(ticks: int) -> bool:
 		var clock: RefCounted = preload("res://core/time/simulation_clock.gd").new(target_tick)
 		_world.clock = clock
 		return true
-	var world: RefCounted = WorldState.new()
-	var before: Dictionary = _world.snapshot()
-	var ledger: RefCounted = _ledger.fork_tick()
-	world.restore_validated(before)
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin_tick(target_tick)
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin("candidate_copy_restore")
+	var before_world: RefCounted = _world
+	var world: RefCounted = _world.fork_maintenance(_cadence_diagnostics, ids)
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin("ledger_fork")
+	var ledger: RefCounted = _ledger.fork_tick(_cadence_diagnostics)
+	if _cadence_diagnostics != null: _cadence_diagnostics.end("ledger_fork")
+	if _cadence_diagnostics != null: _cadence_diagnostics.end("candidate_copy_restore")
 	var maintenance := Maintenance.new()
 	maintenance._latest = ledger.latest_causes()
+	maintenance._diagnostics = _cadence_diagnostics
 	var until_boundary: int = Config.CADENCE - world.clock.tick() % Config.CADENCE
 	while until_boundary <= target_tick - world.clock.tick():
 		world.clock.advance(until_boundary)
+		if _cadence_diagnostics != null: _cadence_diagnostics.begin("maintenance_iteration")
 		if not maintenance.step(world, ledger, ids, _context_provider): return false
+		if _cadence_diagnostics != null: _cadence_diagnostics.end("maintenance_iteration")
 		until_boundary = Config.CADENCE
 	world.clock.advance(target_tick - world.clock.tick())
-	return _commit_tick(before, world, ledger)
+	var committed: bool = _commit_tick(before_world, world, ledger)
+	if _cadence_diagnostics != null: _cadence_diagnostics.finish_tick()
+	return committed
 
-func _commit_tick(before: Dictionary, world: RefCounted, ledger: RefCounted) -> bool:
-	if not TickValidation.valid(before, world.snapshot(), _ledger, ledger): return false
+func _commit_tick(before_world: RefCounted, world: RefCounted, ledger: RefCounted) -> bool:
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin("validation_commit")
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin("tick_validation")
+	var valid: bool
+	if ledger._tail.is_empty():
+		valid = TickValidation.valid_no_event_maintenance(before_world, world, _ledger, ledger)
+	elif TickValidation.is_threshold_only_maintenance(before_world, world, _ledger, ledger):
+		valid = TickValidation.valid_threshold_only_maintenance(before_world, world, _ledger, ledger)
+	else:
+		if _cadence_diagnostics != null: _cadence_diagnostics.begin("validation_after_materialization")
+		var before: Dictionary = before_world.validation_view()
+		var after: Dictionary = world.validation_view()
+		if _cadence_diagnostics != null: _cadence_diagnostics.end("validation_after_materialization")
+		valid = TickValidation.valid(before, after, _ledger, ledger)
+	if _cadence_diagnostics != null: _cadence_diagnostics.end("tick_validation")
+	if not valid: return false
+	# The exact predecessor is required only by the synchronous proof above. Never
+	# publish a world that retains the previous authoritative WorldState.
+	world._maintenance_source = null
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin("ledger_finish_tick")
 	ledger.finish_tick()
+	if _cadence_diagnostics != null: _cadence_diagnostics.end("ledger_finish_tick")
+	if _cadence_diagnostics != null: _cadence_diagnostics.begin("authoritative_publication")
 	_world = world
 	_ledger = ledger
+	if _cadence_diagnostics != null: _cadence_diagnostics.end("authoritative_publication")
+	if _cadence_diagnostics != null: _cadence_diagnostics.end("validation_commit")
 	return true
 
 func allocate_entity() -> int:

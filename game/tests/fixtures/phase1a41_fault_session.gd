@@ -3,7 +3,7 @@ var mode: String = ""
 var oracle_rejected: bool = false
 var staged_changed: bool = false
 var staged_edges: int = 0
-func _commit_tick(before: Dictionary, world: RefCounted, ledger: RefCounted) -> bool:
+func _commit_tick(before_world: RefCounted, world: RefCounted, ledger: RefCounted) -> bool:
 	staged_changed = not ledger.staged_events().is_empty()
 	var data: Dictionary = world.snapshot()
 	match mode:
@@ -43,4 +43,4 @@ func _commit_tick(before: Dictionary, world: RefCounted, ledger: RefCounted) -> 
 			else: ledger.record_event(draft)
 	world.restore_validated(data)
 	oracle_rejected = not Validation.valid_snapshot({"world": data, "ledger": ledger.snapshot()})
-	return super._commit_tick(before, world, ledger)
+	return super._commit_tick(before_world, world, ledger)

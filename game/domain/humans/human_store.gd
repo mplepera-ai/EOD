@@ -1,6 +1,18 @@
 extends RefCounted
 const Schema = preload("res://domain/humans/human_schema.gd")
 var _stores: Dictionary = {"settlements": {}, "households": {}, "villagers": {}, "memories": {}}
+var _maintenance_shared_frozen: bool = false
+var _maintenance_ids: Array = []
+
+static func _freeze(value: Variant) -> void:
+	if value is Dictionary:
+		if value.is_read_only(): return
+		for child: Variant in value.values(): _freeze(child)
+		value.make_read_only()
+	elif value is Array:
+		if value.is_read_only(): return
+		for child: Variant in value: _freeze(child)
+		value.make_read_only()
 
 static func villager_spec(name_seed: int, birth_tick: int) -> Dictionary:
 	var traits: Dictionary = {}
@@ -13,6 +25,48 @@ static func villager_spec(name_seed: int, birth_tick: int) -> Dictionary:
 func read(store: String, id: int) -> Dictionary:
 	return _stores.get(store, {}).get(id, {}).duplicate(true)
 
+func _maintenance_villager(id: int) -> Dictionary:
+	# Transaction-private mutable access. A maintenance fork owns the record, needs,
+	# and current intent; all shared nested values are recursively read-only.
+	return _stores.villagers.get(id, {})
+
+func fork_maintenance(diagnostics: RefCounted = null, ordered_ids: Array = []) -> RefCounted:
+	# Freeze the authoritative source before sharing values that maintenance cannot
+	# mutate. Each candidate villager owns its mutable surface.
+	if not _maintenance_shared_frozen:
+		if diagnostics != null: diagnostics.begin("candidate_shared_freeze")
+		for store: String in ["settlements", "households", "memories"]: _freeze(_stores[store])
+		for before: Dictionary in _stores.villagers.values():
+			for key: String in ["health", "traits", "memory_ids", "beliefs"]: _freeze(before[key])
+			if before.current_intent is Dictionary: _freeze(before.current_intent)
+		_maintenance_shared_frozen = true
+		if diagnostics != null: diagnostics.end("candidate_shared_freeze")
+	var fork: RefCounted = get_script().new()
+	if diagnostics != null: diagnostics.begin("candidate_villager_preparation")
+	var ids: Array = ordered_ids
+	if ids.is_empty():
+		ids = _stores.villagers.keys()
+		ids.sort()
+	var villagers: Dictionary = {}
+	for id: int in ids:
+		var before: Dictionary = _stores.villagers[id]
+		var needs: Dictionary = before.needs
+		# Fixed-schema construction avoids generic Dictionary duplication. Only the
+		# villager shell and needs are mutable in a maintenance candidate.
+		villagers[id] = {"id": before.id, "name_seed": before.name_seed, "birth_tick": before.birth_tick,
+			"body_profile": before.body_profile, "household_id": before.household_id,
+			"settlement_id": before.settlement_id, "alive": before.alive, "health": before.health,
+			"needs": {"hunger_bps": needs.hunger_bps, "energy_bps": needs.energy_bps,
+				"safety_bps": needs.safety_bps, "social_bps": needs.social_bps, "health_bps": needs.health_bps},
+			"traits": before.traits, "current_intent": before.current_intent,
+			"memory_ids": before.memory_ids, "beliefs": before.beliefs}
+	fork._stores = {"settlements": _stores.settlements, "households": _stores.households,
+		"villagers": villagers, "memories": _stores.memories}
+	fork._maintenance_ids = ids
+	fork._maintenance_shared_frozen = true
+	if diagnostics != null: diagnostics.end("candidate_villager_preparation")
+	return fork
+
 func snapshot() -> Dictionary:
 	var result: Dictionary = {}
 	for store: String in Schema.STORES:
@@ -23,11 +77,32 @@ func snapshot() -> Dictionary:
 			result[store].append(_stores[store][id].duplicate(true))
 	return result
 
-func restore_validated(world: Dictionary) -> void:
+func validation_view() -> Dictionary:
+	# Internal read-only cadence view. The returned containers are ephemeral and
+	# records remain owned by the detached candidate; callers must never retain it.
+	var result: Dictionary = {}
 	for store: String in Schema.STORES:
-		_stores[store].clear()
+		result[store] = []
+		var ids: Array = _stores[store].keys()
+		ids.sort()
+		for id: int in ids: result[store].append(_stores[store][id])
+	return result
+
+func restore_validated(world: Dictionary) -> void:
+	_maintenance_shared_frozen = false
+	_maintenance_ids = []
+	_stores = {"settlements": {}, "households": {}, "villagers": {}, "memories": {}}
+	for store: String in Schema.STORES:
 		for record: Dictionary in world[store]:
 			_stores[store][record.id] = record.duplicate(true)
+
+func restore_detached(world: Dictionary) -> void:
+	# Internal transaction only: caller owns a deep-detached snapshot.
+	_maintenance_shared_frozen = false
+	_maintenance_ids = []
+	_stores = {"settlements": {}, "households": {}, "villagers": {}, "memories": {}}
+	for store: String in Schema.STORES:
+		for record: Dictionary in world[store]: _stores[store][record.id] = record
 
 func register_settlement(world: RefCounted, name_seed: int, region_key: String) -> int:
 	if region_key.is_empty():
@@ -85,3 +160,7 @@ func ordered_villager_ids() -> Array:
 func replace_villager(record: Dictionary) -> void:
 	# Internal service operation on a detached transaction; session validates before publication.
 	_stores.villagers[record.id] = record.duplicate(true)
+
+func replace_detached_villager(record: Dictionary) -> void:
+	# Internal cadence transaction owns this newly constructed record.
+	_stores.villagers[record.id] = record

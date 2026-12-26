@@ -18,6 +18,10 @@ static func feasible(action: String, context: Dictionary) -> bool:
 static func apply_bps_modifier(score: int, bps: int) -> int:
 	return Fixed.multiply_nonnegative(score, bps).value
 
+static func idle_only(context: Dictionary) -> bool:
+	return not context.food_available and not context.rest_available and not context.care_available \
+		and not context.safety_destination_available and context.social_partner_id == 0
+
 static func score_candidate(action: String, villager: Dictionary, target: int) -> Dictionary:
 	var pressure: String = PRESSURE[action]
 	var need: int = 0 if pressure.is_empty() else villager.needs[pressure]
@@ -44,32 +48,58 @@ static func score_candidate(action: String, villager: Dictionary, target: int) -
 		"base_desire": base, "trait_contributions": contributions, "modifiers": chain,
 		"continuation_component": continuation, "bounded_adjustment": continuation, "final_score": clampi(score + continuation, 0, 10000)}
 
-static func select(villager: Dictionary, context: Dictionary, rng: RefCounted) -> Dictionary:
-	var candidates: Array = []
+static func score_value(action: String, villager: Dictionary, target: int) -> int:
+	var pressure: String = PRESSURE[action]
+	var need: int = 0 if pressure.is_empty() else villager.needs[pressure]
+	@warning_ignore("integer_division")
+	var score: int = 5 if action == "idle" else clampi(need / 100, 0, 100)
+	var trait_bps: int = 10000
+	for key: String in WEIGHTS[action]:
+		trait_bps += Fixed.multiply(villager.traits[key] - 5000, WEIGHTS[action][key]).value
+	trait_bps = clampi(trait_bps, 2500, 20000)
+	score = apply_bps_modifier(score, trait_bps)
+	score = apply_bps_modifier(score, 10000)
+	var current: Variant = villager.current_intent
+	var continuation: int = 5 if current != null and current.action_key == action and current.target_id == target else 0
+	return clampi(score + continuation, 0, 10000)
+
+static func choose(villager: Dictionary, context: Dictionary, rng: RefCounted) -> Dictionary:
+	# Exactly one feasible action: no scoring can change the winner and the original
+	# path performs no RNG draw. This preserves the selected action and trace input.
+	if idle_only(context): return {"selected_action": "idle", "selected_target": 0, "tie_break": {}}
 	var ties: Array = []
 	var best: int = -1
 	for action: String in ACTIONS:
 		if not feasible(action, context): continue
 		var target: int = context.social_partner_id if action == "socialize" else 0
-		var candidate: Dictionary = score_candidate(action, villager, target)
-		candidates.append(candidate)
-		if candidate.final_score > best:
-			best = candidate.final_score
-			ties = [candidate]
-		elif candidate.final_score == best:
-			ties.append(candidate)
+		var score: int = score_value(action, villager, target)
+		var choice: Dictionary = {"action_key": action, "target_id": target}
+		if score > best:
+			best = score; ties = [choice]
+		elif score == best: ties.append(choice)
 	var index: int = 0
 	var tie_break: Dictionary = {}
 	if ties.size() > 1:
 		var draw: int = rng.draw(STREAM)
 		index = draw % ties.size()
 		var keys: Array = []
-		for candidate: Dictionary in ties: keys.append(candidate.action_key)
+		for choice: Dictionary in ties: keys.append(choice.action_key)
 		tie_break = {"stream": STREAM, "action_keys": keys, "draw": draw, "selected_index": index}
-	return {"candidates": candidates, "selected_action": ties[index].action_key,
-		"selected_target": ties[index].target_id, "tie_break": tie_break,
+	return {"selected_action": ties[index].action_key, "selected_target": ties[index].target_id, "tie_break": tie_break}
+
+static func materialize(villager: Dictionary, context: Dictionary, choice: Dictionary) -> Dictionary:
+	var candidates: Array = []
+	for action: String in ACTIONS:
+		if not feasible(action, context): continue
+		var target: int = context.social_partner_id if action == "socialize" else 0
+		candidates.append(score_candidate(action, villager, target))
+	return {"candidates": candidates, "selected_action": choice.selected_action,
+		"selected_target": choice.selected_target, "tie_break": choice.tie_break.duplicate(true),
 		"input": {"needs": villager.needs.duplicate(true), "traits": villager.traits.duplicate(true),
 			"previous_intent": villager.current_intent, "context": context.duplicate(true)}}
+
+static func select(villager: Dictionary, context: Dictionary, rng: RefCounted) -> Dictionary:
+	return materialize(villager, context, choose(villager, context, rng))
 
 static func exact(value: Variant, keys: Array) -> bool:
 	if not value is Dictionary or value.size() != keys.size(): return false

@@ -8,7 +8,3 @@ config/features=PackedStringArray("4.7", "Mobile")
 [rendering]
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/antialiased_line2d/plugin.cfg", "res://addons/curved_lines_2d/plugin.cfg")

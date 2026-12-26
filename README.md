@@ -10,7 +10,13 @@ Deterministic god-game simulation built in **Godot 4.7.2** (Mobile renderer).
 | `docs/architecture-baseline-0.1/` | Frozen Architecture Baseline 0.1 documents. `MANIFEST_SHA256.txt` verifies them. |
 | `docs/Echoes_of_Divinity_Development_Phase_Plan_and_Deliverables.pdf` | Phase plan and deliverables. |
 
-## Current state of `game/`
+## Phase 1A.4.2a · Pass A6 review
+
+[Read the recovery notes, validation commands and A6.1 task](docs/pass-a6/README.md).
+
+This branch restores the historical regression suite and the A6 benchmark candidate. **Hold for correction.** The independent numeric type probe reproduces invalid state publication at tick 192. The Android benchmark launcher is active. Both installed editor add-ons are disabled in the candidate settings.
+
+## Original main checkpoint at aa576ab
 
 - Source is the **Phase 1A.4.1** checkpoint (commit `85797512` in the development lineage): the accepted fixed-tick performance correction.
 - This copy is the **Android benchmark export** variant: its main scene is `res://performance/android_launcher.tscn`, used for the Pixel 11 device-gate run. The automated test suite (`tests/`) is not included in this copy.
