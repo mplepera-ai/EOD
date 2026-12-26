@@ -24,3 +24,8 @@ desktop.ini
 # --- Third-party add-on documentation media (~32 MB of GIF/PNG tutorials).
 #     Godot already ignores this folder via its .gdignore; the add-on works without it.
 game/addons/curved_lines_2d/screenshots/
+
+# Isolated regression test output and local overrides
+game/.test-runtime/
+game/override.cfg
+game/docs/baselines/test-output.txt

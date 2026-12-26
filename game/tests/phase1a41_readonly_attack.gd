@@ -1,0 +1,21 @@
+extends SceneTree
+## Deliberate engine rejection diagnostics, separate from error-free regression.
+func _initialize() -> void: call_deferred("run")
+func run() -> void:
+	var session: RefCounted = preload("res://app/gameplay/starting_island.gd").create()
+	assert(session.advance_time(12))
+	var before: String = preload("res://persistence/codecs/canonical_json.gd").new().encode(session.snapshot())
+	var fork: RefCounted = session._ledger.fork_tick()
+	var record: Dictionary = fork._record(1)
+	print("EXPECTED_READONLY_ATTACKS_BEGIN")
+	fork._index.clear()
+	record.set("tick", 999)
+	record.actors.append(999)
+	record.facts.clear()
+	record.facts.record.set("region_key", "mutated")
+	record.facts.record.household_ids.append(999)
+	print("EXPECTED_READONLY_ATTACKS_END")
+	assert(preload("res://persistence/codecs/canonical_json.gd").new().encode(session.snapshot()) == before)
+	assert(preload("res://persistence/snapshots/validation.gd").valid_snapshot(session.snapshot()))
+	print("READONLY_ATTACKS_REJECTED live_material_unchanged=true full_validation=true")
+	quit()
