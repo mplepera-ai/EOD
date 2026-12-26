@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+[sub_resource type="StandardMaterial3D" id="Grass"]
+albedo_color = Color(0.46, 0.6, 0.35, 1)
+roughness = 1.0
+[sub_resource type="StandardMaterial3D" id="Sand"]
+albedo_color = Color(0.79, 0.71, 0.48, 1)
+roughness = 1.0
+[sub_resource type="StandardMaterial3D" id="Water"]
+albedo_color = Color(0.15, 0.42, 0.5, 1)
+roughness = 0.85
+[sub_resource type="CylinderMesh" id="LandMesh"]
+material = SubResource("Grass")
+top_radius = 1.0
+bottom_radius = 1.02
+height = 1.0
+radial_segments = 16
+[sub_resource type="CylinderMesh" id="ShoreMesh"]
+material = SubResource("Sand")
+top_radius = 1.045
+bottom_radius = 1.1
+height = 1.0
+radial_segments = 16
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+material = SubResource("Water")
+size = Vector2(2, 2)
+[node name="FirstMiracleIslandShell" type="Node3D"]
+[node name="Land" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.5, 0)
+scale = Vector3(80, 3, 80)
+mesh = SubResource("LandMesh")
+[node name="Shore" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.5, 0)
+scale = Vector3(80, 4, 80)
+mesh = SubResource("ShoreMesh")
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(0, -4.8, 0)
+scale = Vector3(240, 1, 240)
+mesh = SubResource("WaterMesh")
+cast_shadow = 0
+[node name="Sites" type="Node3D" parent="."]

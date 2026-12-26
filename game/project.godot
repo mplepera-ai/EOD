@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="Echoes of Divinity Renderer Benchmark"
+run/main_scene="res://performance/android_launcher.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/antialiased_line2d/plugin.cfg", "res://addons/curved_lines_2d/plugin.cfg")

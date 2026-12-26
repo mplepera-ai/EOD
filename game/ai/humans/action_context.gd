@@ -1,0 +1,23 @@
+extends RefCounted
+## Explicit external feasibility input. Re-supply inputs after loading a session.
+## No inventory model, spatial search or persisted second source of world authority.
+const FLAGS: Array = ["food_available", "rest_available", "safety_destination_available", "care_available"]
+var _contexts: Dictionary = {}
+
+static func empty() -> Dictionary:
+	return {"food_available": false, "rest_available": false, "safety_destination_available": false,
+		"social_partner_id": 0, "care_available": false}
+
+static func valid(value: Variant, owner: int, humans: RefCounted) -> bool:
+	if not value is Dictionary or value.size() != 5: return false
+	for key: String in FLAGS:
+		if not value.get(key) is bool: return false
+	if not value.get("social_partner_id") is int: return false
+	var partner: int = value.social_partner_id
+	return partner == 0 or (partner != owner and not humans.read("villagers", partner).is_empty())
+
+func supply(id: int, context: Dictionary) -> void:
+	_contexts[id] = context.duplicate(true)
+
+func context_for(id: int) -> Dictionary:
+	return _contexts.get(id, empty()).duplicate(true)
