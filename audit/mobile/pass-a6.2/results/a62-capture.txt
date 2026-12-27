@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS_A6_SEMANTIC_CAPTURE_COMPLETE semantic_sha256=18123edd91cb0cf171408f2196ba0968bf5ac5322485eb329089f27c19895304
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS_A6_1_SEMANTIC_CAPTURE_COMPLETE ticks=600 semantic_sha256=df20f7101f0e2ec873a7f8a9cdd65f161b69b558ab85a7506168cb070e14b292
