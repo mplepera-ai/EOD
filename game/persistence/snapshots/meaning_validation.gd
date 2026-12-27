@@ -7,6 +7,7 @@ const Fixed = preload("res://core/numeric/fixed_point.gd")
 static func same_data(actual: Variant, expected: Variant) -> bool:
 	# Variant equality alone must not allow a bool to substitute for an integer component.
 	if typeof(actual) != typeof(expected): return false
+	if (expected is Array or expected is Dictionary) and is_same(actual,expected): return true
 	if actual is Dictionary:
 		if actual.size() != expected.size(): return false
 		for key: Variant in expected:

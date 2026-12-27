@@ -35,12 +35,35 @@ func ordered_ids() -> Array:
 	ids.sort()
 	return ids
 
-func snapshot() -> Dictionary:
+# Continuous forks own the containers. Completed observation frames are
+# append-only and recursively frozen by the session before sharing.
+func _live_spell() -> Dictionary:
+	var result := {}
+	for key in spell:
+		var value: Variant = spell[key]
+		if key in ["frames","gatherings"]: result[key] = value.duplicate()
+		elif value is Array or value is Dictionary: result[key] = value.duplicate(true)
+		else: result[key] = value
+	return result
+
+func fork_continuous() -> RefCounted:
+	var fork: RefCounted = get_script().new(seed)
+	fork.world_id = world_id
+	fork.clock = Clock.new(clock.tick())
+	fork.entity_allocator = IdAllocator.new(entity_allocator.next_value())
+	fork._identities = _identities.duplicate()
+	fork.rng.restore(rng.snapshot())
+	fork.humans._stores = humans._stores.duplicate(true)
+	fork.spatial.restore_validated(spatial._state)
+	fork.spell = _live_spell()
+	return fork
+
+func snapshot(share_frames := false) -> Dictionary:
 	var result: Dictionary = {"world_id": world_id, "seed": seed, "tick": clock.tick(),
 		"entity_next": entity_allocator.next_value(), "identities": ordered_ids(),
 		"rng_streams": rng.snapshot()}
 	result.merge(humans.snapshot())
-	if not spell.is_empty(): result.spell = spell.duplicate(true)
+	if not spell.is_empty(): result.spell = _live_spell() if share_frames else spell.duplicate(true)
 	result.spatial = spatial.snapshot()
 	return result
 

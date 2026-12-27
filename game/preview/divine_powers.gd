@@ -136,12 +136,12 @@ func markers() -> void:
 	fx.clear(fx.aim)
 	valley.focus(selected if power != "growth" else -1)
 	if power == "heal":
-		for v in coordinator.completed_snapshot().world.villagers:
+		for v in coordinator.display().world.villagers:
 			if v.health.acute_urgency_bps > 0 and not session.preview_power(power,v.id).has("error"):
 				fx.cross_mark(fx.aim,world.pool().visual_position(v.id)+Vector3.UP*4)
 	if power == "move":
 		if source == 0:
-			for obj in coordinator.completed_snapshot().world.spatial.objects:
+			for obj in coordinator.display().world.spatial.objects:
 				if obj.movable: fx.ring(fx.aim,FX.point(obj),1.7,"ffe4a0")
 		else:
 			var start: Vector3 = world.pool().visual_position(source)

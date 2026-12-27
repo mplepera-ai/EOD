@@ -131,7 +131,7 @@ static func propose(world: RefCounted, ledger: RefCounted, provider: RefCounted,
 	var spatial: Dictionary = world.spatial.snapshot()
 	var place: int = spatial.sites[-1].site_id
 	if not usable(spatial,place,state.object,[]): return true
-	var history: Array = ledger.snapshot().events
+	var history: Array = ledger.claims()
 	for claim: Dictionary in history:
 		if claim.event_type!="human.claim_shared": continue
 		if state.object and ledger.event(state.cause).facts.claim!=claim.event_id: continue

@@ -23,7 +23,7 @@ func _sync() -> void:
 		exchanges.clear()
 		attention.queue_redraw()
 		return
-	for e: Dictionary in coordinator.completed_snapshot().ledger.events:
+	for e: Dictionary in coordinator.display().ledger.events:
 		if e.event_id<=previous or e.event_type!="human.claim_shared": continue
 		exchanges.append({"from_id":e.actors[0],"to_id":e.targets[0],"age":0.0})
 

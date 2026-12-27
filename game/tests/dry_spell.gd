@@ -7,8 +7,10 @@ const Codec = preload("res://persistence/codecs/canonical_json.gd")
 const Scene = preload("res://preview/first_miracle.tscn")
 class Fault extends Session:
 	var abort := false
-	func _commit_candidate(data: Dictionary) -> bool:
+	func _stage_live(data: Dictionary) -> void:
 		if abort: data.world.spell.divine.reserve += 1
+	func _commit_candidate(data: Dictionary) -> bool:
+		_stage_live(data)
 		return super._commit_candidate(data)
 
 var checks := 0

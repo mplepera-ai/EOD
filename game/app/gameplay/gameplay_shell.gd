@@ -20,7 +20,7 @@ func _init(session: RefCounted, world: Node3D, selection: RefCounted, camera: Re
 	refresh()
 
 func refresh() -> bool:
-	var snapshot: Dictionary = _session.snapshot()
+	var snapshot: Dictionary = _session.display_state()
 	var view: RefCounted = Builder.build(snapshot)
 	var result: Dictionary = _world.apply_view(view)
 	if not result.ok:
@@ -46,3 +46,6 @@ func tick() -> int:
 
 func completed_snapshot() -> Dictionary:
 	return _completed.duplicate(true)
+
+func display() -> Dictionary:
+	return _completed if _completed.is_read_only() else completed_snapshot()

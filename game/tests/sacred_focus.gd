@@ -6,9 +6,11 @@ const Runner = preload("res://app/gameplay/simulation_runner.gd")
 
 class Partial extends Session:
 	var fail := false
-	func _commit_candidate(data: Dictionary) -> bool:
+	func _stage_live(data: Dictionary) -> void:
 		if fail and data.world.spell.sacred.object:
 			data.world.spatial.presences.pop_back()
+	func _commit_candidate(data: Dictionary) -> bool:
+		_stage_live(data)
 		return super._commit_candidate(data)
 
 func boundaries() -> void:

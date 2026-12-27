@@ -46,7 +46,7 @@ func _update_fields() -> void:
 
 func _sync() -> void:
 	super._sync()
-	work = coordinator.completed_snapshot().world.spell.jobs
+	work = coordinator.display().world.spell.jobs
 	_animate()
 
 func _process(delta: float) -> void:

@@ -17,6 +17,9 @@ const HumanSchema = preload("res://domain/humans/human_schema.gd")
 const SpatialSchema = preload("res://domain/spatial/spatial_schema.gd")
 const SpatialQueries = preload("res://simulation/spatial/spatial_queries.gd")
 const TickValidation = preload("res://app/bootstrap/incremental_tick_validation.gd")
+const Continuous = preload("res://app/bootstrap/continuous_transition.gd")
+var _revision := {}
+var _work := {}
 var _publishing := false
 var _waiting: Array[Callable] = []
 var _context_provider: RefCounted = Context.new()
@@ -32,6 +35,7 @@ func advance_time(ticks: Variant) -> bool:
 	if ticks < 0 or ticks > Fixed.MAX - _world.clock.tick():
 		return false
 	if _publishing: return false
+	if not _revision.is_empty() and not Continuous.anchored(_revision,_world,_ledger): return false
 	if not _world.spell.is_empty():
 		_publishing = true
 		var accepted := _advance_spell(ticks)
@@ -82,6 +86,13 @@ func draw_random(stream_name: String) -> int:
 	if stream_name==Stories.STREAM and _world.spell.get("profile")=="stories": return -1
 	if stream_name.is_empty() or stream_name.begins_with("$"):
 		return -1
+	if not _revision.is_empty():
+		if _publishing or not Continuous.anchored(_revision,_world,_ledger): return -1
+		var fork: RefCounted = _world.fork_continuous()
+		var value: int = fork.rng.draw(stream_name)
+		_world = fork
+		_revision = Continuous.seal(_world,_ledger)
+		return value
 	return _world.rng.draw(stream_name)
 
 func ordered_ids() -> Array:
@@ -102,19 +113,35 @@ func query_causes(id: int, depth: int = 32) -> Array:
 func snapshot() -> Dictionary:
 	return {"world": _world.snapshot(), "ledger": _ledger.snapshot()}
 
+func display_state() -> Dictionary:
+	if _revision.is_empty(): return snapshot()
+	var world: Dictionary = _world.snapshot(true)
+	world.spell.erase("frames")
+	world.spell.erase("gatherings")
+	var display := {"world":world,"ledger":_ledger.display(world.spell)}
+	EventLedger._freeze(display)
+	return display
+
+func live_work() -> Dictionary:
+	return _work.merged({"published":_ledger.visits.duplicate()})
+
 func restore_candidate(data: Dictionary) -> bool:
+	if _publishing: return false
 	if not _commit_candidate(data): return false
 	# External world replacement starts a new provider-input lifecycle.
 	_context_provider = Context.new()
 	return true
 
 func _commit_candidate(data: Dictionary) -> bool:
+	if _publishing and not _revision.is_empty(): return false
 	if not Validation.valid_snapshot(data):
 		return false
 	var world: RefCounted = WorldState.new()
 	var ledger: RefCounted = EventLedger.new()
 	world.restore_validated(data.world)
 	ledger.restore_validated(data.ledger)
+	_revision = Continuous.seal(world,ledger) if world.spell.get("profile") in ["drought","focus"] else {}
+	_work = {}
 	_world = world
 	_ledger = ledger
 	return true
@@ -379,6 +406,10 @@ func _cast_power(cmd: Variant) -> Dictionary:
 	var expected := preview_power(cmd.get("power"),cmd.get("target"))
 	if expected.has("error") or not Same.same_data(expected,cmd):
 		return {"ok":false,"error":expected.get("error","Target changed. Select again.")}
+	if not _revision.is_empty():
+		var first: int = _ledger.next_id()
+		if not _transition(0,expected): return {"ok":false,"error":"Could not commit miracle"}
+		return {"ok":true,"event":event(first)}
 	var world := WorldState.new()
 	world.restore_validated(_world.snapshot())
 	var ledger: RefCounted = _ledger.fork_tick()
@@ -408,6 +439,7 @@ func _publish_spell(world: RefCounted, ledger: RefCounted, work: RefCounted) -> 
 func _advance_spell(ticks: int) -> bool:
 	if _world.spell.profile not in ["drought","focus"] and ticks > Spell.DURATION - _world.clock.tick(): return false
 	if ticks == 0: return true
+	if not _revision.is_empty(): return _transition(ticks,{})
 	var world := WorldState.new()
 	world.restore_validated(_world.snapshot())
 	var ledger: RefCounted = _ledger.fork_tick()
@@ -430,3 +462,24 @@ func _advance_spell(ticks: int) -> bool:
 			if ledger.record_event(draft) == 0: return false
 		if not work.drafts.is_empty() and not _witnesses(world,ledger,work.first_id): return false
 	return _commit_candidate({"world":world.snapshot(),"ledger":ledger.snapshot()})
+
+# Test seam deliberately exposes only a detached proposal, never the proof.
+func _stage_live(_data: Dictionary) -> void:
+	pass
+
+func _transition(ticks: int, command: Dictionary) -> bool:
+	var a := _revision
+	if not _publishing or not Continuous.anchored(a,_world,_ledger): return false
+	var staged := Continuous.run(a,ticks,command)
+	if staged.is_empty(): return false
+	var changes := Continuous.proposal(staged)
+	_stage_live(changes)
+	if not is_same(a,_revision) or not Continuous.anchored(a,_world,_ledger): return false
+	var proof := Continuous.prove(a,ticks,command,changes)
+	if proof.is_empty(): return false
+	_work = {"prefix":a.root.count,"steps":ticks,"appended":changes.events.size(),
+		"stage":staged.ledger.visits.duplicate(),"proof":proof.ledger.visits.duplicate()}
+	_revision = Continuous.seal(proof.world,proof.ledger)
+	_world = proof.world
+	_ledger = proof.ledger
+	return true

@@ -34,7 +34,7 @@ func _replay() -> void:
 	get_tree().reload_current_scene()
 
 func _sync() -> void:
-	response=coordinator.completed_snapshot().world.spell.response
+	response=coordinator.display().world.spell.response
 	trips=response.trips
 	super._sync()
 

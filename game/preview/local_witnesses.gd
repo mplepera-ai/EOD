@@ -18,7 +18,7 @@ func _ready() -> void:
 	_hud.move_child(attention,0)
 	attention.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	attention.draw.connect(_draw_attention)
-	consumed = coordinator.completed_snapshot().ledger.event_next-1
+	consumed = coordinator.display().ledger.event_next-1
 
 func _update_fields() -> void:
 	super._update_fields()
@@ -49,7 +49,7 @@ func checkpoint(load_saved: bool) -> void:
 
 func _sync() -> void:
 	super._sync()
-	var completed: Dictionary = coordinator.completed_snapshot()
+	var completed: Dictionary = coordinator.display()
 	if not loading and effects:
 		for e: Dictionary in completed.ledger.events:
 			if e.event_id <= consumed or e.source_system != "human.meaning" or e.event_type != "human.observation": continue

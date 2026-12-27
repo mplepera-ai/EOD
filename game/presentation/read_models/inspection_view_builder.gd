@@ -131,7 +131,7 @@ static func activity(snapshot: Dictionary, v: Dictionary) -> String:
 			"arrived": return "Eating at the table" if job.action=="eat" else "Resting on the mat"
 			"blocked","cancelled": return job.phase.capitalize()+" · "+job.reason
 			"completed":
-				var event: Dictionary = snapshot.ledger.events[job.anchor-1]
+				var event: Dictionary = _lookup(snapshot.ledger,job.anchor)
 				var change: Dictionary = event.state_deltas.values()[0]
 				var label := "Hunger" if job.action=="eat" else "Fatigue"
 				var result := "%s  %d%% → %d%%" % [label,change.before/100,change.after/100]
@@ -147,24 +147,24 @@ static func activity(snapshot: Dictionary, v: Dictionary) -> String:
 	return "Pending · "+v.current_intent.action_key
 
 static func focus_history(snapshot: Dictionary, id: int) -> String:
-	var events: Array = snapshot.ledger.events
+	var events: Dictionary = snapshot.ledger
 	var cause: int = snapshot.world.spell.sacred.cause
 	var unknown := "The story of these stones is incomplete."
-	if cause<=0 or cause>events.size(): return unknown
-	var built: Dictionary = events[cause-1]
-	if built.event_type!="human.focus_built" or built.targets!=[id]: return unknown
+	if cause<=0 or cause>=events.event_next: return unknown
+	var built: Dictionary = _lookup(events,cause)
+	if built.get("event_type")!="human.focus_built" or built.targets!=[id]: return unknown
 	var claim_id: int = built.facts.claim
 	if claim_id<=0 or claim_id>=cause: return unknown
-	var claim: Dictionary = events[claim_id-1]
-	if claim.event_type!="human.claim_shared" or claim.facts.origin!=built.facts.origin: return unknown
+	var claim: Dictionary = _lookup(events,claim_id)
+	if claim.get("event_type")!="human.claim_shared" or claim.facts.origin!=built.facts.origin: return unknown
 	var topic: String = {"shower":"rain","shoots":"new shoots","steadier":"a recovery"}.get(claim.facts.report,"a change")
 	if claim.facts.has("place"): topic+=" at "+claim.facts.place
 	var line := "%d saw %s and told %d.\n" % [claim.actors[0],topic,claim.targets[0]]
 	for row: Dictionary in built.facts.people:
 		if row.update<=0 or row.update>=cause or row.decision<=0 or row.decision>=cause: return unknown
-		var update: Dictionary = events[row.update-1]
-		var choice: Dictionary = events[row.decision-1]
-		if update.actors!=[row.id] or choice.actors!=[row.id] or row.update not in choice.parent_event_ids: return unknown
+		var update: Dictionary = _lookup(events,row.update)
+		var choice: Dictionary = _lookup(events,row.decision)
+		if update.get("actors")!=[row.id] or choice.get("actors")!=[row.id] or row.update not in choice.parent_event_ids: return unknown
 		if choice.facts.selected_action!="construct_sacred_focus": return unknown
 		line+="%d · %s · %s\n" % [row.id,"heard" if row.id==claim.targets[0] else "saw",
 			"devotion" if update.facts.signed_deltas.devotion_bps else "reverence"]
@@ -174,15 +174,19 @@ const MEANINGS := {"possible_keeper":"Perhaps the valley keeper.","unsure":"I’
 	"good_soil":"Good soil.","second_wind":"A second wind.","sun_glint":"A glint of sun.","loose_stone":"A loose stone."}
 const TOPICS := {"shower":"rain","shoots":"new shoots","steadier":"a recovery","glow":"a light","displacement":"a stone move"}
 
-static func _event(events: Array, id: Variant, kind: String, owner: int) -> Dictionary:
-	if not id is int or id<1 or id>events.size(): return {}
-	var e: Dictionary = events[id-1]
+static func _lookup(ledger: Dictionary, id: int) -> Dictionary:
+	if ledger.has("by_id"): return ledger.by_id.get(id,{})
+	return ledger.events[id-1] if id>0 and id<=ledger.events.size() else {}
+
+static func _event(events: Dictionary, id: Variant, kind: String, owner: int) -> Dictionary:
+	if not id is int or id<1 or id>=events.event_next: return {}
+	var e: Dictionary = _lookup(events,id)
 	if e.get("event_id")!=id or e.get("event_type")!=kind or e.get("actors")!=[owner]: return {}
 	return e
 
 # Follow the observer's own links. An origin is used only to pair accounts,
 # never to supply missing words or another person's interpretation.
-static func _account(events: Array, m: Dictionary) -> Dictionary:
+static func _account(events: Dictionary, m: Dictionary) -> Dictionary:
 	var seen := _event(events,m.observation_event_id,"human.observation",m.owner_id)
 	var reading := _event(events,m.interpretation_event_id,"human.interpretation",m.owner_id)
 	if not seen or not reading or reading.parent_event_ids!=[seen.event_id]: return {}
@@ -199,13 +203,13 @@ static func _account(events: Array, m: Dictionary) -> Dictionary:
 		if not claim or claim.targets!=[m.owner_id] or claim.facts.report!=f.report or claim.facts.tone!=f.tone: return {}
 		origin=claim.facts.origin
 		line="Heard from %d · %s%s" % [f.heard_from,topic,"?" if f.tone=="tentative" else ""]
-	if origin<1 or origin>=seen.event_id or events[origin-1].get("event_id")!=origin: return {}
-	if events[origin-1].get("event_type")!="island."+{"shower":"rain","shoots":"growth","steadier":"heal",
+	if origin<1 or origin>=seen.event_id or _lookup(events,origin).get("event_id")!=origin: return {}
+	if _lookup(events,origin).get("event_type")!="island."+{"shower":"rain","shoots":"growth","steadier":"heal",
 			"glow":"sign","displacement":"move"}[f.get("report",f.get("sight",""))]: return {}
 	return {"origin":origin,"heard":heard,"line":line+" · "+meaning}
 
 static func judgment(snapshot: Dictionary, v: Dictionary) -> String:
-	var events: Array = snapshot.ledger.events
+	var events: Dictionary = snapshot.ledger
 	var subject: int = snapshot.world.spell.divine.god
 	var personal := []
 	for m: Dictionary in snapshot.world.memories:

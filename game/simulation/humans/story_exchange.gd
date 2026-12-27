@@ -133,7 +133,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 	var frames: Array = world.spell.gatherings
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
-	var pairs := plan(people,world.humans.snapshot().villagers,ledger.snapshot().events,tick,world.spell.profile in ["drought","focus"])
+	var pairs := plan(people,world.humans.snapshot().villagers,ledger.social_records(),tick,world.spell.profile in ["drought","focus"])
 	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:

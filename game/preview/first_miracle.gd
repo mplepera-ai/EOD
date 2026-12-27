@@ -189,7 +189,7 @@ func _process(delta: float) -> void:
 	_sync()
 
 func _sync() -> void:
-	fields.read(coordinator.completed_snapshot())
+	fields.read(coordinator.display())
 	ended = fields.profile not in ["drought","focus"] and fields.tick == Fields.DURATION
 	time_controls.visible = not ended
 	if ended:

@@ -21,7 +21,7 @@ func _ready() -> void:
 	_sync()
 
 func _sync() -> void:
-	var data: Dictionary = coordinator.completed_snapshot().world
+	var data: Dictionary = coordinator.display().world
 	sacred=data.spell.sacred
 	counts=Focus.totals(data.villagers,data.spell.divine.god)
 	super._sync()
