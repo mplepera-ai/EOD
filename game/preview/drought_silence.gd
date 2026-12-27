@@ -53,14 +53,14 @@ func _update_fields() -> void:
 	var stats: Dictionary = fields.summary(selected)
 	if selected>=0:
 		if stats.damaged and power=="rain" and not pending.is_empty():
-			condition.text="%d beds lost for good. Rain wets soil but cannot revive them." % stats.damaged
+			condition.text="Lost beds · %d. Rain wets soil but cannot undo the loss." % stats.damaged
 		return
 	if power!="" or response.is_empty(): return
 	var h: Dictionary = response.harvest
 	if not h.is_empty():
 		field_name.text="Harvest   ·   %d of 27 beds survived" % total(h)
 		condition.text="Deliveries %d   ·   Showers %d   ·   Healed %d\n" % [h.delivered,h.showers,h.healed]
-		condition.text+="Last time   %d beds   ·   %d deliveries   ·   %d healed" % [total(previous),previous.delivered,previous.healed] if previous else "Life goes on. Replay to compare a different choice."
+		condition.text+="Last time   ·   Beds %d   ·   Deliveries %d   ·   Healed %d" % [total(previous),previous.delivered,previous.healed] if previous else "Life goes on. Replay to compare a different choice."
 		return
 	field_name.text="Dry soil   ·   %d stressed   ·   %d lost" % [stats.stressed,stats.damaged]
 	if stats.stressed+stats.damaged==0:
@@ -69,11 +69,11 @@ func _update_fields() -> void:
 	if response.carried:
 		condition.text="Water is on its way. One load can reach %d beds." % Spell.ROW_SIZE
 	elif response.held:
-		condition.text="A villager is heading to the pond. Watch the blue drop."
+		condition.text="Follow the blue drop to the pond."
 	elif response.delivered:
-		condition.text="%d loads delivered   ·   %d left at the pond\nLost beds cannot recover." % [response.delivered,response.free]
+		condition.text="Deliveries %d   ·   Loads left at the pond %d\nLost beds cannot recover." % [response.delivered,response.free]
 	elif stats.stressed:
-		condition.text="Stalks are bending in the heat.\nThe village has %d loads of water." % response.free
+		condition.text="Stalks are bending in the heat.\nWater loads left at the pond · %d" % response.free
 
 func total(h: Dictionary) -> int:
 	return h.beds[0]+h.beds[1]+h.beds[2]
