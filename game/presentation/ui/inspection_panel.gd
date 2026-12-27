@@ -5,6 +5,7 @@ var _title: Label
 var _body: Label
 var _clear: Button
 var _evidence := Label.new()
+var _activity := Label.new()
 
 func _ready() -> void:
 	var margin := MarginContainer.new()
@@ -16,6 +17,11 @@ func _ready() -> void:
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 21)
 	box.add_child(_title)
+	_activity.add_theme_color_override("font_color",Color("92ead8"))
+	_activity.add_theme_font_size_override("font_size",16)
+	_activity.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_activity.hide()
+	box.add_child(_activity)
 	_evidence.add_theme_color_override("font_color",Color("f5d896"))
 	_evidence.add_theme_font_size_override("font_size",15)
 	_evidence.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -38,6 +44,8 @@ func apply_card(view: RefCounted) -> void:
 	visible = not _data.is_empty()
 	if not visible: return
 	_title.text = str(_data.label)
+	_activity.visible = _data.has("activity")
+	_activity.text = _data.get("activity","")
 	_evidence.visible = _data.has("evidence")
 	if _evidence.visible:
 		_evidence.text = _data.evidence.title + "\n" + _data.evidence.line
@@ -49,7 +57,10 @@ func apply_card(view: RefCounted) -> void:
 		for cue: Dictionary in _data.cues: lines.append(str(cue.label) + ": " + str(cue.cue))
 	else:
 		lines.append("Type: " + str(_data.object_type))
-	lines.append("Site %s  ·  %s" % [_data.site_id, _data.state])
+	if _data.has("activity") and _data.site_id==0:
+		lines.append("Between sites")
+	else:
+		lines.append("Site %s  ·  %s" % [_data.site_id, _data.state])
 	_body.text = "\n".join(lines)
 
 func card() -> Dictionary:

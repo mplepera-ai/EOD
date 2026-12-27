@@ -52,11 +52,13 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			for id in [pair.speaker,pair.listener]:
 				if not choices.has(id): return false
 				var decision: Dictionary = choices[id]
+				if world.spell.profile=="settlement" and decision.tick!=tick: continue
 				if decision.facts.selected_action=="socialize" and decision.facts.selected_target==partners[id]:
 					decisions[id] = decision.event_id
 			if decisions.size()!=2: continue
 			if index>=claims.size(): return false
 			var expected := Exchange.draft(pair,tick,decisions,random.draw(Exchange.STREAM),index+1)
+			if world.spell.profile=="settlement": Exchange.locate(expected,people)
 			expected.event_id = claims[index].event_id
 			if not Same.same_data(expected,claims[index]): return false
 			index += 1

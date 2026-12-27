@@ -120,17 +120,24 @@ static func draft(pair: Dictionary, tick: int, decisions: Dictionary, draw: int,
 		"parent_event_ids":parents,"facts":facts,"state_deltas":{},"importance":"notable",
 		"retention_policy":"full","tags":["human","conversation"]}
 
-static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array) -> bool:
+static func locate(claim: Dictionary, people: Array) -> void:
+	for p: Dictionary in people:
+		if p.entity_id==claim.actors[0]:
+			claim.location = {"x_cm":p.x_cm,"z_cm":p.z_cm}
+			claim.facts.status = "shared"
+			return
+
+static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array, provider: RefCounted = null) -> bool:
 	var tick: int = world.clock.tick()
 	var people := Local.capture(world)
 	var frames: Array = world.spell.gatherings
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
 	var pairs := plan(people,world.humans.snapshot().villagers,ledger.snapshot().events,tick)
-	var provider := Context.new()
+	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:
-			var context := Context.empty()
+			var context: Dictionary = provider.context_for(id)
 			context.social_partner_id = pair.listener if id==pair.speaker else pair.speaker
 			provider.supply(id,context)
 	if not maintenance.step(world,ledger,ids,provider): return false
@@ -139,6 +146,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		var decisions := {}
 		for id in [pair.speaker,pair.listener]:
 			var intent: Dictionary = world.humans.read("villagers",id).current_intent
+			if world.spell.profile=="settlement" and intent.start_tick!=tick: continue
 			if intent.action_key=="socialize" and intent.target_id==provider.context_for(id).social_partner_id:
 				decisions[id] = intent.decision_event_id
 		if decisions.size()!=2: continue
@@ -151,6 +159,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		if known.is_empty(): return false
 		ordinal += 1
 		var claim := draft(pair,tick,decisions,world.rng.draw(STREAM),ordinal)
+		if world.spell.profile=="settlement": locate(claim,people)
 		var source: int = ledger.record_event(claim)
 		if source==0: return false
 		var row := perception(public_words(claim.facts))

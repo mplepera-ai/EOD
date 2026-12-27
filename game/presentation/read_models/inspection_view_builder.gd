@@ -13,8 +13,10 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 		card.kind = "villager"
 		if world.get("spell",{}).get("profile") == "witnesses":
 			card.evidence = direct_evidence(snapshot,villager)
-		elif world.get("spell",{}).get("profile") == "stories":
+		elif world.get("spell",{}).get("profile") in ["stories","settlement"]:
 			card.evidence = story_evidence(snapshot,villager.id)
+		if world.get("spell",{}).get("profile")=="settlement":
+			card.activity = activity(snapshot,villager)
 		card.label = "Villager " + str(entity_id)
 		card.household_id = villager.household_id
 		card.settlement_id = villager.settlement_id
@@ -97,3 +99,28 @@ static func story_evidence(snapshot: Dictionary, id: int) -> Dictionary:
 		return {"title":saw,"line":source+" · "+words}
 	if not saw.is_empty(): return {"title":saw,"line":told if told else "I saw it myself."}
 	return {"title":"No story yet","line":"I haven’t seen or heard anything."}
+
+static func activity(snapshot: Dictionary, v: Dictionary) -> String:
+	for job: Dictionary in snapshot.world.spell.jobs:
+		if job.actor!=v.id: continue
+		var place := "the table" if job.action=="eat" else "the rest mat"
+		match job.phase:
+			"reserved": return "Planning to "+job.action+" · place reserved"
+			"departed": return "Walking to "+place
+			"arrived": return "Eating at the table" if job.action=="eat" else "Resting on the mat"
+			"blocked","cancelled": return job.phase.capitalize()+" · "+job.reason
+			"completed":
+				var event: Dictionary = snapshot.ledger.events[job.anchor-1]
+				var change: Dictionary = event.state_deltas.values()[0]
+				var label := "Hunger" if job.action=="eat" else "Fatigue"
+				var result := "%s  %d%% → %d%%" % [label,change.before/100,change.after/100]
+				return ("Done" if job.effect==snapshot.world.tick else "Returning")+" · "+result
+	if v.current_intent==null: return "At home"
+	match v.current_intent.action_key:
+		"socialize":
+			for event: Dictionary in snapshot.ledger.events:
+				if event.event_type=="human.claim_shared" and v.current_intent.decision_event_id in event.parent_event_ids:
+					return "Spoke with Villager "+str(v.current_intent.target_id)
+			return "Waiting for a conversation"
+		"idle": return "At home · idle"
+	return "Pending · "+v.current_intent.action_key

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Application service owns domain and ledger; no circular domain/event dependency.
+const Routine = preload("res://simulation/humans/settlement_routine.gd")
 const Stories = preload("res://simulation/humans/story_exchange.gd")
 const Local = preload("res://simulation/humans/local_witnesses.gd")
 const Spell = preload("res://simulation/environment/dry_spell.gd")
@@ -26,7 +27,8 @@ func _init(seed_value: int = 1) -> void:
 	_world = WorldState.new(seed_value)
 	_ledger = EventLedger.new()
 
-func advance_time(ticks: int) -> bool:
+func advance_time(ticks: Variant) -> bool:
+	if not ticks is int: return false
 	if ticks < 0 or ticks > Fixed.MAX - _world.clock.tick():
 		return false
 	if _publishing: return false
@@ -74,6 +76,7 @@ func allocate_entity() -> int:
 	return _world.issue_identity()
 
 func draw_random(stream_name: String) -> int:
+	if _world.spell.get("profile")=="settlement" and stream_name.begins_with("human."): return -1
 	if stream_name==Stories.STREAM and _world.spell.get("profile")=="stories": return -1
 	if stream_name.is_empty() or stream_name.begins_with("$"):
 		return -1
@@ -83,7 +86,7 @@ func ordered_ids() -> Array:
 	return _world.ordered_ids()
 
 func record_event(draft: Dictionary) -> int:
-	if _world.spell.get("profile") in ["witnesses","stories"] or draft.get("source_system") == Spell.SOURCE: return 0
+	if _world.spell.get("profile") in ["witnesses","stories","settlement"] or draft.get("source_system") == Spell.SOURCE: return 0
 	if not Validation.valid_draft(draft, _world.clock.tick(), _world, _ledger):
 		return 0
 	return _ledger.record_event(draft)
@@ -206,6 +209,7 @@ func reevaluate_intent(id: int, evidence: Array = []) -> bool:
 	return _human_update(id, {}, {}, _context_provider.context_for(id), true, evidence)
 
 func _human_update(id: int, needs: Dictionary, health: Dictionary, context: Dictionary, reevaluate: bool, evidence: Array) -> bool:
+	if _world.spell.get("profile")=="settlement": return false
 	var before: Dictionary = read_human("villagers", id)
 	if before.is_empty() or not HumanSchema.sorted_ids(evidence): return false
 	for event_id: int in evidence:
@@ -233,7 +237,7 @@ func why_current_intent(id: int, depth: int = 32) -> Dictionary:
 		"causes": query_causes(decision.event_id, clampi(depth, 0, 32))}
 
 func process_human_event(source_event_id: int, observer_ids: Array, perception_inputs: Array, candidates: Array) -> Dictionary:
-	if _world.spell.get("profile") in ["witnesses","stories"]: return {"ok":false}
+	if _world.spell.get("profile") in ["witnesses","stories","settlement"]: return {"ok":false}
 	var world: RefCounted = WorldState.new()
 	var ledger: RefCounted = EventLedger.new()
 	world.restore_validated(_world.snapshot())
@@ -337,9 +341,14 @@ func awaken(profile := "rain") -> bool:
 	var world := WorldState.new()
 	world.restore_validated(_world.snapshot())
 	world.spell = Spell.initial(world.issue_identity(),profile)
-	if profile in ["witnesses","stories"]:
+	if profile in ["witnesses","stories","settlement"]:
 		# The public folk hypothesis has an identity independent of the caster.
 		world.spell.legend = world.issue_identity()
+	if profile=="settlement":
+		if world.spatial.snapshot().sites.size()!=12: return false
+		var ledger: RefCounted = _ledger.fork_tick()
+		if not Routine.open(world,ledger): return false
+		return _commit_candidate({"world":world.snapshot(),"ledger":ledger.snapshot()})
 	return _commit_candidate({"world":world.snapshot(),"ledger":_ledger.snapshot()})
 
 func preview_power(power: Variant, target: Variant) -> Dictionary:
@@ -371,6 +380,11 @@ func _cast_power(cmd: Variant) -> Dictionary:
 	var world := WorldState.new()
 	world.restore_validated(_world.snapshot())
 	var ledger: RefCounted = _ledger.fork_tick()
+	if world.spell.profile=="settlement":
+		var first: int = ledger.next_id()
+		if not Routine.cast(world,ledger,expected) or not _commit_candidate({"world":world.snapshot(),"ledger":ledger.snapshot()}):
+			return {"ok":false,"error":"Could not commit miracle"}
+		return {"ok":true,"event":event(first)}
 	var work := Spell.new(world.spell,world.clock.tick(),ledger.next_id())
 	var physical := world.snapshot()
 	work.apply(expected,physical)
@@ -381,7 +395,7 @@ func _cast_power(cmd: Variant) -> Dictionary:
 	return {"ok":true,"event":event(work.first_id)}
 
 func _witnesses(world: RefCounted, ledger: RefCounted, first: int) -> bool:
-	return world.spell.profile not in ["witnesses","stories"] or Local.deliver(world,ledger,first)
+	return world.spell.profile not in ["witnesses","stories","settlement"] or Local.deliver(world,ledger,first)
 
 func _publish_spell(world: RefCounted, ledger: RefCounted, work: RefCounted) -> bool:
 	for draft: Dictionary in work.drafts:
@@ -399,6 +413,9 @@ func _advance_spell(ticks: int) -> bool:
 	maintenance._latest = ledger.latest_causes()
 	var ids: Array = world.humans.ordered_villager_ids()
 	for i in range(ticks):
+		if world.spell.profile=="settlement":
+			if not Routine.advance(world,ledger,maintenance,ids): return false
+			continue
 		if not world.clock.advance(1): return false
 		var tick: int = world.clock.tick()
 		if tick % Config.CADENCE == 0:

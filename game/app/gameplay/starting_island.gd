@@ -1,8 +1,9 @@
 extends RefCounted
 ## Small authored inspection scenario. Registration uses existing validated APIs only.
+const Routine = preload("res://simulation/humans/settlement_routine.gd")
 const Session = preload("res://app/bootstrap/world_session.gd")
 const Store = preload("res://domain/humans/human_store.gd")
-static func create(minor_injury := false, social := false) -> RefCounted:
+static func create(minor_injury := false, social := false, routine := false) -> RefCounted:
 	var session := Session.new(910003)
 	var settlement: int = session.register_settlement(1, "island.starting_village")
 	assert(session.register_island({"width_cm": 16000, "depth_cm": 16000, "cell_size_cm": 100, "origin": "center_xz"}) > 0)
@@ -13,6 +14,8 @@ static func create(minor_injury := false, social := false) -> RefCounted:
 		for index: int in range(10): specs.append(Store.villager_spec(ordinal + index, -2000000))
 		if social:
 			for spec in specs: spec.needs.social_bps = 1800
+		if routine:
+			for spec in specs: Routine.prepare(spec)
 		if minor_injury and ordinal == 0:
 			# Authored before registration, only in a fresh five-power scenario.
 			specs[3].health = {"condition_bps":7400,"acute_urgency_bps":1800}
@@ -25,5 +28,7 @@ static func create(minor_injury := false, social := false) -> RefCounted:
 			assert(session.register_spatial_presence({"entity_id": household.member_ids[index], "x_cm": anchor.x + (index % 5 - 2) * 500,
 				"z_cm": anchor.y + (row * 2 - 1) * 650, "site_id": site, "state": "stationary"}))
 		ordinal += 10
+	if routine:
+		for fields: Dictionary in Routine.sites(): assert(session.register_site(fields)>0)
 	for x: int in [-900, 0, 900]: assert(session.register_world_object({"object_type": "stone", "x_cm": x, "z_cm": 0, "state": "stationary", "movable": true}) > 0)
 	return session

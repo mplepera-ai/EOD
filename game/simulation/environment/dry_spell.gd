@@ -33,14 +33,17 @@ static func initial(god: int, profile := "rain") -> Dictionary:
 					"dry":0,"severe":0,"recovery":0,"cause":0})
 	var s := {"version":2,"profile":profile,"cells":cells,"divine":{"god":god,"reserve":CHARGES,
 		"ready":{"rain":0},"serial":0,"showers":0}}
-	if profile in ["witnesses","stories"]:
+	if profile in ["witnesses","stories","settlement"]:
 		s.version = 3
-		if profile=="stories":
+		if profile in ["stories","settlement"]:
 			s.version = 4
 			s.gatherings = []
+		if profile=="settlement":
+			s.version = 5
+			s.jobs = []
 		s.frames = []
 		s.through = 0
-	if profile in ["powers","witnesses","stories"]:
+	if profile in ["powers","witnesses","stories","settlement"]:
 		s.divine.reserve = POWER_RESERVE
 		for power in COST: s.divine.ready[power] = 0
 	return s
@@ -99,7 +102,7 @@ func _init(s: Dictionary, tick: int, next: int) -> void:
 func emit(kind: String, location: Dictionary, facts: Dictionary, delta: Dictionary,
 		parents: Array, actors: Array = [], targets: Array = []) -> int:
 	# Immediate crop transitions belong to the cast. Later weather is independent.
-	if state.profile in ["witnesses","stories"] and (kind != "crop" or not _casting):
+	if state.profile in ["witnesses","stories","settlement"] and (kind != "crop" or not _casting):
 		Sight.describe(kind,facts,delta,state.cells)
 	drafts.append({"event_type":"island."+kind,"tick":now,"location":location,"actors":actors,
 		"targets":targets,"source_system":SOURCE,"initiating_command":kind,
