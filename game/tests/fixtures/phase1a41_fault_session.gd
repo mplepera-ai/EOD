@@ -5,6 +5,9 @@ var staged_changed: bool = false
 var staged_edges: int = 0
 func _commit_tick(before_world: RefCounted, world: RefCounted, ledger: RefCounted) -> bool:
 	staged_changed = not ledger.staged_events().is_empty()
+	# Retry the real maintenance fork. A save/restore round trip would detach
+	# shared fields and unfreeze decision intents even with no injected fault.
+	if mode.is_empty(): return super._commit_tick(before_world, world, ledger)
 	var data: Dictionary = world.snapshot()
 	match mode:
 		"abort":
@@ -41,6 +44,7 @@ func _commit_tick(before_world: RefCounted, world: RefCounted, ledger: RefCounte
 				# Bypass append's early rejection solely to exercise the validator.
 				draft.event_id = ledger._allocator.allocate(); ledger._append(draft); ledger._tail.append(draft)
 			else: ledger.record_event(draft)
-	world.restore_validated(data)
+	# Ledger attacks must reach validation with an otherwise valid world.
+	if not mode.begins_with("event_"): world.restore_validated(data)
 	oracle_rejected = not Validation.valid_snapshot({"world": data, "ledger": ledger.snapshot()})
 	return super._commit_tick(before_world, world, ledger)
