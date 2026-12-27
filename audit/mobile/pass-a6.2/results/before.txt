@@ -1,0 +1,124 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+132->144 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86 }
+FAIL: 132->144 mixed freeze validation
+FAIL: 132->144 mixed freeze publication
+132->144 mixed freeze published=86 type=int child_frozen=false after uncommitted fork=127
+FAIL: 132->144 mixed float validation
+FAIL: 132->144 mixed float publication
+132->144 mixed float published=86.0 type=float child_frozen=true after uncommitted fork=86.0
+FAIL: 132->144 mixed wrong validation
+FAIL: 132->144 mixed wrong publication
+FAIL: 132->144 mixed zero validation
+FAIL: 132->144 mixed zero publication
+FAIL: 132->144 mixed negative validation
+FAIL: 132->144 mixed negative publication
+FAIL: 132->144 mixed future validation
+FAIL: 132->144 mixed future publication
+FAIL: 132->144 mixed other actor validation
+FAIL: 132->144 mixed other actor publication
+FAIL: 132->144 mixed decision validation
+FAIL: 132->144 mixed decision publication
+FAIL: 132->144 mixed string validation
+FAIL: 132->144 mixed string publication
+FAIL: 132->144 mixed true validation
+FAIL: 132->144 mixed true publication
+FAIL: 132->144 mixed false validation
+FAIL: 132->144 mixed false publication
+FAIL: 132->144 mixed null validation
+FAIL: 132->144 mixed null publication
+FAIL: 132->144 mixed dict validation
+FAIL: 132->144 mixed dict publication
+FAIL: 132->144 mixed array validation
+FAIL: 132->144 mixed array publication
+FAIL: 132->144 mixed new actor validation
+FAIL: 132->144 mixed new actor publication
+FAIL: 132->144 mixed delete actor validation
+FAIL: 132->144 mixed delete actor publication
+FAIL: 132->144 mixed float actor validation
+FAIL: 132->144 mixed float actor publication
+FAIL: 132->144 mixed bad actor validation
+FAIL: 132->144 mixed bad actor publication
+FAIL: 132->144 mixed new key validation
+FAIL: 132->144 mixed new key publication
+FAIL: 132->144 mixed name key validation
+FAIL: 132->144 mixed name key publication
+FAIL: 132->144 mixed delete key validation
+FAIL: 132->144 mixed delete key publication
+FAIL: 132->144 mixed shared root validation
+FAIL: 132->144 mixed shared root publication
+FAIL: 132->144 mixed extra lookup validation
+FAIL: 132->144 mixed extra lookup publication
+FAIL: 132->144 mixed detached index validation
+FAIL: 132->144 mixed detached index publication
+FAIL: 132->144 mixed wrong last validation
+FAIL: 132->144 mixed wrong last publication
+FAIL: 132->144 mixed mutable facts validation
+FAIL: 132->144 mixed mutable facts publication
+FAIL: 132->144 mixed mutable actors validation
+FAIL: 132->144 mixed mutable actors publication
+FAIL: 132->144 mixed mutable delta validation
+FAIL: 132->144 mixed mutable delta publication
+FAIL: 132->144 mixed mutable parents validation
+FAIL: 132->144 mixed mutable parents publication
+FAIL: 132->144 mixed mutable decision validation
+FAIL: 132->144 mixed mutable decision publication
+FAIL: 132->144 mixed false crossing validation
+FAIL: 132->144 mixed false crossing publication
+FAIL: 132->144 mixed lost cause validation
+FAIL: 132->144 mixed lost cause publication
+180->192 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86, "energy_bps": 126 }
+FAIL: 180->192 mixed freeze validation
+FAIL: 180->192 mixed freeze publication
+180->192 mixed freeze published=126 type=int child_frozen=false after uncommitted fork=167
+FAIL: 180->192 mixed float validation
+FAIL: 180->192 mixed float publication
+180->192 mixed float published=126.0 type=float child_frozen=true after uncommitted fork=126.0
+FAIL: 180->192 mixed delete carried validation
+FAIL: 180->192 mixed delete carried publication
+FAIL: 180->192 mixed float carried validation
+FAIL: 180->192 mixed float carried publication
+FAIL: 180->192 mixed shared actor validation
+FAIL: 180->192 mixed shared actor publication
+FAIL: 180->192 mixed delete key validation
+FAIL: 180->192 mixed delete key publication
+FAIL: 180->192 mixed name key validation
+FAIL: 180->192 mixed name key publication
+264->276 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 166, "energy_bps": 126 }
+FAIL: 264->276 mixed float validation
+FAIL: 264->276 mixed float publication
+264->276 mixed float published=166.0 type=float child_frozen=true after uncommitted fork=166.0
+FAIL: 264->276 mixed stale validation
+FAIL: 264->276 mixed stale publication
+FAIL: 264->276 mixed delete key validation
+FAIL: 264->276 mixed delete key publication
+FAIL: 264->276 mixed other need validation
+FAIL: 264->276 mixed other need publication
+FAIL: 264->276 mixed shared actor validation
+FAIL: 264->276 mixed shared actor publication
+132->276 mixed staged=121 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 167, "energy_bps": 127 }
+FAIL: 132->276 mixed freeze validation
+FAIL: 132->276 mixed freeze publication
+132->276 mixed freeze published=167 type=int child_frozen=false after uncommitted fork=207
+FAIL: 132->276 mixed float validation
+FAIL: 132->276 mixed float publication
+132->276 mixed float published=167.0 type=float child_frozen=true after uncommitted fork=167.0
+FAIL: 132->276 mixed wrong validation
+FAIL: 132->276 mixed wrong publication
+FAIL: 132->276 mixed delete key validation
+FAIL: 132->276 mixed delete key publication
+0->12 default staged=40 types={ "human.decision": true } actor6=<null>
+FAIL: 0->12 default detached root validation
+FAIL: 0->12 default detached root publication
+FAIL: 0->12 default extra lookup validation
+FAIL: 0->12 default extra lookup publication
+144->156 default staged=0 types={  } actor6={ "hunger_bps": 86 }
+132->144 default staged=40 types={ "human.need_threshold_crossed": true } actor6={ "hunger_bps": 86 }
+FAIL: 132->144 default mutable actors validation
+FAIL: 132->144 default mutable actors publication
+FAIL: 132->144 default mutable delta validation
+FAIL: 132->144 default mutable delta publication
+FAIL: 132->144 default name key validation
+FAIL: 132->144 default name key publication
+PASS_A62 checks=171 failures=106 rejected=1
+exit=1
