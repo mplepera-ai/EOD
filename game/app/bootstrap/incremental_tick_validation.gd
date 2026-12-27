@@ -18,6 +18,7 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 	if not after.villagers is Array or after.villagers.size() != before.villagers.size(): return false
 	var villagers: Dictionary = {}
 	var refs: Dictionary = {}
+	var intents := {}
 	for i: int in range(after.villagers.size()):
 		var v: Variant = after.villagers[i]
 		if not Human.exact(v, Human.VILLAGER): return false
@@ -29,6 +30,7 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 		if not Human.normalized(v.needs, Human.NEEDS) or v.needs.health_bps != v.health.acute_urgency_bps: return false
 		if not V.data_only(v.current_intent, 4): return false
 		villagers[v.id] = v
+		intents[v.id] = before.villagers[i].current_intent
 		if v.current_intent is Dictionary and v.current_intent.get("decision_event_id") is int: refs[v.current_intent.decision_event_id] = true
 	# Tail records are recursively read-only; validation never needs mutable copies.
 	var tail: Array = staged._tail
@@ -60,5 +62,13 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 	for villager: Dictionary in after.villagers:
 		if not Human.valid_intent(villager.current_intent, villager.id, after.tick, villagers, available): return false
 	for event: Dictionary in tail:
-		if event.source_system == "human.utility" and not V.valid_decision(event, event.event_id, villagers, available): return false
+		if event.source_system != "human.utility": continue
+		if not V.valid_decision(event, event.event_id, villagers, available): return false
+		var actor: int = event.actors[0]
+		if not Same.same_data(event.facts.input.previous_intent,intents[actor]): return false
+		intents[actor] = {"action_key":event.facts.selected_action,"target_id":event.facts.selected_target,
+			"decision_event_id":event.event_id,"start_tick":event.tick,
+			"planned_end_tick":event.tick+preload("res://simulation/humans/human_config.gd").CADENCE,"status":"active"}
+	for id: int in villagers:
+		if not Same.same_data(villagers[id].current_intent,intents[id]): return false
 	return true
