@@ -124,7 +124,7 @@ func fixture() -> void:
 	check(e.facts.people.map(func(r):return [r.update,r.decision])==[[245,416],[204,420],[208,421]],"individual causes")
 	check(not Focus.supported(s._world,s._ledger,eve.world.spell.sacred.pending),"cannot rebuild")
 	check(s.preview_power("move",{"entity_id":105,"x_cm":-3400,"z_cm":-250}).has("error"),"fixed stones")
-	var card := Inspect.build(built,105).snapshot()
+	var card: Dictionary = Inspect.build(built,105).snapshot()
 	check("7 saw rain" in card.history and "6 · heard" in card.history,"site history")
 	card.history=""
 	var partial: Dictionary = built.duplicate(true)

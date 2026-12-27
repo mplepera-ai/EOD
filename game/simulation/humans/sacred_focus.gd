@@ -203,6 +203,14 @@ static func waypoint(row: Dictionary, index: int, age: int, site_id: int) -> Dic
 	var at := goal
 	if age<6: at=home+(goal-home)*age/6
 	if age>8: at=goal+(home-goal)*(age-8)/4
+	# Skirt the cottage between the outer west row and the clearing.
+	if home==Vector2i(-3500,-2850):
+		var near := Vector2i(-3860,-2530)
+		var far := Vector2i(-3860,-1680)
+		if age in [1,11]: at=near
+		elif age in [2,3]: at=near+(far-near)*(age-1)/2
+		elif age in [4,5]: at=far+(goal-far)*(age-3)/3
+		elif age in [9,10]: at=goal+(far-goal)*(age-8)/2
 	var place: int = row.home if age in [0,12] else site_id if age>=6 and age<=8 else 0
 	return {"entity_id":row.id,"site_id":place,"state":"stationary" if place else "walking","x_cm":at.x,"z_cm":at.y}
 

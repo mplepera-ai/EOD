@@ -9,10 +9,15 @@ jobs:
   godot:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [suites, replay, render, retained]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 15
       - name: Install the pinned Godot release
         shell: bash
         run: |
@@ -27,16 +32,19 @@ jobs:
           chmod +x godot
           ./godot --version
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-          sudo apt-get update -qq
-          sudo apt-get install -y xvfb mesa-vulkan-drivers
+          if [ "${{ matrix.leg }}" = render ] || [ "${{ matrix.leg }}" = retained ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb mesa-vulkan-drivers imagemagick
+          fi
       - name: Verify headless suites and both launch configurations
+        if: matrix.leg == 'suites'
         run: |
           python3 -u notes/1d3/verify.py "$RUNNER_TEMP/checks" || {
             for file in "$RUNNER_TEMP"/checks/*/output.txt; do tail -30 "$file"; done
             exit 1
           }
       - name: Verify disk continuations
-        if: always()
+        if: matrix.leg == 'replay'
         run: |
           command -v godot
           python3 -u notes/1d3/restart.py "$RUNNER_TEMP/restart" || {
@@ -45,12 +53,56 @@ jobs:
           }
           cat "$RUNNER_TEMP/restart/write.txt"
       - name: Exercise simulated touch under software Vulkan
-        if: always()
+        if: matrix.leg == 'render'
         shell: bash
         run: |
           command -v godot
           export XDG_DATA_HOME="$RUNNER_TEMP/render-data"
           mkdir "$RUNNER_TEMP/shots"
-          timeout 950 xvfb-run -a godot --audio-driver Dummy --path game --rendering-method mobile --resolution 1280x720 --script res://preview/focus_capture.gd --quit-after 900 -- "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/render.log"
+          timeout 120 xvfb-run -a godot --audio-driver Dummy --path game --rendering-method mobile --resolution 1280x720 res://preview/sacred_focus.tscn --quit-after 6 2>&1 | tee "$RUNNER_TEMP/render.log"
+          timeout 950 xvfb-run -a godot --audio-driver Dummy --path game --rendering-method mobile --resolution 1280x720 --script res://preview/focus_capture.gd --quit-after 900 -- "$RUNNER_TEMP/shots" 2>&1 | tee -a "$RUNNER_TEMP/render.log"
           grep -Fx FOCUS_CAPTURE_OK "$RUNNER_TEMP/render.log"
           if grep -E 'WARNING|ERROR|FATAL|Assertion failed|FAIL' "$RUNNER_TEMP/render.log"; then exit 1; fi
+          test "$(ls "$RUNNER_TEMP/shots"/*.png | wc -l)" -eq 8
+      - name: Compare inherited restarts and walkthrough
+        if: matrix.leg == 'retained'
+        shell: bash
+        run: |
+          base=52c4d6c293b245b042431f1f51802f232ed473c6
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --exit-code "$base" HEAD -- game/project.godot
+          git diff --check "$base" HEAD
+          mkdir "$RUNNER_TEMP/parent" "$RUNNER_TEMP/shots"
+          git archive "$base" game notes | tar -xC "$RUNNER_TEMP/parent"
+          export XDG_DATA_HOME="$RUNNER_TEMP/render-data"
+          timeout 950 xvfb-run -a godot --audio-driver Dummy --path game --rendering-method mobile --resolution 1280x720 --script res://preview/drought_capture.gd --quit-after 900 -- "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/retained.log"
+          grep -Fx DROUGHT_CAPTURE_OK "$RUNNER_TEMP/retained.log"
+          timeout 450 godot --headless --path game --script "$PWD/notes/1d2/aftermath.gd" --quit-after 600 2>&1 | tee -a "$RUNNER_TEMP/retained.log"
+          grep -Fx AFTERMATH_OK "$RUNNER_TEMP/retained.log"
+          if grep -E 'WARNING|ERROR|FATAL|Assertion failed|FAIL' "$RUNNER_TEMP/retained.log"; then exit 1; fi
+          for v in 1d2 1d1 1c1 1c2; do
+            (cd "$RUNNER_TEMP/parent" && python3 -u "notes/$v/restart.py" "$RUNNER_TEMP/old-$v")
+            python3 -u "notes/$v/restart.py" "$RUNNER_TEMP/current-$v"
+            for file in "$RUNNER_TEMP"/old-"$v"/*.txt; do cmp "$file" "$RUNNER_TEMP/current-$v/$(basename "$file")"; done
+          done
+      - name: Produce review thumbnails
+        if: always() && matrix.leg == 'render'
+        run: |
+          for shot in "$RUNNER_TEMP"/shots/*.png; do
+            echo "FRAME-$(basename "$shot")"
+            convert "$shot" -resize 830x -quality 78 jpeg:- | base64 -w 8000
+            echo END-FRAME
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 1d3-${{ matrix.leg }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/checks/*/output.txt
+            ${{ runner.temp }}/shots/*.png
+            ${{ runner.temp }}/restart/*.txt
+            ${{ runner.temp }}/current-*/*.txt
+            ${{ runner.temp }}/old-*/*.txt
+            ${{ runner.temp }}/render.log
+            ${{ runner.temp }}/retained.log
