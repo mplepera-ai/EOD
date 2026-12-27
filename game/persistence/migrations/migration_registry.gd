@@ -1,4 +1,5 @@
 extends RefCounted
+const Validation = preload("res://persistence/snapshots/validation.gd")
 const CURRENT_SCHEMA: int = 3
 const Schema2 = preload("res://persistence/snapshots/schema2_envelope.gd")
 const Spatial = preload("res://domain/spatial/spatial_schema.gd")
@@ -16,6 +17,16 @@ static func migrate(envelope: Dictionary) -> Dictionary:
 		candidate = migrate_2_to_3(candidate)
 	if candidate.get("schema_version") != CURRENT_SCHEMA:
 		return {"ok": false, "error": "Unsupported schema; no migration registered"}
+	var snapshot: Variant = candidate.get("snapshot")
+	if snapshot is Dictionary and snapshot.get("world") is Dictionary:
+		var spell: Variant = snapshot.world.get("spell")
+		if spell is Dictionary and spell.get("version") == 1:
+			if not Integrity.verify(candidate) or not Validation.valid_snapshot(snapshot,true):
+				return {"ok":false,"error":"Invalid first miracle source"}
+			spell.version = 2
+			spell.profile = "rain"
+			if not Validation.valid_snapshot(snapshot): return {"ok":false,"error":"Invalid spell conversion"}
+			candidate = Integrity.sign_envelope(candidate)
 	return {"ok": true, "candidate": candidate}
 
 static func migrate_1_to_2(source: Dictionary) -> Dictionary:

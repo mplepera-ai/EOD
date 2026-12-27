@@ -321,16 +321,16 @@ func _register_spatial(store: String, fields: Dictionary) -> int:
 				spatial.presences.append({"entity_id": id, "x_cm": record.x_cm, "z_cm": record.z_cm, "site_id": 0, "state": record.state})
 	return id if _commit_candidate(state) else 0
 
-func awaken() -> bool:
+func awaken(profile := "rain") -> bool:
 	if not _world.spell.is_empty() or _world.clock.tick() != 0: return false
 	var world := WorldState.new()
 	world.restore_validated(_world.snapshot())
-	world.spell = Spell.initial(world.issue_identity())
+	world.spell = Spell.initial(world.issue_identity(),profile)
 	return _commit_candidate({"world":world.snapshot(),"ledger":_ledger.snapshot()})
 
 func preview_power(power: Variant, target: Variant) -> Dictionary:
 	if _world.spell.is_empty(): return {"error":"No dry spell"}
-	return Spell.quote(_world.spell,_world.clock.tick(),power,target)
+	return Spell.quote(_world.spell,_world.clock.tick(),power,target,_world.snapshot() if power in ["move","sign","heal"] else {})
 
 func cast_power(cmd: Variant) -> Dictionary:
 	if not cmd is Dictionary or not Validation.data_only(cmd): return {"ok":false,"error":"Invalid request"}
@@ -341,7 +341,11 @@ func cast_power(cmd: Variant) -> Dictionary:
 	world.restore_validated(_world.snapshot())
 	var ledger: RefCounted = _ledger.fork_tick()
 	var work := Spell.new(world.spell,world.clock.tick(),ledger.next_id())
-	work.apply(expected)
+	var physical := world.snapshot()
+	work.apply(expected,physical)
+	if expected.power == "move": world.spatial.restore_validated(physical.spatial)
+	if expected.power == "heal":
+		world.humans.replace_villager(Spell.Targets.find(physical.villagers,expected.target,"id"))
 	if not _publish_spell(world,ledger,work): return {"ok":false,"error":"Could not commit miracle"}
 	return {"ok":true,"event":event(work.first_id)}
 

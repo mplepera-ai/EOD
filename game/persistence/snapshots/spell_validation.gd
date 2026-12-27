@@ -13,7 +13,7 @@ static func matches(work: RefCounted, records: Array, index: int) -> bool:
 		index += 1
 	return true
 
-static func valid(world: Dictionary, events: Array) -> bool:
+static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	var records := []
 	for e: Dictionary in events:
 		if e.source_system == Spell.SOURCE: records.append(e)
@@ -27,7 +27,13 @@ static func valid(world: Dictionary, events: Array) -> bool:
 		for r: Dictionary in group:
 			if god in [r.get("id"),r.get("site_id"),r.get("entity_id")]: return false
 	if god == world.spatial.island.island_id: return false
-	var expected := Spell.initial(god)
+	var profile: Variant = "rain" if legacy else s.get("profile")
+	if not profile is String or profile not in ["rain","powers"]: return false
+	var expected := Spell.initial(god,profile)
+	var physical := {}
+	if profile == "powers":
+		physical = origin(world,events)
+		if physical.is_empty(): return false
 	var index := 0
 	for tick in range(world.tick+1):
 		if tick > 0:
@@ -39,10 +45,48 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			var event: Dictionary = records[index]
 			var request: Variant = event.facts.get("command")
 			if not request is Dictionary: return false
-			var cmd := Spell.quote(expected,tick,request.get("power"),request.get("target"))
+			var cmd := Spell.quote(expected,tick,request.get("power"),request.get("target"),physical)
 			if cmd.has("error") or not Same.same_data(cmd,request): return false
 			var work := Spell.new(expected,tick,event.event_id)
-			work.apply(cmd)
+			work.apply(cmd,physical)
 			if not matches(work,records,index): return false
 			index += work.drafts.size()
+	if legacy:
+		expected.version = 1
+		expected.erase("profile")
+	if profile == "powers":
+		if not Same.same_data(physical.spatial,world.spatial): return false
+		for i in world.villagers.size():
+			var v: Dictionary = world.villagers[i]
+			if not Same.same_data(physical.villagers[i].health,v.health) or v.needs.health_bps != v.health.acute_urgency_bps: return false
 	return index == records.size() and Same.same_data(expected,s)
+
+# A new powers island always registers all forty villagers before play. Recover
+# starting health from those facts and restore the authored row of stones for
+# forward verification. Never add an injury when converting a rain-only save.
+static func origin(world: Dictionary, events: Array) -> Dictionary:
+	var copy := {"villagers":world.villagers.duplicate(true),"spatial":world.spatial.duplicate(true)}
+	if copy.spatial.objects.size()!=3: return {}
+	for i in 3:
+		var obj: Dictionary = copy.spatial.objects[i]
+		var presence := Spell.Targets.find(copy.spatial.presences,obj.entity_id)
+		if presence.is_empty(): return {}
+		for row in [obj,presence]:
+			row.x_cm = (i-1)*900
+			row.z_cm = 0
+		presence.site_id = 0
+	var registered := {}
+	var decisions := {}
+	for e: Dictionary in events:
+		if e.source_system == "human.utility" and e.event_type == "human.decision":
+			decisions[e.actors[0]] = e.event_id
+		if e.source_system != "human.registration" or e.event_type != "human.villager_registered": continue
+		var r: Variant = e.facts.get("record")
+		if not r is Dictionary or not r.get("id") is int or not r.get("health") is Dictionary: return {}
+		if not r.health.get("condition_bps") is int or not r.health.get("acute_urgency_bps") is int: return {}
+		registered[r.id] = r.health
+	for v: Dictionary in copy.villagers:
+		if not registered.has(v.id): return {}
+		v.health = registered[v.id].duplicate(true)
+		if decisions.get(v.id,0) != (v.current_intent.decision_event_id if v.current_intent != null else 0): return {}
+	return copy

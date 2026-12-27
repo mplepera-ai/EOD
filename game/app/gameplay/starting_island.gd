@@ -2,7 +2,7 @@ extends RefCounted
 ## Small authored inspection scenario. Registration uses existing validated APIs only.
 const Session = preload("res://app/bootstrap/world_session.gd")
 const Store = preload("res://domain/humans/human_store.gd")
-static func create() -> RefCounted:
+static func create(minor_injury := false) -> RefCounted:
 	var session := Session.new(910003)
 	var settlement: int = session.register_settlement(1, "island.starting_village")
 	assert(session.register_island({"width_cm": 16000, "depth_cm": 16000, "cell_size_cm": 100, "origin": "center_xz"}) > 0)
@@ -11,6 +11,10 @@ static func create() -> RefCounted:
 		var site: int = session.register_site({"site_type": "commons", "center_x_cm": anchor.x, "center_z_cm": anchor.y, "radius_cm": 1800, "tags": []})
 		var specs: Array = []
 		for index: int in range(10): specs.append(Store.villager_spec(ordinal + index, -2000000))
+		if minor_injury and ordinal == 0:
+			# Authored before registration, only in a fresh five-power scenario.
+			specs[3].health = {"condition_bps":7400,"acute_urgency_bps":1800}
+			specs[3].needs.health_bps = 1800
 		var household: Dictionary = session.register_household(settlement, "home", specs)
 		assert(not household.is_empty())
 		for index: int in range(10):

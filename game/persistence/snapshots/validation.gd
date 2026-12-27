@@ -32,14 +32,14 @@ static func valid_draft(draft: Dictionary, tick: int, world: RefCounted, ledger:
 	for event: Dictionary in ledger.snapshot().events: events[event.event_id] = event
 	return valid_decision(draft, ledger.next_id(), villagers, events)
 
-static func valid_snapshot(data: Variant) -> bool:
+static func valid_snapshot(data: Variant, legacy_spell := false) -> bool:
 	if not exact(data, ["world", "ledger"]) or not data_only(data): return false
 	if not data.world is Dictionary or not data.world.has("spatial"): return false
 	var prior: Dictionary = data.duplicate(true)
 	prior.world.erase("spatial")
 	prior.world.erase("spell")
 	if not Schema2.valid_snapshot(prior): return false
-	return Spatial.validate(data.world.spatial, data.world) and SpellCheck.valid(data.world,data.ledger.events)
+	return Spatial.validate(data.world.spatial, data.world) and SpellCheck.valid(data.world,data.ledger.events,legacy_spell)
 
 static func valid_decision(event: Dictionary, event_id: int, villagers: Dictionary, events: Dictionary) -> bool:
 	if event.event_type != "human.decision" or event.actors.size() != 1 or not villagers.has(event.actors[0]): return false
