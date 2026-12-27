@@ -196,13 +196,20 @@ static func _valid_latest_overlay(prefix: Dictionary, actual: Dictionary, update
 		for key: Variant in actor_updates:
 			if not before_actor.has(key): expected_size += 1
 		if actual_actor.size() != expected_size: return false
+		# Latest-cause values are event IDs. Scalar Variant != treats 12.0 as 12 and
+		# raises on bool/String operands, so require an exact int before comparing.
 		for key: Variant in before_actor:
-			var expected: Variant = actor_updates.get(key, before_actor[key])
-			if not actual_actor.has(key) or actual_actor[key] != expected: return false
+			if not actual_actor.has(key): return false
+			var value: Variant = actual_actor[key]
+			if not value is int or value != actor_updates.get(key, before_actor[key]): return false
 		for key: Variant in actor_updates:
-			if not actual_actor.has(key) or actual_actor[key] != actor_updates[key]: return false
+			if not actual_actor.has(key): return false
+			var value: Variant = actual_actor[key]
+			if not value is int or value != actor_updates[key]: return false
 	for actor: Variant in updates:
 		if prefix.has(actor): continue
+		# New actors: Dictionary equality is type-strict (12.0, true, "12" and null all
+		# differ from 12), unlike the scalar comparisons above.
 		if not actual.has(actor) or not actual[actor] is Dictionary or actual[actor] != updates[actor]: return false
 	return true
 

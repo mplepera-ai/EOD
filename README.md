@@ -10,6 +10,12 @@ Deterministic god-game simulation built in **Godot 4.7.2** (Mobile renderer).
 | `docs/architecture-baseline-0.1/` | Frozen Architecture Baseline 0.1 documents. `MANIFEST_SHA256.txt` verifies them. |
 | `docs/Echoes_of_Divinity_Development_Phase_Plan_and_Deliverables.pdf` | Phase plan and deliverables. |
 
+## Phase 1A.4.2a · Pass A6.1 review
+
+[Read the A6.1 notes and reproduction commands](docs/pass-a6.1/README.md).
+
+This branch adds Pass A6.1 on top of the Pass A6 review: latest-cause event IDs must now be exact integers, which closes the tick-192 publication. **Review only, not accepted.** A6.1 was built by Claude, so it needs a reviewer other than its builder. Phase 1A.4 stays open and Phase 1B stays locked.
+
 ## Phase 1A.4.2a · Pass A6 review
 
 [Read the recovery notes, validation commands and A6.1 task](docs/pass-a6/README.md).
