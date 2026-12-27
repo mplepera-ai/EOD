@@ -170,22 +170,69 @@ static func focus_history(snapshot: Dictionary, id: int) -> String:
 			"devotion" if update.facts.signed_deltas.devotion_bps else "reverence"]
 	return line+"Each chose to bring a stone.\nThey built this cairn together at %d s." % built.tick
 
+const MEANINGS := {"possible_keeper":"Perhaps the valley keeper.","unsure":"I’m unsure.","passing_cloud":"A passing cloud.",
+	"good_soil":"Good soil.","second_wind":"A second wind.","sun_glint":"A glint of sun.","loose_stone":"A loose stone."}
+const TOPICS := {"shower":"rain","shoots":"new shoots","steadier":"a recovery","glow":"a light","displacement":"a stone move"}
+
+static func _event(events: Array, id: Variant, kind: String, owner: int) -> Dictionary:
+	if not id is int or id<1 or id>events.size(): return {}
+	var e: Dictionary = events[id-1]
+	if e.get("event_id")!=id or e.get("event_type")!=kind or e.get("actors")!=[owner]: return {}
+	return e
+
+# Follow the observer's own links. An origin is used only to pair accounts,
+# never to supply missing words or another person's interpretation.
+static func _account(events: Array, m: Dictionary) -> Dictionary:
+	var seen := _event(events,m.observation_event_id,"human.observation",m.owner_id)
+	var reading := _event(events,m.interpretation_event_id,"human.interpretation",m.owner_id)
+	if not seen or not reading or reading.parent_event_ids!=[seen.event_id]: return {}
+	var f: Dictionary = m.encoded_facts
+	if seen.parent_event_ids!=[m.source_event_id] or seen.facts.perceived_facts!=f: return {}
+	var meaning: String = MEANINGS.get(reading.facts.selected_key,"")
+	var topic: String = TOPICS.get(f.get("report",f.get("sight","")),"")
+	if not topic or not meaning: return {}
+	var origin: int = m.source_event_id
+	var heard := f.has("heard_from")
+	var line := "Saw "+topic
+	if heard:
+		var claim := _event(events,origin,"human.claim_shared",f.heard_from)
+		if not claim or claim.targets!=[m.owner_id] or claim.facts.report!=f.report or claim.facts.tone!=f.tone: return {}
+		origin=claim.facts.origin
+		line="Heard from %d · %s%s" % [f.heard_from,topic,"?" if f.tone=="tentative" else ""]
+	if origin<1 or origin>=seen.event_id or events[origin-1].get("event_id")!=origin: return {}
+	if events[origin-1].get("event_type")!="island."+{"shower":"rain","shoots":"growth","steadier":"heal",
+			"glow":"sign","displacement":"move"}[f.get("report",f.get("sight",""))]: return {}
+	return {"origin":origin,"heard":heard,"line":line+" · "+meaning}
+
 static func judgment(snapshot: Dictionary, v: Dictionary) -> String:
-	var summary := "No belief recorded"
+	var events: Array = snapshot.ledger.events
+	var subject: int = snapshot.world.spell.divine.god
+	var personal := []
+	for m: Dictionary in snapshot.world.memories:
+		if m.owner_id==v.id and m.id in v.memory_ids: personal.append(m)
 	for b: Dictionary in v.beliefs:
-		if b.subject_id==snapshot.world.spell.divine.god:
-			summary="Recognition %d  ·  Devotion %d\nTrust %d  ·  Reverence %d\nFear %d  ·  Dependence %d  (bps)" % [
-				b.recognition_bps,b.devotion_bps,b.trust_bps,b.reverence_bps,b.fear_bps,b.dependence_bps]
-	var meanings := {"possible_keeper":"Perhaps the valley keeper.","unsure":"I’m unsure.","passing_cloud":"A passing cloud.",
-		"good_soil":"Good soil.","second_wind":"A second wind.","sun_glint":"A glint of sun.","loose_stone":"A loose stone."}
-	for i in range(snapshot.world.memories.size()-1,-1,-1):
-		var m: Dictionary = snapshot.world.memories[i]
-		if m.owner_id!=v.id: continue
-		var e: Dictionary = snapshot.ledger.events[m.interpretation_event_id-1]
-		if meanings.has(e.facts.selected_key):
-			var f: Dictionary = m.encoded_facts
-			var cue: String = f.get("report",f.get("sight",""))
-			var labels := {"shower":"rain","shoots":"new shoots","steadier":"a recovery","glow":"a light","displacement":"a stone move"}
-			var source := "Heard of" if f.has("report") else "Saw"
-			return "%s %s · %s\n%s" % [source,labels.get(cue,cue),meanings[e.facts.selected_key],summary]
-	return summary
+		if b.subject_id!=subject: continue
+		var summary := "Recognition %d  ·  Devotion %d\nTrust %d  ·  Reverence %d\nFear %d  ·  Dependence %d  (bps)" % [
+			b.recognition_bps,b.devotion_bps,b.trust_bps,b.reverence_bps,b.fear_bps,b.dependence_bps]
+		var missing := "Belief evidence incomplete.\n"+summary
+		var update := _event(events,b.last_update_event_id,"human.belief_updated",v.id)
+		if not update or update.targets!=[subject] or update.facts.subject_id!=subject: return missing
+		var made := _event(events,update.facts.memory_created_event_id,"human.memory_created",v.id)
+		var reading: int = update.facts.interpretation_event_id
+		if not made or update.parent_event_ids!=[reading,made.event_id]: return missing
+		var record: Dictionary = made.facts.record
+		if record not in personal or record.interpretation_event_id!=reading or made.targets!=[record.id]: return missing
+		var basis := _account(events,record)
+		if not basis: return missing
+		var line: String = "Basis · "+basis.line
+		for m: Dictionary in personal:
+			if m.encoded_facts.has("heard_from")==basis.heard: continue
+			var other := _account(events,m)
+			if other and other.origin==basis.origin:
+				line+="\n"+("Later · " if m.created_tick>record.created_tick else "Also · ")+other.line
+				break
+		return line+"\n"+summary
+	for i in range(personal.size()-1,-1,-1):
+		var account := _account(events,personal[i])
+		if account: return account.line+"\nNo belief recorded"
+	return "No belief recorded"
