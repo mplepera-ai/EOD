@@ -4,6 +4,7 @@ const Clock = preload("res://core/time/simulation_clock.gd")
 const NamedRng = preload("res://core/rng/named_rng.gd")
 const HumanStore = preload("res://domain/humans/human_store.gd")
 const SpatialStore = preload("res://domain/spatial/spatial_store.gd")
+var spell: Dictionary = {}
 var spatial: RefCounted = SpatialStore.new()
 var humans: RefCounted = HumanStore.new()
 var world_id: int
@@ -39,10 +40,12 @@ func snapshot() -> Dictionary:
 		"entity_next": entity_allocator.next_value(), "identities": ordered_ids(),
 		"rng_streams": rng.snapshot()}
 	result.merge(humans.snapshot())
+	if not spell.is_empty(): result.spell = spell.duplicate(true)
 	result.spatial = spatial.snapshot()
 	return result
 
 func restore_validated(data: Dictionary) -> void:
+	spell = data.get("spell",{}).duplicate(true)
 	world_id = data.world_id
 	seed = data.seed
 	clock = Clock.new(data.tick)

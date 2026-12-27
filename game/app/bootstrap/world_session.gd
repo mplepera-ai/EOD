@@ -1,5 +1,7 @@
 extends RefCounted
 ## Application service owns domain and ledger; no circular domain/event dependency.
+const Spell = preload("res://simulation/environment/dry_spell.gd")
+const Same = preload("res://persistence/snapshots/meaning_validation.gd")
 const WorldState = preload("res://domain/world/world_state.gd")
 const EventLedger = preload("res://events/event_ledger.gd")
 const Fixed = preload("res://core/numeric/fixed_point.gd")
@@ -23,6 +25,7 @@ func _init(seed_value: int = 1) -> void:
 func advance_time(ticks: int) -> bool:
 	if ticks < 0 or ticks > Fixed.MAX - _world.clock.tick():
 		return false
+	if not _world.spell.is_empty(): return _advance_spell(ticks)
 	var target_tick: int = _world.clock.tick() + ticks
 	var ids: Array = _world.humans.ordered_villager_ids()
 	# Read scalar birth ticks from owned live records; no mutable reference escapes.
@@ -70,6 +73,7 @@ func ordered_ids() -> Array:
 	return _world.ordered_ids()
 
 func record_event(draft: Dictionary) -> int:
+	if draft.get("source_system") == Spell.SOURCE: return 0
 	if not Validation.valid_draft(draft, _world.clock.tick(), _world, _ledger):
 		return 0
 	return _ledger.record_event(draft)
@@ -316,3 +320,51 @@ func _register_spatial(store: String, fields: Dictionary) -> int:
 			if store == "objects":
 				spatial.presences.append({"entity_id": id, "x_cm": record.x_cm, "z_cm": record.z_cm, "site_id": 0, "state": record.state})
 	return id if _commit_candidate(state) else 0
+
+func awaken() -> bool:
+	if not _world.spell.is_empty() or _world.clock.tick() != 0: return false
+	var world := WorldState.new()
+	world.restore_validated(_world.snapshot())
+	world.spell = Spell.initial(world.issue_identity())
+	return _commit_candidate({"world":world.snapshot(),"ledger":_ledger.snapshot()})
+
+func preview_power(power: Variant, target: Variant) -> Dictionary:
+	if _world.spell.is_empty(): return {"error":"No dry spell"}
+	return Spell.quote(_world.spell,_world.clock.tick(),power,target)
+
+func cast_power(cmd: Variant) -> Dictionary:
+	if not cmd is Dictionary or not Validation.data_only(cmd): return {"ok":false,"error":"Invalid request"}
+	var expected := preview_power(cmd.get("power"),cmd.get("target"))
+	if expected.has("error") or not Same.same_data(expected,cmd):
+		return {"ok":false,"error":expected.get("error","Target changed. Select again.")}
+	var world := WorldState.new()
+	world.restore_validated(_world.snapshot())
+	var ledger: RefCounted = _ledger.fork_tick()
+	var work := Spell.new(world.spell,world.clock.tick(),ledger.next_id())
+	work.apply(expected)
+	if not _publish_spell(world,ledger,work): return {"ok":false,"error":"Could not commit miracle"}
+	return {"ok":true,"event":event(work.first_id)}
+
+func _publish_spell(world: RefCounted, ledger: RefCounted, work: RefCounted) -> bool:
+	for draft: Dictionary in work.drafts:
+		if ledger.record_event(draft) == 0: return false
+	return _commit_candidate({"world":world.snapshot(),"ledger":ledger.snapshot()})
+
+func _advance_spell(ticks: int) -> bool:
+	if ticks > Spell.DURATION - _world.clock.tick(): return false
+	if ticks == 0: return true
+	var world := WorldState.new()
+	world.restore_validated(_world.snapshot())
+	var ledger: RefCounted = _ledger.fork_tick()
+	var maintenance := Maintenance.new()
+	maintenance._latest = ledger.latest_causes()
+	var ids: Array = world.humans.ordered_villager_ids()
+	for i in range(ticks):
+		if not world.clock.advance(1): return false
+		var tick: int = world.clock.tick()
+		if tick % Config.CADENCE == 0 and not maintenance.step(world,ledger,ids,_context_provider): return false
+		var work := Spell.new(world.spell,tick,ledger.next_id())
+		work.weather()
+		for draft: Dictionary in work.drafts:
+			if ledger.record_event(draft) == 0: return false
+	return _commit_candidate({"world":world.snapshot(),"ledger":ledger.snapshot()})
