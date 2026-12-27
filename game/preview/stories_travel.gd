@@ -4,10 +4,11 @@ var exchanges := []
 
 func start_session() -> bool:
 	session = StartingIsland.create(true,true)
-	return session.awaken("stories")
+	return session != null and session.awaken("stories")
 
 func _ready() -> void:
 	super._ready()
+	if session == null: return
 	_title.text = "STORIES TRAVEL"
 
 func _update_fields() -> void:

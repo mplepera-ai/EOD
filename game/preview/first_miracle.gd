@@ -21,12 +21,12 @@ var store := Saves.new("development")
 
 func start_session() -> bool:
 	session = StartingIsland.create()
-	return session.awaken()
+	return session != null and session.awaken()
 
 func _ready() -> void:
 	automatic = false
 	if not start_session():
-		push_error("Invalid island")
+		startup_failed()
 		return
 	fields = Fields.new(session)
 	super._ready()

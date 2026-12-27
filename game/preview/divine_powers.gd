@@ -20,10 +20,11 @@ var place := Vector3.ZERO
 
 func start_session() -> bool:
 	session = StartingIsland.create(true)
-	return session.awaken("powers")
+	return session != null and session.awaken("powers")
 
 func _ready() -> void:
 	super._ready()
+	if session == null: return
 	_title.text = "DIVINE POWERS"
 	add_child(fx)
 	fx.setup(valley)

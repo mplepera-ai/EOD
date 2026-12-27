@@ -6,10 +6,11 @@ var presence := Label.new()
 
 func start_session() -> bool:
 	session=StartingIsland.create(true,true,true,true,true)
-	return session.awaken("focus")
+	return session != null and session.awaken("focus")
 
 func _ready() -> void:
 	super._ready()
+	if session == null: return
 	_title.text="SACRED FOCUS"
 	_hud.add_child(presence)
 	presence.mouse_filter=Control.MOUSE_FILTER_IGNORE

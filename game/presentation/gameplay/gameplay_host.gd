@@ -20,8 +20,16 @@ var _ring: MeshInstance3D
 @onready var world: Node3D = $WorldRoot
 @onready var camera: Camera3D = $WorldRoot/Camera3D
 
+func startup_failed() -> void:
+	session = null
+	process_mode = Node.PROCESS_MODE_DISABLED
+	push_error("Could not initialize the starting island")
+
 func _ready() -> void:
 	if session == null: session = StartingIsland.create()
+	if session == null:
+		startup_failed()
+		return
 	camera_controller = CameraController.new(camera)
 	selection = SelectionController.new()
 	coordinator = Coordinator.new(session, world, selection, camera_controller)

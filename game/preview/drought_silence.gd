@@ -9,11 +9,12 @@ var bucket: Node3D
 
 func start_session() -> bool:
 	session=StartingIsland.create(true,true,true,true)
-	return session.awaken("drought")
+	return session != null and session.awaken("drought")
 
 func _ready() -> void:
 	previous=get_tree().root.get_meta(LAST,{}).duplicate(true)
 	super._ready()
+	if session == null: return
 	_title.text="DROUGHT AND SILENCE"
 	clock.max_value=Spell.DRY_END
 	# A short wooden landing at the north-east edge of the irrigation pond.

@@ -20,7 +20,10 @@ func _init(owner: RefCounted = null) -> void:
 	session = owner
 	if session == null:
 		session = Starting.create()
-		assert(session.awaken())
+		if session == null or not session.awaken():
+			session = null
+			push_error("Could not start the standalone rain island")
+			return
 	read(session.snapshot())
 
 func read(snapshot: Dictionary) -> void:

@@ -7,10 +7,11 @@ var visual_tick := 0.0
 
 func start_session() -> bool:
 	session = StartingIsland.create(true,true,true)
-	return session.awaken("settlement")
+	return session != null and session.awaken("settlement")
 
 func _ready() -> void:
 	super._ready()
+	if session == null: return
 	_title.text = "A WORKING SETTLEMENT"
 	for site: Dictionary in world.applied_view().sites:
 		if site.site_type in ["eat","rest"]: _station(site)

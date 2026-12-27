@@ -7,10 +7,11 @@ var loading := false
 
 func start_session() -> bool:
 	session = StartingIsland.create(true)
-	return session.awaken("witnesses")
+	return session != null and session.awaken("witnesses")
 
 func _ready() -> void:
 	super._ready()
+	if session == null: return
 	_title.text = "LOCAL WITNESSES"
 	attention.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(attention)
