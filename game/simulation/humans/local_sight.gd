@@ -54,6 +54,7 @@ static func inspect_at(p: Dictionary, e: Dictionary, cells: Array, tick: Variant
 	if tick != e.tick: return {"reason":"different tick"}
 	var d := distance(p,e,cells)
 	var limit: int = RADIUS[cue]*RADIUS[cue]
+	if cue=="wilting" and e.get("event_type")=="island.field_stress": limit=1750*1750
 	if d > limit: return {"reason":"out of range","d2":d}
 	# All authored commons are outdoors. Private interiors are never visible
 	# from an outdoor occurrence. Unaware people have zero attention.

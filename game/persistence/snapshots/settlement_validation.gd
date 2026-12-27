@@ -12,9 +12,12 @@ const Spatial = preload("res://domain/spatial/spatial_schema.gd")
 static func origin(saved: Dictionary, events: Array, ledger: RefCounted) -> Dictionary:
 	var data := saved.duplicate(true)
 	var spatial: Dictionary = data.spatial
-	if spatial.sites.size()!=12 or spatial.presences.size()!=43 or events.size()<45: return {}
+	var drought: bool = saved.spell.profile=="drought"
+	if drought and saved.tick > 24*(events.size()+1): return {}
+	if spatial.sites.size()!=(17 if drought else 12) or spatial.presences.size()!=43 or events.size()<45: return {}
 	var layout := Routine.sites()
-	for i in 12:
+	if drought: layout.append_array(Routine.Response.sites())
+	for i in spatial.sites.size():
 		var site: Dictionary = spatial.sites[i]
 		if i<4:
 			var center: Vector2i = Routine.COMMONS[i]
@@ -51,7 +54,7 @@ static func origin(saved: Dictionary, events: Array, ledger: RefCounted) -> Dict
 	data.memories = []
 	data.entity_next = saved.spell.legend+1
 	data.identities = data.identities.slice(0,data.identities.size()-saved.memories.size())
-	data.spell = Spell.initial(saved.spell.divine.god,"settlement")
+	data.spell = Spell.initial(saved.spell.divine.god,saved.spell.profile)
 	data.spell.legend = saved.spell.legend
 	for stream in data.rng_streams.keys():
 		if stream.begins_with("human."): data.rng_streams.erase(stream)

@@ -1,5 +1,6 @@
 extends RefCounted
 ## One bounded service window per household. All times are absolute simulation ticks.
+const Response = preload("res://simulation/humans/field_response.gd")
 const Config = preload("res://simulation/humans/human_config.gd")
 const Maintenance = preload("res://simulation/humans/human_maintenance.gd")
 const Stories = preload("res://simulation/humans/story_exchange.gd")
@@ -40,7 +41,7 @@ static func destination(spatial: Dictionary, home: int, action: String) -> Dicti
 	return {}
 
 static func available(spatial: Dictionary, home: Variant, site: Variant, action: String, tick: Variant) -> bool:
-	if not home is int or not site is int or not tick is int or tick<0 or tick>=Spell.DURATION or tick%24>=12: return false
+	if not home is int or not site is int or not tick is int or tick<0 or tick%24>=12: return false
 	var d := destination(spatial,home,action)
 	return not d.is_empty() and d.site_id==site and d.site_type==action and d.radius_cm>0
 
@@ -212,9 +213,14 @@ static func open(world: RefCounted, ledger: RefCounted) -> bool:
 
 static func step(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array) -> bool:
 	if not progress(world,ledger,maintenance): return false
+	var drought: bool = world.spell.profile=="drought"
+	if drought and not Response.progress(world,ledger): return false
 	if world.clock.tick()%Config.CADENCE!=0: return true
 	world.spell.jobs = []
-	if not Stories.opportunity(world,ledger,maintenance,ids,offers(world,ids)): return false
+	var provider := offers(world,ids)
+	if drought: Response.offer(world,provider,ids)
+	if not Stories.opportunity(world,ledger,maintenance,ids,provider): return false
+	if drought and not Response.reserve(world,ledger,ids): return false
 	return reserve(world,ledger,ids)
 
 ## Shared by the live transaction and detached save verification. Never infer
@@ -228,6 +234,7 @@ static func advance(world: RefCounted, ledger: RefCounted, maintenance: RefCount
 	if not world.clock.advance(1) or not step(world,ledger,maintenance,ids): return false
 	var work := Spell.new(world.spell,world.clock.tick(),ledger.next_id())
 	work.weather()
+	if world.spell.profile=="drought": work.check_fields()
 	return publish(world,ledger,work)
 
 static func cast(world: RefCounted, ledger: RefCounted, expected: Dictionary) -> bool:

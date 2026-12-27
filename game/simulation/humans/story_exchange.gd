@@ -27,7 +27,7 @@ static func distance(a: Dictionary, b: Dictionary) -> int:
 
 ## History is already ordered and validated. An origin can involve each
 ## participant only once. Never route using a listener's private beliefs.
-static func plan(people: Array, villagers: Array, events: Array, tick: Variant) -> Array:
+static func plan(people: Array, villagers: Array, events: Array, tick: Variant, drought := false) -> Array:
 	if not tick is int or tick <= 0 or tick % Config.CADENCE != 0: return []
 	var roster := {}
 	for v: Dictionary in villagers:
@@ -58,7 +58,7 @@ static func plan(people: Array, villagers: Array, events: Array, tick: Variant) 
 			if e.tick == tick: total += 1
 		elif e.source_system=="human.meaning" and e.event_type=="human.memory_created" and e.tick<tick:
 			var m: Dictionary = e.facts.record
-			if not m.encoded_facts.get("sight") in Readings.TELLABLE: continue
+			if not m.encoded_facts.get("sight") in (Readings.REPORTS if drought else Readings.TELLABLE): continue
 			if not roster.has(m.owner_id) or not m.id in roster[m.owner_id].memory_ids: continue
 			if not stories.has(m.owner_id): stories[m.owner_id] = []
 			stories[m.owner_id].push_front(e)
@@ -97,7 +97,7 @@ static func plan(people: Array, villagers: Array, events: Array, tick: Variant) 
 ## distortion draw. Provenance and decisions stay outside the spoken words.
 static func words(encoded: Dictionary, speaker: Variant, draw: Variant) -> Dictionary:
 	if not speaker is int or speaker<=0 or not draw is int or draw<0: return {}
-	if not Readings.supported(encoded) or not encoded.get("sight") in Readings.TELLABLE: return {}
+	if not Readings.supported(encoded) or not encoded.get("sight") in Readings.REPORTS: return {}
 	var f := {"report":encoded.sight,"heard_from":speaker,"tone":"tentative" if draw%2 else "plain"}
 	if encoded.has("place"): f.place = encoded.place
 	return f
@@ -133,7 +133,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 	var frames: Array = world.spell.gatherings
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
-	var pairs := plan(people,world.humans.snapshot().villagers,ledger.snapshot().events,tick)
+	var pairs := plan(people,world.humans.snapshot().villagers,ledger.snapshot().events,tick,world.spell.profile=="drought")
 	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:
@@ -146,7 +146,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		var decisions := {}
 		for id in [pair.speaker,pair.listener]:
 			var intent: Dictionary = world.humans.read("villagers",id).current_intent
-			if world.spell.profile=="settlement" and intent.start_tick!=tick: continue
+			if world.spell.profile in ["settlement","drought"] and intent.start_tick!=tick: continue
 			if intent.action_key=="socialize" and intent.target_id==provider.context_for(id).social_partner_id:
 				decisions[id] = intent.decision_event_id
 		if decisions.size()!=2: continue
@@ -159,7 +159,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		if known.is_empty(): return false
 		ordinal += 1
 		var claim := draft(pair,tick,decisions,world.rng.draw(STREAM),ordinal)
-		if world.spell.profile=="settlement": locate(claim,people)
+		if world.spell.profile in ["settlement","drought"]: locate(claim,people)
 		var source: int = ledger.record_event(claim)
 		if source==0: return false
 		var row := perception(public_words(claim.facts))

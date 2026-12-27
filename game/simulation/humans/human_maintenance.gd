@@ -35,12 +35,14 @@ func thresholds(world: RefCounted, ledger: RefCounted, before: Dictionary, after
 	return true
 
 func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context: Dictionary, evidence: Array) -> bool:
-	if not Context.valid(context, villager.id, world.humans) or world.clock.tick() > Fixed.MAX - Config.CADENCE: return false
+	if not Context.valid(context, villager.id, world.humans, world.spell.get("profile")=="drought") or world.clock.tick() > Fixed.MAX - Config.CADENCE: return false
 	var trace: Dictionary = Selector.select(villager, context, world.rng)
 	var old: Variant = villager.current_intent
 	if old != null and old.action_key == trace.selected_action and old.target_id == trace.selected_target:
 		return true # Keep original decision and scheduling metadata; global cadence still reevaluates.
 	var parents: Array = evidence.duplicate()
+	if context.has("field") and trace.selected_action==context.field.action:
+		parents.append(context.field.evidence)
 	for event_id: int in _latest.get(villager.id, {}).values():
 		if not event_id in parents: parents.append(event_id)
 	parents.sort()

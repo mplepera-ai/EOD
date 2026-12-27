@@ -29,7 +29,7 @@ static func valid_draft(draft: Dictionary, tick: int, world: RefCounted, ledger:
 	for event: Dictionary in ledger.snapshot().events: events[event.event_id] = event
 	return valid_decision(draft, ledger.next_id(), villagers, events)
 
-static func valid_snapshot(data: Variant) -> bool:
+static func valid_snapshot(data: Variant, drought := false) -> bool:
 	if not exact(data, ["world", "ledger"]) or not data_only(data):
 		return false
 	if not exact(data.world, ["world_id", "seed", "tick", "entity_next", "identities", "rng_streams", "settlements", "households", "villagers", "memories"]):
@@ -45,12 +45,12 @@ static func valid_snapshot(data: Variant) -> bool:
 	for villager: Dictionary in data.world.villagers: villagers[villager.id] = villager
 	for event: Dictionary in data.ledger.events: events[event.event_id] = event
 	for event: Dictionary in data.ledger.events:
-		if event.source_system == "human.utility" and not valid_decision(event, event.event_id, villagers, events): return false
+		if event.source_system == "human.utility" and not valid_decision(event, event.event_id, villagers, events, drought): return false
 	return Meaning.validate(data.world, data.ledger)
 
-static func valid_decision(event: Dictionary, event_id: int, villagers: Dictionary, events: Dictionary) -> bool:
+static func valid_decision(event: Dictionary, event_id: int, villagers: Dictionary, events: Dictionary, drought := false) -> bool:
 	if event.event_type != "human.decision" or event.actors.size() != 1 or not villagers.has(event.actors[0]): return false
-	if not Selector.valid_trace(event.facts, event.actors[0], villagers): return false
+	if not Selector.valid_trace(event.facts, event.actors[0], villagers, drought): return false
 	var old: Variant = event.facts.input.previous_intent
 	if old != null and (not Human.valid_intent(old, event.actors[0], event.tick, villagers, events) or old.decision_event_id >= event_id): return false
 	return event.targets == ([event.facts.selected_target] if event.facts.selected_target != 0 else [])

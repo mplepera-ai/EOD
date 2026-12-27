@@ -5,6 +5,10 @@ const Targets = preload("res://simulation/environment/power_targets.gd")
 const CENTRES := [Vector2i(-4,-2), Vector2i(0,2), Vector2i(4,-2)]
 const CELL_CM := 500
 const DURATION := 72
+const DRY_END := 66
+const WATER_UNITS := 2
+const BUCKET := 4800
+const ROW_SIZE := 3
 const DRY := 100
 const STRESS := 3500
 const DAMAGE := 1400
@@ -20,7 +24,7 @@ var state: Dictionary
 var drafts: Array = []
 var first_id: int
 var now: int
-var _casting := false
+var _immediate := false
 
 static func initial(god: int, profile := "rain") -> Dictionary:
 	var cells := []
@@ -33,17 +37,21 @@ static func initial(god: int, profile := "rain") -> Dictionary:
 					"dry":0,"severe":0,"recovery":0,"cause":0})
 	var s := {"version":2,"profile":profile,"cells":cells,"divine":{"god":god,"reserve":CHARGES,
 		"ready":{"rain":0},"serial":0,"showers":0}}
-	if profile in ["witnesses","stories","settlement"]:
+	if profile in ["witnesses","stories","settlement","drought"]:
 		s.version = 3
-		if profile in ["stories","settlement"]:
+		if profile in ["stories","settlement","drought"]:
 			s.version = 4
 			s.gatherings = []
-		if profile=="settlement":
+		if profile in ["settlement","drought"]:
 			s.version = 5
 			s.jobs = []
+			if profile=="drought":
+				s.version = 6
+				s.response = {"free":WATER_UNITS,"held":0,"carried":0,"delivered":0,
+					"healed":0,"irrigated":[],"alerted":[],"trips":[],"harvest":{}}
 		s.frames = []
 		s.through = 0
-	if profile in ["powers","witnesses","stories","settlement"]:
+	if profile in ["powers","witnesses","stories","settlement","drought"]:
 		s.divine.reserve = POWER_RESERVE
 		for power in COST: s.divine.ready[power] = 0
 	return s
@@ -60,7 +68,7 @@ static func cost(s: Dictionary, power: String) -> int:
 
 static func quote(s: Dictionary, tick: int, power: Variant, target: Variant, world: Dictionary = {}) -> Dictionary:
 	if not power is String or not s.divine.ready.has(power): return {"error":"Unknown power"}
-	if tick >= DURATION: return {"error":"Dry spell ended"}
+	if s.profile!="drought" and tick >= DURATION: return {"error":"Dry spell ended"}
 	var d: Dictionary = s.divine
 	if d.reserve < cost(s,power): return {"error":"Not enough reserve"}
 	if d.ready[power] > tick: return {"error":"Ready in %d s" % (d.ready[power]-tick)}
@@ -102,7 +110,7 @@ func _init(s: Dictionary, tick: int, next: int) -> void:
 func emit(kind: String, location: Dictionary, facts: Dictionary, delta: Dictionary,
 		parents: Array, actors: Array = [], targets: Array = []) -> int:
 	# Immediate crop transitions belong to the cast. Later weather is independent.
-	if state.profile in ["witnesses","stories","settlement"] and (kind != "crop" or not _casting):
+	if state.profile in ["witnesses","stories","settlement","drought"] and (kind != "crop" or not _immediate):
 		Sight.describe(kind,facts,delta,state.cells)
 	drafts.append({"event_type":"island."+kind,"tick":now,"location":location,"actors":actors,
 		"targets":targets,"source_system":SOURCE,"initiating_command":kind,
@@ -120,7 +128,7 @@ func transition(c: Dictionary, to: String) -> void:
 
 func weather() -> void:
 	for c: Dictionary in state.cells:
-		c.water = maxi(0,c.water-DRY)
+		if state.profile!="drought" or now<=DRY_END: c.water = maxi(0,c.water-DRY)
 		if c.state == "damaged": continue
 		c.dry = c.dry+1 if c.water < STRESS else 0
 		c.severe = c.severe+1 if c.water < DAMAGE else 0
@@ -131,7 +139,7 @@ func weather() -> void:
 			if c.recovery == 0: transition(c,"healthy")
 
 func apply(cmd: Dictionary, world: Dictionary = {}) -> void:
-	_casting = true
+	_immediate = true
 	var d: Dictionary = state.divine
 	d.reserve -= cmd.cost
 	d.ready[cmd.power] = now + DELAY[cmd.power]
@@ -141,6 +149,7 @@ func apply(cmd: Dictionary, world: Dictionary = {}) -> void:
 		return
 	if cmd.power != "rain":
 		Targets.apply(self,world,cmd)
+		if state.profile=="drought" and cmd.power=="heal": state.response.healed+=1
 		return
 	d.showers += 1
 	var changes := []
@@ -182,3 +191,70 @@ func grow(cmd: Dictionary) -> void:
 		var c: Dictionary = state.cells[id-1]
 		c.cause = cause
 		if c.recovery == 0: transition(c,"healthy")
+
+## One visible warning per field, tied to actual crop transitions. A distant
+## observer can see a wilting stand more readily than a single drooping bed.
+func check_fields() -> void:
+	var r: Dictionary = state.response
+	for plot in CENTRES.size():
+		if plot in r.alerted: continue
+		var parents := []
+		for c: Dictionary in state.cells:
+			if c.plot==plot and c.state=="stressed": parents.append(c.cause)
+		if parents.size()<ROW_SIZE: continue
+		parents.sort()
+		var p: Vector2i = CENTRES[plot]*CELL_CM
+		emit("field_stress",{"x_cm":p.x,"z_cm":p.y},
+			{"sight":"wilting","place":Sight.Readings.PLACES[plot],"plot":plot,"count":parents.size()},{},parents)
+		r.alerted.append(plot)
+	if now==DRY_END:
+		var viable := [0,0,0]
+		for c: Dictionary in state.cells:
+			if c.state!="damaged": viable[c.plot]+=1
+		r.harvest={"beds":viable,"delivered":r.delivered,"healed":r.healed,"showers":state.divine.showers}
+
+static func workable(s: Dictionary, plot: int, water: bool) -> Array:
+	var rows := []
+	for c: Dictionary in s.cells:
+		if c.plot!=plot: continue
+		if water and c.state=="stressed" and c.water<STRESS: rows.append(c)
+		if not water and c.state=="recovering" and c.water>=STRESS and c.recovery>0: rows.append(c)
+		if rows.size()==ROW_SIZE: break
+	return rows
+
+## A carrier waters a single furrow. A tender advances only moist recovering
+## plants. Neither action passes through the divine command or its cost path.
+func labor(j: Dictionary, p: Dictionary) -> bool:
+	var water: bool = j.action=="fetch_water"
+	var rows := workable(state,j.plot,water)
+	if rows.is_empty(): return false
+	var changes := []
+	var causes := [j.anchor]
+	var r: Dictionary = state.response
+	var delta := {}
+	if water:
+		if r.carried!=1 or j.plot in r.irrigated: return false
+		r.carried-=1
+		r.delivered+=1
+		r.irrigated.append(j.plot)
+		delta={"carried":-1,"delivered":1}
+	for c: Dictionary in rows:
+		if c.cause and not causes.has(c.cause): causes.append(c.cause)
+		if water:
+			changes.append([c.id,c.water,mini(10000,c.water+BUCKET)])
+			c.water=changes.back()[2]
+			c.dry=0
+			c.severe=0
+			c.recovery=RECOVERY_TICKS
+		else:
+			changes.append([c.id,c.recovery,c.recovery-1])
+			c.recovery-=1
+	causes.sort()
+	var cause := emit("water_crops" if water else "tend_crops",Targets.position(p),
+		{"cells":changes,"plot":j.plot,"decision":j.decision},delta,causes,[j.actor],[j.site])
+	_immediate=true # Group immediate transitions under their physical cause.
+	for c: Dictionary in rows:
+		c.cause=cause
+		if water: transition(c,"recovering")
+		elif c.recovery==0: transition(c,"healthy")
+	return true

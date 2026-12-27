@@ -166,7 +166,7 @@ func _update_fields() -> void:
 	recent.text = ""
 	for e: Dictionary in fields.history:
 		if e.kind == "sign": sign = e
-		if e.kind == "crop": continue
+		if e.kind not in LABELS: continue
 		var detail := ""
 		match e.kind:
 			"rain","growth": detail = "%s · %d beds" % [Fields.NAMES[e.command.target],e.cells.size()]

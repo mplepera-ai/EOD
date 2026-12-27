@@ -184,13 +184,13 @@ func _process(delta: float) -> void:
 	var state: Dictionary = coordinator.runner.status()
 	var budget: float = Fields.DURATION-fields.tick-state.pending_ticks+0.0000001
 	var rate: float = coordinator.runner.SPEEDS[state.speed]
-	if coordinator.step(minf(delta,maxf(0.0,budget)/rate)) <= 0: return
+	if coordinator.step(delta if fields.profile=="drought" else minf(delta,maxf(0.0,budget)/rate)) <= 0: return
 	notice = ""
 	_sync()
 
 func _sync() -> void:
 	fields.read(coordinator.completed_snapshot())
-	ended = fields.tick == Fields.DURATION
+	ended = fields.profile!="drought" and fields.tick == Fields.DURATION
 	time_controls.visible = not ended
 	if ended:
 		selected = -1

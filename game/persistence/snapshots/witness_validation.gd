@@ -47,7 +47,7 @@ static func valid_header(world: Dictionary) -> bool:
 			if b.subject_id != s.legend or not b.last_update_event_id: return false
 	for i in world.memories.size():
 		if world.memories[i].id != s.legend+i+1: return false
-	if s.profile in ["stories","settlement"]:
+	if s.profile in ["stories","settlement","drought"]:
 		if not s.get("gatherings") is Array: return false
 		for f: Variant in s.gatherings:
 			if not valid_frame(f,world): return false
@@ -58,7 +58,7 @@ static func valid_header(world: Dictionary) -> bool:
 
 static func valid(world: Dictionary, events: Array) -> bool:
 	var s: Dictionary = world.spell
-	if s.profile in ["stories","settlement"] and not Stories.valid(world,events): return false
+	if s.profile in ["stories","settlement","drought"] and not Stories.valid(world,events): return false
 	var frames: Array = s.frames
 	var villagers := {}
 	for v: Dictionary in world.villagers: villagers[v.id] = v
@@ -72,7 +72,7 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			actual.append(e)
 			continue
 		if e.source_system==Exchange.SOURCE or e.event_type==Exchange.TYPE:
-			if s.profile not in ["stories","settlement"]: return false
+			if s.profile not in ["stories","settlement","drought"]: return false
 			var heard := Exchange.perception(Exchange.public_words(e.facts))
 			if heard.is_empty(): return false
 			expected.append([e.targets[0],e,heard])

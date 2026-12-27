@@ -7,6 +7,7 @@ const NATURAL := {"shower":"passing_cloud","shoots":"good_soil","steadier":"seco
 	"lost":"dry_weather","upright":"normal_recovery"}
 const PLACES := ["West Ridge","Mill Field","East Meadow"]
 const TELLABLE := ["shower","shoots","steadier","displacement","glow"]
+const REPORTS := ["shower","shoots","steadier","displacement","glow","wilting"]
 const POSTURES := ["upright","bent","lifting","broken"]
 
 static func topic(f: Dictionary) -> String:
@@ -14,10 +15,10 @@ static func topic(f: Dictionary) -> String:
 
 static func supported(f: Variant) -> bool:
 	if f is Dictionary and f.has("report"):
-		if not f.report is String or f.report not in TELLABLE: return false
+		if not f.report is String or f.report not in REPORTS: return false
 		if not f.get("heard_from") is int or f.heard_from<=0 or f.get("tone") not in ["plain","tentative"]: return false
 		var keys := ["report","heard_from","tone"]
-		if f.report in ["shower","shoots"]:
+		if f.report in ["shower","shoots","wilting"]:
 			keys.append("place")
 			if not f.get("place") in PLACES: return false
 		return Human.exact(f,keys)

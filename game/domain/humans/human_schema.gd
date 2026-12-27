@@ -164,7 +164,7 @@ static func valid_intent(intent: Variant, owner_id: int, tick: int, villagers: D
 		return true
 	if not exact(intent, ["action_key", "target_id", "decision_event_id", "start_tick", "planned_end_tick", "status"]):
 		return false
-	if not intent.action_key in ["idle", "eat", "rest", "seek_safety", "socialize", "seek_care"] or intent.status != "active":
+	if not intent.action_key in ["idle", "eat", "rest", "seek_safety", "socialize", "seek_care", "fetch_water", "tend_crops"] or intent.status != "active":
 		return false
 	if not intent.target_id is int or not intent.decision_event_id is int or not events.has(intent.decision_event_id):
 		return false
@@ -175,6 +175,8 @@ static func valid_intent(intent: Variant, owner_id: int, tick: int, villagers: D
 		return false
 	if decision.source_system == "human.utility":
 		if decision.facts.get("selected_action") != intent.action_key or decision.facts.get("selected_target") != intent.target_id: return false
+	if intent.action_key in ["fetch_water","tend_crops"]:
+		return decision.source_system=="human.utility" and intent.target_id>0
 	if intent.action_key == "socialize":
 		return intent.target_id != owner_id and villagers.has(intent.target_id)
 	return intent.target_id == 0
