@@ -1,0 +1,63 @@
+rain/gameplay.log
+PASS P1A1 Real schema2 migration (20 checks)
+PASS P1A41 Golden semantic equivalence (690 checks)
+SUMMARY groups=56 checks=5161 failures=0
+exit=0
+rain/android.log
+PASS P1A1 Real schema2 migration (20 checks)
+FAIL: production gameplay shell runnable from project
+PASS P1A41 Golden semantic equivalence (690 checks)
+SUMMARY groups=56 checks=5161 failures=1
+exit=1
+powers/gameplay.log
+PASS P1A1 Real schema2 migration (20 checks)
+PASS P1A41 Golden semantic equivalence (690 checks)
+SUMMARY groups=56 checks=5163 failures=0
+exit=0
+powers/android.log
+PASS P1A1 Real schema2 migration (20 checks)
+FAIL: production gameplay shell runnable from project
+PASS P1A41 Golden semantic equivalence (690 checks)
+SUMMARY groups=56 checks=5163 failures=1
+exit=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIRST_MIRACLE checks=26 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SHOWERS [] survived=0 events=139
+SHOWERS [[0, 0]] survived=9 events=131
+SHOWERS [[48, 0]] survived=0 events=140
+SHOWERS [[20, 0], [26, 0]] survived=9 events=150
+SHOWERS [[38, 1]] survived=9 events=149
+SHOWERS [[20, 0], [32, 1]] survived=18 events=168
+DRY_SPELL checks=115 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+fault=prior prior=46 eating=87 boundaries=1 accepted=false
+tick=156 events=126 control=126
+fault=null prior=46 eating=87 boundaries=1 accepted=false
+tick=156 events=126 control=126
+fault=owner prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=end prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=start prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=target prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=action prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=unchanged prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+DECISION_COMMIT checks=32 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DIVINE_POWERS checks=372 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POWER_INPUT checks=9 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+POWERS_CAPTURE_OK

@@ -1,5 +1,7 @@
 # The First Miracle · Rain or silence
 
+For the five-power checkpoint open [Divine Powers](POWERS.md). This page documents the retained rain-only comparison.
+
 Open game/project.godot with Godot 4.7.2 stable, select **res://preview/first_miracle.tscn** and press **F6**. F5 retains the Android launcher. From the repository root use the following command.
 
 ```sh
