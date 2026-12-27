@@ -4,6 +4,7 @@ var _data: Dictionary = {}
 var _title: Label
 var _body: Label
 var _clear: Button
+var _evidence := Label.new()
 
 func _ready() -> void:
 	var margin := MarginContainer.new()
@@ -15,6 +16,12 @@ func _ready() -> void:
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 21)
 	box.add_child(_title)
+	_evidence.add_theme_color_override("font_color",Color("f5d896"))
+	_evidence.add_theme_font_size_override("font_size",15)
+	_evidence.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_evidence.max_lines_visible = 3
+	_evidence.hide()
+	box.add_child(_evidence)
 	_body = Label.new()
 	_body.add_theme_font_size_override("font_size", 15)
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -31,6 +38,9 @@ func apply_card(view: RefCounted) -> void:
 	visible = not _data.is_empty()
 	if not visible: return
 	_title.text = str(_data.label)
+	_evidence.visible = _data.has("evidence")
+	if _evidence.visible:
+		_evidence.text = _data.evidence.title + "\n" + _data.evidence.line
 	var lines: PackedStringArray = ["SELECTED  /  ID " + str(_data.entity_id)]
 	if _data.kind == "villager":
 		lines.append("Household %s  ·  Settlement %s" % [_data.household_id, _data.settlement_id])

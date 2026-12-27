@@ -108,11 +108,17 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	if e.keycode == KEY_F7: checkpoint(false)
 	if e.keycode == KEY_F8: checkpoint(true)
 
+func checkpoint_slot() -> String:
+	return "dry_spell" if fields.profile == "rain" else fields.profile
+
+func _write_checkpoint(data: Dictionary) -> void:
+	notice = "Checkpoint saved" if store.save_snapshot(checkpoint_slot(),data).ok else "Save failed"
+
 func checkpoint(load_saved: bool) -> void:
 	cancel_target()
 	set_speed("Pause")
 	if load_saved:
-		var result: Dictionary = store.load_slot("dry_spell" if fields.profile == "rain" else "powers",false)
+		var result: Dictionary = store.load_slot(checkpoint_slot(),false)
 		if not result.ok or not result.snapshot.world.has("spell") or result.snapshot.world.spell.profile != fields.profile or not session.restore_candidate(result.snapshot):
 			notice = "No valid development save"
 		else:
@@ -123,7 +129,7 @@ func checkpoint(load_saved: bool) -> void:
 			refresh()
 			notice = "Checkpoint restored"
 	else:
-		notice = "Checkpoint saved" if store.save_snapshot("dry_spell" if fields.profile == "rain" else "powers",session.snapshot()).ok else "Save failed"
+		session.request_checkpoint(_write_checkpoint)
 	_sync()
 
 func cancel_target() -> void:

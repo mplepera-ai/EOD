@@ -11,6 +11,8 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 	for villager: Dictionary in world.villagers:
 		if villager.id != entity_id: continue
 		card.kind = "villager"
+		if world.get("spell",{}).get("profile") == "witnesses":
+			card.evidence = direct_evidence(snapshot,villager)
 		card.label = "Villager " + str(entity_id)
 		card.household_id = villager.household_id
 		card.settlement_id = villager.settlement_id
@@ -30,3 +32,30 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 			card.label = card.object_type.capitalize() + " " + str(entity_id)
 			return View.new(card)
 	return View.new()
+
+# Project only this person's encoded observation and its selected reading.
+# Ambient crop changes must never turn into a memory of the original cast.
+static func direct_evidence(snapshot: Dictionary, person: Dictionary) -> Dictionary:
+	var remembered := {"title":"No direct memory","line":"Nothing unusual caught my eye."}
+	var best: Dictionary = {}
+	for m: Dictionary in snapshot.world.memories:
+		if m.owner_id != person.id: continue
+		var cue: String = m.encoded_facts.sight
+		if cue in ["wilting","lost","upright"] and not best.is_empty(): continue
+		best = m
+	if best.is_empty(): return remembered
+	var facts: Dictionary = best.encoded_facts
+	var labels := {"shower":"Shower","shoots":"Sprouting crops","steadier":"Someone looked stronger",
+		"glow":"A brief light","displacement":"A stone moved","wilting":"Wilting crops",
+		"lost":"Withered crops","upright":"Recovered crops"}
+	var readings := {"unsure":"I couldn’t tell what caused it.","passing_cloud":"Just a passing cloud, I think.",
+		"good_soil":"The soil must be good.","second_wind":"They caught their breath.",
+		"loose_stone":"It must have rolled loose.","sun_glint":"Sunlight catching something.",
+		"dry_weather":"The ground is drying out.","normal_recovery":"The stalks are standing tall again.",
+		"possible_keeper":"Could it be the valley keeper?"}
+	for e: Dictionary in snapshot.ledger.events:
+		if e.event_id != best.interpretation_event_id or e.actors != [person.id]: continue
+		var title: String = labels[facts.sight]
+		if facts.has("place"): title += " · "+facts.place
+		return {"title":title,"line":readings[e.facts.selected_key]}
+	return remembered
