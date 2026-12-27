@@ -1,0 +1,155 @@
+NEGATIVE digest
+PREFLIGHT_FAIL digest
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C156
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL digest
+CONTROL_REJECTED digest
+NEGATIVE scene
+PREFLIGHT_FAIL main scene
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL main scene
+CONTROL_REJECTED scene
+NEGATIVE renderer
+PREFLIGHT_FAIL renderer rendering/renderer/rendering_method.mobile
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL renderer rendering/renderer/rendering_method.mobile
+CONTROL_REJECTED renderer
+NEGATIVE warmup
+PREFLIGHT_FAIL warmup
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL warmup
+CONTROL_REJECTED warmup
+NEGATIVE duration
+PREFLIGHT_FAIL duration
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL duration
+CONTROL_REJECTED duration
+NEGATIVE stages
+PREFLIGHT_FAIL stage count
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C156
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL stage count
+CONTROL_REJECTED stages
+NEGATIVE tick
+PREFLIGHT_FAIL 60fps terminal tick or samples
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C156
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL 60fps terminal tick or samples
+CONTROL_REJECTED tick
+NEGATIVE missing scene
+PREFLIGHT_FAIL missing res://performance/benchmark.tscn
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL missing res://performance/benchmark.tscn
+CONTROL_REJECTED missing scene
+NEGATIVE missing script
+PREFLIGHT_FAIL missing res://performance/bounded_runner.gd
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 1
+rejected: exit 1 PREFLIGHT_FAIL missing res://performance/bounded_runner.gd
+CONTROL_REJECTED missing script
+NEGATIVE script error
+SCRIPT ERROR: Out of bounds get index '4' (on base: 'Array')
+          at: _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+          GDScript backtrace (most recent call first):
+              [0] _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 0
+rejected: unclean transcript SCRIPT ERROR: Out of bounds get index '4' (on base: 'Array')
+          at: _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+          GDScript backtrace (most recent call first):
+              [0] _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+CONTROL_REJECTED script error
+NEGATIVE engine error
+ERROR: injected engine error
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (/workspace/a62/tmp7cpj3bh8/probe.gd:20)
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 0
+rejected: unclean transcript ERROR: injected engine error
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (/workspace/a62/tmp7cpj3bh8/probe.gd:20)
+CONTROL_REJECTED engine error
+NEGATIVE missing marker
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C156
+CASE 60fps tick=156 samples=156 rows=13 pending=0.00000000000024 control=true finishes=1
+VERIFIED target=156 cases=1 digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
+missing
+PROCESS_EXIT 0
+rejected: missing, misplaced or duplicate marker
+CONTROL_REJECTED missing marker
+NEGATIVE duplicate marker
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C156
+CASE 60fps tick=156 samples=156 rows=13 pending=0.00000000000024 control=true finishes=1
+VERIFIED target=156 cases=1 digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
+[Godot marker received]
+[Godot marker received]
+PROCESS_EXIT 0
+rejected: missing, misplaced or duplicate marker
+CONTROL_REJECTED duplicate marker
+NEGATIVE timeout
+ENGINE 4.7.2.stable.official.ed1daf0bf
+CONTROL_REJECTED timeout
+NEGATIVE terminated
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROCESS_EXIT 23
+rejected: exit 23
+CONTROL_REJECTED terminated
+NEGATIVE premature zero
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[Godot marker received]
+PROCESS_EXIT 0
+rejected: incomplete results
+CONTROL_REJECTED premature zero
+CLEAN_REPEAT
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C156
+CASE 60fps tick=156 samples=156 rows=13 pending=0.00000000000024 control=true finishes=1
+VERIFIED target=156 cases=1 digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
+[Godot marker received]
+PROCESS_EXIT 0
+MANIFEST_OK 156
+A62_PREFLIGHT_OK

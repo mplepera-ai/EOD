@@ -1,0 +1,21 @@
+ENGINE 4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONFIG_OK A6.2-8939e9e-C288
+CASE 60fps tick=288 samples=288 rows=24 pending=0.00000000000045 control=true finishes=1
+CASE 30fps tick=288 samples=288 rows=24 pending=0.03333333333327 control=true finishes=1
+CASE variable tick=288 samples=288 rows=24 pending=0.98300000000002 control=true finishes=1
+CASE hitch tick=288 samples=288 rows=24 pending=6.75 control=true finishes=1
+CASE backlog tick=288 samples=288 rows=24 pending=55.01 control=true finishes=1
+CASE four tick=288 samples=288 rows=24 pending=56.0 control=true finishes=1
+CASE three tick=288 samples=288 rows=24 pending=57.0 control=true finishes=1
+CASE two tick=288 samples=288 rows=24 pending=58.0 control=true finishes=1
+CASE 2.1s tick=288 samples=288 rows=24 pending=1.1 control=true finishes=1
+CASE large tick=288 samples=288 rows=24 pending=59.0 control=true finishes=1
+CASE reject rejected
+CASE refresh rejected
+VERIFIED target=288 cases=12 digest=be5af9cfbd72d286c4e212203a550091d0dd057ffcf27d3707030ece14a95ffc
+[Godot marker received]
+PROCESS_EXIT 0
+MANIFEST_OK 288
+A62_PREFLIGHT_OK
