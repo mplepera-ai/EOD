@@ -331,17 +331,18 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 	var available: Dictionary = {}
 	for event: Variant in tail:
 		if not event is Dictionary: return false
-		var draft: Dictionary = event.duplicate(); draft.erase("event_id")
-		if not V.exact(event, Legacy.EVENT_KEYS + ["event_id"]) or not event.event_id is int or event.event_id != previous_id + 1: return false
-		if not V.data_only(event, 3): return false
+		if not event.get("event_id") is int or event.event_id != previous_id + 1: return false
+		if not event.get("tick") is int or event.tick < previous_tick or event.tick > after.tick: return false
+		if not event.get("source_system") is String or not V.data_only(event, 3): return false
 		if not is_same(event, staged._tail_lookup.get(event.event_id)): return false
-		if not Legacy.event_shape(draft) or event.tick < previous_tick or event.tick > after.tick: return false
-		for id: int in event.actors + event.targets:
-			if id != after.world_id and id not in after.identities: return false
-		for id: int in event.parent_event_ids:
-			if not available.has(id) and prefix._record(id).is_empty(): return false
 		if event.source_system == "human.utility":
-			if not _frozen_tree(event): return false
+			var draft: Dictionary = event.duplicate()
+			draft.erase("event_id")
+			if not Legacy.event_shape(draft) or not _frozen_tree(event): return false
+			for id: int in event.actors + event.targets:
+				if id != after.world_id and id not in after.identities: return false
+			for id: int in event.parent_event_ids:
+				if not available.has(id) and prefix._record(id).is_empty(): return false
 			var input: Variant = event.facts.get("input")
 			if not input is Dictionary: return false
 			var old: Variant = input.get("previous_intent")
@@ -350,6 +351,15 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 		available[event.event_id] = event
 		previous_id = event.event_id; previous_tick = event.tick
 	if staged.next_id() != previous_id + 1 or staged._count != prefix._count + tail.size(): return false
+	# Prove the entire threshold shape (including the ordered villager,
+	# empty targets and parents) before resolving any intent references.
+	# Only variable-shape decisions need a separate draft and schema walk.
+	@warning_ignore("integer_division")
+	var first_tick: int = (before.tick / Config.CADENCE + 1) * Config.CADENCE
+	@warning_ignore("integer_division")
+	var boundaries: int = after.tick / Config.CADENCE - before.tick / Config.CADENCE
+	if boundaries <= 0: return false
+	if not _valid_cadence_tail(prior.keys(), prior, villagers, first_tick, boundaries, after.tick, prefix, staged, true): return false
 	for id: int in refs:
 		var record: Dictionary = staged._record(id)
 		if not record.is_empty(): available[id] = record
@@ -359,9 +369,4 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 		if not unchanged_intents[villager.id] and not Human.valid_intent(villager.current_intent, villager.id, after.tick, villagers, available): return false
 	for event: Dictionary in tail:
 		if event.source_system == "human.utility" and not V.valid_decision(event, event.event_id, villagers, available): return false
-	@warning_ignore("integer_division")
-	var first_tick: int = (before.tick / Config.CADENCE + 1) * Config.CADENCE
-	@warning_ignore("integer_division")
-	var boundaries: int = after.tick / Config.CADENCE - before.tick / Config.CADENCE
-	if boundaries <= 0: return false
-	return _valid_cadence_tail(prior.keys(), prior, villagers, first_tick, boundaries, after.tick, prefix, staged, true)
+	return true

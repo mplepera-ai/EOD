@@ -81,6 +81,18 @@ func tamper(ledger: RefCounted, prefix: RefCounted, attack: String, key: String)
 		"extra lookup": ledger._tail_lookup[1] = ledger._tail[0]
 		"detached index": ledger._index = prefix._index.duplicate()
 		"wrong last": ledger._last_tick -= 1
+		"false actor", "false targets", "false parents", "false order", "bad event id":
+			# Fully frozen forgeries exercise the shape proof independently of ownership.
+			var forged: Dictionary = ledger._tail[0].duplicate(true)
+			match attack:
+				"false actor": forged.actors = [7]
+				"false targets": forged.targets = [7]
+				"false parents": forged.parent_event_ids = [1]
+				"false order": forged.tick -= 1
+				"bad event id": forged.event_id = float(id)
+			ledger._freeze(forged)
+			ledger._tail[0] = forged
+			ledger._tail_lookup[id] = forged
 		"mutable facts", "mutable delta", "mutable actors", "mutable parents", "mutable decision", "false crossing", "lost cause":
 			var at := 1 if attack in ["mutable decision", "lost cause"] else 0
 			var event: Dictionary = ledger._tail[at].duplicate()
@@ -177,7 +189,8 @@ func run() -> void:
 		"string", "true", "false", "null", "dict", "array", "new actor", "delete actor", "float actor",
 		"bad actor", "new key", "name key", "delete key", "shared root", "extra lookup", "detached index",
 		"wrong last", "mutable facts", "mutable actors", "mutable delta", "mutable parents", "mutable decision",
-		"false crossing", "lost cause", "mutable intent"])
+		"false crossing", "lost cause", "mutable intent", "false actor", "false targets",
+		"false parents", "false order", "bad event id"])
 	scenario(180, 1, true, ["freeze", "float", "delete carried", "float carried", "shared actor", "delete key", "name key"], "energy_bps")
 	scenario(180, 1, true, ["detached untouched"], "energy_bps")
 	scenario(264, 1, true, ["float", "stale", "delete key", "other need", "shared actor"])
