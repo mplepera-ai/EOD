@@ -17,6 +17,7 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 			card.evidence = story_evidence(snapshot,villager.id)
 		if world.get("spell",{}).get("profile") in ["settlement","drought","focus"]:
 			card.activity = activity(snapshot,villager)
+		if world.get("spell",{}).get("profile")=="focus": card.judgment=judgment(snapshot,villager)
 		card.label = "Villager " + str(entity_id)
 		card.household_id = villager.household_id
 		card.settlement_id = villager.settlement_id
@@ -35,6 +36,10 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 			card.kind = "world_object"
 			card.object_type = str(item.object_type).left(64)
 			card.label = card.object_type.capitalize() + " " + str(entity_id)
+			if card.object_type=="sacred_focus" and world.get("spell",{}).get("profile")=="focus":
+				card.label="The stone clearing"
+				card.activity="A shared sacred focus"
+				card.history=focus_history(snapshot,entity_id)
 			return View.new(card)
 	return View.new()
 
@@ -102,6 +107,11 @@ static func story_evidence(snapshot: Dictionary, id: int) -> Dictionary:
 	return {"title":"No story yet","line":"I haven’t seen or heard anything."}
 
 static func activity(snapshot: Dictionary, v: Dictionary) -> String:
+	var pending: Dictionary = snapshot.world.spell.get("sacred",{}).get("pending",{})
+	for row: Dictionary in pending.get("people",[]):
+		if row.id!=v.id: continue
+		if pending.phase=="returning": return "Returning from the clearing"
+		return {"construct_sacred_focus":"Gathering stones","attend_focus":"Visiting the stones","pray":"Going to pray"}[pending.action]
 	for j: Dictionary in snapshot.world.spell.get("response",{}).get("trips",[]):
 		if j.actor!=v.id: continue
 		var field: String = ["West Ridge","Mill Field","East Meadow"][j.plot]
@@ -133,3 +143,46 @@ static func activity(snapshot: Dictionary, v: Dictionary) -> String:
 			return "Waiting for a conversation"
 		"idle": return "At home · idle"
 	return "Pending · "+v.current_intent.action_key
+
+static func focus_history(snapshot: Dictionary, id: int) -> String:
+	var events: Array = snapshot.ledger.events
+	var cause: int = snapshot.world.spell.sacred.cause
+	var unknown := "The story of these stones is incomplete."
+	if cause<=0 or cause>events.size(): return unknown
+	var built: Dictionary = events[cause-1]
+	if built.event_type!="human.focus_built" or built.targets!=[id]: return unknown
+	var claim_id: int = built.facts.claim
+	if claim_id<=0 or claim_id>=cause: return unknown
+	var claim: Dictionary = events[claim_id-1]
+	if claim.event_type!="human.claim_shared" or claim.facts.origin!=built.facts.origin: return unknown
+	var topic: String = {"shower":"rain","shoots":"new shoots","steadier":"a recovery"}.get(claim.facts.report,"a change")
+	if claim.facts.has("place"): topic+=" at "+claim.facts.place
+	var line := "%d saw %s and told %d.\n" % [claim.actors[0],topic,claim.targets[0]]
+	for row: Dictionary in built.facts.people:
+		if row.update<=0 or row.update>=cause or row.decision<=0 or row.decision>=cause: return unknown
+		var update: Dictionary = events[row.update-1]
+		var choice: Dictionary = events[row.decision-1]
+		if update.actors!=[row.id] or choice.actors!=[row.id] or row.update not in choice.parent_event_ids: return unknown
+		if choice.facts.selected_action!="construct_sacred_focus": return unknown
+		line+="%d · %s · %s\n" % [row.id,"heard" if row.id==claim.targets[0] else "saw",
+			"devotion" if update.facts.signed_deltas.devotion_bps else "reverence"]
+	return line+"Each chose to bring a stone.\nThey built this cairn together at %d s." % built.tick
+
+static func judgment(snapshot: Dictionary, v: Dictionary) -> String:
+	var summary := "No belief recorded"
+	for b: Dictionary in v.beliefs:
+		if b.subject_id==snapshot.world.spell.divine.god:
+			summary="Recognition %d  ·  Devotion %d\nTrust %d  ·  Reverence %d\nFear %d  ·  Dependence %d  (bps)" % [
+				b.recognition_bps,b.devotion_bps,b.trust_bps,b.reverence_bps,b.fear_bps,b.dependence_bps]
+	var meanings := {"possible_keeper":"Perhaps the valley keeper.","unsure":"I’m unsure.","passing_cloud":"A passing cloud.",
+		"good_soil":"Good soil.","second_wind":"A second wind.","sun_glint":"A glint of sun.","loose_stone":"A loose stone."}
+	for i in range(snapshot.world.memories.size()-1,-1,-1):
+		var m: Dictionary = snapshot.world.memories[i]
+		if m.owner_id!=v.id: continue
+		var e: Dictionary = snapshot.ledger.events[m.interpretation_event_id-1]
+		if meanings.has(e.facts.selected_key):
+			var f: Dictionary = m.encoded_facts
+			var cue: String = f.get("report",f.get("sight",""))
+			var source := "Heard" if f.has("report") else "Saw"
+			return "%s %s · %s\n%s" % [source,cue,meanings[e.facts.selected_key],summary]
+	return summary
