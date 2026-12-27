@@ -1,2 +1,0 @@
-b3_standard.json: every prior snapshot field exactly preserved; only empty spatial field added
-b3_stress.json: every prior snapshot field exactly preserved; only empty spatial field added

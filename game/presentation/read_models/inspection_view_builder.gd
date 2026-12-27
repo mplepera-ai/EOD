@@ -13,16 +13,16 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 		card.kind = "villager"
 		if world.get("spell",{}).get("profile") == "witnesses":
 			card.evidence = direct_evidence(snapshot,villager)
-		elif world.get("spell",{}).get("profile") in ["stories","settlement","drought"]:
+		elif world.get("spell",{}).get("profile") in ["stories","settlement","drought","focus"]:
 			card.evidence = story_evidence(snapshot,villager.id)
-		if world.get("spell",{}).get("profile") in ["settlement","drought"]:
+		if world.get("spell",{}).get("profile") in ["settlement","drought","focus"]:
 			card.activity = activity(snapshot,villager)
 		card.label = "Villager " + str(entity_id)
 		card.household_id = villager.household_id
 		card.settlement_id = villager.settlement_id
 		card.alive = villager.alive
 		card.action = "No current intent" if villager.current_intent == null else str(villager.current_intent.action_key).left(64)
-		if world.get("spell",{}).get("profile")=="drought": card.action=card.action.replace("_"," ")
+		if world.get("spell",{}).get("profile") in ["drought","focus"]: card.action=card.action.replace("_"," ")
 		card.health = "Good" if villager.health.condition_bps >= 7500 else ("Reduced" if villager.health.condition_bps >= 3500 else "Poor")
 		card.cues = []
 		for key: String in ["hunger", "energy", "safety", "social"]:

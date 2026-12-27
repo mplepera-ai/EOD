@@ -133,7 +133,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 	var frames: Array = world.spell.gatherings
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
-	var pairs := plan(people,world.humans.snapshot().villagers,ledger.snapshot().events,tick,world.spell.profile=="drought")
+	var pairs := plan(people,world.humans.snapshot().villagers,ledger.snapshot().events,tick,world.spell.profile in ["drought","focus"])
 	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:
@@ -146,7 +146,7 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		var decisions := {}
 		for id in [pair.speaker,pair.listener]:
 			var intent: Dictionary = world.humans.read("villagers",id).current_intent
-			if world.spell.profile in ["settlement","drought"] and intent.start_tick!=tick: continue
+			if world.spell.profile in ["settlement","drought","focus"] and intent.start_tick!=tick: continue
 			if intent.action_key=="socialize" and intent.target_id==provider.context_for(id).social_partner_id:
 				decisions[id] = intent.decision_event_id
 		if decisions.size()!=2: continue
@@ -159,11 +159,11 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		if known.is_empty(): return false
 		ordinal += 1
 		var claim := draft(pair,tick,decisions,world.rng.draw(STREAM),ordinal)
-		if world.spell.profile in ["settlement","drought"]: locate(claim,people)
+		if world.spell.profile in ["settlement","drought","focus"]: locate(claim,people)
 		var source: int = ledger.record_event(claim)
 		if source==0: return false
 		var row := perception(public_words(claim.facts))
-		var catalog := Readings.build(row.seen.perceived_facts,row.seen.quality_bps,known.known,world.spell.legend)
+		var catalog := Readings.build(row.seen.perceived_facts,row.seen.quality_bps,known.known,world.spell.legend,world.spell.profile=="focus")
 		var result := Meaning.process(world,ledger,source,[pair.listener],[row.input],catalog)
 		if not result.ok or result.observers.size()!=1: return false
 	return true

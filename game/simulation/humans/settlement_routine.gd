@@ -1,5 +1,6 @@
 extends RefCounted
 ## One bounded service window per household. All times are absolute simulation ticks.
+const Focus = preload("res://simulation/humans/sacred_focus.gd")
 const Response = preload("res://simulation/humans/field_response.gd")
 const Config = preload("res://simulation/humans/human_config.gd")
 const Maintenance = preload("res://simulation/humans/human_maintenance.gd")
@@ -57,7 +58,7 @@ static func offers(world: RefCounted, ids: Array) -> RefCounted:
 		for action in NEED:
 			var d := destination(spatial,p.site_id,action)
 			var key := "food_available" if action=="eat" else "rest_available"
-			c[key] = available(spatial,p.site_id,d.get("site_id"),action,world.clock.tick(),world.spell.profile=="drought")
+			c[key] = available(spatial,p.site_id,d.get("site_id"),action,world.clock.tick(),world.spell.profile in ["drought","focus"])
 		provider.supply(id,c)
 	return provider
 
@@ -187,7 +188,7 @@ static func progress(world: RefCounted, ledger: RefCounted, maintenance: RefCoun
 			if not emit(ledger,j,tick,p,"cancelled",{},"left before service"): return false
 			continue
 		if tick!=j.effect: continue
-		if not available(spatial,j.home,j.site,j.action,tick,world.spell.profile=="drought"):
+		if not available(spatial,j.home,j.site,j.action,tick,world.spell.profile in ["drought","focus"]):
 			if not emit(ledger,j,tick,p,"blocked",{},"service unavailable"): return false
 			continue
 		var key: String = NEED[j.action]
@@ -213,14 +214,18 @@ static func open(world: RefCounted, ledger: RefCounted) -> bool:
 
 static func step(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array) -> bool:
 	if not progress(world,ledger,maintenance): return false
-	var drought: bool = world.spell.profile=="drought"
+	var drought: bool = world.spell.profile in ["drought","focus"]
 	if drought and not Response.progress(world,ledger): return false
+	var sacred: bool = world.spell.profile=="focus"
+	if sacred and not Focus.progress(world,ledger): return false
 	if world.clock.tick()%Config.CADENCE!=0: return true
 	world.spell.jobs = []
 	var provider := offers(world,ids)
 	if drought: Response.offer(world,provider,ids)
+	if sacred and (not Focus.reward(world,ledger) or not Focus.propose(world,ledger,provider,ids)): return false
 	if not Stories.opportunity(world,ledger,maintenance,ids,provider): return false
 	if drought and not Response.reserve(world,ledger,ids): return false
+	if sacred and not Focus.reserve(world,ledger): return false
 	return reserve(world,ledger,ids)
 
 ## Shared by the live transaction and detached save verification. Never infer
@@ -234,7 +239,7 @@ static func advance(world: RefCounted, ledger: RefCounted, maintenance: RefCount
 	if not world.clock.advance(1) or not step(world,ledger,maintenance,ids): return false
 	var work := Spell.new(world.spell,world.clock.tick(),ledger.next_id())
 	work.weather()
-	if world.spell.profile=="drought": work.check_fields()
+	if world.spell.profile in ["drought","focus"]: work.check_fields()
 	return publish(world,ledger,work)
 
 static func cast(world: RefCounted, ledger: RefCounted, expected: Dictionary) -> bool:

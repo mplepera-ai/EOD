@@ -154,13 +154,13 @@ func refresh(fields: RefCounted) -> void:
 		var c: Dictionary = fields.cells[i]
 		var bed: Array = beds[i]
 		var earth := "513f38" if c.water >= 7000 else ("936242" if c.water >= 3500 else "d49a61")
-		if fields.profile=="drought" and c.state=="damaged":
+		if fields.profile in ["drought","focus"] and c.state=="damaged":
 			earth="433a33" if c.water>=3500 else "996141"
 		bed[0].material_override = paint(earth)
 		bed[1].material_override = paint(STEM[c.state])
 		bed[2].material_override = paint(EAR[c.state])
 		var h: float = {"healthy":1.0, "recovering":0.82, "damaged":0.24, "stressed":0.57}[c.state]
-		if fields.profile=="drought" and c.state=="stressed":
+		if fields.profile in ["drought","focus"] and c.state=="stressed":
 			h=0.66
 			bed[2].material_override=paint("ffd373")
 		if c.state == "recovering": h = 1.0 - c.recovery*0.085

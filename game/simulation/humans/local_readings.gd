@@ -48,7 +48,7 @@ static func reading(key: String, base: int, quality_weight: int, traits: Diction
 		"evidence_weights":{"observation_quality_bps":quality_weight},"trait_weights":traits,
 		"valence_key":valence,"attributed_subject_id":subject,"belief_effects":effects}
 
-static func build(facts: Variant, quality: Variant, known: Variant, legend: Variant) -> Array:
+static func build(facts: Variant, quality: Variant, known: Variant, legend: Variant, focus := false) -> Array:
 	if not supported(facts) or not quality is int or quality <= 0 or quality > 10000: return []
 	if not known is bool or not legend is int or legend <= 0: return []
 	var cue := topic(facts)
@@ -63,6 +63,9 @@ static func build(facts: Variant, quality: Variant, known: Variant, legend: Vari
 		var helpful: bool = cue in ["shoots","steadier"] or (cue == "shower" and not facts.has("broken"))
 		var effects := {"recognition":360}
 		if helpful and not facts.has("report"): effects["trust"] = 170
+		if focus and helpful:
+			if facts.has("report"): effects["reverence"] = 180
+			else: effects["devotion"] = 220
 		rows.append(reading("possible_keeper",base,4800,{"curiosity":2200,"skepticism":-1700},
 			"hopeful" if helpful else "surprised",legend,effects))
 	return Rules.sorted_candidates(rows,{legend:true})

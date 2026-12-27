@@ -1,3 +1,0 @@
-Physical mobile tests: NONE. DEVICE GATE OPEN.
-Get-Command adb,java: no commands found. Default LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe: absent. APPDATA/Godot/export_templates/4.7.2.stable: absent. WMI CPU/OS/GPU queries: Access denied. Godot engine-reported model/CPU/GPU/OS/resolution/method recorded in every profile JSON.
-prepare_mobile.py executed successfully against final source, producing separate runnable C benchmark project and Android debug export preset. No APK or iOS build claimed.

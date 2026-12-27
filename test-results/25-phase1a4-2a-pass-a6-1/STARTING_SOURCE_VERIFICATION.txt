@@ -1,7 +1,0 @@
-A6 CANDIDATE_SOURCE_MANIFEST.sha256 sha256: 447f120840359480e79b30a4c92784ec3b484d38fcb821ce5f9b21868ccb4e91 (expected 447f120840359480e79b30a4c92784ec3b484d38fcb821ce5f9b21868ccb4e91)
-reconstructed A6 tree files matching manifest: 88 of 89
-not byte-verified: ['export_presets.cfg']
-Reconstruction sources: Pass A6, A5, A4, A3 lean candidates; Phase 1A.4.1 source (Pixel 11 review package); EOD repo Android benchmark files;
-project.godot regenerated exactly by performance/prepare_mobile.py's transformation of the 1A.4.1 project.godot (hash verified).
-export_presets.cfg: no copy with the manifest hash was available. A6.1 does not change it; the candidate manifest carries A6's declared hash.
-Test runs used the prepare_mobile.py template as a stand-in; headless script tests never read export presets.

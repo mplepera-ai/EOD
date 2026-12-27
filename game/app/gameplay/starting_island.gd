@@ -3,7 +3,7 @@ extends RefCounted
 const Routine = preload("res://simulation/humans/settlement_routine.gd")
 const Session = preload("res://app/bootstrap/world_session.gd")
 const Store = preload("res://domain/humans/human_store.gd")
-static func create(minor_injury := false, social := false, routine := false, drought := false) -> RefCounted:
+static func create(minor_injury := false, social := false, routine := false, drought := false, focus := false) -> RefCounted:
 	var session := Session.new(910003)
 	var settlement: int = session.register_settlement(1, "island.starting_village")
 	assert(session.register_island({"width_cm": 16000, "depth_cm": 16000, "cell_size_cm": 100, "origin": "center_xz"}) > 0)
@@ -34,5 +34,6 @@ static func create(minor_injury := false, social := false, routine := false, dro
 		for fields: Dictionary in Routine.sites(): assert(session.register_site(fields)>0)
 	if drought:
 		for fields: Dictionary in Routine.Response.sites(): assert(session.register_site(fields)>0)
+	if focus: assert(session.register_site(Routine.Focus.site())>0)
 	for x: int in [-900, 0, 900]: assert(session.register_world_object({"object_type": "stone", "x_cm": x, "z_cm": 0, "state": "stationary", "movable": true}) > 0)
 	return session

@@ -35,7 +35,7 @@ func thresholds(world: RefCounted, ledger: RefCounted, before: Dictionary, after
 	return true
 
 func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context: Dictionary, evidence: Array) -> bool:
-	if not Context.valid(context, villager.id, world.humans, world.spell.get("profile")=="drought") or world.clock.tick() > Fixed.MAX - Config.CADENCE: return false
+	if not Context.valid(context, villager.id, world.humans, world.spell.get("profile") in ["drought","focus"], world.spell.get("profile")=="focus") or world.clock.tick() > Fixed.MAX - Config.CADENCE: return false
 	var trace: Dictionary = Selector.select(villager, context, world.rng)
 	var old: Variant = villager.current_intent
 	if old != null and old.action_key == trace.selected_action and old.target_id == trace.selected_target:

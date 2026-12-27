@@ -39,7 +39,7 @@ static func valid_snapshot(data: Variant, legacy_spell := false) -> bool:
 	prior.world.erase("spatial")
 	prior.world.erase("spell")
 	var spell: Variant = data.world.get("spell")
-	if not Schema2.valid_snapshot(prior,spell is Dictionary and spell.get("profile")=="drought"): return false
+	if not Schema2.valid_snapshot(prior,spell is Dictionary and spell.get("profile") in ["drought","focus"], spell is Dictionary and spell.get("profile")=="focus"): return false
 	return Spatial.validate(data.world.spatial, data.world) and SpellCheck.valid(data.world,data.ledger.events,legacy_spell)
 
 static func valid_decision(event: Dictionary, event_id: int, villagers: Dictionary, events: Dictionary) -> bool:

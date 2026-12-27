@@ -38,16 +38,20 @@ static func at_event(physical: Dictionary, frames: Array, event_id: int) -> Dict
 static func valid_header(world: Dictionary) -> bool:
 	var s: Dictionary = world.spell
 	if not s.get("frames") is Array or not s.get("through") is int: return false
-	if not s.get("legend") is int or s.legend != s.divine.god+1 or not s.legend in world.identities: return false
-	if s.legend != world.entity_next-1-world.memories.size(): return false
-	# Both allocated identities must be separate from the physical island.
-	if not world.spatial.objects.size() == 3 or world.spatial.objects[-1].entity_id+1 != s.divine.god: return false
+	if not s.get("legend") is int or s.legend != s.divine.god+int(s.profile!="focus") or not s.legend in world.identities: return false
+	var objects: Array = world.spatial.objects
+	var extra := objects.size()-3
+	if extra<0 or extra>int(s.profile=="focus") or objects[2].entity_id+1!=s.divine.god: return false
+	if s.legend != world.entity_next-1-world.memories.size()-extra: return false
+	if extra and objects[3].entity_id<=s.legend: return false
 	for v: Dictionary in world.villagers:
 		for b: Dictionary in v.beliefs:
 			if b.subject_id != s.legend or not b.last_update_event_id: return false
 	for i in world.memories.size():
-		if world.memories[i].id != s.legend+i+1: return false
-	if s.profile in ["stories","settlement","drought"]:
+		var id: int = s.legend+i+1
+		if extra and id>=objects[3].entity_id: id+=1
+		if world.memories[i].id != id: return false
+	if s.profile in ["stories","settlement","drought","focus"]:
 		if not s.get("gatherings") is Array: return false
 		for f: Variant in s.gatherings:
 			if not valid_frame(f,world): return false
@@ -58,7 +62,7 @@ static func valid_header(world: Dictionary) -> bool:
 
 static func valid(world: Dictionary, events: Array) -> bool:
 	var s: Dictionary = world.spell
-	if s.profile in ["stories","settlement","drought"] and not Stories.valid(world,events): return false
+	if s.profile in ["stories","settlement","drought","focus"] and not Stories.valid(world,events): return false
 	var frames: Array = s.frames
 	var villagers := {}
 	for v: Dictionary in world.villagers: villagers[v.id] = v
@@ -72,7 +76,7 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			actual.append(e)
 			continue
 		if e.source_system==Exchange.SOURCE or e.event_type==Exchange.TYPE:
-			if s.profile not in ["stories","settlement","drought"]: return false
+			if s.profile not in ["stories","settlement","drought","focus"]: return false
 			var heard := Exchange.perception(Exchange.public_words(e.facts))
 			if heard.is_empty(): return false
 			expected.append([e.targets[0],e,heard])
@@ -112,7 +116,7 @@ static func valid(world: Dictionary, events: Array) -> bool:
 		var facts: Dictionary = row.seen.perceived_facts
 		var known := Readings.familiar(owner,prior.get(owner,[]),Readings.topic(facts))
 		if known.is_empty(): return false
-		var catalog := Readings.build(facts,row.seen.quality_bps,known.known,s.legend)
+		var catalog := Readings.build(facts,row.seen.quality_bps,known.known,s.legend,s.profile=="focus")
 		var saved := []
 		for score: Dictionary in interpretation.facts.candidates: saved.append(score.candidate)
 		if catalog.is_empty() or not Same.same_data(saved,catalog): return false

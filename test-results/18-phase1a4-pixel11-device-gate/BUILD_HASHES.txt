@@ -1,9 +1,0 @@
-source_identity=85797512ffd7219bbfdb0e5f8c8567a102c3a542
-godot_version=4.7.2 stable
-renderer=Mobile
-package=org.echoesdivinity.rendererbench
-apk_path=C:\Echoes\Phase1A4_DeviceTest\benchmark-debug.apk
-apk_sha256=FA7F0DB061EF0C558C605F5BCF208FBBA8ADD409233CE69B4EE0A01F0F2D6C1B
-apk_export_time_local=2026-10-02T22:59:07.2238398-04:00
-device=Google Pixel 11
-test_display_setting=60 Hz

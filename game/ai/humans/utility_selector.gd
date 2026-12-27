@@ -1,14 +1,14 @@
 extends RefCounted
 const Fixed = preload("res://core/numeric/fixed_point.gd")
-const ACTIONS: Array = ["eat", "fetch_water", "idle", "rest", "seek_care", "seek_safety", "socialize", "tend_crops"]
-const PRESSURE: Dictionary = {"fetch_water":"hunger_bps", "tend_crops":"hunger_bps", "eat": "hunger_bps", "idle": "", "rest": "energy_bps", "seek_care": "health_bps", "seek_safety": "safety_bps", "socialize": "social_bps"}
-const WEIGHTS: Dictionary = {"fetch_water":{}, "tend_crops":{}, "eat": {}, "idle": {}, "rest": {"caution": 1000, "boldness": -500},
+const ACTIONS: Array = ["attend_focus", "construct_sacred_focus", "eat", "fetch_water", "idle", "pray", "rest", "seek_care", "seek_safety", "socialize", "tend_crops"]
+const PRESSURE: Dictionary = {"attend_focus":"social_bps","construct_sacred_focus":"social_bps","pray":"social_bps","fetch_water":"hunger_bps", "tend_crops":"hunger_bps", "eat": "hunger_bps", "idle": "", "rest": "energy_bps", "seek_care": "health_bps", "seek_safety": "safety_bps", "socialize": "social_bps"}
+const WEIGHTS: Dictionary = {"attend_focus":{},"construct_sacred_focus":{},"pray":{},"fetch_water":{}, "tend_crops":{}, "eat": {}, "idle": {}, "rest": {"caution": 1000, "boldness": -500},
 	"seek_care": {"caution": 2000, "boldness": -1000}, "seek_safety": {"caution": 3000, "boldness": -2500}, "socialize": {"sociability": 3000}}
 const STREAM: String = "human.utility_tiebreak"
 
 static func feasible(action: String, context: Dictionary) -> bool:
 	match action:
-		"fetch_water","tend_crops": return context.has("field") and context.field.action==action
+		"attend_focus", "construct_sacred_focus", "pray", "fetch_water","tend_crops": return context.has("field") and context.field.action==action
 		"eat": return context.food_available
 		"rest": return context.rest_available
 		"seek_care": return context.care_available
@@ -47,7 +47,7 @@ static func score_candidate(action: String, villager: Dictionary, target: int) -
 
 static func target_for(action: String, context: Dictionary) -> int:
 	if action=="socialize": return context.social_partner_id
-	if action in ["fetch_water","tend_crops"]: return context.field.site
+	if action in ["attend_focus", "construct_sacred_focus", "pray", "fetch_water","tend_crops"]: return context.field.site
 	return 0
 
 static func select(villager: Dictionary, context: Dictionary, rng: RefCounted) -> Dictionary:
@@ -83,7 +83,7 @@ static func exact(value: Variant, keys: Array) -> bool:
 		if not value.has(key): return false
 	return true
 
-static func valid_trace(trace: Variant, owner: int, villagers: Dictionary, drought := false) -> bool:
+static func valid_trace(trace: Variant, owner: int, villagers: Dictionary, drought := false, focus := false) -> bool:
 	if not exact(trace, ["candidates", "selected_action", "selected_target", "tie_break", "input"]): return false
 	if not exact(trace.input, ["needs", "traits", "previous_intent", "context"]): return false
 	var input: Dictionary = trace.input
@@ -93,7 +93,7 @@ static func valid_trace(trace: Variant, owner: int, villagers: Dictionary, droug
 		if not Fixed.in_range(value): return false
 	var fields := ["food_available", "rest_available", "safety_destination_available", "social_partner_id", "care_available"]
 	if drought and input.context is Dictionary and input.context.has("field"):
-		if not preload("res://ai/humans/action_context.gd").valid_work(input.context.field): return false
+		if not preload("res://ai/humans/action_context.gd").valid_work(input.context.field,focus): return false
 		fields.append("field")
 	if not exact(input.context,fields): return false
 	for key: String in ["food_available", "rest_available", "safety_destination_available", "care_available"]:

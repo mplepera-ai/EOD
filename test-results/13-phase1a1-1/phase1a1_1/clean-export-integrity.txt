@@ -1,4 +1,0 @@
-SOURCE TREE 65f75e663452ee8268f2499f354d6e1765b2cf2d
-EXPORTED FILES 177 all byte-identical to staged Git objects
-ARCHIVE SHA256 3af6a15bc0f15508b6d3f33b9f2a185ab41377f3e39d9cf7cbb477eb8eea3b71
-No editor cache or runtime user data in export

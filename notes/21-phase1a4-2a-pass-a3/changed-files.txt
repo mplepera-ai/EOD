@@ -1,8 +1,0 @@
-M	ai/humans/action_context.gd
-M	ai/humans/utility_selector.gd
-M	app/bootstrap/incremental_tick_validation.gd
-M	app/bootstrap/world_session.gd
-M	domain/humans/human_store.gd
-M	simulation/humans/human_maintenance.gd
-M	tests/fixtures/phase1a41_fault_session.gd
-M	tests/phase1a42a.gd

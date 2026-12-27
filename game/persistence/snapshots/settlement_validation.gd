@@ -12,11 +12,17 @@ const Spatial = preload("res://domain/spatial/spatial_schema.gd")
 static func origin(saved: Dictionary, events: Array, ledger: RefCounted) -> Dictionary:
 	var data := saved.duplicate(true)
 	var spatial: Dictionary = data.spatial
-	var drought: bool = saved.spell.profile=="drought"
+	var drought: bool = saved.spell.profile in ["drought","focus"]
 	if drought and saved.tick > 24*(events.size()+1): return {}
-	if spatial.sites.size()!=(17 if drought else 12) or spatial.presences.size()!=43 or events.size()<45: return {}
+	var focus: bool = saved.spell.profile=="focus"
+	var extra: int = spatial.objects.size()-3
+	if spatial.sites.size()!=(18 if focus else 17 if drought else 12) or spatial.presences.size()!=43+extra or events.size()<45: return {}
 	var layout := Routine.sites()
 	if drought: layout.append_array(Routine.Response.sites())
+	if focus: layout.append(Routine.Focus.site())
+	if extra:
+		spatial.objects.pop_back()
+		spatial.presences.pop_back()
 	for i in spatial.sites.size():
 		var site: Dictionary = spatial.sites[i]
 		if i<4:
@@ -53,7 +59,7 @@ static func origin(saved: Dictionary, events: Array, ledger: RefCounted) -> Dict
 	data.tick = 0
 	data.memories = []
 	data.entity_next = saved.spell.legend+1
-	data.identities = data.identities.slice(0,data.identities.size()-saved.memories.size())
+	data.identities = data.identities.slice(0,data.identities.size()-saved.memories.size()-extra)
 	data.spell = Spell.initial(saved.spell.divine.god,saved.spell.profile)
 	data.spell.legend = saved.spell.legend
 	for stream in data.rng_streams.keys():

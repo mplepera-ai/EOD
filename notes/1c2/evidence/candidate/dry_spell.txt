@@ -1,9 +1,0 @@
-Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-
-SHOWERS [] survived=0 events=139
-SHOWERS [[0, 0]] survived=9 events=131
-SHOWERS [[48, 0]] survived=0 events=140
-SHOWERS [[20, 0], [26, 0]] survived=9 events=150
-SHOWERS [[38, 1]] survived=9 events=149
-SHOWERS [[20, 0], [32, 1]] survived=18 events=168
-DRY_SPELL checks=115 failures=0

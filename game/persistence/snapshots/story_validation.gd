@@ -27,7 +27,7 @@ static func valid(world: Dictionary, events: Array) -> bool:
 		while cursor<events.size() and events[cursor].tick<tick:
 			history.append(events[cursor])
 			cursor += 1
-		var pairs := Exchange.plan(people,world.villagers,history,tick,world.spell.profile=="drought")
+		var pairs := Exchange.plan(people,world.villagers,history,tick,world.spell.profile in ["drought","focus"])
 		var partners := {}
 		for pair: Dictionary in pairs:
 			partners[pair.speaker] = pair.listener
@@ -52,13 +52,13 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			for id in [pair.speaker,pair.listener]:
 				if not choices.has(id): return false
 				var decision: Dictionary = choices[id]
-				if world.spell.profile in ["settlement","drought"] and decision.tick!=tick: continue
+				if world.spell.profile in ["settlement","drought","focus"] and decision.tick!=tick: continue
 				if decision.facts.selected_action=="socialize" and decision.facts.selected_target==partners[id]:
 					decisions[id] = decision.event_id
 			if decisions.size()!=2: continue
 			if index>=claims.size(): return false
 			var expected := Exchange.draft(pair,tick,decisions,random.draw(Exchange.STREAM),index+1)
-			if world.spell.profile in ["settlement","drought"]: Exchange.locate(expected,people)
+			if world.spell.profile in ["settlement","drought","focus"]: Exchange.locate(expected,people)
 			expected.event_id = claims[index].event_id
 			if not Same.same_data(expected,claims[index]): return false
 			index += 1

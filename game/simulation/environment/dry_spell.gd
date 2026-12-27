@@ -37,23 +37,28 @@ static func initial(god: int, profile := "rain") -> Dictionary:
 					"dry":0,"severe":0,"recovery":0,"cause":0})
 	var s := {"version":2,"profile":profile,"cells":cells,"divine":{"god":god,"reserve":CHARGES,
 		"ready":{"rain":0},"serial":0,"showers":0}}
-	if profile in ["witnesses","stories","settlement","drought"]:
+	if profile in ["witnesses","stories","settlement","drought","focus"]:
 		s.version = 3
-		if profile in ["stories","settlement","drought"]:
+		if profile in ["stories","settlement","drought","focus"]:
 			s.version = 4
 			s.gatherings = []
-		if profile in ["settlement","drought"]:
+		if profile in ["settlement","drought","focus"]:
 			s.version = 5
 			s.jobs = []
-			if profile=="drought":
+			if profile in ["drought","focus"]:
 				s.version = 6
 				s.response = {"free":WATER_UNITS,"held":0,"carried":0,"delivered":0,
 					"healed":0,"irrigated":[],"alerted":[],"trips":[],"harvest":{}}
 		s.frames = []
 		s.through = 0
-	if profile in ["powers","witnesses","stories","settlement","drought"]:
+	if profile in ["powers","witnesses","stories","settlement","drought","focus"]:
 		s.divine.reserve = POWER_RESERVE
 		for power in COST: s.divine.ready[power] = 0
+	if profile=="focus":
+		s.version = 7
+		s.sacred = {"pending":{},"object":0,"cause":0}
+		s.divine.carry = 0
+		s.divine.earned = 0
 	return s
 
 static func bed_at(cells: Array, x: Variant, z: Variant) -> int:
@@ -68,7 +73,7 @@ static func cost(s: Dictionary, power: String) -> int:
 
 static func quote(s: Dictionary, tick: int, power: Variant, target: Variant, world: Dictionary = {}) -> Dictionary:
 	if not power is String or not s.divine.ready.has(power): return {"error":"Unknown power"}
-	if s.profile!="drought" and tick >= DURATION: return {"error":"Dry spell ended"}
+	if s.profile not in ["drought","focus"] and tick >= DURATION: return {"error":"Dry spell ended"}
 	var d: Dictionary = s.divine
 	if d.reserve < cost(s,power): return {"error":"Not enough reserve"}
 	if d.ready[power] > tick: return {"error":"Ready in %d s" % (d.ready[power]-tick)}
@@ -110,7 +115,7 @@ func _init(s: Dictionary, tick: int, next: int) -> void:
 func emit(kind: String, location: Dictionary, facts: Dictionary, delta: Dictionary,
 		parents: Array, actors: Array = [], targets: Array = []) -> int:
 	# Immediate crop transitions belong to the cast. Later weather is independent.
-	if state.profile in ["witnesses","stories","settlement","drought"] and (kind != "crop" or not _immediate):
+	if state.profile in ["witnesses","stories","settlement","drought","focus"] and (kind != "crop" or not _immediate):
 		Sight.describe(kind,facts,delta,state.cells)
 	drafts.append({"event_type":"island."+kind,"tick":now,"location":location,"actors":actors,
 		"targets":targets,"source_system":SOURCE,"initiating_command":kind,
@@ -128,7 +133,7 @@ func transition(c: Dictionary, to: String) -> void:
 
 func weather() -> void:
 	for c: Dictionary in state.cells:
-		if state.profile!="drought" or now<=DRY_END: c.water = maxi(0,c.water-DRY)
+		if state.profile not in ["drought","focus"] or now<=DRY_END: c.water = maxi(0,c.water-DRY)
 		if c.state == "damaged": continue
 		c.dry = c.dry+1 if c.water < STRESS else 0
 		c.severe = c.severe+1 if c.water < DAMAGE else 0
@@ -149,7 +154,7 @@ func apply(cmd: Dictionary, world: Dictionary = {}) -> void:
 		return
 	if cmd.power != "rain":
 		Targets.apply(self,world,cmd)
-		if state.profile=="drought" and cmd.power=="heal": state.response.healed+=1
+		if state.profile in ["drought","focus"] and cmd.power=="heal": state.response.healed+=1
 		return
 	d.showers += 1
 	var changes := []
