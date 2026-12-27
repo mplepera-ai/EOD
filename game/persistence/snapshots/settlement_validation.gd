@@ -79,13 +79,21 @@ static func valid(saved: Dictionary, events: Array) -> bool:
 	var commands := []
 	for e: Dictionary in events:
 		if e.source_system==Spell.SOURCE and e.facts.has("command"): commands.append(e)
+	# PR #9 and earlier recorded untagged moves. Replay that prefix
+	# exactly, then disallow any downgrade after the first v2 move.
+	var protected_moves := false
 	var index := 0
 	for tick in range(saved.tick+1):
 		if tick and not Routine.advance(world,ledger,maintenance,ids): return false
 		while index<commands.size() and commands[index].tick==tick:
 			var cmd: Variant = commands[index].facts.command
 			if not cmd is Dictionary or commands[index].event_id!=ledger.next_id(): return false
-			var quote := Spell.quote(world.spell,tick,cmd.get("power"),cmd.get("target"),world.snapshot())
+			var legacy := false
+			if cmd.get("power")=="move":
+				legacy=not cmd.has("placement_version")
+				if legacy and protected_moves: return false
+				if not legacy: protected_moves=true
+			var quote := Spell.quote(world.spell,tick,cmd.get("power"),cmd.get("target"),world.snapshot(),legacy)
 			if quote.has("error") or not Same.same_data(quote,cmd) or not Routine.cast(world,ledger,quote): return false
 			index+=1
 	return index==commands.size() and Same.same_data(ledger.snapshot().events,events) and Same.same_data(world.snapshot(),saved)

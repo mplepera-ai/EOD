@@ -71,7 +71,7 @@ static func bed_at(cells: Array, x: Variant, z: Variant) -> int:
 static func cost(s: Dictionary, power: String) -> int:
 	return 1 if s.profile == "rain" else COST[power]
 
-static func quote(s: Dictionary, tick: int, power: Variant, target: Variant, world: Dictionary = {}) -> Dictionary:
+static func quote(s: Dictionary, tick: int, power: Variant, target: Variant, world: Dictionary = {}, legacy_move := false) -> Dictionary:
 	if not power is String or not s.divine.ready.has(power): return {"error":"Unknown power"}
 	if s.profile not in ["drought","focus"] and tick >= DURATION: return {"error":"Dry spell ended"}
 	var d: Dictionary = s.divine
@@ -80,9 +80,13 @@ static func quote(s: Dictionary, tick: int, power: Variant, target: Variant, wor
 	var cmd := {"power":power,"source":d.god,"serial":d.serial+1,"tick":tick,
 		"target":target.duplicate(true) if target is Dictionary else target,"cost":cost(s,power)}
 	if power not in ["rain","growth"]:
-		var details := Targets.details(world,s.cells,power,target)
+		var details := Targets.details(world,s.cells,power,target,legacy_move)
 		if details.has("error"): return details
 		cmd.merge(details)
+		# Version the changed command only. Profiles without service sites
+		# retain their existing command representation.
+		if power=="move" and s.profile in ["settlement","drought","focus"] and not legacy_move:
+			cmd.placement_version=2
 		return cmd
 	if not target is int or target < 0 or target >= CENTRES.size(): return {"error":"Select a field"}
 	var ids := []

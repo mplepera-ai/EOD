@@ -20,7 +20,18 @@ static func land(spatial: Dictionary, x: Variant, z: Variant) -> bool:
 	var radius: int = (mini(spatial.island.width_cm,spatial.island.depth_cm) >> 1)*97/100
 	return x*x + z*z <= radius*radius
 
-static func blocked(w: Dictionary, cells: Array, t: Variant) -> String:
+const PROTECTED := {"eat":"Keep the table clear","rest":"Keep the rest mat clear",
+	"water":"Keep the water point clear","field":"Keep fields clear","clearing":"Keep the clearing clear"}
+
+static func service_conflict(spatial: Dictionary, x: int, z: int) -> String:
+	# A commons can contain a smaller service. Examine every containing site
+	# in stable ID order and use the same inclusive radius as occupancy.
+	for id: int in Queries.containing_sites(spatial,x,z):
+		var site := find(spatial.sites,id,"site_id")
+		if PROTECTED.has(site.site_type): return PROTECTED[site.site_type]
+	return ""
+
+static func blocked(w: Dictionary, cells: Array, t: Variant, legacy_move := false) -> String:
 	if not Spatial.exact(t,["entity_id","x_cm","z_cm"]) or not t.entity_id is int: return "Select a stone"
 	var spatial: Dictionary = w.spatial
 	var stone := find(spatial.objects,t.entity_id)
@@ -32,6 +43,9 @@ static func blocked(w: Dictionary, cells: Array, t: Variant) -> String:
 	if distance == 0: return "Choose a new position"
 	if distance > RANGE_CM*RANGE_CM: return "Stone out of reach"
 	# Stay on the open meadow, clear of trees, houses, mill, pond and crops.
+	if not legacy_move:
+		var conflict := service_conflict(spatial,x,z)
+		if conflict: return conflict
 	if x*x+z*z > 3500*3500: return "Beyond the meadow"
 	if Spatial.distance_squared(x,z,-1600,900) < 700*700 or Spatial.distance_squared(x,z,0,-1200) < 480*480: return "Landmark in the way"
 	for side in [-1,1]:
@@ -43,7 +57,7 @@ static func blocked(w: Dictionary, cells: Array, t: Variant) -> String:
 		if id != stone.entity_id: return "Space occupied"
 	return ""
 
-static func details(w: Dictionary, cells: Array, power: String, t: Variant) -> Dictionary:
+static func details(w: Dictionary, cells: Array, power: String, t: Variant, legacy_move := false) -> Dictionary:
 	var spatial: Dictionary = w.spatial
 	if power == "heal":
 		if not t is int: return {"error":"Select a villager"}
@@ -54,7 +68,7 @@ static func details(w: Dictionary, cells: Array, power: String, t: Variant) -> D
 			return {"error":"No minor injury"}
 		return {"location":position(p),"before":v.health.duplicate(true)}
 	if power == "move":
-		var reason := blocked(w,cells,t)
+		var reason := blocked(w,cells,t,legacy_move)
 		if reason != "": return {"error":reason}
 		var sites := Queries.containing_sites(spatial,t.x_cm,t.z_cm)
 		return {"location":position(t),"before":position(find(spatial.objects,t.entity_id)),

@@ -175,16 +175,22 @@ func alternative_routes() -> void:
 	var later := advance(spent,168)
 	check(events(later,"human.reserve_restored").map(func(e):return e.tick)==[48,84,120]
 		and later.world.spell.divine.reserve==3 and later.world.spell.divine.carry==0,"actual capped schedule")
-	# Only ordinary commands. Move a real stone into the reserved clearing.
+	# Both old destinations are protected now. Keep the real PR #9
+	# obstruction history and its interruption test through tick 84.
 	var blocked := fresh()
 	advance(blocked,20)
 	cast_at(blocked,"rain",0)
 	advance(blocked,48)
-	cast_at(blocked,"move",{"entity_id":66,"x_cm":-2150,"z_cm":0})
+	check(blocked.preview_power("move",{"entity_id":66,"x_cm":-2150,"z_cm":0}).get("error")=="Keep fields clear",
+		"old approach is inside West Ridge")
 	advance(blocked,50)
-	cast_at(blocked,"move",{"entity_id":66,"x_cm":-3400,"z_cm":-600})
+	var bytes := FileAccess.get_file_as_bytes("res://tests/fixtures/1d3-clearing.json.gz")
+	var envelope: Dictionary = Codec.new().decode(bytes.decompress_dynamic(1000000,FileAccess.COMPRESSION_GZIP).get_string_from_utf8())
+	var old := disk.validate(envelope)
+	check(old.ok and blocked.restore_candidate(old.snapshot) and old.snapshot.world.tick==50,"restore both historical moves")
 	var stopped := advance(blocked,84)
-	check(events(stopped,"human.focus_interrupted").size()==1 and stopped.world.spatial.objects.size()==3
+	check(Codec.new().encode(stopped).sha256_text()=="b646d8f19570c757576794cd177e4d5d141e97c85cab72004c524b8cb0c3bf5d"
+		and events(stopped,"human.focus_interrupted").size()==1 and stopped.world.spatial.objects.size()==3
 		and not stopped.world.spell.sacred.object and stopped.world.spell.sacred.pending.is_empty(),"occupied clearing stays blocked")
 
 func run() -> void:
