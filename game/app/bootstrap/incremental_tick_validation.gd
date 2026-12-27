@@ -177,7 +177,9 @@ static func _threshold_event(event: Dictionary, template: Dictionary, event_id: 
 
 static func _valid_latest_overlay(prefix: Dictionary, actual: Dictionary, updates: Dictionary) -> bool:
 	if updates.is_empty(): return is_same(actual, prefix)
-	if is_same(actual, prefix) or actual.size() < prefix.size(): return false
+	# A changed root must still be writable. finish_tick() skips already frozen
+	# roots, which could leave mutable actor maps shared with a later fork.
+	if actual.is_read_only() or is_same(actual, prefix) or actual.size() < prefix.size(): return false
 	var expected_actor_count: int = prefix.size()
 	for actor: Variant in updates:
 		if not prefix.has(actor): expected_actor_count += 1

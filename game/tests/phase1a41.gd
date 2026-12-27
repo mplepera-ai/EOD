@@ -40,7 +40,13 @@ func test_immutability() -> void:
 	var event: Dictionary = fork.event(1); event.facts.clear(); event.actors.clear()
 	var snap: Dictionary = fork.snapshot(); snap.events.clear(); snap.edges.clear()
 	var latest: Dictionary = fork.latest_causes(); latest.clear()
-	fork._latest.clear(); fork._allocator.allocate()
+	# The latest map now shares a frozen prefix until the first staged write.
+	var prefix: Dictionary = session._ledger._latest
+	var next_id: int = session._ledger.next_id()
+	check(is_same(fork._latest, prefix) and readonly(prefix), "latest prefix shared read-only")
+	var staged: int = fork.record_threshold_crossing(24, 6, "hunger_bps", 2400, 2600, "low", "moderate")
+	check(staged == next_id and fork._latest[6].hunger_bps == staged and not is_same(fork._latest, prefix)
+		and prefix.is_empty() and session._ledger.next_id() == next_id, "staged write detaches latest and allocator")
 	check(material(session) == before, "all mutable candidate copies detached")
 	var original: Dictionary = session.event(1)
 	for tick: int in range(100): check(session.advance_time(1), "later tick")
