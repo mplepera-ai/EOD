@@ -22,18 +22,18 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	var s: Variant = world.spell
 	if not s is Dictionary or not s.get("divine") is Dictionary: return false
 	var god: Variant = s.divine.get("god")
-	if not god is int or not god in world.identities or (s.get("profile") != "witnesses" and god != world.entity_next-1): return false
+	if not god is int or not god in world.identities or (s.get("profile") not in ["witnesses","stories"] and god != world.entity_next-1): return false
 	if world.tick > Spell.DURATION or world.spatial.island == null or world.villagers.size() != 40: return false
 	for group: Array in [world.villagers,world.households,world.settlements,world.memories,world.spatial.sites,world.spatial.objects]:
 		for r: Dictionary in group:
 			if god in [r.get("id"),r.get("site_id"),r.get("entity_id")]: return false
 	if god == world.spatial.island.island_id: return false
 	var profile: Variant = "rain" if legacy else s.get("profile")
-	if not profile is String or profile not in ["rain","powers","witnesses"]: return false
-	if profile == "witnesses" and not WitnessCheck.valid_header(world): return false
+	if not profile is String or profile not in ["rain","powers","witnesses","stories"]: return false
+	if profile in ["witnesses","stories"] and not WitnessCheck.valid_header(world): return false
 	var expected := Spell.initial(god,profile)
 	var physical := {}
-	if profile in ["powers","witnesses"]:
+	if profile in ["powers","witnesses","stories"]:
 		physical = origin(world,events)
 		if physical.is_empty(): return false
 	var index := 0
@@ -48,7 +48,7 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 			var request: Variant = event.facts.get("command")
 			if not request is Dictionary: return false
 			var context := physical
-			if profile == "witnesses" and request.get("power") in ["move","heal"]:
+			if profile in ["witnesses","stories"] and request.get("power") in ["move","heal"]:
 				context = WitnessCheck.at_event(physical,s.frames,event.event_id)
 				if context.is_empty(): return false
 			var cmd := Spell.quote(expected,tick,request.get("power"),request.get("target"),context)
@@ -60,13 +60,14 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	if legacy:
 		expected.version = 1
 		expected.erase("profile")
-	if profile in ["powers","witnesses"]:
+	if profile in ["powers","witnesses","stories"]:
 		if not Same.same_data(physical.spatial,world.spatial): return false
 		for i in world.villagers.size():
 			var v: Dictionary = world.villagers[i]
 			if not Same.same_data(physical.villagers[i].health,v.health) or v.needs.health_bps != v.health.acute_urgency_bps: return false
 	if index != records.size(): return false
-	if profile == "witnesses":
+	if profile in ["witnesses","stories"]:
+		if profile=="stories": expected.gatherings = s.get("gatherings")
 		for key in ["frames","legend","through"]: expected[key] = s.get(key)
 		if not Same.same_data(expected,s): return false
 		return WitnessCheck.valid(world,events)

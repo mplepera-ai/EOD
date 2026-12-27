@@ -52,6 +52,7 @@ func _sync() -> void:
 	if not loading and effects:
 		for e: Dictionary in completed.ledger.events:
 			if e.event_id <= consumed or e.source_system != "human.meaning" or e.event_type != "human.observation": continue
+			if e.facts.perceived_facts.has("heard_from"): continue
 			var id: int = e.actors[0]
 			pulses[id] = {"age":0.0,"strength":e.facts.quality_bps/10000.0}
 	consumed = completed.ledger.event_next-1

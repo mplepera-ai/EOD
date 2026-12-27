@@ -1,5 +1,6 @@
 extends RefCounted
 ## Application service owns domain and ledger; no circular domain/event dependency.
+const Stories = preload("res://simulation/humans/story_exchange.gd")
 const Local = preload("res://simulation/humans/local_witnesses.gd")
 const Spell = preload("res://simulation/environment/dry_spell.gd")
 const Same = preload("res://persistence/snapshots/meaning_validation.gd")
@@ -73,6 +74,7 @@ func allocate_entity() -> int:
 	return _world.issue_identity()
 
 func draw_random(stream_name: String) -> int:
+	if stream_name==Stories.STREAM and _world.spell.get("profile")=="stories": return -1
 	if stream_name.is_empty() or stream_name.begins_with("$"):
 		return -1
 	return _world.rng.draw(stream_name)
@@ -81,7 +83,7 @@ func ordered_ids() -> Array:
 	return _world.ordered_ids()
 
 func record_event(draft: Dictionary) -> int:
-	if _world.spell.get("profile") == "witnesses" or draft.get("source_system") == Spell.SOURCE: return 0
+	if _world.spell.get("profile") in ["witnesses","stories"] or draft.get("source_system") == Spell.SOURCE: return 0
 	if not Validation.valid_draft(draft, _world.clock.tick(), _world, _ledger):
 		return 0
 	return _ledger.record_event(draft)
@@ -231,7 +233,7 @@ func why_current_intent(id: int, depth: int = 32) -> Dictionary:
 		"causes": query_causes(decision.event_id, clampi(depth, 0, 32))}
 
 func process_human_event(source_event_id: int, observer_ids: Array, perception_inputs: Array, candidates: Array) -> Dictionary:
-	if _world.spell.get("profile") == "witnesses": return {"ok":false}
+	if _world.spell.get("profile") in ["witnesses","stories"]: return {"ok":false}
 	var world: RefCounted = WorldState.new()
 	var ledger: RefCounted = EventLedger.new()
 	world.restore_validated(_world.snapshot())
@@ -335,7 +337,7 @@ func awaken(profile := "rain") -> bool:
 	var world := WorldState.new()
 	world.restore_validated(_world.snapshot())
 	world.spell = Spell.initial(world.issue_identity(),profile)
-	if profile == "witnesses":
+	if profile in ["witnesses","stories"]:
 		# The public folk hypothesis has an identity independent of the caster.
 		world.spell.legend = world.issue_identity()
 	return _commit_candidate({"world":world.snapshot(),"ledger":_ledger.snapshot()})
@@ -379,7 +381,7 @@ func _cast_power(cmd: Variant) -> Dictionary:
 	return {"ok":true,"event":event(work.first_id)}
 
 func _witnesses(world: RefCounted, ledger: RefCounted, first: int) -> bool:
-	return world.spell.profile != "witnesses" or Local.deliver(world,ledger,first)
+	return world.spell.profile not in ["witnesses","stories"] or Local.deliver(world,ledger,first)
 
 func _publish_spell(world: RefCounted, ledger: RefCounted, work: RefCounted) -> bool:
 	for draft: Dictionary in work.drafts:
@@ -399,7 +401,10 @@ func _advance_spell(ticks: int) -> bool:
 	for i in range(ticks):
 		if not world.clock.advance(1): return false
 		var tick: int = world.clock.tick()
-		if tick % Config.CADENCE == 0 and not maintenance.step(world,ledger,ids,_context_provider): return false
+		if tick % Config.CADENCE == 0:
+			if world.spell.profile=="stories":
+				if not Stories.opportunity(world,ledger,maintenance,ids): return false
+			elif not maintenance.step(world,ledger,ids,_context_provider): return false
 		var work := Spell.new(world.spell,tick,ledger.next_id())
 		work.weather()
 		for draft: Dictionary in work.drafts:

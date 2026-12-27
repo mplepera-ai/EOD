@@ -1,4 +1,6 @@
 extends RefCounted
+const Stories = preload("res://persistence/snapshots/story_validation.gd")
+const Exchange = preload("res://simulation/humans/story_exchange.gd")
 const Same = preload("res://persistence/snapshots/meaning_validation.gd")
 const Spatial = preload("res://domain/spatial/spatial_schema.gd")
 const Sight = preload("res://simulation/humans/local_sight.gd")
@@ -45,6 +47,10 @@ static func valid_header(world: Dictionary) -> bool:
 			if b.subject_id != s.legend or not b.last_update_event_id: return false
 	for i in world.memories.size():
 		if world.memories[i].id != s.legend+i+1: return false
+	if s.profile=="stories":
+		if not s.get("gatherings") is Array: return false
+		for f: Variant in s.gatherings:
+			if not valid_frame(f,world): return false
 	var frames: Array = s.frames
 	for frame: Variant in frames:
 		if not valid_frame(frame,world): return false
@@ -52,6 +58,7 @@ static func valid_header(world: Dictionary) -> bool:
 
 static func valid(world: Dictionary, events: Array) -> bool:
 	var s: Dictionary = world.spell
+	if s.profile=="stories" and not Stories.valid(world,events): return false
 	var frames: Array = s.frames
 	var villagers := {}
 	for v: Dictionary in world.villagers: villagers[v.id] = v
@@ -63,6 +70,12 @@ static func valid(world: Dictionary, events: Array) -> bool:
 	for e: Dictionary in events:
 		if e.source_system == "human.meaning":
 			actual.append(e)
+			continue
+		if e.source_system==Exchange.SOURCE or e.event_type==Exchange.TYPE:
+			if s.profile!="stories": return false
+			var heard := Exchange.perception(Exchange.public_words(e.facts))
+			if heard.is_empty(): return false
+			expected.append([e.targets[0],e,heard])
 			continue
 		if e.source_system != "island.spell": continue
 		last = e.event_id
@@ -88,6 +101,8 @@ static func valid(world: Dictionary, events: Array) -> bool:
 		var interpretation: Dictionary = actual[cursor+1]
 		var memory: Dictionary = actual[cursor+2]
 		if observation.event_type != "human.observation" or observation.actors != [owner]: return false
+		if source.source_system==Exchange.SOURCE:
+			if observation.event_id!=source.event_id+1 or interpretation.event_id!=source.event_id+2 or memory.event_id!=source.event_id+3: return false
 		if observation.facts.source_event_id != source.event_id or not Same.same_data(observation.facts.perception_input,row.input): return false
 		if not Same.same_data(observation.facts.perceived_facts,row.seen.perceived_facts): return false
 		if interpretation.event_type != "human.interpretation" or interpretation.parent_event_ids != [observation.event_id]: return false
@@ -95,7 +110,7 @@ static func valid(world: Dictionary, events: Array) -> bool:
 		if memory.facts.record.interpretation_event_id != interpretation.event_id: return false
 		if not Same.same_data(interpretation.facts.trait_inputs,villagers[owner].traits): return false
 		var facts: Dictionary = row.seen.perceived_facts
-		var known := Readings.familiar(owner,prior.get(owner,[]),facts.sight)
+		var known := Readings.familiar(owner,prior.get(owner,[]),Readings.topic(facts))
 		if known.is_empty(): return false
 		var catalog := Readings.build(facts,row.seen.quality_bps,known.known,s.legend)
 		var saved := []

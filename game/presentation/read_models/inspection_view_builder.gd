@@ -13,6 +13,8 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 		card.kind = "villager"
 		if world.get("spell",{}).get("profile") == "witnesses":
 			card.evidence = direct_evidence(snapshot,villager)
+		elif world.get("spell",{}).get("profile") == "stories":
+			card.evidence = story_evidence(snapshot,villager.id)
 		card.label = "Villager " + str(entity_id)
 		card.household_id = villager.household_id
 		card.settlement_id = villager.settlement_id
@@ -60,3 +62,38 @@ static func direct_evidence(snapshot: Dictionary, person: Dictionary) -> Diction
 		if facts.has("place"): title += " · "+facts.place
 		return {"title":title,"line":readings[e.facts.selected_key]}
 	return remembered
+
+## Only words actually exchanged and personal sensory memories go on the
+## card. A claim never grants access to either person's private reading.
+static func story_evidence(snapshot: Dictionary, id: int) -> Dictionary:
+	var direct := {}
+	var report := {}
+	var labels := {"shower":"Rain","shoots":"New shoots","steadier":"Someone recovering",
+		"displacement":"A moving stone","glow":"A brief light","wilting":"Wilting crops",
+		"upright":"Recovered crops","lost":"Withered crops"}
+	var ambient := ["wilting","lost","upright"]
+	for m: Dictionary in snapshot.world.memories:
+		if m.owner_id!=id: continue
+		var facts: Dictionary = m.encoded_facts
+		if facts.has("heard_from"):
+			report = facts
+		elif direct.is_empty() or facts.sight not in ambient or direct.encoded_facts.sight in ambient:
+			direct = m
+	var saw := ""
+	var told := ""
+	if not direct.is_empty():
+		var f: Dictionary = direct.encoded_facts
+		saw = "Saw · "+labels[f.sight]
+		if f.has("place"): saw += " at "+f.place
+		for e: Dictionary in snapshot.ledger.events:
+			if e.event_type=="human.claim_shared" and e.actors==[id] and e.facts.origin==direct.source_event_id:
+				told = "Told Villager "+str(e.targets[0])
+	if not report.is_empty():
+		var source := "Heard from "+str(report.heard_from)
+		var words: String = labels[report.report]
+		if report.has("place"): words += " at "+report.place
+		if report.tone=="tentative": words += "?"
+		if saw.is_empty(): return {"title":source,"line":words}
+		return {"title":saw,"line":source+" · "+words}
+	if not saw.is_empty(): return {"title":saw,"line":told if told else "I saw it myself."}
+	return {"title":"No story yet","line":"I haven’t seen or heard anything."}
