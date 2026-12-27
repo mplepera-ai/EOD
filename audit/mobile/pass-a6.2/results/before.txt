@@ -69,6 +69,14 @@ FAIL: 132->144 mixed lost cause validation
 FAIL: 132->144 mixed lost cause publication
 FAIL: 132->144 mixed mutable intent validation
 FAIL: 132->144 mixed mutable intent publication
+FAIL: 132->144 mixed false actor validation
+FAIL: 132->144 mixed false actor publication
+FAIL: 132->144 mixed false targets validation
+FAIL: 132->144 mixed false targets publication
+FAIL: 132->144 mixed false parents validation
+FAIL: 132->144 mixed false parents publication
+FAIL: 132->144 mixed false order validation
+FAIL: 132->144 mixed false order publication
 180->192 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86, "energy_bps": 126 }
 FAIL: 180->192 mixed freeze validation
 FAIL: 180->192 mixed freeze publication
@@ -125,5 +133,5 @@ FAIL: 132->144 default mutable delta validation
 FAIL: 132->144 default mutable delta publication
 FAIL: 132->144 default name key validation
 FAIL: 132->144 default name key publication
-PASS_A62 checks=183 failures=110 rejected=1
+PASS_A62 checks=206 failures=118 rejected=2
 exit=1

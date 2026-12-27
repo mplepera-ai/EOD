@@ -13,7 +13,7 @@ def build(target, ticks):
     if target.is_relative_to(repo):
         raise ValueError("Use a new directory outside the repository")
     target.mkdir(parents=True)
-    tag = f"A6.2-8939e9e-C{ticks}"
+    tag = f"A6.2-4a0ef3c-C{ticks}"
     for line in (HERE.parent / "SOURCE_MANIFEST.sha256").read_text().splitlines():
         expected, name = line.split("  ")
         data = (repo / "game" / name).read_bytes()

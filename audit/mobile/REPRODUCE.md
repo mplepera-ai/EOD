@@ -1,5 +1,7 @@
 # Reproduce the review
 
+> Historical record for PR head 9086146. Use the [Pass A6.2 review](pass-a6.2/README.md) and [updated diagnostic procedure](pass-a6.2/PIXEL.md) for the current candidate.
+
 Use a full clone with the recorded main and candidate objects, Linux, Python 3.12 with assertions enabled, Bash and the pinned Godot 4.7.2 editor binary on PATH. Run from this branch's repository root. Use a fresh sibling directory. The scripts never need signing material.
 
 ```bash

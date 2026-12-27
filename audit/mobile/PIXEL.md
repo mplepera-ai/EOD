@@ -1,5 +1,7 @@
 # Pixel 11 diagnostic handoff
 
+> Historical record for PR head 9086146. Use the [Pass A6.2 review](pass-a6.2/README.md) and [updated diagnostic procedure](pass-a6.2/PIXEL.md) for the current candidate.
+
 **Review only.** No physical Pixel, exposed USB bus, ADB executable or matching export templates were present. No APK or device run was produced. This short stage test needs chief review before execution. It cannot close the device gate.
 
 ## Committed benchmark

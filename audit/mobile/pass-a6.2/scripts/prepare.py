@@ -13,7 +13,7 @@ if root.is_relative_to(Path.cwd()):
     raise ValueError("Use a new sibling directory outside the checkout")
 subprocess.run([sys.executable, "audit/mobile/prepare.py", root], check=True)
 for version, commit in [("before","908614658d30673bdf3952927b938dc5efccd85a"),
-                        ("A62","8939e9e0732c3de63bf8dbdd1e43d958168e9dc3")]:
+                        ("A62","4a0ef3c6bdcbc3ab768f3c8957b27c1274c3a514")]:
     raw = subprocess.check_output(["git","archive",commit+":game"])
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         archive.extractall(root/version, filter="data")

@@ -52,7 +52,7 @@ func verify() -> bool:
 	probe.free()
 	if config.WARMUP_SECONDS != 10.0: return fail("warmup")
 	if config.DURATIONS.C != target or limit != target: return fail("duration")
-	if tag != "A6.2-8939e9e-C" + str(target): return fail("identifier")
+	if tag != "A6.2-4a0ef3c-C" + str(target): return fail("identifier")
 	var session = load("res://app/gameplay/starting_island.gd").create()
 	if not session.advance_time(target): return fail("independent control")
 	control = session.snapshot()

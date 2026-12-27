@@ -5,7 +5,7 @@ root, out = map(lambda path: Path(path).resolve(), sys.argv[1:3])
 out.mkdir(parents=True, exist_ok=True)
 suites = dict(zip(("phase1a42a", "phase1a42a_passa4", "phase1a42a_passa5", "phase1a42a_passa6",
                    "phase1a42a_passa61", "phase1a42a_overlay_ownership", "numeric_types"), (1601,47,57,49,387,57,10)))
-suites["phase1a42a_passa62"] = 898
+suites["phase1a42a_passa62"] = 973
 suites.update(gameplay=5161, android=5161)
 for name in sys.argv[3:] or suites:
     expected = suites[name]

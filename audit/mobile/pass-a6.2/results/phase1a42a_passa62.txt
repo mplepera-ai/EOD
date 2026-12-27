@@ -8,5 +8,5 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 0->12 default staged=40 types={ "human.decision": true } actor6=<null>
 144->156 default staged=0 types={  } actor6={ "hunger_bps": 86 }
 132->144 default staged=40 types={ "human.need_threshold_crossed": true } actor6={ "hunger_bps": 86 }
-PASS_A62 checks=898 failures=0 rejected=56
+PASS_A62 checks=973 failures=0 rejected=61
 exit=0

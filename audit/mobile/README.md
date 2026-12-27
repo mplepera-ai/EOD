@@ -1,5 +1,7 @@
 # Independent A6.1 review and mobile cadence
 
+> Historical record for PR head 9086146. Use the [Pass A6.2 review](pass-a6.2/README.md) and [updated diagnostic procedure](pass-a6.2/PIXEL.md) for the current candidate.
+
 **Hold the original A6.1 for correction. Review the ownership fix at `66fc1a8` before a short Pixel diagnostic.** The decimal-ID correction works on the pinned engine. A separate injected ownership fault allowed an uncommitted fork to change live latest causes. The proposed guard closes that path. Main stays at accepted 1A.4.1. Phase 1A.4 is open and Phase 1B is locked.
 
 ## Authority and source

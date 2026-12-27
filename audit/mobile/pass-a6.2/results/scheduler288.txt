@@ -1,7 +1,7 @@
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C288
+CONFIG_OK A6.2-4a0ef3c-C288
 CASE 60fps tick=288 samples=288 rows=24 pending=0.00000000000045 control=true finishes=1
 CASE 30fps tick=288 samples=288 rows=24 pending=0.03333333333327 control=true finishes=1
 CASE variable tick=288 samples=288 rows=24 pending=0.98300000000002 control=true finishes=1

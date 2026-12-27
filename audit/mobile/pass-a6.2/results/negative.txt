@@ -3,7 +3,7 @@ PREFLIGHT_FAIL digest
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C156
+CONFIG_OK A6.2-4a0ef3c-C156
 PROCESS_EXIT 1
 rejected: exit 1 PREFLIGHT_FAIL digest
 CONTROL_REJECTED digest
@@ -44,7 +44,7 @@ PREFLIGHT_FAIL stage count
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C156
+CONFIG_OK A6.2-4a0ef3c-C156
 PROCESS_EXIT 1
 rejected: exit 1 PREFLIGHT_FAIL stage count
 CONTROL_REJECTED stages
@@ -53,7 +53,7 @@ PREFLIGHT_FAIL 60fps terminal tick or samples
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C156
+CONFIG_OK A6.2-4a0ef3c-C156
 PROCESS_EXIT 1
 rejected: exit 1 PREFLIGHT_FAIL 60fps terminal tick or samples
 CONTROL_REJECTED tick
@@ -75,23 +75,23 @@ rejected: exit 1 PREFLIGHT_FAIL missing res://performance/bounded_runner.gd
 CONTROL_REJECTED missing script
 NEGATIVE script error
 SCRIPT ERROR: Out of bounds get index '4' (on base: 'Array')
-          at: _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+          at: _initialize (/workspace/a62/tmpkc2hnlnu/probe.gd:22)
           GDScript backtrace (most recent call first):
-              [0] _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+              [0] _initialize (/workspace/a62/tmpkc2hnlnu/probe.gd:22)
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 PROCESS_EXIT 0
 rejected: unclean transcript SCRIPT ERROR: Out of bounds get index '4' (on base: 'Array')
-          at: _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+          at: _initialize (/workspace/a62/tmpkc2hnlnu/probe.gd:22)
           GDScript backtrace (most recent call first):
-              [0] _initialize (/workspace/a62/tmpnrp7o71m/probe.gd:22)
+              [0] _initialize (/workspace/a62/tmpkc2hnlnu/probe.gd:22)
 CONTROL_REJECTED script error
 NEGATIVE engine error
 ERROR: injected engine error
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
-       [0] _initialize (/workspace/a62/tmp7cpj3bh8/probe.gd:20)
+       [0] _initialize (/workspace/a62/tmptvror58l/probe.gd:20)
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
@@ -99,13 +99,13 @@ PROCESS_EXIT 0
 rejected: unclean transcript ERROR: injected engine error
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
-       [0] _initialize (/workspace/a62/tmp7cpj3bh8/probe.gd:20)
+       [0] _initialize (/workspace/a62/tmptvror58l/probe.gd:20)
 CONTROL_REJECTED engine error
 NEGATIVE missing marker
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C156
+CONFIG_OK A6.2-4a0ef3c-C156
 CASE 60fps tick=156 samples=156 rows=13 pending=0.00000000000024 control=true finishes=1
 VERIFIED target=156 cases=1 digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
 missing
@@ -116,7 +116,7 @@ NEGATIVE duplicate marker
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C156
+CONFIG_OK A6.2-4a0ef3c-C156
 CASE 60fps tick=156 samples=156 rows=13 pending=0.00000000000024 control=true finishes=1
 VERIFIED target=156 cases=1 digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
 [Godot marker received]
@@ -146,7 +146,7 @@ CLEAN_REPEAT
 ENGINE 4.7.2.stable.official.ed1daf0bf
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-CONFIG_OK A6.2-8939e9e-C156
+CONFIG_OK A6.2-4a0ef3c-C156
 CASE 60fps tick=156 samples=156 rows=13 pending=0.00000000000024 control=true finishes=1
 VERIFIED target=156 cases=1 digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
 [Godot marker received]

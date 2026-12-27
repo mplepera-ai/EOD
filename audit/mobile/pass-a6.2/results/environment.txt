@@ -1,0 +1,38 @@
+4.7.2.stable.official.ed1daf0bf
+/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64
+8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  /usr/local/bin/godot
+Linux 6.18.64 x86_64
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Hypervisor vendor:                       KVM
+400000 100000
+17179869184
+openjdk version "21.0.13" 2026-10-20
+OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)
+adb unavailable
+javac unavailable
+sdkmanager unavailable
+apksigner unavailable
+missing /home/agent/.local/share/godot/export_templates/4.7.2.stable/android_debug.apk
+missing /dev/bus/usb
+gradle_build/use_gradle_build=false
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=true
+architectures/x86=false
+architectures/x86_64=false
+package/unique_name="org.echoesdivinity.rendererbench"
+package/name="Echoes Renderer Benchmark"
+package/signed=true
+version/code=6356
+version/name="A6.2-4a0ef3c-C156"
+gradle_build/use_gradle_build=false
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=true
+architectures/x86=false
+architectures/x86_64=false
+package/unique_name="org.echoesdivinity.rendererbench"
+package/name="Echoes Renderer Benchmark"
+package/signed=true
+version/code=6488
+version/name="A6.2-4a0ef3c-C288"

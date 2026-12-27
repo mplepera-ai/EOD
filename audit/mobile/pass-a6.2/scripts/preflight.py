@@ -33,7 +33,7 @@ def verify(project, ticks, engine="godot", suite=False, timeout=240, script=HERE
     if lines.count(MARK) != 1 or lines[-1] != MARK:
         raise ValueError("missing, misplaced or duplicate marker")
     tests = CASES if suite else CASES[:1]
-    expected = [f"Godot Engine v{VERSION} - https://godotengine.org", f"CONFIG_OK A6.2-8939e9e-C{ticks}"]
+    expected = [f"Godot Engine v{VERSION} - https://godotengine.org", f"CONFIG_OK A6.2-4a0ef3c-C{ticks}"]
     for test in tests:
         if test in ("reject", "refresh"):
             expected.append(f"CASE {test} rejected")
