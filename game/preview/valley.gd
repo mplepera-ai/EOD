@@ -92,8 +92,10 @@ func build(fields: RefCounted) -> void:
 	for c in fields.cells:
 		var p := Node3D.new()
 		add_child(p)
-		p.position = Vector3(c.xy.x*Fields.CELL,0,c.xy.y*Fields.CELL)
+		p.position = Vector3(c.x_cm,0,c.z_cm)/100.0
 		var bed := box(p,Vector3(4.97,0.23,4.97),Vector3.UP*0.1,"976543")
+		for k in range(-2,3):
+			box(p,Vector3(0.16,0.07,4.93),Vector3(k*0.95,0.23,0),"674635")
 		beds.append([bed,crop_rows(p,false),crop_rows(p,true)])
 	for center in Fields.CENTRES:
 		for side in [-1,1]:
@@ -103,17 +105,41 @@ func build(fields: RefCounted) -> void:
 	for i in range(52):
 		var angle := i*2.39996
 		var radius := 39.0 + i%6*3.0
-		tree_at(Vector3(sin(angle),0,cos(angle))*radius,i)
+		var tree := Vector3(sin(angle),0,cos(angle))*radius
+		if absf(tree.x) > 18 and absf(tree.x) < 39 and absf(tree.z) < 34: continue
+		tree_at(tree,i)
 	for x in [-1,1]:
 		for z in [-1,1]:
-			house(Vector3(25*x,0,22*z-6), "b65337" if x*z>0 else "406972")
-			house(Vector3(33*x,0,22*z+1), "915241")
+			house(Vector3(25*x,0,22*z-1), "b65337" if x*z>0 else "406972")
+			house(Vector3(34*x,0,22*z+1), "915241")
+	# Irrigation pond, stepping stones and plot markers.
+	round_part(self,Vector3(-16,0.1,9),5.6,5.4,0.18,"d6b476",13)
+	round_part(self,Vector3(-16,0.22,9),5.0,4.9,0.15,"449698",13)
+	for j in 6:
+		box(self,Vector3(1.8,0.035,0.15),Vector3(-18+j%3*1.6,0.31,7+j*0.65),"9bdbce")
+	for side in [-1,1]:
+		for i in 17:
+			var t := i/16.0
+			var pos := Vector3(side*(1+t*9),0.07,-22+18*t)
+			round_part(self,pos,1.28,1.31,0.037,"c6ad77",9)
+	for i in 110:
+		var angle := i*2.39996
+		var radius := 29.0 + i%6*3.0
+		var pos := Vector3(sin(angle),0,cos(angle))*radius
+		if absf(pos.x)>18 and absf(pos.x)<39 and absf(pos.z)<34: continue
+		for j in 3:
+			round_part(self,pos+Vector3(j*0.39,0.28,sin(i+j)*0.31),0.26,0.04,0.56,"96ae58",4)
+	for plot in 3:
+		var anchor: Vector3 = Vector3(Fields.CENTRES[plot].x*5-7.9,0,Fields.CENTRES[plot].y*5+7.7)
+		round_part(self,anchor+Vector3.UP*1.6,0.16,0.11,3.2,"674635")
+		for i in range(plot+1):
+			box(self,Vector3(1.65,0.42,0.12),anchor+Vector3(-0.85,3.0-i*0.53,0),["ffe4a4","dc7652","8ecfc1"][plot])
 	mill()
 	outline = Node3D.new()
 	add_child(outline)
 	for sign_x in [-1,1]:
-		box(outline,Vector3(0.29,0.15,15.6),Vector3(sign_x*7.6,0.3,0),"ffec8c")
-		box(outline,Vector3(15.6,0.15,0.29),Vector3(0,0.3,sign_x*7.6),"ffec8c")
+		box(outline,Vector3(0.4,0.18,15.6),Vector3(sign_x*7.6,0.55,0),"ffec8c")
+		box(outline,Vector3(15.6,0.18,0.4),Vector3(0,0.55,sign_x*7.6),"ffec8c")
 	outline.hide()
 	refresh(fields)
 
@@ -132,6 +158,7 @@ func refresh(fields: RefCounted) -> void:
 		bed[1].material_override = paint(STEM[c.state])
 		bed[2].material_override = paint(EAR[c.state])
 		var h: float = {"healthy":1.0, "recovering":0.82, "damaged":0.24, "stressed":0.57}[c.state]
+		if c.state == "recovering": h = 1.0 - c.recovery*0.085
 		for part in [bed[1],bed[2]]:
 			part.scale.y = h
 			part.position.y = 0.2*(1.0-h)
@@ -143,14 +170,15 @@ func shower(plot: int) -> void:
 	add_child(rain)
 	rain.position = Vector3(p.x,0,p.y)*Fields.CELL
 	var streak := BoxMesh.new()
-	streak.size = Vector3(0.075,1.32,0.075)
+	streak.size = Vector3(0.135,1.65,0.135)
 	var drops := MultiMesh.new()
 	drops.transform_format = MultiMesh.TRANSFORM_3D
 	drops.mesh = streak
 	drops.instance_count = 225
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = drops
-	node.material_override = paint("caf3ff")
+	node.material_override = paint("b0edff")
+	node.material_override.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rain.add_child(node)
 	showers.append({"root":rain, "drops":drops, "age":0.0})

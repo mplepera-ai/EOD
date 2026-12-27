@@ -43,3 +43,6 @@ func inspection() -> RefCounted:
 
 func tick() -> int:
 	return int(_completed.get("world", {}).get("tick", 0))
+
+func completed_snapshot() -> Dictionary:
+	return _completed.duplicate(true)
