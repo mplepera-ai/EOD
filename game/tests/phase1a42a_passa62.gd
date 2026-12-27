@@ -1,7 +1,6 @@
 extends "res://tests/phase1a42a_passa61.gd"
 ## Independent candidates use the same fork, context and step operations as advance_time.
 const Session = preload("res://app/bootstrap/world_session.gd")
-const Ledger = preload("res://events/event_ledger.gd")
 const FOOD := {"food_available": true, "rest_available": false, "safety_destination_available": false,
 	"social_partner_id": 0, "care_available": false}
 
@@ -73,6 +72,9 @@ func tamper(ledger: RefCounted, prefix: RefCounted, attack: String, key: String)
 		"delete key": latest[6].erase(key)
 		"delete carried": latest[6].erase("hunger_bps")
 		"float carried": latest[6].hunger_bps = float(latest[6].hunger_bps)
+		"detached untouched":
+			check(is_same(latest[7], prefix._latest[7]), "untouched actor starts shared")
+			latest[7] = latest[7].duplicate()
 		"shared actor": latest[6] = prefix._latest[6]
 		"shared root": ledger._latest = prefix._latest
 		"detached root": ledger._latest = latest.duplicate(true)
@@ -101,6 +103,10 @@ func tamper(ledger: RefCounted, prefix: RefCounted, attack: String, key: String)
 
 func scenario(start: int, n: int, mixed: bool, attacks: Array, key: String = "hunger_bps") -> void:
 	var control := session_at(start)
+	if "detached untouched" in attacks:
+		var other: Dictionary = control.read_human("villagers", 7)
+		other.needs.energy_bps = 0
+		assert(control.set_human_state(7, other.needs, other.health))
 	if mixed: assert(control.set_action_context(6, FOOD))
 	control.draw_random("a62")
 	var initial: Dictionary = control.snapshot()
@@ -134,7 +140,11 @@ func scenario(start: int, n: int, mixed: bool, attacks: Array, key: String = "hu
 		var index_bytes := typed_fingerprint(index)
 		var snap := digest(s.snapshot())
 		var tx := stage(s, n)
-		tamper(tx.ledger, prefix, attack, key)
+		if attack == "mutable intent":
+			var actor: Dictionary = tx.world.humans._maintenance_villager(6)
+			actor.current_intent = actor.current_intent.duplicate()
+		else:
+			tamper(tx.ledger, prefix, attack, key)
 		var accepted := valid(s, tx)
 		var committed: bool = s._commit_tick(world, tx.world, tx.ledger)
 		check(not accepted, name + " validation")
@@ -167,8 +177,9 @@ func run() -> void:
 		"string", "true", "false", "null", "dict", "array", "new actor", "delete actor", "float actor",
 		"bad actor", "new key", "name key", "delete key", "shared root", "extra lookup", "detached index",
 		"wrong last", "mutable facts", "mutable actors", "mutable delta", "mutable parents", "mutable decision",
-		"false crossing", "lost cause"])
+		"false crossing", "lost cause", "mutable intent"])
 	scenario(180, 1, true, ["freeze", "float", "delete carried", "float carried", "shared actor", "delete key", "name key"], "energy_bps")
+	scenario(180, 1, true, ["detached untouched"], "energy_bps")
 	scenario(264, 1, true, ["float", "stale", "delete key", "other need", "shared actor"])
 	scenario(132, 12, true, ["freeze", "float", "wrong", "delete key"])
 	scenario(0, 1, false, ["detached root", "extra lookup"])

@@ -67,6 +67,8 @@ FAIL: 132->144 mixed false crossing validation
 FAIL: 132->144 mixed false crossing publication
 FAIL: 132->144 mixed lost cause validation
 FAIL: 132->144 mixed lost cause publication
+FAIL: 132->144 mixed mutable intent validation
+FAIL: 132->144 mixed mutable intent publication
 180->192 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86, "energy_bps": 126 }
 FAIL: 180->192 mixed freeze validation
 FAIL: 180->192 mixed freeze publication
@@ -84,6 +86,9 @@ FAIL: 180->192 mixed delete key validation
 FAIL: 180->192 mixed delete key publication
 FAIL: 180->192 mixed name key validation
 FAIL: 180->192 mixed name key publication
+180->192 mixed staged=40 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86, "energy_bps": 126 }
+FAIL: 180->192 mixed detached untouched validation
+FAIL: 180->192 mixed detached untouched publication
 264->276 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 166, "energy_bps": 126 }
 FAIL: 264->276 mixed float validation
 FAIL: 264->276 mixed float publication
@@ -120,5 +125,5 @@ FAIL: 132->144 default mutable delta validation
 FAIL: 132->144 default mutable delta publication
 FAIL: 132->144 default name key validation
 FAIL: 132->144 default name key publication
-PASS_A62 checks=171 failures=106 rejected=1
+PASS_A62 checks=183 failures=110 rejected=1
 exit=1

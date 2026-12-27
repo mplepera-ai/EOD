@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+132->144 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86 }
+180->192 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86, "energy_bps": 126 }
+180->192 mixed staged=40 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 86, "energy_bps": 126 }
+264->276 mixed staged=41 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 166, "energy_bps": 126 }
+132->276 mixed staged=121 types={ "human.need_threshold_crossed": true, "human.decision": true } actor6={ "hunger_bps": 167, "energy_bps": 127 }
+0->12 default staged=40 types={ "human.decision": true } actor6=<null>
+144->156 default staged=0 types={  } actor6={ "hunger_bps": 86 }
+132->144 default staged=40 types={ "human.need_threshold_crossed": true } actor6={ "hunger_bps": 86 }
+PASS_A62 checks=898 failures=0 rejected=56
+exit=0

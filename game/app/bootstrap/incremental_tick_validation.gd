@@ -98,6 +98,7 @@ static func _same_unchanged_intent(before: Variant, after: Variant) -> bool:
 	return after == before
 
 static func _valid_fork_prefix(prefix: RefCounted, staged: RefCounted) -> bool:
+	if staged._tail.is_read_only() or staged._tail_lookup.is_read_only(): return false
 	return staged._deferred_index and is_same(staged._base_index, prefix._index) \
 		and is_same(staged._index, prefix._index) and staged._base_next == prefix.next_id() \
 		and staged._height == prefix._height
@@ -143,7 +144,8 @@ static func valid_no_event_maintenance(before_world: RefCounted, after_world: Re
 static func is_threshold_only_maintenance(before_world: RefCounted, after_world: RefCounted, prefix: RefCounted, staged: RefCounted) -> bool:
 	if staged._tail.is_empty(): return false
 	for event: Variant in staged._tail:
-		if not event is Dictionary or event.get("event_type") != "human.need_threshold_crossed" or event.get("source_system") != "human.maintenance":
+		if not event is Dictionary or not event.get("event_type") is String or not event.get("source_system") is String: return false
+		if event.event_type != "human.need_threshold_crossed" or event.get("source_system") != "human.maintenance":
 			return false
 	return true
 
@@ -173,46 +175,49 @@ static func _threshold_event(event: Dictionary, template: Dictionary, event_id: 
 		deltas[key] = template.delta
 	template.delta.before = old_value
 	template.delta.after = new_value
-	return event == expected
+	# Native equality proves the complete fixed shape, but says nothing about
+	# ownership. These are all containers in a cadence threshold record.
+	if event != expected or not event.facts.need_key is String or not event.state_deltas.keys()[0] is String: return false
+	return event.is_read_only() and event.actors.is_read_only() and event.targets.is_read_only() \
+		and event.location.is_read_only() and event.parent_event_ids.is_read_only() and event.tags.is_read_only() \
+		and event.facts.is_read_only() and event.state_deltas.is_read_only() and event.state_deltas[key].is_read_only()
 
 static func _valid_latest_overlay(prefix: Dictionary, actual: Dictionary, updates: Dictionary) -> bool:
-	if updates.is_empty(): return is_same(actual, prefix)
-	# A changed root must still be writable. finish_tick() skips already frozen
-	# roots, which could leave mutable actor maps shared with a later fork.
-	if actual.is_read_only() or is_same(actual, prefix) or actual.size() < prefix.size(): return false
-	var expected_actor_count: int = prefix.size()
-	for actor: Variant in updates:
-		if not prefix.has(actor): expected_actor_count += 1
-	if actual.size() != expected_actor_count: return false
-	for actor: Variant in prefix:
-		if not actual.has(actor): return false
-		var before_actor: Dictionary = prefix[actor]
-		var actual_actor: Variant = actual[actor]
-		if not actual_actor is Dictionary: return false
+	if updates.is_empty(): return is_same(actual, prefix) and actual.is_read_only()
+	# finish_tick freezes a writable root and the touched actor dictionaries.
+	# A shallow-frozen replacement would bypass that recursive freeze.
+	if actual.is_read_only() or is_same(actual, prefix): return false
+	var expected_count := prefix.size()
+	for actor: int in updates:
+		if not prefix.has(actor): expected_count += 1
+	if actual.size() != expected_count: return false
+	for actor: Variant in actual:
+		if not actor is int or not actual[actor] is Dictionary: return false
+		var current: Dictionary = actual[actor]
 		if not updates.has(actor):
-			if not is_same(actual_actor, before_actor): return false
+			if not prefix.has(actor) or not is_same(current, prefix[actor]): return false
 			continue
-		if is_same(actual_actor, before_actor): return false
-		var actor_updates: Dictionary = updates[actor]
-		var expected_size: int = before_actor.size()
-		for key: Variant in actor_updates:
-			if not before_actor.has(key): expected_size += 1
-		if actual_actor.size() != expected_size: return false
-		# Latest-cause values are event IDs. Scalar Variant != treats 12.0 as 12 and
-		# raises on bool/String operands, so require an exact int before comparing.
-		for key: Variant in before_actor:
-			if not actual_actor.has(key): return false
-			var value: Variant = actual_actor[key]
-			if not value is int or value != actor_updates.get(key, before_actor[key]): return false
-		for key: Variant in actor_updates:
-			if not actual_actor.has(key): return false
-			var value: Variant = actual_actor[key]
-			if not value is int or value != actor_updates[key]: return false
-	for actor: Variant in updates:
-		if prefix.has(actor): continue
-		# New actors: Dictionary equality is type-strict (12.0, true, "12" and null all
-		# differ from 12), unlike the scalar comparisons above.
-		if not actual.has(actor) or not actual[actor] is Dictionary or actual[actor] != updates[actor]: return false
+		var prior: Dictionary = prefix.get(actor, {})
+		if is_same(current, prior): return false
+		var changes: Dictionary = updates[actor]
+		var expected_size := prior.size()
+		for key: String in changes:
+			if not prior.has(key): expected_size += 1
+		if current.size() != expected_size: return false
+		# Godot treats StringName keys as String equivalents and integral
+		# floats as equal to ints. Check actual types before comparing values.
+		for key: Variant in current:
+			if not key is String: return false
+			var value: Variant = current[key]
+			if not value is int or value != changes.get(key, prior.get(key)): return false
+	return true
+
+static func _frozen_tree(value: Variant, depth: int = 0) -> bool:
+	if depth > 32: return false
+	if value is Dictionary or value is Array:
+		if not value.is_read_only(): return false
+		for child: Variant in (value.values() if value is Dictionary else value):
+			if not _frozen_tree(child, depth + 1): return false
 	return true
 
 static func valid_threshold_only_maintenance(before_world: RefCounted, after_world: RefCounted, prefix: RefCounted, staged: RefCounted) -> bool:
@@ -230,6 +235,15 @@ static func valid_threshold_only_maintenance(before_world: RefCounted, after_wor
 	var after_villagers: Dictionary = after_world.humans._stores.villagers
 	var ids: Array = _maintenance_ids(before_villagers, after_world)
 	if ids.is_empty() and not before_villagers.is_empty(): return false
+	return _valid_cadence_tail(ids, before_villagers, after_villagers, first_tick, boundaries,
+		after_world.clock.tick(), prefix, staged, false)
+
+# Replay only the current boundaries, in step() order. Each actor emits its
+# crossings before its optional decision. Decisions consume IDs but never
+# replace latest causes. Generic records have already passed shape validation.
+static func _valid_cadence_tail(ids: Array, before_villagers: Dictionary, after_villagers: Dictionary,
+		first_tick: int, boundaries: int, after_tick: int, prefix: RefCounted, staged: RefCounted, mixed: bool) -> bool:
+	var prefix_next: int = prefix.next_id()
 	var event_index: int = 0
 	var latest_updates: Dictionary = {}
 	var event_template: Dictionary = _threshold_template()
@@ -240,9 +254,9 @@ static func valid_threshold_only_maintenance(before_world: RefCounted, after_wor
 			var before: Dictionary = before_villagers[id]
 			var after_value: Variant = after_villagers[id]
 			if boundary == 0:
-				if not _valid_owned_villager(before, after_value, after_world.clock.tick()): return false
+				if not _valid_owned_villager(before, after_value, after_tick): return false
 			var after: Dictionary = after_value
-			if boundary == 0:
+			if boundary == 0 and not mixed:
 				if not _same_unchanged_intent(before.current_intent, after.current_intent): return false
 			for need_index: int in range(5):
 				var key: String = Human.NEEDS[need_index]
@@ -258,6 +272,7 @@ static func valid_threshold_only_maintenance(before_world: RefCounted, after_wor
 				if boundary == boundaries - 1 and (not after.needs[key] is int or after.needs[key] != new_value): return false
 				if not Config.crosses_band(old_value, new_value): continue
 				if event_index >= staged._tail.size(): return false
+				if not staged._tail[event_index] is Dictionary: return false
 				var event: Dictionary = staged._tail[event_index]
 				var expected_id: int = prefix_next + event_index
 				if not _threshold_event(event, event_template, expected_id, tick, id, key, old_value, new_value): return false
@@ -266,13 +281,23 @@ static func valid_threshold_only_maintenance(before_world: RefCounted, after_wor
 				if not latest_updates.has(id): latest_updates[id] = {}
 				latest_updates[id][key] = expected_id
 				event_index += 1
+			if mixed and event_index < staged._tail.size():
+				var decision: Dictionary = staged._tail[event_index]
+				if decision.source_system != "human.utility" or decision.tick != tick or decision.actors != [id]: continue
+				var causes: Dictionary = prefix._latest.get(id, {}).duplicate()
+				if latest_updates.has(id): causes.merge(latest_updates[id], true)
+				var parents := causes.values()
+				parents.sort()
+				if decision.parent_event_ids != parents: return false
+				event_index += 1
 	if event_index != staged._tail.size(): return false
 	if not _valid_latest_overlay(prefix._latest, staged._latest, latest_updates): return false
 	if staged._last_tick != staged._tail[-1].tick: return false
 	return true
 
 static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, staged: RefCounted) -> bool:
-	if not is_same(staged._base_index, prefix._index) or staged._base_next != prefix.next_id(): return false
+	if not _valid_fork_prefix(prefix, staged) or staged._tail.is_empty(): return false
+	if staged._tail_lookup.size() != staged._tail.size(): return false
 	if not V.exact(after, before.keys()) or not after.tick is int or after.tick < before.tick: return false
 	for key: String in before:
 		if key not in ["tick", "rng_streams", "villagers"] and not _same_transaction_data(before[key], after[key]): return false
@@ -281,6 +306,7 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 	if not Legacy.valid_snapshot({"world": core, "ledger": {"event_next": 1, "events": [], "edges": []}}): return false
 	if not after.villagers is Array or after.villagers.size() != before.villagers.size(): return false
 	var villagers: Dictionary = {}
+	var prior: Dictionary = {}
 	var refs: Dictionary = {}
 	var unchanged_intents: Dictionary = {}
 	for i: int in range(after.villagers.size()):
@@ -294,25 +320,28 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 		if not Human.normalized(v.needs, Human.NEEDS) or v.needs.health_bps != v.health.acute_urgency_bps: return false
 		var intent_unchanged: bool = _same_transaction_data(v.current_intent, before.villagers[i].current_intent)
 		unchanged_intents[v.id] = intent_unchanged
-		if not intent_unchanged and not V.data_only(v.current_intent, 4): return false
+		if not intent_unchanged and (not V.data_only(v.current_intent, 4) or not _frozen_tree(v.current_intent)): return false
 		villagers[v.id] = v
+		prior[v.id] = before.villagers[i]
 		if not intent_unchanged and v.current_intent is Dictionary and v.current_intent.get("decision_event_id") is int: refs[v.current_intent.decision_event_id] = true
 	# Tail records are recursively read-only; validation never needs mutable copies.
 	var tail: Array = staged._tail
 	var previous_id: int = prefix.next_id() - 1
 	var previous_tick: int = prefix._last_tick
 	var available: Dictionary = {}
-	for event: Dictionary in tail:
+	for event: Variant in tail:
+		if not event is Dictionary: return false
 		var draft: Dictionary = event.duplicate(); draft.erase("event_id")
 		if not V.exact(event, Legacy.EVENT_KEYS + ["event_id"]) or not event.event_id is int or event.event_id != previous_id + 1: return false
 		if not V.data_only(event, 3): return false
-		if not is_same(event, staged._record(event.event_id)): return false
+		if not is_same(event, staged._tail_lookup.get(event.event_id)): return false
 		if not Legacy.event_shape(draft) or event.tick < previous_tick or event.tick > after.tick: return false
 		for id: int in event.actors + event.targets:
 			if id != after.world_id and id not in after.identities: return false
 		for id: int in event.parent_event_ids:
 			if not available.has(id) and prefix._record(id).is_empty(): return false
 		if event.source_system == "human.utility":
+			if not _frozen_tree(event): return false
 			var input: Variant = event.facts.get("input")
 			if not input is Dictionary: return false
 			var old: Variant = input.get("previous_intent")
@@ -330,4 +359,9 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
 		if not unchanged_intents[villager.id] and not Human.valid_intent(villager.current_intent, villager.id, after.tick, villagers, available): return false
 	for event: Dictionary in tail:
 		if event.source_system == "human.utility" and not V.valid_decision(event, event.event_id, villagers, available): return false
-	return true
+	@warning_ignore("integer_division")
+	var first_tick: int = (before.tick / Config.CADENCE + 1) * Config.CADENCE
+	@warning_ignore("integer_division")
+	var boundaries: int = after.tick / Config.CADENCE - before.tick / Config.CADENCE
+	if boundaries <= 0: return false
+	return _valid_cadence_tail(prior.keys(), prior, villagers, first_tick, boundaries, after.tick, prefix, staged, true)
