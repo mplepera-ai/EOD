@@ -134,6 +134,13 @@ static func travel(p: Dictionary, a: Array, b: Array, elapsed: int, duration: in
 
 static func progress(world: RefCounted, ledger: RefCounted, maintenance: RefCounted) -> bool:
 	var tick: int = world.clock.tick()
+	# Reject a replayed boundary before examining the approach waypoint.
+	# A person already seated is not an interrupted walker.
+	for pending: Dictionary in world.spell.jobs:
+		if pending.phase in ["blocked","cancelled","home"]: continue
+		if not pending.anchor is int: return false
+		var last: Dictionary = ledger.event(pending.anchor)
+		if last.is_empty() or last.tick>=tick: return false
 	var spatial: Dictionary = world.spatial.snapshot()
 	for j: Dictionary in world.spell.jobs:
 		if j.phase in ["blocked","cancelled","home"]: continue
