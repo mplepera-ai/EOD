@@ -1,0 +1,56 @@
+name: 1D.3 checkpoint
+on:
+  push:
+    branches: [gameplay/1d3-sacred-focus]
+    paths: ['game/**', 'notes/1d3/*.py', '.github/workflows/1d3-checkpoint.yml']
+permissions:
+  contents: read
+jobs:
+  godot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Godot release
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          build=Godot_v4.7.2-stable_linux.x86_64
+          base=https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+          curl -fLsS --retry 2 "$base/$build.zip" -o "$build.zip"
+          curl -fLsS --retry 2 "$base/SHA512-SUMS.txt" -o checksums
+          grep -F "$build.zip" checksums | sha512sum --check -
+          unzip "$build.zip"
+          mv "$build" godot
+          chmod +x godot
+          ./godot --version
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb mesa-vulkan-drivers
+      - name: Verify headless suites and both launch configurations
+        run: |
+          python3 -u notes/1d3/verify.py "$RUNNER_TEMP/checks" || {
+            for file in "$RUNNER_TEMP"/checks/*/output.txt; do tail -30 "$file"; done
+            exit 1
+          }
+      - name: Verify disk continuations
+        if: always()
+        run: |
+          command -v godot
+          python3 -u notes/1d3/restart.py "$RUNNER_TEMP/restart" || {
+            tail -n 15 "$RUNNER_TEMP"/restart/*.txt
+            exit 1
+          }
+          cat "$RUNNER_TEMP/restart/write.txt"
+      - name: Exercise simulated touch under software Vulkan
+        if: always()
+        shell: bash
+        run: |
+          command -v godot
+          export XDG_DATA_HOME="$RUNNER_TEMP/render-data"
+          mkdir "$RUNNER_TEMP/shots"
+          timeout 950 xvfb-run -a godot --audio-driver Dummy --path game --rendering-method mobile --resolution 1280x720 --script res://preview/focus_capture.gd --quit-after 900 -- "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/render.log"
+          grep -Fx FOCUS_CAPTURE_OK "$RUNNER_TEMP/render.log"
+          if grep -E 'WARNING|ERROR|FATAL|Assertion failed|FAIL' "$RUNNER_TEMP/render.log"; then exit 1; fi
