@@ -58,9 +58,9 @@ func run() -> void:
 	print("CARRIER ",game.panel.card().activity," ",game.panel.card().evidence)
 	await capture("03-carrier")
 	game.panel.clear_requested.emit()
-	game.checkpoint(false)
+	await game.checkpoint(false)
 	await advance_to(34)
-	game.checkpoint(true)
+	await game.checkpoint(true)
 	assert(game.fields.tick==29 and game.bucket.visible and game.notice=="Checkpoint restored")
 	for route in ["silence","early","late"]:
 		if route!="silence":

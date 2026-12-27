@@ -49,3 +49,7 @@ func completed_snapshot() -> Dictionary:
 
 func display() -> Dictionary:
 	return _completed if _completed.is_read_only() else completed_snapshot()
+
+func replace_session(restored: RefCounted) -> void:
+	_session = restored
+	runner = Runner.new(_session.advance_time)

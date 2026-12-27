@@ -17,6 +17,8 @@ var ended := false
 var effects := true
 var pending := {}
 var notice := ""
+const Job = preload("res://app/gameplay/checkpoint_job.gd")
+var checkpoint_worker: Thread
 var store := Saves.new("development")
 
 func start_session() -> bool:
@@ -115,8 +117,13 @@ func _write_checkpoint(data: Dictionary) -> void:
 	notice = "Checkpoint saved" if store.save_snapshot(checkpoint_slot(),data).ok else "Save failed"
 
 func checkpoint(load_saved: bool) -> void:
+	if checkpoint_worker: return
 	cancel_target()
 	set_speed("Pause")
+	if fields.profile in ["drought","focus"]:
+		await _continuous_checkpoint(load_saved)
+		_sync()
+		return
 	if load_saved:
 		var result: Dictionary = store.load_slot(checkpoint_slot(),false)
 		if not result.ok or not result.snapshot.world.has("spell") or result.snapshot.world.spell.profile != fields.profile or not session.restore_candidate(result.snapshot):
@@ -177,6 +184,7 @@ func confirm() -> void:
 	_sync()
 
 func set_speed(speed: String) -> void:
+	if checkpoint_worker: return
 	super.set_speed("Pause" if ended else speed)
 
 func _process(delta: float) -> void:
@@ -225,3 +233,46 @@ func _update_fields() -> void:
 	cast.disabled = pending.is_empty()
 	cast.text = quote.get("error","Call rain   ·   1 shower")
 	_layout()
+
+func _continuous_checkpoint(restore: bool) -> void:
+	checkpoint_worker = Thread.new()
+	for b: Button in time_controls.buttons.values()+[restart]: b.disabled=true
+	var label := "Checking saved history" if restore else "Saving and checking history"
+	var start := Time.get_ticks_msec()
+	condition.text = label
+	await RenderingServer.frame_post_draw
+	var slot := checkpoint_slot()
+	var error: Error
+	if restore:
+		error = checkpoint_worker.start(Job.read.bind(slot))
+	else:
+		var boundary := {}
+		session.request_checkpoint(func(data): boundary.snapshot=data)
+		while boundary.is_empty(): await get_tree().process_frame
+		error = checkpoint_worker.start(Job.write.bind(slot,boundary.snapshot))
+	var result := {"ok":false}
+	if error==OK:
+		while checkpoint_worker.is_alive():
+			condition.text = "%s · %d s · Paused" % [label,(Time.get_ticks_msec()-start)/1000]
+			await get_tree().process_frame
+		result = checkpoint_worker.wait_to_finish()
+	checkpoint_worker = null
+	for b: Button in time_controls.buttons.values()+[restart]: b.disabled=false
+	if not result.ok:
+		notice = "No valid development save" if restore else "Save failed · "+result.get("error","Worker unavailable")
+		return
+	if restore:
+		session = result.session
+		fields.session = session
+		coordinator.replace_session(session)
+		for rain in valley.showers: rain.root.queue_free()
+		valley.showers.clear()
+		clear_selection()
+		refresh()
+		notice = "Checkpoint restored from backup" if result.recovered else "Checkpoint restored"
+	else:
+		notice = "Checkpoint saved"
+	if result.warning: notice += " · Save size warning (2 MB)"
+
+func _exit_tree() -> void:
+	if checkpoint_worker and checkpoint_worker.is_started(): checkpoint_worker.wait_to_finish()

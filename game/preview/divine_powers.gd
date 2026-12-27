@@ -78,8 +78,11 @@ func set_speed(speed: String) -> void:
 	super.set_speed(speed)
 
 func checkpoint(load_saved: bool) -> void:
+	if checkpoint_worker: return
 	fx.reset()
-	super.checkpoint(load_saved)
+	for b: Button in buttons.values(): b.disabled=true
+	await super.checkpoint(load_saved)
+	for b: Button in buttons.values(): b.disabled=false
 
 func pick(tap: Vector2, hit: Variant) -> void:
 	if power == "":

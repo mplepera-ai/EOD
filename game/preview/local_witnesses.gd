@@ -40,11 +40,12 @@ func pick(tap: Vector2, hit: Variant) -> void:
 	super.pick(tap,hit)
 
 func checkpoint(load_saved: bool) -> void:
+	if checkpoint_worker: return
 	loading = load_saved
 	if loading:
 		pulses.clear()
 		attention.queue_redraw()
-	super.checkpoint(load_saved)
+	await super.checkpoint(load_saved)
 	loading = false
 
 func _sync() -> void:

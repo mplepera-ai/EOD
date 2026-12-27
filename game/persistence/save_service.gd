@@ -4,6 +4,9 @@ const Validation = preload("res://persistence/snapshots/validation.gd")
 const Migrations = preload("res://persistence/migrations/migration_registry.gd")
 const Integrity = preload("res://persistence/integrity.gd")
 const ENGINE_VERSION: String = "4.7.2"
+const Storage = preload("res://persistence/codecs/continuous_storage.gd")
+const WARNING_BYTES := 2000000
+const CONTINUOUS_BYTES := 5000000
 const MAX_BYTES: int = 10000000
 var _root: String
 var _codec: RefCounted = Codec.new()
@@ -75,15 +78,33 @@ func _read(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return _failure("Cannot open save")
-	if file.get_length() > MAX_BYTES:
+	var length := file.get_length()
+	if length<=0 or length > MAX_BYTES:
 		file.close()
 		return _failure("Save exceeds hard size limit")
-	var content: String = file.get_as_text()
+	var bytes := file.get_buffer(length)
 	file.close()
+	if bytes.size()!=length: return _failure("Incomplete save")
+	# Only a JSON object (possibly with BOM and whitespace) is legacy.
+	# Once classified, a failed container never falls back to text.
+	var start := 3 if bytes.slice(0,3)==PackedByteArray([239,187,191]) else 0
+	while start<length and bytes[start] in [9,10,13,32]: start+=1
+	var compressed := start==length or bytes[start]!=123
+	var raw := Storage.unpack(bytes) if compressed else bytes
+	if raw.is_empty(): return _failure("Invalid or unsupported save container")
+	var content := raw.get_string_from_utf8()
+	if compressed and content.to_utf8_buffer()!=raw: return _failure("Invalid save text")
 	var envelope: Variant = _codec.decode(content)
 	if not _codec.error.is_empty():
 		return _failure(_codec.error)
-	return validate(envelope)
+	var result := validate(envelope)
+	if result.ok:
+		result.bytes = length
+		result.raw_bytes = raw.size()
+		result.compressed = compressed
+		result.warning = length>=WARNING_BYTES
+		result.file_digest = Storage.digest(bytes)
+	return result
 
 func load_slot(slot: String, allow_backup: bool = true) -> Dictionary:
 	var path: String = slot_path(slot)
@@ -116,37 +137,50 @@ func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 		created = previous.envelope.created_utc
 	var envelope: Dictionary = make_envelope(snapshot, created)
 	var text: String = _codec.encode(envelope)
-	if text.to_utf8_buffer().size() > MAX_BYTES:
+	var raw := text.to_utf8_buffer()
+	var continuous: bool = snapshot.world.get("spell",{}).get("profile") in ["drought","focus"]
+	var bytes := Storage.pack(raw) if continuous else raw
+	if bytes.is_empty(): return _failure("Cannot encode save within decoded safety limit")
+	if continuous and bytes.size()>=CONTINUOUS_BYTES: return _failure("Save reaches 5 MB hard limit")
+	if bytes.size() > MAX_BYTES:
 		return _failure("Save exceeds hard size limit")
 	var candidate: String = path + ".tmp"
-	if not _write_candidate(candidate, text):
+	var written := _write_buffer(candidate,bytes) if continuous else _write_candidate(candidate,text)
+	if not written:
 		return _failure("Candidate write interrupted/failed")
 	var validated: Dictionary = _read(candidate)
 	if not validated.ok:
 		return _failure("Candidate validation failed: " + validated.error)
+	if validated.file_digest!=Storage.digest(bytes):
+		return _failure("Temporary file differs from requested save")
 	# Prepare and validate backup without touching the last valid primary.
 	if previous.ok:
 		var backup_temp: String = path + ".bak.tmp"
 		if DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(backup_temp)) != OK:
 			return _failure("Backup copy failed")
-		if not _read(backup_temp).ok:
+		var backup := _read(backup_temp)
+		if not backup.ok or backup.file_digest!=previous.file_digest:
 			return _failure("Backup validation failed")
 		if not _replace(backup_temp, path + ".bak"):
 			return _failure("Backup replacement failed")
 	# Same-directory atomic OS rename; never delete the destination first.
 	if not _replace(candidate, path):
 		return _failure("Primary replacement failed")
-	return {"ok": true, "path": path, "bytes": text.to_utf8_buffer().size()}
+	return {"ok":true,"path":path,"bytes":bytes.size(),"raw_bytes":raw.size(),
+		"compressed":continuous,"warning":bytes.size()>=WARNING_BYTES}
 
 func _write_candidate(path: String, content: String) -> bool:
+	return _write_buffer(path,content.to_utf8_buffer())
+
+func _write_buffer(path: String, bytes: PackedByteArray) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(content)
+	var written := file.store_buffer(bytes)
 	file.flush()
 	var status: Error = file.get_error()
 	file.close()
-	return status == OK
+	return written and status == OK
 
 func _replace(source: String, destination: String) -> bool:
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(source), ProjectSettings.globalize_path(destination)) == OK
