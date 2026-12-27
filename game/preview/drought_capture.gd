@@ -8,12 +8,13 @@ func advance_to(t: int) -> void:
 		game._process(mini(4,t-before)/4.0)
 		assert(game.fields.tick>before)
 	game.time_controls.buttons.Pause.pressed.emit()
-	game.animate_attention(4)
+	game.animate_attention(0.7 if t==24 else 4.0)
 	game.valley._process(4)
 	await process_frame
 
 func replay() -> void:
 	var previous: Dictionary = game.response.harvest.duplicate(true)
+	if previous.is_empty(): previous=game.previous.duplicate(true)
 	game.restart.pressed.emit()
 	await scene_changed
 	game=current_scene
