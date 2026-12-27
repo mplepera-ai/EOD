@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+fault=prior prior=46 eating=87 boundaries=1 accepted=true
+FAIL rollback prior
+tick=156 events=127 control=126
+FAIL same continuation
+fault=null prior=46 eating=87 boundaries=1 accepted=true
+FAIL rollback null
+tick=156 events=127 control=126
+FAIL same continuation
+fault=owner prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=end prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=start prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=target prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=action prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=unchanged prior=46 eating=87 boundaries=2 accepted=true
+FAIL rollback unchanged
+tick=168 events=128 control=127
+FAIL same continuation
+DECISION_COMMIT checks=29 failures=6
