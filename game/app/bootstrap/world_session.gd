@@ -73,6 +73,8 @@ func _commit_tick(before: Dictionary, world: RefCounted, ledger: RefCounted) -> 
 	return true
 
 func allocate_entity() -> int:
+	# Awakened worlds issue identities only inside replayable transactions.
+	if not _world.spell.is_empty(): return 0
 	return _world.issue_identity()
 
 func draw_random(stream_name: String) -> int:
