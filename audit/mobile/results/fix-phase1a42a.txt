@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS_A3_TARGETED checks=1601 failures=0 score_matrix_comparisons=1536 forbidden_villager_fields=11

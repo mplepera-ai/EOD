@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REPRO tick144 actor=6 key=hunger_bps id=86 float_validation=false
+REPRO tick192 actor=6 key=energy_bps id=126 float_validation=false commit=false published_type=Nil
+PASS_A6_1_TARGETED checks=387 failures=0 rejected_cases=39

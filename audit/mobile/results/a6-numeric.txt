@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: 192 latest
+FAIL: atomic rejection 192 latest
+Numeric type probe checks=10 failures=2

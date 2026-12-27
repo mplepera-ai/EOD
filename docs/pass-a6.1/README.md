@@ -1,5 +1,7 @@
 # Echoes of Divinity · Phase 1A.4.2a · Pass A6.1
 
+The [independent pinned-engine review](../../audit/mobile/README.md) found a separate ownership defect. This working branch proposes a correction. The original instructions below describe commit `eab0d9f` and its original manifest. Use the [updated commands](../../audit/mobile/REPRODUCE.md) for the corrected tree.
+
 **Review only. Not accepted. Keep Phase 1A.4 open; Phase 1B stays locked.** This branch adds Pass A6.1 on top of `review/pass-a6`. A6.1 was built by Claude, which has also been the project's independent auditor, so it needs a reviewer other than its builder.
 
 ## What changed

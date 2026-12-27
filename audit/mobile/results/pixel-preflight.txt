@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HEADLESS_PIXEL_FIXTURE tick=156 stages=13 benchmark_digest=381ff58f17606118b7854a46d991d9a32da1d43ba9d6742851ca1b48acdac621
+PREFLIGHT_OK

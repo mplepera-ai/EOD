@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: tick 144 refuse pre-frozen overlay
+tick 144 published ID before=86 after uncommitted fork=126
+FAIL: tick 144 uncommitted fork cannot write through
+FAIL: tick 144 shallow freeze rejected by validation
+FAIL: tick 144 shallow freeze rejected by commit
+FAIL: tick 144 shallow freeze authoritative world and ledger not replaced
+FAIL: tick 192 refuse pre-frozen overlay
+tick 192 published ID before=126 after uncommitted fork=166
+FAIL: tick 192 uncommitted fork cannot write through
+FAIL: tick 192 shallow freeze rejected by validation
+FAIL: tick 192 shallow freeze rejected by commit
+FAIL: tick 192 shallow freeze authoritative world and ledger not replaced
+FAIL: tick 276 refuse pre-frozen overlay
+tick 276 published ID before=166 after uncommitted fork=206
+FAIL: tick 276 uncommitted fork cannot write through
+FAIL: tick 276 shallow freeze rejected by validation
+FAIL: tick 276 shallow freeze rejected by commit
+FAIL: tick 276 shallow freeze authoritative world and ledger not replaced
+OVERLAY_OWNERSHIP checks=45 failures=15
