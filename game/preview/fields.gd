@@ -13,6 +13,7 @@ var reserve := 0
 var ready_at := 0
 var cells: Array = []
 var history: Array = []
+var profile := "rain"
 var divine: Dictionary = {}
 
 func _init(owner: RefCounted = null) -> void:
@@ -25,6 +26,7 @@ func _init(owner: RefCounted = null) -> void:
 func read(snapshot: Dictionary) -> void:
 	var world: Dictionary = snapshot.world
 	tick = world.tick
+	profile = world.spell.profile
 	divine = world.spell.divine.duplicate(true)
 	reserve = divine.reserve
 	ready_at = divine.ready.rain

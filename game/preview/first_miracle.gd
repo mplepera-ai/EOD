@@ -19,10 +19,13 @@ var pending := {}
 var notice := ""
 var store := Saves.new("development")
 
+func start_session() -> bool:
+	session = StartingIsland.create()
+	return session.awaken()
+
 func _ready() -> void:
 	automatic = false
-	session = StartingIsland.create()
-	if not session.awaken():
+	if not start_session():
 		push_error("Invalid island")
 		return
 	fields = Fields.new(session)
@@ -109,8 +112,8 @@ func checkpoint(load_saved: bool) -> void:
 	cancel_target()
 	set_speed("Pause")
 	if load_saved:
-		var result: Dictionary = store.load_slot("dry_spell",false)
-		if not result.ok or not result.snapshot.world.has("spell") or not session.restore_candidate(result.snapshot):
+		var result: Dictionary = store.load_slot("dry_spell" if fields.profile == "rain" else "powers",false)
+		if not result.ok or not result.snapshot.world.has("spell") or result.snapshot.world.spell.profile != fields.profile or not session.restore_candidate(result.snapshot):
 			notice = "No valid development save"
 		else:
 			coordinator.runner = coordinator.Runner.new(session.advance_time)
@@ -120,7 +123,7 @@ func checkpoint(load_saved: bool) -> void:
 			refresh()
 			notice = "Checkpoint restored"
 	else:
-		notice = "Checkpoint saved" if store.save_snapshot("dry_spell",session.snapshot()).ok else "Save failed"
+		notice = "Checkpoint saved" if store.save_snapshot("dry_spell" if fields.profile == "rain" else "powers",session.snapshot()).ok else "Save failed"
 	_sync()
 
 func cancel_target() -> void:
@@ -142,6 +145,9 @@ func handle_world_input(event: InputEvent) -> void:
 		return
 	notice = ""
 	var hit = Plane(Vector3.UP,0.2).intersects_ray(camera.project_ray_origin(tap),camera.project_ray_normal(tap))
+	pick(tap,hit)
+
+func pick(tap: Vector2, hit: Variant) -> void:
 	selected = fields.plot_at(hit) if hit != null and not ended else -1
 	valley.focus(selected)
 	if selected >= 0:
