@@ -1,4 +1,5 @@
 extends RefCounted
+const WitnessCheck = preload("res://persistence/snapshots/witness_validation.gd")
 const Spell = preload("res://simulation/environment/dry_spell.gd")
 const Same = preload("res://persistence/snapshots/meaning_validation.gd")
 
@@ -21,17 +22,17 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	var s: Variant = world.spell
 	if not s is Dictionary or not s.get("divine") is Dictionary: return false
 	var god: Variant = s.divine.get("god")
-	if not god is int or not god in world.identities or god != world.entity_next-1: return false
+	if not god is int or not god in world.identities or (s.get("profile") != "witnesses" and god != world.entity_next-1): return false
 	if world.tick > Spell.DURATION or world.spatial.island == null or world.villagers.size() != 40: return false
 	for group: Array in [world.villagers,world.households,world.settlements,world.memories,world.spatial.sites,world.spatial.objects]:
 		for r: Dictionary in group:
 			if god in [r.get("id"),r.get("site_id"),r.get("entity_id")]: return false
 	if god == world.spatial.island.island_id: return false
 	var profile: Variant = "rain" if legacy else s.get("profile")
-	if not profile is String or profile not in ["rain","powers"]: return false
+	if not profile is String or profile not in ["rain","powers","witnesses"]: return false
 	var expected := Spell.initial(god,profile)
 	var physical := {}
-	if profile == "powers":
+	if profile in ["powers","witnesses"]:
 		physical = origin(world,events)
 		if physical.is_empty(): return false
 	var index := 0
@@ -54,12 +55,17 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	if legacy:
 		expected.version = 1
 		expected.erase("profile")
-	if profile == "powers":
+	if profile in ["powers","witnesses"]:
 		if not Same.same_data(physical.spatial,world.spatial): return false
 		for i in world.villagers.size():
 			var v: Dictionary = world.villagers[i]
 			if not Same.same_data(physical.villagers[i].health,v.health) or v.needs.health_bps != v.health.acute_urgency_bps: return false
-	return index == records.size() and Same.same_data(expected,s)
+	if index != records.size(): return false
+	if profile == "witnesses":
+		for key in ["frames","legend","through"]: expected[key] = s.get(key)
+		if not Same.same_data(expected,s): return false
+		return WitnessCheck.valid(world,events)
+	return Same.same_data(expected,s)
 
 # A new powers island always registers all forty villagers before play. Recover
 # starting health from those facts and restore the authored row of stones for

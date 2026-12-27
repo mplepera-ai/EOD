@@ -1,5 +1,6 @@
 extends RefCounted
 ## A detached work unit. Its deltas and cells are published together by WorldSession.
+const Sight = preload("res://simulation/humans/local_sight.gd")
 const Targets = preload("res://simulation/environment/power_targets.gd")
 const CENTRES := [Vector2i(-4,-2), Vector2i(0,2), Vector2i(4,-2)]
 const CELL_CM := 500
@@ -19,6 +20,7 @@ var state: Dictionary
 var drafts: Array = []
 var first_id: int
 var now: int
+var _casting := false
 
 static func initial(god: int, profile := "rain") -> Dictionary:
 	var cells := []
@@ -31,7 +33,11 @@ static func initial(god: int, profile := "rain") -> Dictionary:
 					"dry":0,"severe":0,"recovery":0,"cause":0})
 	var s := {"version":2,"profile":profile,"cells":cells,"divine":{"god":god,"reserve":CHARGES,
 		"ready":{"rain":0},"serial":0,"showers":0}}
-	if profile == "powers":
+	if profile == "witnesses":
+		s.version = 3
+		s.frames = []
+		s.through = 0
+	if profile in ["powers","witnesses"]:
 		s.divine.reserve = POWER_RESERVE
 		for power in COST: s.divine.ready[power] = 0
 	return s
@@ -89,6 +95,9 @@ func _init(s: Dictionary, tick: int, next: int) -> void:
 
 func emit(kind: String, location: Dictionary, facts: Dictionary, delta: Dictionary,
 		parents: Array, actors: Array = [], targets: Array = []) -> int:
+	# Immediate crop transitions belong to the cast. Later weather is independent.
+	if state.profile == "witnesses" and (kind != "crop" or not _casting):
+		Sight.describe(kind,facts,delta,state.cells)
 	drafts.append({"event_type":"island."+kind,"tick":now,"location":location,"actors":actors,
 		"targets":targets,"source_system":SOURCE,"initiating_command":kind,
 		"parent_event_ids":parents,"facts":facts,"state_deltas":delta,
@@ -116,6 +125,7 @@ func weather() -> void:
 			if c.recovery == 0: transition(c,"healthy")
 
 func apply(cmd: Dictionary, world: Dictionary = {}) -> void:
+	_casting = true
 	var d: Dictionary = state.divine
 	d.reserve -= cmd.cost
 	d.ready[cmd.power] = now + DELAY[cmd.power]
