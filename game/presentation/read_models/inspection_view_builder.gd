@@ -38,10 +38,11 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 static func direct_evidence(snapshot: Dictionary, person: Dictionary) -> Dictionary:
 	var remembered := {"title":"No direct memory","line":"Nothing unusual caught my eye."}
 	var best: Dictionary = {}
+	var ambient := ["wilting","lost","upright"]
 	for m: Dictionary in snapshot.world.memories:
 		if m.owner_id != person.id: continue
 		var cue: String = m.encoded_facts.sight
-		if cue in ["wilting","lost","upright"] and not best.is_empty(): continue
+		if cue in ambient and not best.is_empty() and best.encoded_facts.sight not in ambient: continue
 		best = m
 	if best.is_empty(): return remembered
 	var facts: Dictionary = best.encoded_facts

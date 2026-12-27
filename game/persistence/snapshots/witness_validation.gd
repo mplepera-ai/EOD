@@ -20,16 +20,27 @@ static func valid_frame(frame: Variant, world: Dictionary) -> bool:
 		spatial.presences.append(p)
 	return Spatial.validate(spatial,world)
 
-static func valid(world: Dictionary, events: Array) -> bool:
+# Re-quote historical heals and movement clearance with the same people
+# that occupied the island when the command was admitted. Keep the replayed
+# stone positions, and never overwrite current presences in the save.
+static func at_event(physical: Dictionary, frames: Array, event_id: int) -> Dictionary:
+	var people := []
+	for frame: Dictionary in frames:
+		if frame.first > event_id: break
+		people = frame.people
+	if people.is_empty(): return {}
+	var view := physical.duplicate(true)
+	for i in people.size(): view.spatial.presences[i] = people[i]
+	return view
+
+static func valid_header(world: Dictionary) -> bool:
 	var s: Dictionary = world.spell
 	if not s.get("frames") is Array or not s.get("through") is int: return false
 	if not s.get("legend") is int or s.legend != s.divine.god+1 or not s.legend in world.identities: return false
 	if s.legend != world.entity_next-1-world.memories.size(): return false
 	# Both allocated identities must be separate from the physical island.
 	if not world.spatial.objects.size() == 3 or world.spatial.objects[-1].entity_id+1 != s.divine.god: return false
-	var villagers := {}
 	for v: Dictionary in world.villagers:
-		villagers[v.id] = v
 		for b: Dictionary in v.beliefs:
 			if b.subject_id != s.legend or not b.last_update_event_id: return false
 	for i in world.memories.size():
@@ -37,6 +48,13 @@ static func valid(world: Dictionary, events: Array) -> bool:
 	var frames: Array = s.frames
 	for frame: Variant in frames:
 		if not valid_frame(frame,world): return false
+	return true
+
+static func valid(world: Dictionary, events: Array) -> bool:
+	var s: Dictionary = world.spell
+	var frames: Array = s.frames
+	var villagers := {}
+	for v: Dictionary in world.villagers: villagers[v.id] = v
 	var next_frame := 0
 	var people := []
 	var expected := []

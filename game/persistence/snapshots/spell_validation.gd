@@ -30,6 +30,7 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	if god == world.spatial.island.island_id: return false
 	var profile: Variant = "rain" if legacy else s.get("profile")
 	if not profile is String or profile not in ["rain","powers","witnesses"]: return false
+	if profile == "witnesses" and not WitnessCheck.valid_header(world): return false
 	var expected := Spell.initial(god,profile)
 	var physical := {}
 	if profile in ["powers","witnesses"]:
@@ -46,7 +47,11 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 			var event: Dictionary = records[index]
 			var request: Variant = event.facts.get("command")
 			if not request is Dictionary: return false
-			var cmd := Spell.quote(expected,tick,request.get("power"),request.get("target"),physical)
+			var context := physical
+			if profile == "witnesses" and request.get("power") in ["move","heal"]:
+				context = WitnessCheck.at_event(physical,s.frames,event.event_id)
+				if context.is_empty(): return false
+			var cmd := Spell.quote(expected,tick,request.get("power"),request.get("target"),context)
 			if cmd.has("error") or not Same.same_data(cmd,request): return false
 			var work := Spell.new(expected,tick,event.event_id)
 			work.apply(cmd,physical)
