@@ -1,0 +1,30 @@
+== 1d3 ==
+write exit 0 matches uninterrupted run
+repeat exit 0 matches uninterrupted run
+before exit 0 matches uninterrupted run
+assembly exit 0 matches uninterrupted run
+eve exit 0 matches uninterrupted run
+built exit 0 matches uninterrupted run
+== 1d2 ==
+write exit 0 matches uninterrupted run
+repeat exit 0 matches uninterrupted run
+transit exit 0 matches uninterrupted run
+transition exit 0 matches uninterrupted run
+after exit 0 matches uninterrupted run
+== 1d1 ==
+write exit 0 matches uninterrupted run
+repeat exit 0 matches uninterrupted run
+transit exit 0 matches uninterrupted run
+before exit 0 matches uninterrupted run
+after exit 0 matches uninterrupted run
+== 1c2 ==
+write exit 0 matches uninterrupted run
+repeat exit 0 matches uninterrupted run
+before exit 0 matches uninterrupted run
+after exit 0 matches uninterrupted run
+expiry exit 0 matches uninterrupted run
+== 1c1 ==
+write exit 0 matches uninterrupted run
+repeat exit 0 matches uninterrupted run
+before exit 0 matches uninterrupted run
+after exit 0 matches uninterrupted run

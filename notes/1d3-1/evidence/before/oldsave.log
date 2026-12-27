@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOVE { "power": "move", "source": 69, "serial": 1, "tick": 0, "target": { "entity_id": 68, "x_cm": 1100, "z_cm": 1300 }, "cost": 1, "location": { "x_cm": 1100, "z_cm": 1300 }, "before": { "x_cm": 900, "z_cm": 0 }, "site": 40 }
+MOVE { "power": "move", "source": 69, "serial": 2, "tick": 2, "target": { "entity_id": 68, "x_cm": 820, "z_cm": 2250 }, "cost": 1, "location": { "x_cm": 820, "z_cm": 2250 }, "before": { "x_cm": 1100, "z_cm": 1300 }, "site": 40 }
+OLD_OK profiles/test/oldtable.json

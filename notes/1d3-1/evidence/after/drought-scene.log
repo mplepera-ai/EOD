@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CARRIER Carrying water to West Ridge { "title": "Saw · Wilting crops at West Ridge", "line": "I saw it myself." }
+RESULT silence { "beds": [3, 0, 3], "delivered": 2, "healed": 0, "showers": 0 } Deliveries 2   ·   Showers 0   ·   Healed 0
+Life goes on. Replay to compare a different choice.
+AIM 20 rain 0 healthy  ·  0 recovering  ·  9 stressed
+Dry exposure up to 11s
+RESULT early { "beds": [9, 0, 3], "delivered": 1, "healed": 0, "showers": 1 } Deliveries 1   ·   Showers 1   ·   Healed 0
+Last time   ·   Beds 6   ·   Deliveries 2   ·   Healed 0
+AIM 42 rain Lost beds · 4. Rain wets soil but cannot undo the loss.
+RESULT late { "beds": [5, 0, 3], "delivered": 2, "healed": 0, "showers": 1 } Deliveries 2   ·   Showers 1   ·   Healed 0
+Last time   ·   Beds 12   ·   Deliveries 1   ·   Healed 0
+AIM 76 sign Create a light here for 4 seconds
+AIM 0 move Move stone 67 to the green ring
+AIM 0 heal Treat villager 9's minor injury
+AIM 20 rain 0 healthy  ·  0 recovering  ·  9 stressed
+Dry exposure up to 11s
+AIM 20 growth Lift 9 recovering beds by up to 3 ticks
+DROUGHT_CAPTURE_OK

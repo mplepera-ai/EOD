@@ -1,0 +1,5 @@
+stripped  1 assert(s) in persistence/save_service.gd
+stripped  1 assert(s) in preview/capture.gd
+stripped  1 assert(s) in core/rng/named_rng.gd
+stripped  1 assert(s) in core/time/simulation_clock.gd
+stripped  1 assert(s) in core/ids/id_allocator.gd

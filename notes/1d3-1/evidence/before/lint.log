@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/correct/notes/1d3-1/assertions.py", line 32, in <module>
+    assert paths and not bad,bad
+           ^^^^^^^^^^^^^^^^^
+AssertionError: [PosixPath('game/preview/fields.gd'), PosixPath('game/app/gameplay/starting_island.gd')]

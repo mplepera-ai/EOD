@@ -39,11 +39,15 @@ func _initialize() -> void:
 	copy=d.duplicate(true)
 	copy.ledger.events[383].event_type="human.other"
 	assert("unsure" not in View.build(copy,12).snapshot().judgment)
-	# A subsequent experience must not replace the material update.
-	copy=d.duplicate(true)
-	var unrelated: Dictionary = copy.world.memories.filter(func(m):return m.id==73)[0]
-	copy.world.memories.erase(unrelated)
-	copy.world.memories.append(unrelated)
-	assert(View.build(copy,12).snapshot().judgment==live[12].judgment)
+	# In the real older clearing route 12 sees a stone move at tick 50,
+	# after both accounts of the rain. Neither account belongs to that move.
+	var bytes := FileAccess.get_file_as_bytes("res://tests/fixtures/1d3-clearing.json.gz")
+	var raw := bytes.decompress_dynamic(1000000,FileAccess.COMPRESSION_GZIP)
+	var old := disk.validate(preload("res://persistence/codecs/canonical_json.gd").new().decode(raw.get_string_from_utf8()))
+	assert(old.ok and old.snapshot.world.tick==50)
+	var unrelated: Array = old.snapshot.world.memories.filter(func(m):return m.owner_id==12 and m.created_tick==50)
+	assert(unrelated.size()==1 and unrelated[0].encoded_facts.sight=="displacement")
+	assert(View.build(old.snapshot,12).snapshot().judgment==live[12].judgment)
+	print("UNRELATED_OK memory=",unrelated[0].id," tick=50")
 	print("CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory")
 	quit()

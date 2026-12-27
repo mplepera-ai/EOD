@@ -1,0 +1,15 @@
+ASSERTIONS_OK 148 scripts
+working exit 0 STARTUP_OK profiles=8 fallback=1
+h1-working exit 0 H1_DONE
+failure-working exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+clean exit 0 STARTUP_OK profiles=8 fallback=1
+h1-clean exit 0 H1_DONE
+failure-clean exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+suppressed exit 0 STARTUP_OK profiles=8 fallback=1
+h1-suppressed exit 0 H1_DONE
+failure-suppressed exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+allocator exit 0 ALLOCATOR_OK profiles=8
+cards exit 0 CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory
+placement exit 0 PLACEMENT_OK services=5 probes=20 forged=4
+h3 exit 0 H3_DONE
+CORRECTION_OK

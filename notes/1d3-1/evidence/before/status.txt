@@ -1,0 +1,6 @@
+h1 exit=0
+h1proxy exit=0
+oldsave exit=0
+table exit=0
+h3 exit=0
+cards exit=0
