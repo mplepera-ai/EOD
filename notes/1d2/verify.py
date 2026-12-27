@@ -21,6 +21,8 @@ if pathlib.Path("game/tests/stories.gd").exists():
     suites["tests/stories"]=("STORIES",91)
 if pathlib.Path("game/tests/settlement.gd").exists():
     suites["tests/settlement"]=("SETTLEMENT",157)
+suites["tests/drought"]=("DROUGHT",160)
+suites["tests/drought_boundaries"]=("BOUNDARIES",134)
 def check(name):
     folder=out/name.split("/")[-1]
     folder.mkdir()

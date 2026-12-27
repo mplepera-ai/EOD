@@ -40,8 +40,8 @@ static func destination(spatial: Dictionary, home: int, action: String) -> Dicti
 			return spatial.sites[4+i*2+(0 if action=="eat" else 1)]
 	return {}
 
-static func available(spatial: Dictionary, home: Variant, site: Variant, action: String, tick: Variant) -> bool:
-	if not home is int or not site is int or not tick is int or tick<0 or tick%24>=12: return false
+static func available(spatial: Dictionary, home: Variant, site: Variant, action: String, tick: Variant, continuous := false) -> bool:
+	if not home is int or not site is int or not tick is int or tick<0 or (not continuous and tick>=Spell.DURATION) or tick%24>=12: return false
 	var d := destination(spatial,home,action)
 	return not d.is_empty() and d.site_id==site and d.site_type==action and d.radius_cm>0
 
@@ -57,7 +57,7 @@ static func offers(world: RefCounted, ids: Array) -> RefCounted:
 		for action in NEED:
 			var d := destination(spatial,p.site_id,action)
 			var key := "food_available" if action=="eat" else "rest_available"
-			c[key] = available(spatial,p.site_id,d.get("site_id"),action,world.clock.tick())
+			c[key] = available(spatial,p.site_id,d.get("site_id"),action,world.clock.tick(),world.spell.profile=="drought")
 		provider.supply(id,c)
 	return provider
 
@@ -187,7 +187,7 @@ static func progress(world: RefCounted, ledger: RefCounted, maintenance: RefCoun
 			if not emit(ledger,j,tick,p,"cancelled",{},"left before service"): return false
 			continue
 		if tick!=j.effect: continue
-		if not available(spatial,j.home,j.site,j.action,tick):
+		if not available(spatial,j.home,j.site,j.action,tick,world.spell.profile=="drought"):
 			if not emit(ledger,j,tick,p,"blocked",{},"service unavailable"): return false
 			continue
 		var key: String = NEED[j.action]
