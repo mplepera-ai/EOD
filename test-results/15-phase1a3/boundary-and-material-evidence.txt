@@ -1,0 +1,25 @@
+Dependency, scene, isolation and material evidence from the final normal run:
+
+SCAN domain files=6 violations=[]
+SCAN simulation files=4 violations=[]
+SCAN events files=1 violations=[]
+SCAN ai files=2 violations=[]
+SCAN core files=4 violations=[]
+SCAN app files=4 violations=[]
+SCAN persistence files=10 violations=[]
+B3_STANDARD villagers=40 households=12 days=30 observers=9 create_us=178176 advance_us=2178481 meaning_us=150314 save_us=767570 load_us=494447 bytes=368845 events=485 digest=cbcc880b3003be0de9583b614f937f6b032a75cbea959a1073102b8fea409120
+B3_STRESS villagers=100 days=30 observers=24 advance_us=6094668 meaning_us=373854 bytes=928361 events=1211 digest=f3a7aebbc2543098c5a86752b7019b37e6acf4854b70e4553ef0df777e46132a
+HEADLESS renderable_nodes_created=0 gameplay_children=0 initial_nodes=1 final_nodes=1
+P1_MIGRATION schema2_sha256=fc417cd5d1737cc0ebd313684a01a5d54a759443fd04e9d3d13f6c0e6797770c old_events=485 preservation=PASS empty_spatial=PASS re-sign=PASS
+P1_SPATIAL population=40 presences=41 bytes=325550 events=453 digest=e26cd9b198de5b5fcc121983434aed809c065b45ff4dc8f2485fbc2ce0e1116d
+P1_SPATIAL population=100 presences=101 bytes=808899 events=1126 digest=c9c4705e460dd4f2921abb60f0a14ba201b7975f7b3d5dbf46928c22583b662b
+P1A2_VIEW villagers=40 objects=3 sites=4 digest=52dc8ce540a07256d1949840b2feba3784362553c637d7fa6b35e6ce25bdf2f9
+P1A2_POOL villager_capacity=50 object_capacity=8 reuse=PASS removal=PASS exhaustion=EXPLICIT_ATOMIC authority=UNCHANGED
+P1A2_SCENE production=WorldRoot shell=FirstMiracleIslandShell smoke=PASS; boundary_files=10 reverse_dependency_negative_control=PASS
+P1A3_CAMERA pan/pinch/rotate/wheel/right-drag bounds=PASS conflicts=PASS authority=UNCHANGED
+P1A3_SELECTION nearest/tie/radius/hidden/remap/removal/empty=PASS
+P1A3_INSPECTION detached=PASS bounded=PASS private_sentinel_leaks=0
+P1A3_RUNNER tick_size=UNCHANGED 1x=1 Fast=4 budget=4 backlog=RETAINED pause=ZERO deterministic=PASS
+P1A3_BOUNDARIES files=10 negative_controls=PASS shell=PRODUCTION UI_authority=UNCHANGED
+
+Clean render produced byte-identical PNG files; no renderer capability or hardware-performance acceptance is asserted.

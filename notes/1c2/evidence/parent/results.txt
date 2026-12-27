@@ -1,0 +1,10 @@
+4.7.2.stable.official.ed1daf0bf
+preview/test_miracle FIRST_MIRACLE checks=26 failures=0 exit 0
+tests/dry_spell DRY_SPELL checks=115 failures=0 exit 0
+tests/decision_commit DECISION_COMMIT checks=32 failures=0 exit 0
+tests/power_input POWER_INPUT checks=9 failures=0 exit 0
+tests/powers DIVINE_POWERS checks=372 failures=0 exit 0
+tests/witnesses WITNESSES checks=149 failures=0 exit 0
+gameplay SUMMARY groups=56 checks=5169 failures=0 exit 0
+android SUMMARY groups=56 checks=5169 failures=1 exit 1
+VERIFIED

@@ -1,0 +1,4 @@
+Canonical parent f64033c93aca265b516ffcb820a685308c130e47
+Staged source tree 6ad0248f276e838be05b54233458dc7947e9fdc7
+Lean export 131 files, all byte-identical to staged Git blobs and normal source.
+Fresh export contains no .git, .godot, runtime data or archive blobs.

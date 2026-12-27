@@ -1,0 +1,7 @@
+Normal: 37 groups / 2794 checks / 0 failures; no warnings or errors
+Clean export: 37 groups / 2794 checks / 0 failures; no warnings or errors
+All 37 groups retained; 36 counts unchanged; independent beliefs increased by 66
+All 59 non-document tracked files byte-identical to tested clean export
+Normal/clean material digests identical
+All prior tracked files outside the three authorized source/test files unchanged under Git normalization
+Whitespace check excludes source-diff.patch only: its literal diff context prefixes are required patch syntax

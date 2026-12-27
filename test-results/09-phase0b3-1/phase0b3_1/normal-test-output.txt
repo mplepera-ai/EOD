@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ENGINE=4.7.2-stable (official)
+DISPLAY=headless
+PASS A EntityId (1003 checks)
+PASS B EventId independence (3 checks)
+PASS C Named RNG (103 checks)
+PASS D Integer clock (95 checks)
+PASS E Append-only events and causality (11 checks)
+PASS F Save round trip (19 checks)
+PASS G Nonzero-tick deterministic continuation (96 checks)
+PASS H Persisted allocator counters (10 checks)
+PASS I Atomic save failure and backup recovery (27 checks)
+PASS Additional three-slot autosave recovery (15 checks)
+PASS J Explicit stable ordering after load (35 checks)
+SCAN domain files=4 violations=[]
+SCAN simulation files=3 violations=[]
+SCAN events files=1 violations=[]
+SCAN ai files=2 violations=[]
+SCAN core files=4 violations=[]
+SCAN app files=1 violations=[]
+SCAN persistence files=8 violations=[]
+PASS K Structural boundary scan (10 checks)
+PASS M Strict serialization validation (45 checks)
+PASS Correction migration pipeline (32 checks)
+PASS Correction build compatibility (6 checks)
+MEASURE 10000 empty ticks us=46252
+MEASURE empty save bytes=705 save_us=6411 load_us=1335
+PASS Additional endurance and measurements (141 checks)
+PASS B1 Fixed point (32 checks)
+PASS B1 Atomic human registration (24 checks)
+PASS B1 Exact human validation (159 checks)
+PASS B1 Optional intent storage shape (22 checks)
+PASS B1 Memory record storage (63 checks)
+HUMAN_STORAGE 100 villagers creation/save/load_us=909089 bytes=191860
+PASS B1 Sorted human persistence (70 checks)
+GOLDEN schema1 sha256=804f237b690b48ccfb6f12509618de95ad0e5c29968e583ae5827fba05a28b93 preservation=PASS re-sign=PASS
+PASS B1 Golden schema1 migration (21 checks)
+DEPENDENCIES save/migration -> integrity -> canonical codec; reverse-edge negative controls PASS
+PASS B1 Integrity dependencies (8 checks)
+PASS B2 Cadence maintenance and ordering (68 checks)
+PASS B2 Life stage and rollback (33 checks)
+PASS B2 Context and action semantics (39 checks)
+PASS B2 ADR033 formula and production WHY (48 checks)
+PASS B2 Ties hysteresis and continuation (16 checks)
+B2_STANDARD population=40 households=12 days=30 create_us=567813 advance_30days_us=4301723 save_us=841667 load_us=469504 bytes=570891 events=493
+B2_STRESS population=100 days=30 advance_us=9215391 bytes=1423054 events=1226
+PASS B2 Standard determinism and growth (281 checks)
+PASS B3 Perception and non-observer ignorance (42 checks)
+PASS B3 Generic interpretation math and diversity (26 checks)
+PASS B3 Independent beliefs memory and WHY (132 checks)
+PASS B3 Interpretation ties and atomic rollback (15 checks)
+PASS B3 Persisted meaning validation (24 checks)
+B3_STANDARD villagers=40 households=12 days=30 observers=9 create_us=83762 advance_us=1652684 meaning_us=81737 save_us=486613 load_us=281744 bytes=368780 events=485 digest=8a69a628e30f55636ea9ff905aff5003103b48d2c21151ee9cccc67d7c92812b
+B3_STRESS villagers=100 days=30 observers=24 advance_us=4184968 meaning_us=213164 bytes=928296 events=1211 digest=505f282ab18e023eda29be7682abebadcafbdd313ef190e8b2dbae5887e30bd5
+PASS B3 Integrated determinism and budgets (15 checks)
+HEADLESS renderable_nodes_created=0 gameplay_children=0 initial_nodes=1 final_nodes=1
+PASS L Headless isolation (4 checks)
+SUMMARY groups=37 checks=2794 failures=0

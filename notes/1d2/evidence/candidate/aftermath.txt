@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+tick=180 reserve=3 meals/rest after 144=13 harvest={ "beds": [3, 0, 3], "delivered": 2, "healed": 0, "showers": 0 } authority=40173c67d53ce128417dcb0e92a0a05045e7b3185f0c4fbcc15ba81d4d6cc1a9
+tick=180 reserve=3 meals/rest after 144=13 harvest={ "beds": [3, 0, 3], "delivered": 2, "healed": 0, "showers": 0 } authority=40173c67d53ce128417dcb0e92a0a05045e7b3185f0c4fbcc15ba81d4d6cc1a9
+AFTERMATH_OK

@@ -1,0 +1,72 @@
+[
+  {
+    "private_bytes": 1347584,
+    "working_set_bytes": 7532544,
+    "seconds": 5.0214274
+  },
+  {
+    "private_bytes": 1347584,
+    "working_set_bytes": 7532544,
+    "seconds": 10.0412469
+  },
+  {
+    "private_bytes": 1347584,
+    "working_set_bytes": 7532544,
+    "seconds": 15.0627737
+  },
+  {
+    "private_bytes": 1347584,
+    "working_set_bytes": 7532544,
+    "seconds": 20.0839076
+  },
+  {
+    "private_bytes": 1347584,
+    "working_set_bytes": 7532544,
+    "seconds": 25.105539
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 30.1182689
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 35.1264468
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 40.1356702
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 45.1447124
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 50.159928
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 55.1739121
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 60.1895808
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 65.2018845
+  },
+  {
+    "private_bytes": 1249280,
+    "working_set_bytes": 7483392,
+    "seconds": 70.2162314
+  }
+]

@@ -1,0 +1,12 @@
+Exact candidate_source delta against supplied accepted_source; new evidence files are separately inventoried by the package manifest.
+A	performance/DEVICE_PROCEDURE.md
+A	performance/benchmark.gd
+A	performance/benchmark.tscn
+A	performance/bounded_metrics.gd
+A	performance/capture_android.py
+A	performance/prepare_mobile.py
+A	performance/representative_load.gd
+A	performance/run_benchmarks.ps1
+A	performance/spike_config.gd
+A	tests/phase1a4.gd
+M	tests/run.gd

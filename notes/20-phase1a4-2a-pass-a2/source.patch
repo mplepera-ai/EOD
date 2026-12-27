@@ -1,0 +1,386 @@
+diff --git a/app/bootstrap/incremental_tick_validation.gd b/app/bootstrap/incremental_tick_validation.gd
+index 73fb820..72b22e4 100644
+--- a/app/bootstrap/incremental_tick_validation.gd
++++ b/app/bootstrap/incremental_tick_validation.gd
+@@ -4,32 +4,52 @@ extends RefCounted
+ const V = preload("res://persistence/snapshots/validation.gd")
+ const Legacy = preload("res://persistence/snapshots/schema1_snapshot.gd")
+ const Human = preload("res://domain/humans/human_schema.gd")
+-const Same = preload("res://persistence/snapshots/meaning_validation.gd")
+ const Fixed = preload("res://core/numeric/fixed_point.gd")
+ 
++static func _same_transaction_data(actual: Variant, expected: Variant) -> bool:
++	# Cadence candidates deliberately share only fields that maintenance treats as
++	# read-only. Identity is exact equality; other values retain the strict typed walk.
++	if typeof(actual) != typeof(expected): return false
++	if actual is Dictionary:
++		if is_same(actual, expected): return true
++		if actual.size() != expected.size(): return false
++		for key: Variant in expected:
++			if not actual.has(key) or not _same_transaction_data(actual[key], expected[key]): return false
++		return true
++	if actual is Array:
++		if is_same(actual, expected): return true
++		if actual.size() != expected.size(): return false
++		for i: int in range(actual.size()):
++			if not _same_transaction_data(actual[i], expected[i]): return false
++		return true
++	return actual == expected
++
+ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, staged: RefCounted) -> bool:
+ 	if not is_same(staged._base_index, prefix._index) or staged._base_next != prefix.next_id(): return false
+ 	if not V.exact(after, before.keys()) or not after.tick is int or after.tick < before.tick: return false
+ 	for key: String in before:
+-		if key not in ["tick", "rng_streams", "villagers"] and not Same.same_data(before[key], after[key]): return false
++		if key not in ["tick", "rng_streams", "villagers"] and not _same_transaction_data(before[key], after[key]): return false
+ 	var core: Dictionary = {}
+ 	for key: String in ["world_id", "seed", "tick", "entity_next", "identities", "rng_streams"]: core[key] = after[key]
+ 	if not Legacy.valid_snapshot({"world": core, "ledger": {"event_next": 1, "events": [], "edges": []}}): return false
+ 	if not after.villagers is Array or after.villagers.size() != before.villagers.size(): return false
+ 	var villagers: Dictionary = {}
+ 	var refs: Dictionary = {}
++	var unchanged_intents: Dictionary = {}
+ 	for i: int in range(after.villagers.size()):
+ 		var v: Variant = after.villagers[i]
+ 		if not Human.exact(v, Human.VILLAGER): return false
+ 		for key: String in Human.VILLAGER:
+-			if key not in ["needs", "current_intent"] and not Same.same_data(v[key], before.villagers[i][key]): return false
++			if key not in ["needs", "current_intent"] and not _same_transaction_data(v[key], before.villagers[i][key]): return false
+ 		# All other human fields/stores are identical to the already-valid world.
+ 		# Recheck only the changed values and relationships, including their types.
+ 		if not Fixed.age_ticks(after.tick, v.birth_tick).ok: return false
+ 		if not Human.normalized(v.needs, Human.NEEDS) or v.needs.health_bps != v.health.acute_urgency_bps: return false
+-		if not V.data_only(v.current_intent, 4): return false
++		var intent_unchanged: bool = _same_transaction_data(v.current_intent, before.villagers[i].current_intent)
++		unchanged_intents[v.id] = intent_unchanged
++		if not intent_unchanged and not V.data_only(v.current_intent, 4): return false
+ 		villagers[v.id] = v
+-		if v.current_intent is Dictionary and v.current_intent.get("decision_event_id") is int: refs[v.current_intent.decision_event_id] = true
++		if not intent_unchanged and v.current_intent is Dictionary and v.current_intent.get("decision_event_id") is int: refs[v.current_intent.decision_event_id] = true
+ 	# Tail records are recursively read-only; validation never needs mutable copies.
+ 	var tail: Array = staged._tail
+ 	var previous_id: int = prefix.next_id() - 1
+@@ -58,7 +78,9 @@ static func valid(before: Dictionary, after: Dictionary, prefix: RefCounted, sta
+ 		var record: Dictionary = staged._record(id)
+ 		if not record.is_empty(): available[id] = record
+ 	for villager: Dictionary in after.villagers:
+-		if not Human.valid_intent(villager.current_intent, villager.id, after.tick, villagers, available): return false
++		# An identical intent was valid in the accepted immutable before image. Time
++		# only advances here, so its bounds and references remain valid unchanged.
++		if not unchanged_intents[villager.id] and not Human.valid_intent(villager.current_intent, villager.id, after.tick, villagers, available): return false
+ 	for event: Dictionary in tail:
+ 		if event.source_system == "human.utility" and not V.valid_decision(event, event.event_id, villagers, available): return false
+ 	return true
+diff --git a/app/bootstrap/world_session.gd b/app/bootstrap/world_session.gd
+index 82b0dd0..c3346e4 100644
+--- a/app/bootstrap/world_session.gd
++++ b/app/bootstrap/world_session.gd
+@@ -68,10 +68,20 @@ func advance_time(ticks: int) -> bool:
+ 
+ func _commit_tick(before: Dictionary, world: RefCounted, ledger: RefCounted) -> bool:
+ 	if _cadence_diagnostics != null: _cadence_diagnostics.begin("validation_commit")
+-	if not TickValidation.valid(before, world.snapshot(), _ledger, ledger): return false
++	if _cadence_diagnostics != null: _cadence_diagnostics.begin("validation_after_materialization")
++	var after: Dictionary = world.validation_view()
++	if _cadence_diagnostics != null: _cadence_diagnostics.end("validation_after_materialization")
++	if _cadence_diagnostics != null: _cadence_diagnostics.begin("tick_validation")
++	var valid: bool = TickValidation.valid(before, after, _ledger, ledger)
++	if _cadence_diagnostics != null: _cadence_diagnostics.end("tick_validation")
++	if not valid: return false
++	if _cadence_diagnostics != null: _cadence_diagnostics.begin("ledger_finish_tick")
+ 	ledger.finish_tick()
++	if _cadence_diagnostics != null: _cadence_diagnostics.end("ledger_finish_tick")
++	if _cadence_diagnostics != null: _cadence_diagnostics.begin("authoritative_publication")
+ 	_world = world
+ 	_ledger = ledger
++	if _cadence_diagnostics != null: _cadence_diagnostics.end("authoritative_publication")
+ 	if _cadence_diagnostics != null: _cadence_diagnostics.end("validation_commit")
+ 	return true
+ 
+diff --git a/domain/humans/human_store.gd b/domain/humans/human_store.gd
+index 59f12c6..9234401 100644
+--- a/domain/humans/human_store.gd
++++ b/domain/humans/human_store.gd
+@@ -23,6 +23,17 @@ func snapshot() -> Dictionary:
+ 			result[store].append(_stores[store][id].duplicate(true))
+ 	return result
+ 
++func validation_view() -> Dictionary:
++	# Internal read-only cadence view. The returned containers are ephemeral and
++	# records remain owned by the detached candidate; callers must never retain it.
++	var result: Dictionary = {}
++	for store: String in Schema.STORES:
++		result[store] = []
++		var ids: Array = _stores[store].keys()
++		ids.sort()
++		for id: int in ids: result[store].append(_stores[store][id])
++	return result
++
+ func restore_validated(world: Dictionary) -> void:
+ 	for store: String in Schema.STORES:
+ 		_stores[store].clear()
+diff --git a/domain/spatial/spatial_store.gd b/domain/spatial/spatial_store.gd
+index 552b7ca..10acac8 100644
+--- a/domain/spatial/spatial_store.gd
++++ b/domain/spatial/spatial_store.gd
+@@ -5,6 +5,10 @@ var _state: Dictionary = Schema.empty()
+ func snapshot() -> Dictionary:
+ 	return _state.duplicate(true)
+ 
++func validation_view() -> Dictionary:
++	# Internal incremental validation is read-only and consumes this immediately.
++	return _state
++
+ func restore_validated(data: Dictionary) -> void:
+ 	_state = data.duplicate(true)
+ 
+diff --git a/domain/world/world_state.gd b/domain/world/world_state.gd
+index d76d754..258e3d3 100644
+--- a/domain/world/world_state.gd
++++ b/domain/world/world_state.gd
+@@ -42,6 +42,16 @@ func snapshot() -> Dictionary:
+ 	result.spatial = spatial.snapshot()
+ 	return result
+ 
++func validation_view() -> Dictionary:
++	# Narrow internal view for synchronous incremental validation. It must not
++	# escape the cadence commit and the validator must treat every value as read-only.
++	var result: Dictionary = {"world_id": world_id, "seed": seed, "tick": clock.tick(),
++		"entity_next": entity_allocator.next_value(), "identities": ordered_ids(),
++		"rng_streams": rng.snapshot()}
++	result.merge(humans.validation_view())
++	result.spatial = spatial.validation_view()
++	return result
++
+ func restore_validated(data: Dictionary) -> void:
+ 	world_id = data.world_id
+ 	seed = data.seed
+diff --git a/performance/cadence_stage_diagnostics.gd b/performance/cadence_stage_diagnostics.gd
+index db30a3c..debc3ba 100644
+--- a/performance/cadence_stage_diagnostics.gd
++++ b/performance/cadence_stage_diagnostics.gd
+@@ -1,7 +1,10 @@
+ extends RefCounted
+ ## Bounded, non-authoritative development timing. No values enter snapshots.
+-const STAGES: Array = ["candidate_copy_restore", "maintenance_iteration", "context_utility_evaluation",
+-	"decision_record_construction", "event_ledger_staging", "validation_commit", "other"]
++const STAGES: Array = ["candidate_copy_restore", "maintenance_iteration", "villager_retrieval_copy",
++	"mutable_after_creation", "need_drift_threshold", "context_provider_lookup", "context_validation",
++	"utility_choose", "decision_materialize", "villager_replacement", "context_utility_evaluation",
++	"decision_record_construction", "event_ledger_staging", "validation_after_materialization",
++	"tick_validation", "ledger_finish_tick", "authoritative_publication", "validation_commit", "other"]
+ var _capacity: int
+ var _rows: Array = []
+ var _active: Dictionary = {}
+diff --git a/performance/pass_a2_semantic_capture.gd b/performance/pass_a2_semantic_capture.gd
+new file mode 100644
+index 0000000..c00c2b4
+--- /dev/null
++++ b/performance/pass_a2_semantic_capture.gd
+@@ -0,0 +1,25 @@
++extends SceneTree
++const Starting = preload("res://app/gameplay/starting_island.gd")
++const Codec = preload("res://persistence/codecs/canonical_json.gd")
++const SAMPLE_TICKS: Array = [0, 11, 12, 23, 24]
++
++func _initialize() -> void: call_deferred("run")
++
++func run() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args()
++	assert(args.size() == 2)
++	var session: RefCounted = Starting.create()
++	var samples: Array = []
++	for target: int in SAMPLE_TICKS:
++		assert(session.advance_time(target - session.snapshot().world.tick))
++		var state: Dictionary = session.snapshot()
++		samples.append({"tick": target, "canonical_digest": Codec.new().encode(state).sha256_text(), "snapshot": state})
++	var semantic_payload: Dictionary = {"sample_ticks": SAMPLE_TICKS, "samples": samples}
++	var result: Dictionary = {"capture_schema": "phase1a42a-pass-a2-v1", "capture_source_commit": args[1],
++		"implementation_sha256": FileAccess.get_file_as_string("res://performance/pass_a2_semantic_capture.gd").sha256_text(),
++		"semantic_sha256": Codec.new().encode(semantic_payload).sha256_text(), "semantic_payload": semantic_payload}
++	var file := FileAccess.open(args[0], FileAccess.WRITE)
++	file.store_string(JSON.stringify(result, "\t", true))
++	file.close()
++	print("PASS_A2_SEMANTIC_CAPTURE_COMPLETE semantic_sha256=", result.semantic_sha256)
++	quit()
+diff --git a/simulation/humans/human_maintenance.gd b/simulation/humans/human_maintenance.gd
+index 8800643..4372439 100644
+--- a/simulation/humans/human_maintenance.gd
++++ b/simulation/humans/human_maintenance.gd
+@@ -32,21 +32,29 @@ func emit(world: RefCounted, ledger: RefCounted, id: int, kind: String, facts: D
+ 	return event_id
+ 
+ func thresholds(world: RefCounted, ledger: RefCounted, before: Dictionary, after: Dictionary, evidence: Array) -> bool:
++	return thresholds_from_needs(world, ledger, before.needs, after, evidence)
++
++func thresholds_from_needs(world: RefCounted, ledger: RefCounted, before_needs: Dictionary, after: Dictionary, evidence: Array) -> bool:
+ 	for key: String in NEEDS:
+-		var old_band: String = Config.band(before.needs[key])
++		var old_band: String = Config.band(before_needs[key])
+ 		var new_band: String = Config.band(after.needs[key])
+ 		if old_band == new_band: continue
+ 		var event_id: int = emit(world, ledger, after.id, "human.need_threshold_crossed",
+-			{"need_key": key, "old_value": before.needs[key], "new_value": after.needs[key], "old_band": old_band, "new_band": new_band},
+-			{key: {"before": before.needs[key], "after": after.needs[key]}}, evidence)
++			{"need_key": key, "old_value": before_needs[key], "new_value": after.needs[key], "old_band": old_band, "new_band": new_band},
++			{key: {"before": before_needs[key], "after": after.needs[key]}}, evidence)
+ 		if event_id == 0: return false
+ 		remember(after.id, key, event_id)
+ 	return true
+ 
+ func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context: Dictionary, evidence: Array) -> bool:
+ 	if _diagnostics != null: _diagnostics.begin("context_utility_evaluation")
+-	if not Context.valid(context, villager.id, world.humans) or world.clock.tick() > Fixed.MAX - Config.CADENCE: return false
++	if _diagnostics != null: _diagnostics.begin("context_validation")
++	var valid_context: bool = Context.valid(context, villager.id, world.humans)
++	if _diagnostics != null: _diagnostics.end("context_validation")
++	if not valid_context or world.clock.tick() > Fixed.MAX - Config.CADENCE: return false
++	if _diagnostics != null: _diagnostics.begin("utility_choose")
+ 	var choice: Dictionary = Selector.choose(villager, context, world.rng)
++	if _diagnostics != null: _diagnostics.end("utility_choose")
+ 	if _diagnostics != null: _diagnostics.end("context_utility_evaluation")
+ 	var old: Variant = villager.current_intent
+ 	if old != null and old.action_key == choice.selected_action and old.target_id == choice.selected_target:
+@@ -54,7 +62,9 @@ func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context
+ 		return true # Keep original decision and scheduling metadata; global cadence still reevaluates.
+ 	if _diagnostics != null: _diagnostics.count("decision_events")
+ 	if _diagnostics != null: _diagnostics.begin("decision_record_construction")
++	if _diagnostics != null: _diagnostics.begin("decision_materialize")
+ 	var trace: Dictionary = Selector.materialize(villager, context, choice)
++	if _diagnostics != null: _diagnostics.end("decision_materialize")
+ 	var parents: Array = evidence.duplicate()
+ 	for event_id: int in _latest.get(villager.id, {}).values():
+ 		if not event_id in parents: parents.append(event_id)
+@@ -69,10 +79,25 @@ func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context
+ 
+ func step(world: RefCounted, ledger: RefCounted, ids: Array, provider: RefCounted) -> bool:
+ 	for id: int in ids:
+-		var before: Dictionary = world.humans.read("villagers", id)
+-		var after: Dictionary = before.duplicate(true)
++		if _diagnostics != null: _diagnostics.begin("villager_retrieval_copy")
++		var after: Dictionary = world.humans.read("villagers", id)
++		if _diagnostics != null: _diagnostics.end("villager_retrieval_copy")
++		if _diagnostics != null: _diagnostics.begin("mutable_after_creation")
++		# read() already returned one detached mutable record. Retain only the five
++		# prior need scalars required by threshold comparison, not a second villager.
++		var before_needs: Dictionary = after.needs.duplicate()
++		if _diagnostics != null: _diagnostics.end("mutable_after_creation")
++		if _diagnostics != null: _diagnostics.begin("need_drift_threshold")
+ 		for key: String in Config.DRIFT: after.needs[key] = mini(10000, after.needs[key] + Config.DRIFT[key])
+ 		after.needs.health_bps = after.health.acute_urgency_bps
+-		if not thresholds(world, ledger, before, after, []) or not decide(world, ledger, after, provider.context_for(id), []): return false
++		var thresholds_valid: bool = thresholds_from_needs(world, ledger, before_needs, after, [])
++		if _diagnostics != null: _diagnostics.end("need_drift_threshold")
++		if not thresholds_valid: return false
++		if _diagnostics != null: _diagnostics.begin("context_provider_lookup")
++		var context: Dictionary = provider.context_for(id)
++		if _diagnostics != null: _diagnostics.end("context_provider_lookup")
++		if not decide(world, ledger, after, context, []): return false
++		if _diagnostics != null: _diagnostics.begin("villager_replacement")
+ 		world.humans.replace_detached_villager(after)
++		if _diagnostics != null: _diagnostics.end("villager_replacement")
+ 	return true
+diff --git a/tests/phase1a42a.gd b/tests/phase1a42a.gd
+index 53d6eb4..45641b6 100644
+--- a/tests/phase1a42a.gd
++++ b/tests/phase1a42a.gd
+@@ -4,6 +4,9 @@ const Selector = preload("res://ai/humans/utility_selector.gd")
+ const Rng = preload("res://core/rng/named_rng.gd")
+ const Codec = preload("res://persistence/codecs/canonical_json.gd")
+ const Fault = preload("res://tests/fixtures/phase1a41_fault_session.gd")
++const WorldState = preload("res://domain/world/world_state.gd")
++const Maintenance = preload("res://simulation/humans/human_maintenance.gd")
++const TickValidation = preload("res://app/bootstrap/incremental_tick_validation.gd")
+ var checks: int = 0
+ var failures: int = 0
+ func check(ok: bool, label: String) -> void:
+@@ -29,6 +32,40 @@ func legacy_select(villager: Dictionary, context: Dictionary, rng: RefCounted) -
+ 	return {"candidates": candidates, "selected_action": ties[index].action_key, "selected_target": ties[index].target_id,
+ 		"tie_break": tie_break, "input": {"needs": villager.needs.duplicate(true), "traits": villager.traits.duplicate(true),
+ 		"previous_intent": villager.current_intent, "context": context.duplicate(true)}}
++func score_equivalence_matrix(template: Dictionary) -> int:
++	var needs: Array = [
++		{"hunger_bps": 0, "energy_bps": 0, "safety_bps": 0, "social_bps": 0, "health_bps": 0},
++		{"hunger_bps": 500, "energy_bps": 500, "safety_bps": 500, "social_bps": 500, "health_bps": 500},
++		{"hunger_bps": 10000, "energy_bps": 1, "safety_bps": 9999, "social_bps": 5001, "health_bps": 2500},
++		{"hunger_bps": 1234, "energy_bps": 9876, "safety_bps": 4321, "social_bps": 6789, "health_bps": 3456}]
++	var traits: Array = []
++	for value: int in [0, 2500, 5000, 10000]:
++		var row: Dictionary = {}
++		for key: String in template.traits: row[key] = value
++		traits.append(row)
++	var contexts: Array = [
++		{"food_available": false, "rest_available": false, "safety_destination_available": false, "social_partner_id": 0, "care_available": false},
++		{"food_available": true, "rest_available": true, "safety_destination_available": true, "social_partner_id": 0, "care_available": true},
++		{"food_available": true, "rest_available": false, "safety_destination_available": false, "social_partner_id": 2, "care_available": false},
++		{"food_available": false, "rest_available": true, "safety_destination_available": true, "social_partner_id": 3, "care_available": true}]
++	var continuations: Array = [null,
++		{"action_key": "eat", "target_id": 0}, {"action_key": "socialize", "target_id": 2},
++		{"action_key": "idle", "target_id": 0}]
++	var comparisons: int = 0
++	for need_values: Dictionary in needs:
++		for trait_values: Dictionary in traits:
++			for context_values: Dictionary in contexts:
++				for continuation: Variant in continuations:
++					var villager: Dictionary = template.duplicate(true)
++					villager.needs = need_values.duplicate()
++					villager.traits = trait_values.duplicate()
++					villager.current_intent = continuation
++					for action: String in Selector.ACTIONS:
++						var target: int = context_values.social_partner_id if action == "socialize" else 0
++						check(Selector.score_value(action, villager, target) == Selector.score_candidate(action, villager, target).final_score,
++							"score equivalence matrix row " + str(comparisons))
++						comparisons += 1
++	return comparisons
+ func run() -> void:
+ 	var session: RefCounted = Starting.create()
+ 	var expected: Dictionary = {11: "bf376c41d42f0ed685cacc763afdc2e4cc2caf82ce22eee244d8400b240e26b7",
+@@ -53,11 +90,47 @@ func run() -> void:
+ 	var new_trace: Dictionary = Selector.materialize(villager, context, Selector.choose(villager, context, new_rng))
+ 	check(old_trace == new_trace, "optimized selection material equals legacy selection")
+ 	check(old_rng.snapshot() == new_rng.snapshot(), "RNG draw count position and state unchanged")
++	var matrix_comparisons: int = score_equivalence_matrix(villager)
++	check(matrix_comparisons == 1536, "broad score equivalence matrix covers every action")
++	var owner: RefCounted = Starting.create()
++	check(owner.advance_time(11), "ownership fixture reaches cadence edge")
++	var before_image: Dictionary = owner._world.snapshot()
++	var before_encoded: String = Codec.new().encode(before_image)
++	var candidate := WorldState.new()
++	candidate.restore_detached(before_image)
++	var probe: Dictionary = candidate.humans.read("villagers", candidate.humans.ordered_villager_ids()[0])
++	probe.needs.hunger_bps = 9999
++	probe.health.condition_bps = 1
++	probe.traits.caution = 1
++	probe.memory_ids.append(9999)
++	probe.beliefs.append({"adversarial": true})
++	probe.current_intent = {"adversarial": true}
++	candidate.humans.replace_detached_villager(probe)
++	check(Codec.new().encode(before_image) == before_encoded, "nested candidate mutation cannot alias immutable before image")
++	candidate = WorldState.new()
++	candidate.restore_detached(before_image)
++	candidate.clock.advance(1)
++	var candidate_ledger: RefCounted = owner._ledger.fork_tick()
++	var candidate_maintenance := Maintenance.new()
++	candidate_maintenance._latest = candidate_ledger.latest_causes()
++	check(candidate_maintenance.step(candidate, candidate_ledger, candidate.humans.ordered_villager_ids(), owner._context_provider), "adversarial candidate mutation succeeds")
++	check(Codec.new().encode(before_image) == before_encoded, "candidate mutation cannot alter immutable before image")
++	var validation_owner: RefCounted = Starting.create()
++	check(validation_owner.advance_time(12), "validation strictness fixture reaches first decision")
++	var validation_before: Dictionary = validation_owner._world.snapshot()
++	var invalid_candidate := WorldState.new()
++	invalid_candidate.restore_detached(validation_before)
++	invalid_candidate.clock.advance(12)
++	var invalid_villager: Dictionary = invalid_candidate.humans.read("villagers", invalid_candidate.humans.ordered_villager_ids()[0])
++	invalid_villager.current_intent.action_key = "invalid"
++	invalid_candidate.humans.replace_detached_villager(invalid_villager)
++	var validation_ledger: RefCounted = validation_owner._ledger.fork_tick()
++	check(not TickValidation.valid(validation_before, invalid_candidate.validation_view(), validation_owner._ledger, validation_ledger), "changed invalid intent still takes strict validation path")
+ 	var fault := Fault.new(); check(fault.restore_candidate(Starting.create().snapshot()), "fault fixture restore")
+ 	check(fault.advance_time(11), "fault fixture reaches cadence edge")
+ 	var before: String = Codec.new().encode(fault.snapshot()); fault.mode = "abort"
+ 	check(not fault.advance_time(1) and Codec.new().encode(fault.snapshot()) == before, "failed cadence candidate remains atomic")
+ 	var bounded: RefCounted = Starting.create(); bounded.enable_cadence_diagnostics(2)
+ 	check(bounded.advance_time(12) and bounded.advance_time(12) and bounded.advance_time(12) and bounded.cadence_diagnostics().size() == 2, "diagnostic rows bounded and non-authoritative")
+-	print("PASS_A_TARGETED checks=", checks, " failures=", failures)
++	print("PASS_A2_TARGETED checks=", checks, " failures=", failures, " score_matrix_comparisons=", matrix_comparisons)
+ 	quit(0 if failures == 0 else 1)

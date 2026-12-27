@@ -1,0 +1,10 @@
+{
+  "capture_schema_equal": true,
+  "implementation_sha256_equal": true,
+  "semantic_sha256_equal": true,
+  "capture_schema": "phase1a42a-pass-a6-v1",
+  "implementation_sha256": "5fd0fb2d116de2e0be866649b5ecf560af0985a33b25c126116b6a708885351b",
+  "samples_each": 157,
+  "basis_semantic_sha256": "18123edd91cb0cf171408f2196ba0968bf5ac5322485eb329089f27c19895304",
+  "candidate_semantic_sha256": "18123edd91cb0cf171408f2196ba0968bf5ac5322485eb329089f27c19895304"
+}

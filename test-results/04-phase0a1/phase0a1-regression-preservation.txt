@@ -1,0 +1,4 @@
+PASS all 23 original runner functions preserved, apart from two added group calls and two added scan directories.
+PASS original boundary detector, negative controls, fault fixture, wrapper, and production migration registry unchanged.
+PASS original assertions retained without weakening or removal.
+PASS autosave production functions unchanged.

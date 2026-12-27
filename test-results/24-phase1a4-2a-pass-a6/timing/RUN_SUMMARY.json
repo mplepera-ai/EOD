@@ -1,0 +1,16 @@
+[
+  {
+    "variant": "basis",
+    "ticks": 1092,
+    "mean_ms": 0.201169,
+    "p99_ms": 2.49,
+    "max_ms": 8.689
+  },
+  {
+    "variant": "candidate",
+    "ticks": 1092,
+    "mean_ms": 0.187918,
+    "p99_ms": 2.122,
+    "max_ms": 8.656
+  }
+]

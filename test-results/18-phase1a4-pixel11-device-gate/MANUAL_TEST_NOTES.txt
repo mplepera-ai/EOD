@@ -1,0 +1,12 @@
+Device: Google Pixel 11
+Display setting during benchmark: 60 Hz
+Battery Saver: Off
+
+Manual Profile D:
+Result: NORMAL
+Observation: Controls responded normally. Graphics may have appeared somewhat jumpy at times, but this may have corresponded to the benchmark automatically switching through interaction/time-control modes. No persistent control failure, stuck camera, selection failure, or major usability problem was observed.
+
+Profile C:
+Official 10-minute run completed.
+Automatic telemetry captured at 0, 2, 5, 8, and 10 minutes.
+Mid-run screenshot captured separately.

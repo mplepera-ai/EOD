@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward Mobile - Using Device #0: AMD - AMD Radeon (TM) Graphics
+
+INTERACTION Mobile_renderer=PASS
+INTERACTION authoritative_population=PASS
+INTERACTION capture_overview=PASS
+CAPTURE overview dimensions=1280x900 selected=0 card_visible=false status=Paused  ·  Tick 0
+INTERACTION pan_without_select=PASS
+INTERACTION pinch_rotate_conflict=PASS
+INTERACTION select_villager=PASS
+INTERACTION capture_selected-villager=PASS
+CAPTURE selected-villager dimensions=1280x900 selected=6 card_visible=true status=Paused  ·  Tick 0
+INTERACTION empty_tap_clear=PASS
+INTERACTION clear_button=PASS
+INTERACTION phone_select=PASS
+INTERACTION phone_card_controls_fit=PASS
+INTERACTION phone_card_controls_do_not_overlap=PASS
+INTERACTION phone_48px_Pause=PASS
+INTERACTION phone_48px_1x=PASS
+INTERACTION phone_48px_Fast=PASS
+INTERACTION capture_phone-selected=PASS
+CAPTURE phone-selected dimensions=390x844 selected=6 card_visible=true status=Paused  ·  Tick 0
+INTERACTION camera_selection_UI_authority_unchanged=PASS
+INTERACTION Pause_zero_ticks=PASS
+INTERACTION 1x_fixed_tick=PASS
+INTERACTION Fast_budget_catch_up=PASS
+INTERACTION pause_preserves_backlog=PASS
+INTERACTION capture_phone-catch-up=PASS
+CAPTURE phone-catch-up dimensions=390x844 selected=6 card_visible=true status=Paused  ·  Tick 5  ·  Catching up
+INTERACTION backlog_drained_without_loss=PASS
+P1A3_RENDER engine=4.7.2-stable (official) method=mobile adapter=AMD Radeon (TM) Graphics
+P1A3_INTERACTION failures=0 final_tick=13 selected=6

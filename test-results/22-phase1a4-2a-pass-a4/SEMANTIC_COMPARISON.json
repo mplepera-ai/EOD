@@ -1,0 +1,16 @@
+{
+  "schema": "phase1a42a-pass-a4-v1",
+  "basis_source": "81e442a4e2f9eec8bf6ae52d2f65625e6660d31b",
+  "candidate_source": "cdeedaa0e2c799b4b4b16b145ab68b7ba9268f74",
+  "same_capture_schema": true,
+  "same_capture_implementation": true,
+  "capture_implementation_sha256": "91c5552a04ed3c42b98d646685e0ac3ebf6639bd7324ca39ab8d2bfb121f96a0",
+  "sample_ticks": "0..156 inclusive",
+  "sample_count": 157,
+  "mismatch_count": 0,
+  "mismatch_indexes": [],
+  "basis_semantic_sha256": "18123edd91cb0cf171408f2196ba0968bf5ac5322485eb329089f27c19895304",
+  "candidate_semantic_sha256": "18123edd91cb0cf171408f2196ba0968bf5ac5322485eb329089f27c19895304",
+  "basis_capture_file_sha256": "2d36e59e623a59567c1e75daa86dcd93bf4e4ed99e29cf1a8ad49b407fee3491",
+  "candidate_capture_file_sha256": "981c5ed498a670a86bd24e1059b4161e6a41772ad1ad81e0cd075f0baa2bafb5"
+}

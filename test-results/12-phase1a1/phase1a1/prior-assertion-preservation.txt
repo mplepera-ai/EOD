@@ -1,0 +1,5 @@
+PASS: prior run.gd exact after reversing version-literal changes and additive Phase1A1 runner wiring
+PASS: prior phase0b1.gd exact after reversing current-version expected envelope extension
+PASS: prior synthetic migration fixture exact after reversing current-version literal
+PASS: all other prior tests byte-identical in Git; no check removed or weakened
+PASS: every original 37 group count remains unchanged; baseline floor 2848

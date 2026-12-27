@@ -1,0 +1,13 @@
+A	docs/baselines/phase0b3_1/PHASE0B3_1_REPORT.md
+A	docs/baselines/phase0b3_1/changed-files.txt
+A	docs/baselines/phase0b3_1/clean-export-integrity.txt
+A	docs/baselines/phase0b3_1/clean-export-test-output.txt
+A	docs/baselines/phase0b3_1/dispatch.zip
+A	docs/baselines/phase0b3_1/final-verification.txt
+A	docs/baselines/phase0b3_1/integrity-and-scope.txt
+A	docs/baselines/phase0b3_1/normal-test-output.txt
+A	docs/baselines/phase0b3_1/repository-tree.txt
+A	docs/baselines/phase0b3_1/source-diff.patch
+M	persistence/snapshots/meaning_validation.gd
+M	simulation/humans/human_meaning.gd
+M	tests/phase0b3.gd

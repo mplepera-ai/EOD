@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOUNDARY after
+tick=24 events=160 memories=14 ledger=20d4778bb9bcd4bfd9ff8ce0f7af34a3d340cbc5bd5f3599d97302268f8b465f anchors=aeb3fd99fb580e6ace921d467642baac49ba42ab3b2deae7f7b6b648b2b83f31 rng=cd67e224b95988848f04261ae1a53cd0095e29f8809fe9915e8e60918af2bcb8 authority=823049df2134c82bfae4945cc4ffaf9cdb3fdc83dcb760ffd0dbaf5158f35a54
+eligible at 36 before any new input [[13, 12, 135]]
+150 t=24 [7] -> [6] 1 plain draw=455431588
+155 t=24 [8] -> [9] 2 plain draw=2326042898
+BOUNDARY expiry
+tick=47 events=253 memories=31 ledger=1745d5b206d83ae87fa645a885293eccfc9e195492a8d045527cb1d42970de74 anchors=1300a9b7a3fb662080316457eea875edd244f5ed1f2382338209ee1c2a6c70c3 rng=66881062566770a44b9edc8f3fbfb7dfe0378f8a6bd2bce0c3384893e3cbc8e5 authority=ce8c2da13806b17119d7ed391d9851ed853955d5d1e1eedccbba009af571f7e3
+eligible at 48 before any new input [[7, 6, 185], [11, 12, 128]]
+150 t=24 [7] -> [6] 1 plain draw=455431588
+155 t=24 [8] -> [9] 2 plain draw=2326042898
+236 t=36 [13] -> [12] 1 tentative draw=1026181959
+240 t=36 [14] -> [15] 2 plain draw=2355326414
+BOUNDARY finish
+tick=72 events=300 memories=36 ledger=544eac4acc7395cdc4ad02d2617660c724f9946ba1c2fe20050d6ce4310eaea7 anchors=487d0ea29f32e22a127989774b3293f29d1c38e6a37f66a257080b79510738fe rng=f9ddd1569cc3358087644d2787ea210dcf5053fc097761ec943574be5167e665 authority=c69fc1de2a59c5b00642386f6929e0765fe2ef9468682f97d4c253443d5c083c
+150 t=24 [7] -> [6] 1 plain draw=455431588
+155 t=24 [8] -> [9] 2 plain draw=2326042898
+236 t=36 [13] -> [12] 1 tentative draw=1026181959
+240 t=36 [14] -> [15] 2 plain draw=2355326414
+261 t=48 [7] -> [6] 1 tentative draw=1275131871
+265 t=48 [11] -> [12] 2 plain draw=2429833736
+next=2439769024
+STORIES_RESTART_OK

@@ -1,0 +1,11 @@
+app/bootstrap/incremental_tick_validation.gd
+app/bootstrap/world_session.gd
+domain/humans/human_store.gd
+domain/spatial/spatial_store.gd
+domain/world/world_state.gd
+events/event_ledger.gd
+performance/pass_a4_semantic_capture.gd
+performance/pass_a4_smoke.gd
+simulation/humans/human_maintenance.gd
+tests/phase1a42a.gd
+tests/phase1a42a_passa4.gd

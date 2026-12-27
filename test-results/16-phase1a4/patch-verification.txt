@@ -1,0 +1,4 @@
+PASS git -c core.autocrlf=false apply --check and apply against supplied accepted_source.
+All 131 reconstructed files match final source bytes.
+Patch SHA256 c217415b66369803da00ceba921c3aac71e825254a8eab206937cd20bc284328
+All prior canonical tracked files unchanged except additive tests/run.gd wiring.

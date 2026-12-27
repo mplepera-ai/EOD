@@ -1,0 +1,12 @@
+A	docs/baselines/phase1a1_1/PHASE1A1_1_REPORT.md
+A	docs/baselines/phase1a1_1/changed-files.txt
+A	docs/baselines/phase1a1_1/clean-export-integrity.txt
+A	docs/baselines/phase1a1_1/clean-export-test-output.txt
+A	docs/baselines/phase1a1_1/dispatch.zip
+A	docs/baselines/phase1a1_1/integrity-and-lineage.txt
+A	docs/baselines/phase1a1_1/normal-test-output.txt
+A	docs/baselines/phase1a1_1/regression-count-comparison.md
+A	docs/baselines/phase1a1_1/repository-tree.txt
+A	docs/baselines/phase1a1_1/source-diff.patch
+M	domain/spatial/spatial_schema.gd
+M	tests/phase1a1.gd
