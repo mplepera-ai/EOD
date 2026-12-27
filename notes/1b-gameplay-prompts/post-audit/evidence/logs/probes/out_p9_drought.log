@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OUT {"alive_end":6,"built":{},"claim_count":10,"claims":[[198,24,11,12,148,"plain"],[202,24,13,14,148,"plain"],[322,36,20,19,269,"tentative"],[455,60,34,33,230,"plain"],[459,60,42,43,230,"tentative"],[526,72,13,12,463,"plain"],[530,72,14,15,468,"plain"],[588,84,23,24,269,"tentative"]],"cmds":[],"events":670,"focus_tick":-1,"harvest":{"beds":[3,0,3],"delivered":2,"healed":0,"showers":0},"profile":"drought","reserve_end":5,"route":"silence","tick_end":108}
+OUT {"alive_end":12,"built":{},"claim_count":10,"claims":[[241,24,7,6,176,"plain"],[246,24,8,9,176,"plain"],[384,36,13,12,176,"tentative"],[388,36,14,15,148,"plain"],[508,60,34,33,285,"tentative"],[512,60,42,43,285,"plain"],[677,96,11,12,148,"plain"],[681,96,13,14,519,"tentative"]],"cmds":[["rain:0",20,true,""]],"events":745,"focus_tick":-1,"harvest":{"beds":[9,0,3],"delivered":1,"healed":0,"showers":1},"profile":"drought","reserve_end":3,"route":"rain:0@20","tick_end":108}
+OUT {"alive_end":8,"built":{},"claim_count":11,"claims":[[198,24,11,12,148,"plain"],[202,24,13,14,148,"plain"],[322,36,20,19,269,"tentative"],[490,60,34,33,230,"plain"],[494,60,42,43,230,"tentative"],[548,72,7,6,357,"plain"],[553,72,8,9,357,"plain"],[610,84,11,12,357,"tentative"]],"cmds":[["rain:0",42,true,""]],"events":699,"focus_tick":-1,"harvest":{"beds":[5,0,3],"delivered":2,"healed":0,"showers":1},"profile":"drought","reserve_end":3,"route":"rain:0@42","tick_end":108}
+OUT_DONE
+EXIT=0
+
+real	1m55.529s
+user	1m49.615s
+sys	0m0.228s

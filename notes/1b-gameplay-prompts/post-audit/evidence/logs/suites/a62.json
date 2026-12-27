@@ -1,0 +1,122 @@
+[
+ {
+  "suite": "tests/phase1a42a",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.8,
+  "last": "PASS_A3_TARGETED checks=1601 failures=0 score_matrix_comparisons=1536 forbidden_villager_fields=11",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa4",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.0,
+  "last": "PASS_A4_TARGETED checks=47 failures=0 forbidden_villager_fields=11",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa5",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.1,
+  "last": "PASS_A5_TARGETED checks=57 failures=0",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa6",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 3.7,
+  "last": "PASS_A6_TARGETED checks=49 failures=0",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa61",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 3.5,
+  "last": "PASS_A6_1_TARGETED checks=387 failures=0 rejected_cases=39",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa62",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 10.6,
+  "last": "PASS_A62 checks=973 failures=0 rejected=61",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_overlay_ownership",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.4,
+  "last": "OVERLAY_OWNERSHIP checks=57 failures=0",
+  "checks": 57,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "history-gameplay",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 68.2,
+  "last": "SUMMARY groups=56 checks=5161 failures=0",
+  "checks": 5161,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "history-android",
+  "exit": 1,
+  "timeout": false,
+  "seconds": 70.4,
+  "last": "SUMMARY groups=56 checks=5161 failures=1",
+  "checks": 5161,
+  "failures": 1,
+  "marker_count": 1,
+  "fail_lines": [
+   "FAIL: production gameplay shell runnable from project",
+   "FAIL P1A3 Gameplay shell and boundaries (51 checks)"
+  ],
+  "error_lines": [],
+  "stderr_bytes": 0
+ }
+]

@@ -1,0 +1,6 @@
+# Rain-only profile, 72-tick dry spell, surviving beds at tick 72 (both #3 6ea7be0 and #9 71b7832 gave identical results)
+silence                 alive 0
+rain WR@20 + MF@32      alive 18
+rain WR@20 + WR@26      alive 9
+rain WR@48              alive 0   (soil wets, nine West Ridge beds already permanently damaged)
+rain MF@38              alive 9

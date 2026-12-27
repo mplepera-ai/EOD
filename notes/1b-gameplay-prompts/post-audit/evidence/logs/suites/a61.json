@@ -1,0 +1,67 @@
+[
+ {
+  "suite": "tests/phase1a42a",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.7,
+  "last": "PASS_A3_TARGETED checks=1601 failures=0 score_matrix_comparisons=1536 forbidden_villager_fields=11",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa4",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.1,
+  "last": "PASS_A4_TARGETED checks=47 failures=0 forbidden_villager_fields=11",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa5",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 2.0,
+  "last": "PASS_A5_TARGETED checks=57 failures=0",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa6",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 3.6,
+  "last": "PASS_A6_TARGETED checks=49 failures=0",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/phase1a42a_passa61",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 3.6,
+  "last": "PASS_A6_1_TARGETED checks=387 failures=0 rejected_cases=39",
+  "checks": null,
+  "failures": null,
+  "marker_count": 0,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ }
+]

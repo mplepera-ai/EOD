@@ -1,0 +1,30 @@
+p9 1d3 exit=0
+p9 1d2 exit=0
+p8 1d2 exit=0
+same 1d2 after.txt
+same 1d2 repeat.txt
+same 1d2 transit.txt
+same 1d2 transition.txt
+same 1d2 write.txt
+p9 1d1 exit=0
+p8 1d1 exit=0
+same 1d1 after.txt
+same 1d1 before.txt
+same 1d1 repeat.txt
+same 1d1 transit.txt
+same 1d1 write.txt
+p9 1c1 exit=0
+p8 1c1 exit=0
+same 1c1 after.txt
+same 1c1 before.txt
+same 1c1 repeat.txt
+same 1c1 write.txt
+p9 1c2 exit=0
+p8 1c2 exit=0
+same 1c2 after.txt
+same 1c2 before.txt
+same 1c2 expiry.txt
+same 1c2 repeat.txt
+same 1c2 write.txt
+aftermath exit=0
+RESTART_DONE

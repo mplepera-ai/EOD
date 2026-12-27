@@ -1,0 +1,28 @@
+[
+ {
+  "suite": "tests/witnesses",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 12.5,
+  "last": "WITNESSES checks=149 failures=0",
+  "checks": 149,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/powers",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 11.9,
+  "last": "DIVINE_POWERS checks=372 failures=0",
+  "checks": 372,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ }
+]

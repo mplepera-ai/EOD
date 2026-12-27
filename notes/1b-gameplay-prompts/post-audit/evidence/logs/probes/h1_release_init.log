@@ -1,0 +1,19 @@
+### p9 debug
+H1 {"advance":true,"awaken":false,"island":true,"objects":3,"presences":43,"profile":"plain","sites":4,"spell":false,"villagers":40}
+H1 {"advance":true,"awaken":true,"island":true,"objects":3,"presences":43,"profile":"rain","sites":4,"spell":true,"villagers":40}
+H1 {"advance":true,"awaken":true,"island":true,"objects":3,"presences":43,"profile":"focus","sites":18,"spell":true,"villagers":40}
+H1_FIELDS {"has_spell":true}
+H1_DONE
+EXIT=0
+### p9 asserts stripped (release proxy)
+H1 {"advance":true,"awaken":false,"island":false,"objects":0,"presences":0,"profile":"plain","sites":0,"spell":false,"villagers":40}
+H1 {"advance":true,"awaken":false,"island":false,"objects":0,"presences":0,"profile":"rain","sites":0,"spell":false,"villagers":40}
+H1 {"advance":true,"awaken":false,"island":false,"objects":0,"presences":0,"profile":"focus","sites":0,"spell":false,"villagers":40}
+SCRIPT ERROR: Invalid access to property or key 'spell' on a base object of type 'Dictionary'.
+H1_FIELDS {"has_spell":false}
+H1_DONE
+EXIT=0
+### main asserts stripped
+H1 {"advance":true,"awaken":false,"island":false,"objects":0,"presences":0,"profile":"plain","sites":0,"spell":false,"villagers":40}
+H1_DONE
+EXIT=0

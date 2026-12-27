@@ -1,0 +1,14 @@
+# One advance_time(1) on an idle 2-core x86-64 VM, Godot 4.7.2 headless (median of 3 consecutive ticks, ms).
+TC {"events":85,"ms_med":0,"ms_min":0,"profile":"plain","tick":62}        # main 1A.4.1 session, non-cadence tick
+TC {"events":205,"ms_med":0,"ms_min":0,"profile":"plain","tick":302}
+TC {"events":325,"ms_med":0,"ms_min":0,"profile":"plain","tick":602}
+TC {"events":268,"ms_med":168,"ms_min":162,"profile":"settlement","tick":26}  # #7, bounded at 72
+TC {"events":414,"ms_med":314,"ms_min":312,"profile":"settlement","tick":62}
+TC {"events":435,"ms_med":361,"ms_min":328,"profile":"settlement","tick":72}
+TC {"events":302,"ms_med":204,"ms_min":202,"profile":"focus","tick":26}       # #9, continuous, rain@20
+TC {"events":486,"ms_med":408,"ms_min":398,"profile":"focus","tick":58}
+TC {"events":765,"ms_med":726,"ms_min":724,"profile":"focus","tick":110}
+TC {"events":1082,"ms_med":1270,"ms_min":1261,"profile":"focus","tick":202}
+TC {"events":1411,"ms_med":2077,"ms_min":2050,"profile":"focus","tick":302}
+TC {"events":1920,"ms_med":3607,"ms_min":3533,"profile":"focus","tick":452}
+TC {"events":2361,"ms_med":5876,"ms_min":5662,"profile":"focus","tick":602}

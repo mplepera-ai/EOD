@@ -1,0 +1,28 @@
+[
+ {
+  "suite": "preview/test_miracle",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 8.5,
+  "last": "FIRST_MIRACLE checks=26 failures=0",
+  "checks": 26,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/dry_spell",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 10.6,
+  "last": "DRY_SPELL checks=115 failures=0",
+  "checks": 115,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ }
+]

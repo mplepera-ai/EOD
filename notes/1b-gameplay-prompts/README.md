@@ -1,18 +1,25 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Next gameplay assignment — [1C.1 · Local witnesses](EOD_1C1_local_witnesses_Codex_Prompt.md).** The starting candidate is [PR #4](https://github.com/mplepera-ai/EOD/pull/4) at [d44d862](https://github.com/mplepera-ai/EOD/commit/d44d8624b1fe76add592626ef09b6f63d56211e0). The letters follow Phase 1 Document 74. The decimal steps below are proposed separate implementation and review assignments. This packet adds no game code and accepts no phase.
+**Next assignment — [1D.3.1 · Correct startup, identity, explanations and stone placement](post-audit/Codex_1D_3_1.md).** Read the [independent audit](post-audit/evidence/INDEPENDENT_AUDIT.md) and [technical decision](post-audit/ADR-1D.3.2.md). The gameplay parent is [PR #9](https://github.com/mplepera-ai/EOD/pull/9) at `71b7832bd48e8c072a1bbeeb8b7012a705fe6078`. No branch has been accepted through this documentation update.
 
 ## Start one assignment
 
-Copy the following into Codex with access to the EOD repository. For subsequent assignments change only the filename to the one in the table. The instructions live on a documentation branch. The game starts from the parent named inside each prompt.
-
 ```text
-Work in mplepera-ai/EOD. Fetch origin and read the full file with
-git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/EOD_1C1_local_witnesses_Codex_Prompt.md
-Carry out that one prompt through testing and a draft PR. Use its gameplay parent, not the documentation branch. Keep hardware testing and optimization deferred. Stop at the stated handoff. Do not merge.
+Work in mplepera-ai/EOD. Fetch origin. Read and execute only the following prompt.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1D_3_1.md
+Use its pinned gameplay parent, complete the tests and prepare a draft correction PR. Leave PRs #1–9, main, hardware testing and the existing 1E.1 prototype untouched. Stop for review.
 ```
 
-Run one step at a time. Review the handoff SHA before advancing. The example above applies through 1F.1. For 1F.2 wait for explicit owner reactivation. For 1F.3 request a documentation-only assessment.
+| Order | Assignment | Review status |
+| --- | --- | --- |
+| First | [C1/C2 · 1D.3.1](post-audit/Codex_1D_3_1.md) | Proposed next correction on the #9 candidate |
+| After C1/C2 review | [C3 · 1D.3.2](post-audit/Codex_1D_3_2.md) | Continuous play and lossless save storage, desktop only |
+| Separate line | [C4 · A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, no gameplay dependency |
+| Before resuming 1E | Independent re-audit and owner play | Confirm corrected evidence, including the desktop 30-minute route |
+
+**Hold all nine drafts.** #1 is superseded. Preserve unique historical records. Keep the A6 review work separate from the gameplay stack. The existing `gameplay/1e1-touch-discovery` prototype at `e2d20e8817d31e60788e9af316e5213f9694d02d` is one unreviewed five-file commit on #9. Preserve it unchanged. After explicit resumption, port only its reviewed changes onto a new branch from the corrected parent. Retest the actual combined gameplay and UI. Keep 1E.2 and later assignments queued. The original assignments below remain reference documents.
+
+The original [Claude report](post-audit/evidence/INDEPENDENT_AUDIT.md), [commands](post-audit/evidence/COMMANDS.md), [inventory](post-audit/evidence/SHA_INVENTORY.md), [probes](post-audit/evidence/probes/), logs and eight rendered captures are archived unchanged. Original ZIP SHA-256 `b3a629924f7434417ab23dabaf1a258523fd699e07da3e344b5865c80a95e350`. The report records recommendations at audit time. Use the new prompts for planned dispatch order and branch choices.
 
 ## Existing foundation
 
@@ -23,7 +30,7 @@ Run one step at a time. Review the handoff SHA before advancing. The example abo
 
 These are existing delivery candidates. Verify their current state before reuse. PR #4 reports a gameplay-specific fix for stale or empty intent. That does not establish a fix on the separate mobile PR #2. Do not merge that PR as a gameplay dependency.
 
-## Remaining prompts
+## Original checkpoint prompts
 
 | Step | Prompt | Player outcome or review decision |
 | --- | --- | --- |
@@ -43,6 +50,6 @@ These are existing delivery candidates. Verify their current state before reuse.
 
 Use the [independent review prompt](EOD_Independent_Review_Prompt.md) with the checkpoint ID and draft PR. Send confirmed defects back with the [correction prompt](EOD_Correction_Prompt.md), then review the new SHA. Keep source, tests, evidence and dispositions tied to the same candidate. Record actual owner feedback for rendered milestones, especially 1D, 1E and 1F.
 
-The owner requested gameplay before further phone testing and optimization. Use an isolated sequence of software candidates through **1F.1**. Mobile 1A.4, deferred platform evidence and other outstanding gates stay open. Preserve the existing benchmark configuration. Do not use branch progress as a substitute for formal acceptance under Documents 61, 73 and 74.
+The owner prioritized gameplay and deferred phone testing and optimization. The current correction hold takes precedence over the original sequence. Mobile 1A.4, deferred platform evidence and other outstanding gates stay open. Preserve the existing benchmark configuration. Do not use branch progress as a substitute for formal acceptance under Documents 61, 73 and 74.
 
 **1F.2** is reserved for later device and performance work. **1F.3** can prepare a preliminary HOLD report before that evidence is available. A final recommendation needs the actual reference-device runs, independent reviews and owner play. No prompt authorizes an automatic merge, freeze, tag, release or Phase 2.

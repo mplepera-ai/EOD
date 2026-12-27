@@ -1,0 +1,21 @@
+# Codex · A6.2.1 · Final-intent consistency on the separate mobile line
+
+Scope is F6 only. Start at [PR #2](https://github.com/mplepera-ai/EOD/pull/2), `verify/pass-a6.1-mobile` at `77c52aabf42df69ce5c3ab7b88910ecd8d42c697`. Use a new `fix/a6-2-1-final-intent` branch and draft PR against that exact head branch so the corrective delta can be reviewed before any update to #2. Preserve the existing PR and its target `review/pass-a6.1`. No gameplay merge, export or device work.
+
+## Controls for this assignment
+
+Work in [mplepera-ai/EOD](https://github.com/mplepera-ai/EOD). Fetch current refs, read applicable AGENTS.md and confirm the exact parent before editing. Use an isolated worktree and a single writer. Protect local changes. Retrieve this packet from branch `docs/1b-gameplay-prompts` under `notes/1b-gameplay-prompts/post-audit/`. Read [the report](evidence/INDEPENDENT_AUDIT.md), [commands](evidence/COMMANDS.md), [SHA inventory](evidence/SHA_INVENTORY.md) and [technical decision](ADR-1D.3.2.md). Inspect scripts before running them. Adapt machine-specific paths and engine location in disposable copies only. The archived probes use debug assertions. Run them in a debug-capable editor executable. Exclude scratch probes from the baseline dependency scans.
+
+Pin Godot 4.7.2.stable.official.ed1daf0bf, Mobile renderer, GDScript, 40 villagers, fixed ticks, deterministic order, strict integer identities/centimetres, named RNG and atomic publication. Read Phase 1 Rev A 61–75 and applicable architecture and historical compatibility records. No numerical tuning, scope expansion, weakened tests, changed golden fixtures, feature work on 1E.1, phone runs, platform builds or general optimization.
+
+Start with a failing reproduction on the parent. For every correction provide actual before and after outputs, a valid neighbor case, deterministic continuation and a clean retry. Use fresh user directories, timeouts, exit status, required terminal counts and clean logs. Explain every difference. Run normal and clean-source checks. If the pinned executable or a required test is unavailable, report exactly what is pending.
+
+Keep evidence under a new notes directory. Commit only scoped changes, push the named branch without force and verify the remote head. Open or update the specified draft PR. Report exact parent/head, changed files, commands, logs, unresolved risks and a seven-gate assessment. Do not merge, retarget earlier PRs, close issues, claim owner acceptance or start another assignment.
+
+Read the C4 correction in the archived report and run probes/h4_decision_mismatch.gd in a scratch copy. At tick 132 give actor 6 a food-only context. Stage tick 144 with decision 87 selecting eat. Compare control with prior idle intent 46 by reference, copy, null and in-place substitutions. Verify actor, target, action, status, owner, decision ID, start and end times, interleaved actors and multiple boundaries. Repeat through 156. Distinguish 126 versus 127 events from next IDs 127 versus 128.
+
+In incremental_tick_validation.gd verify each actor’s ordered utility decisions against its preceding intent and prove the final published intent is the exact result of its last applicable decision. Preserve prior intent when no decision applies. Use strict types and ownership, including nested values. Study the #4 proof independently without importing gameplay code. A failed candidate must leave all prior identities, world, ledger, latest cause map, indexes and next ID intact. A retry must match clean continuation.
+
+Review the changes in tests/phase1a41.gd and tests/fixtures/phase1a41_fault_session.gd relative to the bridge. Map each historical assertion to its retained purpose, verify the identity-aware positive control and show that all prior negative cases still detect the relevant failure. Request separate review of that disposition. Do not weaken the historical suite.
+
+Run A3–A6.2, ownership, integer-ID and new decision checks, both historical configurations, both C156/C288 scheduler controls and preflight negative cases in software. Distinguish expected launcher behavior from new failures. Report no timing or mobile acceptance claims. Request an independent reviewer other than the bridge author for the bridge-specific work. Stop.

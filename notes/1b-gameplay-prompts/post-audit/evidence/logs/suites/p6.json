@@ -1,0 +1,28 @@
+[
+ {
+  "suite": "tests/stories",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 8.9,
+  "last": "STORIES checks=91 failures=0",
+  "checks": 91,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ },
+ {
+  "suite": "tests/witnesses",
+  "exit": 0,
+  "timeout": false,
+  "seconds": 9.3,
+  "last": "WITNESSES checks=149 failures=0",
+  "checks": 149,
+  "failures": 0,
+  "marker_count": 1,
+  "fail_lines": [],
+  "error_lines": [],
+  "stderr_bytes": 0
+ }
+]

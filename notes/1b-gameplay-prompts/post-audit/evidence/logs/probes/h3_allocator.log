@@ -1,0 +1,16 @@
+### p3
+### p9
+H3 {"advance_1":true,"advance_12":true,"allocated":55,"cast_after":false,"profile":"plain","save_error":"","save_ok":true,"tick_after":13,"valid_after_alloc":true,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":56,"cast_after":false,"profile":"rain","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3_DONE
+EXIT=0
+H3 {"advance_1":true,"advance_12":true,"allocated":55,"cast_after":false,"profile":"plain","save_error":"","save_ok":true,"tick_after":13,"valid_after_alloc":true,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":56,"cast_after":false,"profile":"rain","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":56,"cast_after":false,"profile":"powers","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":57,"cast_after":false,"profile":"witnesses","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":57,"cast_after":false,"profile":"stories","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":65,"cast_after":false,"profile":"settlement","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":70,"cast_after":false,"profile":"drought","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3 {"advance_1":false,"advance_12":false,"allocated":70,"cast_after":false,"profile":"focus","save_error":"Invalid slot or snapshot","save_ok":false,"tick_after":4,"valid_after_alloc":false,"valid_before":true}
+H3_DONE
+EXIT=0

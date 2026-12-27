@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OUT {"alive_end":12,"built":{"actors":[6,13,14],"claim":241,"event":486,"object":[105],"origin":176,"tick":56},"claim_count":6,"claims":[[241,24,7,6,176,"plain"],[246,24,8,9,176,"plain"],[384,36,13,12,176,"tentative"],[388,36,14,15,148,"plain"],[517,60,34,33,285,"tentative"],[521,60,42,43,285,"plain"]],"cmds":[["rain:0",20,true,""]],"events":611,"focus_tick":56,"harvest":{"beds":[9,0,3],"delivered":1,"healed":0,"showers":1},"profile":"focus","reserve_end":4,"route":"rain:0@20","tick_end":72}
+OUT_DONE
+EXIT=0

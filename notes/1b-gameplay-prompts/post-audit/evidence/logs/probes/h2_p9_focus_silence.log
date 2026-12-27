@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+H2 {"advance_ok":true,"bulk_ms":464,"events":429,"file_bytes":682015,"frames":25,"gatherings":1,"memories":23,"object":0,"one_tick_ms":338,"parts":{"cells":5368,"frames":112065,"gatherings":4500,"jobs":3204,"ledger":503845,"memories":8369,"villagers":31031},"profile":"focus","reserve":5,"route":"silence","save_error":"","save_ms":1461,"save_ok":true,"snapshot_bytes":681365,"tick":56,"validate_ms":304}
+H2 {"advance_ok":true,"bulk_ms":712,"events":670,"file_bytes":989375,"frames":27,"gatherings":1,"memories":33,"object":0,"one_tick_ms":639,"parts":{"cells":5346,"frames":121042,"gatherings":4500,"jobs":2,"ledger":802753,"memories":12255,"villagers":31209},"profile":"focus","reserve":5,"route":"silence","save_error":"","save_ms":4476,"save_ok":true,"snapshot_bytes":988723,"tick":108,"validate_ms":577}
+H2 {"advance_ok":true,"bulk_ms":2390,"events":1240,"file_bytes":1707706,"frames":27,"gatherings":1,"memories":38,"object":0,"one_tick_ms":1748,"parts":{"cells":5349,"frames":121042,"gatherings":4500,"jobs":2,"ledger":1518931,"memories":14267,"villagers":31284},"profile":"focus","reserve":5,"route":"silence","save_error":"","save_ms":9617,"save_ok":true,"snapshot_bytes":1707055,"tick":300,"validate_ms":1636}
+H2 {"advance_ok":true,"bulk_ms":6761,"events":2115,"file_bytes":2792467,"frames":27,"gatherings":1,"memories":38,"object":0,"one_tick_ms":4686,"parts":{"cells":5349,"frames":121042,"gatherings":4500,"jobs":3976,"ledger":2599690,"memories":14267,"villagers":31312},"profile":"focus","reserve":5,"route":"silence","save_error":"","save_ms":22279,"save_ok":true,"snapshot_bytes":2791816,"tick":600,"validate_ms":4493}
+H2 {"advance_ok":true,"bulk_ms":29686,"events":3345,"file_bytes":4436318,"frames":27,"gatherings":1,"memories":38,"object":0,"one_tick_ms":26504,"parts":{"cells":5352,"frames":121042,"gatherings":4500,"jobs":3301,"ledger":4244165,"memories":14267,"villagers":31358},"profile":"focus","reserve":5,"route":"silence","save_error":"","save_ms":100961,"save_ok":true,"snapshot_bytes":4435666,"tick":1080,"validate_ms":24845}
+H2 {"advance_ok":true,"bulk_ms":81372,"events":5177,"file_bytes":6923812,"frames":27,"gatherings":1,"memories":38,"object":0,"one_tick_ms":78347,"parts":{"cells":5352,"frames":121042,"gatherings":4500,"jobs":4031,"ledger":6730921,"memories":14267,"villagers":31364},"profile":"focus","reserve":5,"route":"silence","save_error":"","save_ms":259612,"save_ok":true,"snapshot_bytes":6923159,"tick":1800,"validate_ms":88667}
+H2_RELOAD {"continued":true,"loaded":true,"restored":true,"same_after_12":true}
+H2_DONE
+EXIT=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+H2_FRESH {"continued_12":true,"load_error":"","load_ms":44521,"loaded":true,"resave_bytes":6968011,"resave_error":"","resave_ok":true,"restored":true,"slot":"focus_silence","tick":1800}
+EXIT=0

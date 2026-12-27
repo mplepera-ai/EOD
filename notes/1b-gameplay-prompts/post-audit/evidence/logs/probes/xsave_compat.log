@@ -1,0 +1,11 @@
+# Saves written by an earlier build, loaded by a later build in a fresh process, then advanced 12 ticks.
+# Writer digest = canonical snapshot digest after the writer's own 12-tick continuation.
+XW p8 drought tick 30 (rain@20) bytes 465257  writer digest d5bfcc62c798c19bad876be8b54616c44240a6616b5a6223486bb8a4c12bc85d
+XW p8 drought tick 60          bytes 738894  writer digest 29abe3bfc683838b3346a3eeb7e19b7846137056d43ac3e536e46106352815b9
+XW p7 settlement tick 30 (rain@20) bytes 417301 writer digest 80e2a381333e971ea0e292d0410c5c35c3dfc925684f2204bc2d9a6868afe04a
+XW p4 powers tick 30 (rain@20) bytes 167115  writer digest 9809c1572b2c4cad6d6790fb34dad2cbbe7ab1780c1004e70ffdb566e8cc0b3a
+XL p9 loads p8_drought_30    loaded restored continued digest d5bfcc62c798c19bad876be8b54616c44240a6616b5a6223486bb8a4c12bc85d (same)
+XL p9 loads p8_drought_60    loaded restored continued digest 29abe3bfc683838b3346a3eeb7e19b7846137056d43ac3e536e46106352815b9 (same)
+XL p9 loads p7_settlement_30 loaded restored continued digest 80e2a381333e971ea0e292d0410c5c35c3dfc925684f2204bc2d9a6868afe04a (same)
+XL p9 loads p4_powers_30     loaded restored continued digest 9809c1572b2c4cad6d6790fb34dad2cbbe7ab1780c1004e70ffdb566e8cc0b3a (same)
+XL p8 loads p7_settlement_30 loaded restored continued digest 80e2a381333e971ea0e292d0410c5c35c3dfc925684f2204bc2d9a6868afe04a (same)

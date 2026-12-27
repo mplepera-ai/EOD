@@ -1,0 +1,34 @@
+### p4
+PW ["rain accepted",true,3]
+PW ["duplicate same quote",true,"Ready in 6 s"]
+PW ["stale growth quote after a tick",true,"Unknown power"]
+PW ["rain cooldown (5 left)",true,"Unknown power"]
+PW ["preview float plot",true,"Ready in 5 s"]
+PW ["preview bool plot",true,"Ready in 5 s"]
+PW ["preview string plot",true,"Ready in 5 s"]
+PW ["preview heal float id",true,"Select a villager"]
+PW ["forged zero-cost sign",true,"Target changed. Select again."]
+PW ["forged serial",true,"Target changed. Select again."]
+PW ["sign float x",true,"Choose an island location"]
+PW ["three signs then empty",true,0]
+PW ["non-dictionary command",true,"Invalid request"]
+PW ["command with Object value",true,"Invalid request"]
+PW_DONE failed_expectations=0
+EXIT=0
+### p9
+PW ["rain accepted",true,3]
+PW ["duplicate same quote",true,"Ready in 6 s"]
+PW ["stale growth quote after a tick",true,"Unknown power"]
+PW ["rain cooldown (5 left)",true,"Unknown power"]
+PW ["preview float plot",true,"Ready in 5 s"]
+PW ["preview bool plot",true,"Ready in 5 s"]
+PW ["preview string plot",true,"Ready in 5 s"]
+PW ["preview heal float id",true,"Select a villager"]
+PW ["forged zero-cost sign",true,"Target changed. Select again."]
+PW ["forged serial",true,"Target changed. Select again."]
+PW ["sign float x",true,"Choose an island location"]
+PW ["three signs then empty",true,0]
+PW ["non-dictionary command",true,"Invalid request"]
+PW ["command with Object value",true,"Invalid request"]
+PW_DONE failed_expectations=0
+EXIT=0
