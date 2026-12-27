@@ -111,6 +111,8 @@ static func activity(snapshot: Dictionary, v: Dictionary) -> String:
 	for row: Dictionary in pending.get("people",[]):
 		if row.id!=v.id: continue
 		if pending.phase=="returning": return "Returning from the clearing"
+		if pending.phase=="arrived":
+			return {"construct_sacred_focus":"Arranging the stones","attend_focus":"Beside the stones","pray":"Praying at the stones"}[pending.action]
 		return {"construct_sacred_focus":"Gathering stones","attend_focus":"Visiting the stones","pray":"Going to pray"}[pending.action]
 	for j: Dictionary in snapshot.world.spell.get("response",{}).get("trips",[]):
 		if j.actor!=v.id: continue
@@ -183,6 +185,7 @@ static func judgment(snapshot: Dictionary, v: Dictionary) -> String:
 		if meanings.has(e.facts.selected_key):
 			var f: Dictionary = m.encoded_facts
 			var cue: String = f.get("report",f.get("sight",""))
-			var source := "Heard" if f.has("report") else "Saw"
-			return "%s %s · %s\n%s" % [source,cue,meanings[e.facts.selected_key],summary]
+			var labels := {"shower":"rain","shoots":"new shoots","steadier":"a recovery","glow":"a light","displacement":"a stone move"}
+			var source := "Heard of" if f.has("report") else "Saw"
+			return "%s %s · %s\n%s" % [source,labels.get(cue,cue),meanings[e.facts.selected_key],summary]
 	return summary

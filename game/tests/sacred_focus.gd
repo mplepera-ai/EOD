@@ -154,12 +154,46 @@ func fixture() -> void:
 	check(events(d,"human.reserve_restored").map(func(x):return x.tick)==[48,84] and d.world.spell.divine.reserve==5,"forecast")
 	print("FIXTURE ",e," authority=",Codec.new().encode(d).sha256_text())
 
+func alternative_routes() -> void:
+	# Salient but not helpful. Acknowledgment alone cannot start construction.
+	var light := fresh()
+	cast_at(light,"sign",{"x_cm":-2500,"z_cm":-1550})
+	var only := advance(light,96)
+	var counts := Focus.totals(only.world.villagers,69)
+	check(counts.recognition>0 and counts.devotion==0 and events(only,"human.focus_proposed").is_empty(),"recognized sign alone")
+	# Spend the rest on distant lights. No witnesses, no direct refund.
+	var spent := fresh()
+	advance(spent,20)
+	cast_at(spent,"rain",0)
+	var far := {"x_cm":-6900,"z_cm":0}
+	cast_at(spent,"sign",far)
+	advance(spent,24)
+	cast_at(spent,"sign",far)
+	advance(spent,28)
+	cast_at(spent,"sign",far)
+	check(spent.snapshot().world.spell.divine.reserve==0,"spent to zero")
+	var later := advance(spent,168)
+	check(events(later,"human.reserve_restored").map(func(e):return e.tick)==[48,84,120]
+		and later.world.spell.divine.reserve==3 and later.world.spell.divine.carry==0,"actual capped schedule")
+	# Only ordinary commands. Move a real stone into the reserved clearing.
+	var blocked := fresh()
+	advance(blocked,20)
+	cast_at(blocked,"rain",0)
+	advance(blocked,48)
+	cast_at(blocked,"move",{"entity_id":66,"x_cm":-2150,"z_cm":0})
+	advance(blocked,50)
+	cast_at(blocked,"move",{"entity_id":66,"x_cm":-3400,"z_cm":-600})
+	var stopped := advance(blocked,84)
+	check(events(stopped,"human.focus_interrupted").size()==1 and stopped.world.spatial.objects.size()==3
+		and not stopped.world.spell.sacred.object and stopped.world.spell.sacred.pending.is_empty(),"occupied clearing stays blocked")
+
 func run() -> void:
 	var s := Island.create(true,true,true,true,true)
 	check(s.awaken("focus"),"open")
 	initial=s.snapshot()
 	boundaries()
 	fixture()
+	alternative_routes()
 	var quiet := advance(s,108)
 	check(quiet.world.spell.sacred.object==0 and events(quiet,"human.task_completed").size()>8 and quiet.world.spell.divine.earned==0,"working silence")
 	var empty := fresh()

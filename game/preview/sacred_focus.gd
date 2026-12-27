@@ -10,7 +10,7 @@ func start_session() -> bool:
 
 func _ready() -> void:
 	super._ready()
-	_title.text="RECOGNITION AND SACRED FOCUS"
+	_title.text="SACRED FOCUS"
 	_hud.add_child(presence)
 	presence.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	presence.add_theme_font_size_override("font_size",15)
@@ -26,7 +26,7 @@ func _sync() -> void:
 	super._sync()
 	var d: Dictionary = fields.divine
 	presence.text="Recognition %d/%d   ·   Devotion %d/%d" % [counts.recognition,counts.living,counts.devotion,counts.living]
-	if d.earned: presence.text+="   ·   +%d reserve from presence" % d.earned
+	if d.earned: presence.text+="\n+%d reserve from presence" % d.earned
 	var mapping: Dictionary = world.pool().mapping()
 	if not mapping.has(sacred.object): return
 	var proxy := instance_from_id(mapping[sacred.object]) as Node3D
@@ -52,6 +52,8 @@ func _update_fields() -> void:
 	var j: Dictionary = sacred.pending
 	if not j.is_empty() and j.phase!="returning":
 		if j.action==Focus.BUILD: condition.text="People are gathering stones west of the fields.\nTap a walker to follow their story."
+		elif j.phase=="arrived":
+			condition.text="A visitor bows beside the stones." if j.action=="pray" else "A visitor pauses beside the stones."
 		else: condition.text="A visitor is heading to the stones.\nTap the clearing to see who built it."
 	elif sacred.object and fields.tick<Spell.DRY_END:
 		condition.text="Three stones now stand west of the fields.\nTap them to trace the story."

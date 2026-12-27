@@ -15,7 +15,7 @@ if pathlib.Path("game/simulation/humans/settlement_routine.gd").exists(): delta 
 if pathlib.Path("game/simulation/humans/field_response.gd").exists(): delta += 1
 if pathlib.Path("game/simulation/humans/sacred_focus.gd").exists():
     delta += 1
-    suites["tests/sacred_focus"]=("SACRED_FOCUS",92)
+    suites["tests/sacred_focus"]=("SACRED_FOCUS",122)
 for m in ("gameplay","android"):
     suites[m] = ("SUMMARY groups=56",5163 + 2*delta)
 if pathlib.Path("game/tests/witnesses.gd").exists():
@@ -44,7 +44,6 @@ def check(name):
     expected=int(name=="android")
     print(name, lines[-1], "exit",result.returncode,flush=True)
     fails=[l for l in lines if l.startswith("FAIL")]
-    assert not any(l.startswith('FAIL ') for l in lines if not expected), name
     assert fails==([] if not expected else ["FAIL: production gameplay shell runnable from project", f"FAIL P1A3 Gameplay shell and boundaries ({53+delta} checks)"]),fails
     assert result.returncode==expected and not any(re.search("ERROR|WARNING|Assertion failed|FATAL",l) for l in lines),name
     prefix,n=suites[name]
