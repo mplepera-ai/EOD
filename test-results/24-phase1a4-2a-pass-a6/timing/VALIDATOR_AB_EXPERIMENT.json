@@ -1,0 +1,16 @@
+[
+  {
+    "variant": "candidate_final",
+    "samples": 7,
+    "tick_validation_ms": 0.817286,
+    "validation_commit_ms": 0.903571,
+    "serial_total_ms": 2.049857
+  },
+  {
+    "variant": "direct_validator_experiment",
+    "samples": 7,
+    "tick_validation_ms": 0.892,
+    "validation_commit_ms": 0.978,
+    "serial_total_ms": 2.139143
+  }
+]

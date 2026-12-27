@@ -1,0 +1,1270 @@
+{
+	"authoritative_population": 40,
+	"authority_unchanged": null,
+	"caps": {
+		"crop_instances": 256,
+		"lights": 2,
+		"particle_capacity": 560,
+		"shadow_casters": 64,
+		"shadow_lights": 1,
+		"spike_nodes": 86
+	},
+	"config": {
+		"authoritative_seed": 910003,
+		"crop_instances": 256,
+		"durations_seconds": {
+			"A": 60.0,
+			"B": 180.0,
+			"C": 600.0,
+			"D": 60.0
+		},
+		"fences": 48,
+		"frame_cap": 120000,
+		"huts": 12,
+		"input_cap": 128,
+		"lights": 2,
+		"max_fps": 120,
+		"objects": 3,
+		"rain_particles": 512,
+		"renderer": "mobile",
+		"resolution": "1280x900 desktop; physical device native viewport",
+		"sample_cap": 640,
+		"seed": 950004,
+		"shadow_casters": 64,
+		"shadow_lights": 1,
+		"sign_particles": 48,
+		"storage": 8,
+		"tick_cap": 2000,
+		"villagers": 40,
+		"warmup_seconds": 10.0
+	},
+	"control_without_spike_snapshot_equal": true,
+	"effective_fps": 32.7737300841899,
+	"elapsed_seconds": 60.017581,
+	"final_snapshot_digest": "de2ff30964e6dbaa02981f1fe43e90a2255b7a3657c4bb4834ef8067b2df5639",
+	"final_tick": 170,
+	"frame_ms": {
+		"count": 1967,
+		"dropped": 0,
+		"max": 57.071,
+		"mean": 30.5122425012709,
+		"median": 30.506,
+		"p95": 32.274,
+		"p99": 36.748
+	},
+	"hardware": {
+		"cpu": "AMD Ryzen 7 7730U with Radeon Graphics",
+		"device_model": "Dell 15 DC15255",
+		"engine": "4.7.2-stable (official)",
+		"gpu": "AMD Radeon (TM) Graphics",
+		"gpu_vendor": "AMD",
+		"os": "Windows",
+		"os_version": "10.0.26200",
+		"physical_mobile_test": false,
+		"rendering_method": "mobile",
+		"resolution": [
+			1280,
+			900
+		]
+	},
+	"initial_snapshot_digest": "c9041df04b581aa7e377ebaafd2353cacdd417d477c0ec623e81b062f91f47d4",
+	"input_events": [
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Pause"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "Pause",
+			"selected": 0,
+			"speed": "Pause"
+		},
+		{
+			"action": "1x",
+			"selected": 0,
+			"speed": "1x"
+		},
+		{
+			"action": "Fast",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "pan",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "zoom",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "rotate",
+			"selected": 0,
+			"speed": "Fast"
+		},
+		{
+			"action": "select",
+			"selected": 6,
+			"speed": "Fast"
+		},
+		{
+			"action": "clear",
+			"selected": 0,
+			"speed": "Fast"
+		}
+	],
+	"input_to_post_draw_ms": {
+		"count": 61,
+		"dropped": 0,
+		"max": 31.66,
+		"mean": 29.1522950819672,
+		"median": 30.111,
+		"p95": 30.971,
+		"p99": 31.66
+	},
+	"launcher_to_first_post_draw_ms": 1559.0,
+	"profile": "D",
+	"runner": {
+		"catching_up": false,
+		"error": "",
+		"pending_ticks": 0.789154000000003,
+		"speed": "Fast"
+	},
+	"samples": [
+		{
+			"draw_calls": 325.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 72.151,
+			"pending_ticks": 0.0,
+			"primitives": 45732.0,
+			"seconds": 0.030902,
+			"static_memory_bytes": 52998825.0,
+			"tick": 0,
+			"video_memory_bytes": 75851920.0,
+			"viewport_render_cpu_ms": 0.495000004768372,
+			"viewport_render_gpu_ms": 1.5809999704361,
+			"visible_objects": 440.0
+		},
+		{
+			"draw_calls": 323.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.462,
+			"pending_ticks": 0.0,
+			"primitives": 45538.0,
+			"seconds": 1.007908,
+			"static_memory_bytes": 53002637.0,
+			"tick": 0,
+			"video_memory_bytes": 75851920.0,
+			"viewport_render_cpu_ms": 0.328000009059906,
+			"viewport_render_gpu_ms": 1.8289999961853,
+			"visible_objects": 433.0
+		},
+		{
+			"draw_calls": 306.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.234,
+			"pending_ticks": 0.0,
+			"primitives": 44194.0,
+			"seconds": 2.019317,
+			"static_memory_bytes": 53004501.0,
+			"tick": 0,
+			"video_memory_bytes": 75851920.0,
+			"viewport_render_cpu_ms": 0.416999995708466,
+			"viewport_render_gpu_ms": 1.87999999523163,
+			"visible_objects": 416.0
+		},
+		{
+			"draw_calls": 300.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 31.262,
+			"pending_ticks": 0.0,
+			"primitives": 43762.0,
+			"seconds": 3.025002,
+			"static_memory_bytes": 53320453.0,
+			"tick": 0,
+			"video_memory_bytes": 75851920.0,
+			"viewport_render_cpu_ms": 0.333999991416931,
+			"viewport_render_gpu_ms": 1.43499994277954,
+			"visible_objects": 410.0
+		},
+		{
+			"draw_calls": 306.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.892,
+			"pending_ticks": 0.0,
+			"primitives": 44728.0,
+			"seconds": 4.000355,
+			"static_memory_bytes": 53240813.0,
+			"tick": 0,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.41100001335144,
+			"viewport_render_gpu_ms": 1.49399995803833,
+			"visible_objects": 598.0
+		},
+		{
+			"draw_calls": 300.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.115,
+			"pending_ticks": 0.0,
+			"primitives": 43762.0,
+			"seconds": 5.006902,
+			"static_memory_bytes": 53242581.0,
+			"tick": 0,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.393999993801117,
+			"viewport_render_gpu_ms": 2.05100011825562,
+			"visible_objects": 410.0
+		},
+		{
+			"draw_calls": 300.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.584,
+			"pending_ticks": 0.0,
+			"primitives": 43762.0,
+			"seconds": 6.013274,
+			"static_memory_bytes": 53244633.0,
+			"tick": 0,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.360000014305115,
+			"viewport_render_gpu_ms": 2.04200005531311,
+			"visible_objects": 410.0
+		},
+		{
+			"draw_calls": 300.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.431,
+			"pending_ticks": 0.00937499999999991,
+			"primitives": 43754.0,
+			"seconds": 7.022649,
+			"static_memory_bytes": 53263029.0,
+			"tick": 1,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.439000010490417,
+			"viewport_render_gpu_ms": 1.97699999809265,
+			"visible_objects": 406.0
+		},
+		{
+			"draw_calls": 300.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 31.381,
+			"pending_ticks": 0.0417230000000002,
+			"primitives": 43758.0,
+			"seconds": 8.030736,
+			"static_memory_bytes": 53265333.0,
+			"tick": 5,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.398999989032745,
+			"viewport_render_gpu_ms": 1.5110000371933,
+			"visible_objects": 408.0
+		},
+		{
+			"draw_calls": 296.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.538,
+			"pending_ticks": 0.934663,
+			"primitives": 43454.0,
+			"seconds": 9.003971,
+			"static_memory_bytes": 53284717.0,
+			"tick": 8,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.333000004291534,
+			"viewport_render_gpu_ms": 1.46399998664856,
+			"visible_objects": 404.0
+		},
+		{
+			"draw_calls": 307.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.757,
+			"pending_ticks": 0.960391,
+			"primitives": 44264.0,
+			"seconds": 10.010403,
+			"static_memory_bytes": 54073201.0,
+			"tick": 12,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.342000007629395,
+			"viewport_render_gpu_ms": 2.01999998092651,
+			"visible_objects": 416.0
+		},
+		{
+			"draw_calls": 299.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.675,
+			"pending_ticks": 0.989211000000001,
+			"primitives": 43690.0,
+			"seconds": 11.017608,
+			"static_memory_bytes": 54080001.0,
+			"tick": 16,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.335999995470047,
+			"viewport_render_gpu_ms": 1.29900002479553,
+			"visible_objects": 409.0
+		},
+		{
+			"draw_calls": 305.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 32.988,
+			"pending_ticks": 0.0203110000000004,
+			"primitives": 44634.0,
+			"seconds": 12.025383,
+			"static_memory_bytes": 54059321.0,
+			"tick": 21,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.358999997377396,
+			"viewport_render_gpu_ms": 1.40600001811981,
+			"visible_objects": 586.0
+		},
+		{
+			"draw_calls": 299.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.778,
+			"pending_ticks": 0.929375000000001,
+			"primitives": 43690.0,
+			"seconds": 13.002649,
+			"static_memory_bytes": 54079097.0,
+			"tick": 24,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.416999995708466,
+			"viewport_render_gpu_ms": 2.0789999961853,
+			"visible_objects": 409.0
+		},
+		{
+			"draw_calls": 299.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.896,
+			"pending_ticks": 0.929375000000001,
+			"primitives": 43694.0,
+			"seconds": 14.010455,
+			"static_memory_bytes": 54080033.0,
+			"tick": 24,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.323000013828278,
+			"viewport_render_gpu_ms": 1.52300000190735,
+			"visible_objects": 411.0
+		},
+		{
+			"draw_calls": 299.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.041,
+			"pending_ticks": 0.939392000000001,
+			"primitives": 43686.0,
+			"seconds": 15.020472,
+			"static_memory_bytes": 54082073.0,
+			"tick": 25,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.326999992132187,
+			"viewport_render_gpu_ms": 2.02900004386902,
+			"visible_objects": 407.0
+		},
+		{
+			"draw_calls": 299.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 32.648,
+			"pending_ticks": 0.969272000000001,
+			"primitives": 43690.0,
+			"seconds": 16.027942,
+			"static_memory_bytes": 54083553.0,
+			"tick": 29,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.323000013828278,
+			"viewport_render_gpu_ms": 1.96899998188019,
+			"visible_objects": 409.0
+		},
+		{
+			"draw_calls": 296.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.325,
+			"pending_ticks": 0.896644000000001,
+			"primitives": 43458.0,
+			"seconds": 17.009785,
+			"static_memory_bytes": 54085393.0,
+			"tick": 33,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.361000001430511,
+			"viewport_render_gpu_ms": 1.68900001049042,
+			"visible_objects": 406.0
+		},
+		{
+			"draw_calls": 291.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.926,
+			"pending_ticks": 0.927456000000001,
+			"primitives": 43034.0,
+			"seconds": 18.017488,
+			"static_memory_bytes": 54087449.0,
+			"tick": 37,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.333000004291534,
+			"viewport_render_gpu_ms": 1.2940000295639,
+			"visible_objects": 401.0
+		},
+		{
+			"draw_calls": 284.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.32,
+			"pending_ticks": 0.952996000000001,
+			"primitives": 42530.0,
+			"seconds": 19.023873,
+			"static_memory_bytes": 54095769.0,
+			"tick": 41,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.321000009775162,
+			"viewport_render_gpu_ms": 1.59700000286102,
+			"visible_objects": 394.0
+		},
+		{
+			"draw_calls": 290.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 33.138,
+			"pending_ticks": 0.967144000000001,
+			"primitives": 43474.0,
+			"seconds": 20.02741,
+			"static_memory_bytes": 54091561.0,
+			"tick": 45,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.386999994516373,
+			"viewport_render_gpu_ms": 1.81099998950958,
+			"visible_objects": 571.0
+		},
+		{
+			"draw_calls": 284.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.426,
+			"pending_ticks": 0.879332000000001,
+			"primitives": 42530.0,
+			"seconds": 21.005457,
+			"static_memory_bytes": 54094177.0,
+			"tick": 49,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.328999996185303,
+			"viewport_render_gpu_ms": 2.02800011634827,
+			"visible_objects": 394.0
+		},
+		{
+			"draw_calls": 284.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.554,
+			"pending_ticks": 0.879332000000001,
+			"primitives": 42534.0,
+			"seconds": 22.015446,
+			"static_memory_bytes": 54095113.0,
+			"tick": 49,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.374000012874603,
+			"viewport_render_gpu_ms": 1.85000002384186,
+			"visible_objects": 396.0
+		},
+		{
+			"draw_calls": 284.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.413,
+			"pending_ticks": 0.885410000000001,
+			"primitives": 42526.0,
+			"seconds": 23.021524,
+			"static_memory_bytes": 54097081.0,
+			"tick": 50,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.35699999332428,
+			"viewport_render_gpu_ms": 1.54799997806549,
+			"visible_objects": 392.0
+		},
+		{
+			"draw_calls": 284.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 34.328,
+			"pending_ticks": 0.802346000000001,
+			"primitives": 42530.0,
+			"seconds": 24.000758,
+			"static_memory_bytes": 54098489.0,
+			"tick": 54,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.375,
+			"viewport_render_gpu_ms": 1.31599998474121,
+			"visible_objects": 394.0
+		},
+		{
+			"draw_calls": 278.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.105,
+			"pending_ticks": 0.831890000000001,
+			"primitives": 42058.0,
+			"seconds": 25.008144,
+			"static_memory_bytes": 54100257.0,
+			"tick": 58,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.342000007629395,
+			"viewport_render_gpu_ms": 1.82500004768372,
+			"visible_objects": 388.0
+		},
+		{
+			"draw_calls": 291.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.99,
+			"pending_ticks": 0.869730000000001,
+			"primitives": 43034.0,
+			"seconds": 26.017604,
+			"static_memory_bytes": 54102025.0,
+			"tick": 62,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.453000009059906,
+			"viewport_render_gpu_ms": 1.30299997329712,
+			"visible_objects": 401.0
+		},
+		{
+			"draw_calls": 285.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.123,
+			"pending_ticks": 0.882130000000001,
+			"primitives": 42602.0,
+			"seconds": 27.020704,
+			"static_memory_bytes": 54110393.0,
+			"tick": 66,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.324999988079071,
+			"viewport_render_gpu_ms": 1.20700001716614,
+			"visible_objects": 395.0
+		},
+		{
+			"draw_calls": 291.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 32.28,
+			"pending_ticks": 0.803154,
+			"primitives": 43546.0,
+			"seconds": 28.00096,
+			"static_memory_bytes": 54106449.0,
+			"tick": 70,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.46000000834465,
+			"viewport_render_gpu_ms": 1.31400001049042,
+			"visible_objects": 572.0
+		},
+		{
+			"draw_calls": 285.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 34.536,
+			"pending_ticks": 0.836454000000001,
+			"primitives": 42602.0,
+			"seconds": 29.009285,
+			"static_memory_bytes": 54109065.0,
+			"tick": 74,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.398999989032745,
+			"viewport_render_gpu_ms": 1.77300000190735,
+			"visible_objects": 395.0
+		},
+		{
+			"draw_calls": 285.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.29,
+			"pending_ticks": 0.836454000000001,
+			"primitives": 42606.0,
+			"seconds": 30.017371,
+			"static_memory_bytes": 54109929.0,
+			"tick": 74,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.361999988555908,
+			"viewport_render_gpu_ms": 1.29900002479553,
+			"visible_objects": 397.0
+		},
+		{
+			"draw_calls": 285.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 32.675,
+			"pending_ticks": 0.846271000000001,
+			"primitives": 42598.0,
+			"seconds": 31.027188,
+			"static_memory_bytes": 54111897.0,
+			"tick": 75,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.414000004529953,
+			"viewport_render_gpu_ms": 1.48599994182587,
+			"visible_objects": 393.0
+		},
+		{
+			"draw_calls": 285.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.188,
+			"pending_ticks": 0.752639000000001,
+			"primitives": 42602.0,
+			"seconds": 32.00378,
+			"static_memory_bytes": 54113305.0,
+			"tick": 79,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.379000008106232,
+			"viewport_render_gpu_ms": 1.21599996089935,
+			"visible_objects": 395.0
+		},
+		{
+			"draw_calls": 277.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 37.13,
+			"pending_ticks": 0.784439000000001,
+			"primitives": 41986.0,
+			"seconds": 33.01173,
+			"static_memory_bytes": 54115073.0,
+			"tick": 83,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.409000009298325,
+			"viewport_render_gpu_ms": 1.71099996566772,
+			"visible_objects": 387.0
+		},
+		{
+			"draw_calls": 270.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 34.898,
+			"pending_ticks": 0.817483000000001,
+			"primitives": 41458.0,
+			"seconds": 34.019991,
+			"static_memory_bytes": 54116841.0,
+			"tick": 87,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.319000005722046,
+			"viewport_render_gpu_ms": 1.25199997425079,
+			"visible_objects": 380.0
+		},
+		{
+			"draw_calls": 267.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 35.159,
+			"pending_ticks": 0.853271000000001,
+			"primitives": 41186.0,
+			"seconds": 35.028938,
+			"static_memory_bytes": 54124873.0,
+			"tick": 91,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.389999985694885,
+			"viewport_render_gpu_ms": 1.99600005149841,
+			"visible_objects": 377.0
+		},
+		{
+			"draw_calls": 273.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.067,
+			"pending_ticks": 0.755911000000001,
+			"primitives": 42130.0,
+			"seconds": 36.004598,
+			"static_memory_bytes": 54120593.0,
+			"tick": 95,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.330000013113022,
+			"viewport_render_gpu_ms": 1.56500005722046,
+			"visible_objects": 554.0
+		},
+		{
+			"draw_calls": 267.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 34.142,
+			"pending_ticks": 0.790519000000001,
+			"primitives": 41186.0,
+			"seconds": 37.01325,
+			"static_memory_bytes": 54123209.0,
+			"tick": 99,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.814999997615814,
+			"viewport_render_gpu_ms": 1.66999995708466,
+			"visible_objects": 377.0
+		},
+		{
+			"draw_calls": 267.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.657,
+			"pending_ticks": 0.790519000000001,
+			"primitives": 41190.0,
+			"seconds": 38.018024,
+			"static_memory_bytes": 54124073.0,
+			"tick": 99,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.335999995470047,
+			"viewport_render_gpu_ms": 1.56900000572205,
+			"visible_objects": 379.0
+		},
+		{
+			"draw_calls": 267.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 31.871,
+			"pending_ticks": 0.798933000000001,
+			"primitives": 41184.0,
+			"seconds": 39.026438,
+			"static_memory_bytes": 54126249.0,
+			"tick": 100,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.337999999523163,
+			"viewport_render_gpu_ms": 1.85000002384186,
+			"visible_objects": 376.0
+		},
+		{
+			"draw_calls": 267.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.996,
+			"pending_ticks": 0.710313000000001,
+			"primitives": 41188.0,
+			"seconds": 40.004283,
+			"static_memory_bytes": 54127657.0,
+			"tick": 104,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.354000002145767,
+			"viewport_render_gpu_ms": 1.55999994277954,
+			"visible_objects": 378.0
+		},
+		{
+			"draw_calls": 265.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 34.785,
+			"pending_ticks": 0.746433000000001,
+			"primitives": 41164.0,
+			"seconds": 41.013313,
+			"static_memory_bytes": 54129929.0,
+			"tick": 108,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.555000007152557,
+			"viewport_render_gpu_ms": 1.74100005626678,
+			"visible_objects": 376.0
+		},
+		{
+			"draw_calls": 269.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.915,
+			"pending_ticks": 0.778789000000001,
+			"primitives": 41372.0,
+			"seconds": 42.021402,
+			"static_memory_bytes": 54132201.0,
+			"tick": 112,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.367000013589859,
+			"viewport_render_gpu_ms": 1.22200000286102,
+			"visible_objects": 380.0
+		},
+		{
+			"draw_calls": 268.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 32.274,
+			"pending_ticks": 0.791501000000002,
+			"primitives": 41284.0,
+			"seconds": 43.02458,
+			"static_memory_bytes": 54140233.0,
+			"tick": 116,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.323000013828278,
+			"viewport_render_gpu_ms": 1.74000000953674,
+			"visible_objects": 379.0
+		},
+		{
+			"draw_calls": 274.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.553,
+			"pending_ticks": 0.698533000000001,
+			"primitives": 42228.0,
+			"seconds": 44.001338,
+			"static_memory_bytes": 54135953.0,
+			"tick": 120,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.632000029087067,
+			"viewport_render_gpu_ms": 1.38300001621246,
+			"visible_objects": 556.0
+		},
+		{
+			"draw_calls": 268.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 56.987,
+			"pending_ticks": 0.740373000000001,
+			"primitives": 41284.0,
+			"seconds": 45.011798,
+			"static_memory_bytes": 54138533.0,
+			"tick": 124,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.361000001430511,
+			"viewport_render_gpu_ms": 1.28299999237061,
+			"visible_objects": 379.0
+		},
+		{
+			"draw_calls": 268.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.883,
+			"pending_ticks": 0.740373000000001,
+			"primitives": 41288.0,
+			"seconds": 46.016421,
+			"static_memory_bytes": 54139469.0,
+			"tick": 124,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.361999988555908,
+			"viewport_render_gpu_ms": 1.20099997520447,
+			"visible_objects": 381.0
+		},
+		{
+			"draw_calls": 268.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 31.541,
+			"pending_ticks": 0.746066000000001,
+			"primitives": 41280.0,
+			"seconds": 47.022114,
+			"static_memory_bytes": 54141473.0,
+			"tick": 125,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.324000000953674,
+			"viewport_render_gpu_ms": 1.33599996566772,
+			"visible_objects": 377.0
+		},
+		{
+			"draw_calls": 268.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 33.578,
+			"pending_ticks": 0.764422000000002,
+			"primitives": 41284.0,
+			"seconds": 48.026703,
+			"static_memory_bytes": 54142881.0,
+			"tick": 129,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.370999991893768,
+			"viewport_render_gpu_ms": 1.39600002765656,
+			"visible_objects": 379.0
+		},
+		{
+			"draw_calls": 267.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 33.59,
+			"pending_ticks": 0.673646000000002,
+			"primitives": 41188.0,
+			"seconds": 49.004009,
+			"static_memory_bytes": 54144649.0,
+			"tick": 133,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.342000007629395,
+			"viewport_render_gpu_ms": 1.15199995040894,
+			"visible_objects": 378.0
+		},
+		{
+			"draw_calls": 258.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 34.293,
+			"pending_ticks": 0.700226000000002,
+			"primitives": 40920.0,
+			"seconds": 50.010654,
+			"static_memory_bytes": 54146417.0,
+			"tick": 137,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.312000006437302,
+			"viewport_render_gpu_ms": 1.26699995994568,
+			"visible_objects": 369.0
+		},
+		{
+			"draw_calls": 256.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 32.967,
+			"pending_ticks": 0.716910000000002,
+			"primitives": 40896.0,
+			"seconds": 51.014825,
+			"static_memory_bytes": 54154449.0,
+			"tick": 141,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.416000008583069,
+			"viewport_render_gpu_ms": 1.74600005149841,
+			"visible_objects": 367.0
+		},
+		{
+			"draw_calls": 262.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 37.568,
+			"pending_ticks": 0.724358000000002,
+			"primitives": 41840.0,
+			"seconds": 52.016687,
+			"static_memory_bytes": 54440089.0,
+			"tick": 145,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.363000005483627,
+			"viewport_render_gpu_ms": 1.43099999427795,
+			"visible_objects": 544.0
+		},
+		{
+			"draw_calls": 256.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 39.171,
+			"pending_ticks": 0.745226000000002,
+			"primitives": 40896.0,
+			"seconds": 53.021904,
+			"static_memory_bytes": 54442669.0,
+			"tick": 149,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.32600000500679,
+			"viewport_render_gpu_ms": 1.81299996376038,
+			"visible_objects": 367.0
+		},
+		{
+			"draw_calls": 256.0,
+			"engine_fps": 32.0,
+			"engine_process_ms": 37.9,
+			"pending_ticks": 0.745226000000002,
+			"primitives": 40900.0,
+			"seconds": 54.025895,
+			"static_memory_bytes": 54443533.0,
+			"tick": 149,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.319000005722046,
+			"viewport_render_gpu_ms": 1.42900002002716,
+			"visible_objects": 369.0
+		},
+		{
+			"draw_calls": 256.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 36.771,
+			"pending_ticks": 0.719498000000002,
+			"primitives": 40892.0,
+			"seconds": 55.000167,
+			"static_memory_bytes": 54445537.0,
+			"tick": 150,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.351999998092651,
+			"viewport_render_gpu_ms": 1.26400005817413,
+			"visible_objects": 365.0
+		},
+		{
+			"draw_calls": 256.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 38.223,
+			"pending_ticks": 0.740290000000002,
+			"primitives": 40896.0,
+			"seconds": 56.005365,
+			"static_memory_bytes": 54446945.0,
+			"tick": 154,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.32600000500679,
+			"viewport_render_gpu_ms": 1.27400004863739,
+			"visible_objects": 367.0
+		},
+		{
+			"draw_calls": 253.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 37.889,
+			"pending_ticks": 0.749834000000002,
+			"primitives": 40680.0,
+			"seconds": 57.007751,
+			"static_memory_bytes": 54448713.0,
+			"tick": 158,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.400000005960464,
+			"viewport_render_gpu_ms": 1.60000002384186,
+			"visible_objects": 364.0
+		},
+		{
+			"draw_calls": 265.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 39.416,
+			"pending_ticks": 0.755786000000003,
+			"primitives": 41004.0,
+			"seconds": 58.009239,
+			"static_memory_bytes": 54450481.0,
+			"tick": 162,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.333999991416931,
+			"viewport_render_gpu_ms": 1.38199996948242,
+			"visible_objects": 376.0
+		},
+		{
+			"draw_calls": 263.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 40.256,
+			"pending_ticks": 0.772766000000003,
+			"primitives": 40980.0,
+			"seconds": 59.013484,
+			"static_memory_bytes": 54458513.0,
+			"tick": 166,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.483000010251999,
+			"viewport_render_gpu_ms": 1.87000000476837,
+			"visible_objects": 374.0
+		},
+		{
+			"draw_calls": 269.0,
+			"engine_fps": 33.0,
+			"engine_process_ms": 39.575,
+			"pending_ticks": 0.789154000000003,
+			"primitives": 41924.0,
+			"seconds": 60.017581,
+			"static_memory_bytes": 54454233.0,
+			"tick": 170,
+			"video_memory_bytes": 75992464.0,
+			"viewport_render_cpu_ms": 0.36599999666214,
+			"viewport_render_gpu_ms": 1.27900004386902,
+			"visible_objects": 551.0
+		}
+	],
+	"scene_construct_ms": 363.901,
+	"scene_first_post_draw_ms": 412.042,
+	"smoke_only": false,
+	"tick_ms": {
+		"count": 170,
+		"dropped": 0,
+		"max": 47.599,
+		"mean": 27.0097352941176,
+		"median": 27.185,
+		"p95": 32.248,
+		"p99": 33.598
+	},
+	"unavailable": {
+		"full_cpu_frame": "Engine process and viewport CPU render timings are partial stages, not a synthesized total",
+		"input_to_photon": "Post-draw is a scripted engine proxy, not physical touch-to-display latency",
+		"process_rss": "See external launcher samples if available",
+		"thermal": "Not collected by Godot; see physical-device helper/procedure",
+		"zero_render_timing": "Null means monitor unsupported/unavailable, never zero cost"
+	}
+}

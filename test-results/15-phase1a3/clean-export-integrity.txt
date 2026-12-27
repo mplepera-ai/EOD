@@ -1,0 +1,5 @@
+Staged canonical tree: d54b3418c09086dfd7f18cf7bdcf7469d2c1110d
+Lean source files: 121
+All lean source bytes verified against staged Git blobs and normal working source.
+No .git, editor cache, archive blobs or runtime user data exported.
+Manifest SHA256: ab940df9dd19e6fba2264788172a7cc15a31e953fb5364478769df8673b79a11

@@ -29,3 +29,7 @@ game/addons/curved_lines_2d/screenshots/
 game/.test-runtime/
 game/override.cfg
 game/docs/baselines/test-output.txt
+
+# Delivered test evidence is kept on purpose under test-results/
+!test-results/**/benchmark/
+!test-results/**/*.log

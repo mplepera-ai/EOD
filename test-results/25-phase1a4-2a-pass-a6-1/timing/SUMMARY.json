@@ -1,0 +1,42 @@
+{
+ "a6": {
+  "runs": 7,
+  "all_tick_mean_ms": 0.2429441391941392,
+  "all_tick_p99_ms": 2.587,
+  "ordinary_cadence_mean_ms": 1.4843246753246753,
+  "threshold_tick144_mean_ms": 2.987,
+  "first_decision_tick12_mean_ms": 11.389857142857142,
+  "threshold_tick192_median_ms": 2.125,
+  "threshold_tick276_median_ms": 2.149,
+  "validator_tick192_median_ms": 0.85405,
+  "validator_tick276_median_ms": 0.8696325,
+  "validator_tick192_mean_ms": 0.912965,
+  "validator_tick276_mean_ms": 0.8694271428571428,
+  "final_digest_156": [
+   "b01f78ff8de22f615e8f4ee529bc155d2640667562568129f52415f099c1ba51"
+  ],
+  "final_digest_288": [
+   "36139cb135487e2fd123106ce0bace56d38daafea57b0735ff482dda6c61e0b7"
+  ]
+ },
+ "a61": {
+  "runs": 7,
+  "all_tick_mean_ms": 0.2277087912087912,
+  "all_tick_p99_ms": 2.472,
+  "ordinary_cadence_mean_ms": 1.3992467532467532,
+  "threshold_tick144_mean_ms": 2.653857142857143,
+  "first_decision_tick12_mean_ms": 10.673428571428571,
+  "threshold_tick192_median_ms": 2.146,
+  "threshold_tick276_median_ms": 2.468,
+  "validator_tick192_median_ms": 0.87195,
+  "validator_tick276_median_ms": 0.888365,
+  "validator_tick192_mean_ms": 0.8736035714285715,
+  "validator_tick276_mean_ms": 0.9436328571428572,
+  "final_digest_156": [
+   "b01f78ff8de22f615e8f4ee529bc155d2640667562568129f52415f099c1ba51"
+  ],
+  "final_digest_288": [
+   "36139cb135487e2fd123106ce0bace56d38daafea57b0735ff482dda6c61e0b7"
+  ]
+ }
+}

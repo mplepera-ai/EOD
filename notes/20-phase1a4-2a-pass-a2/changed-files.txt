@@ -1,0 +1,9 @@
+M	app/bootstrap/incremental_tick_validation.gd
+M	app/bootstrap/world_session.gd
+M	domain/humans/human_store.gd
+M	domain/spatial/spatial_store.gd
+M	domain/world/world_state.gd
+M	performance/cadence_stage_diagnostics.gd
+A	performance/pass_a2_semantic_capture.gd
+M	simulation/humans/human_maintenance.gd
+M	tests/phase1a42a.gd

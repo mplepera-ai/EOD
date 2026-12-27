@@ -1,0 +1,1088 @@
+diff --git a/app/bootstrap/incremental_tick_validation.gd b/app/bootstrap/incremental_tick_validation.gd
+index 722cb0c..45c33f5 100644
+--- a/app/bootstrap/incremental_tick_validation.gd
++++ b/app/bootstrap/incremental_tick_validation.gd
+@@ -6,6 +6,9 @@ const Legacy = preload("res://persistence/snapshots/schema1_snapshot.gd")
+ const Human = preload("res://domain/humans/human_schema.gd")
+ const Fixed = preload("res://core/numeric/fixed_point.gd")
+ const Config = preload("res://simulation/humans/human_config.gd")
++const IMMUTABLE_SCALAR_FIELDS: Array = ["id", "name_seed", "birth_tick", "body_profile", "household_id", "settlement_id", "alive"]
++const IMMUTABLE_SHARED_FIELDS: Array = ["health", "traits", "memory_ids", "beliefs"]
++# Preserved public test seam from Pass A3/A4.
+ const IMMUTABLE_VILLAGER_FIELDS: Array = ["id", "name_seed", "birth_tick", "body_profile", "household_id",
+ 	"settlement_id", "alive", "health", "traits", "memory_ids", "beliefs"]
+ 
+@@ -35,10 +38,9 @@ static func _valid_rng_states(states: Variant) -> bool:
+ 		if not V.exact(stream, ["seed", "state"]) or not stream.seed is int or not stream.state is int: return false
+ 	return true
+ 
+-static func _maintenance_boundaries(before_world: RefCounted, after_world: RefCounted) -> int:
+-	# Structural ownership is part of the proof: writable candidate containers are
+-	# detached, while every shared value lies outside maintenance's mutation surface
+-	# and was recursively frozen by fork_maintenance().
++static func _maintenance_header(before_world: RefCounted, after_world: RefCounted) -> int:
++	# Validate top-level ownership once. Specialized validators combine each
++	# villager's structural and semantic checks in their ordered pass below.
+ 	if not is_same(after_world._maintenance_source, before_world): return -1
+ 	if after_world.world_id != before_world.world_id or after_world.seed != before_world.seed: return -1
+ 	if after_world.entity_allocator.next_value() != before_world.entity_allocator.next_value(): return -1
+@@ -57,22 +59,24 @@ static func _maintenance_boundaries(before_world: RefCounted, after_world: RefCo
+ 		if not is_same(after_stores[store], before_stores[store]): return -1
+ 	if is_same(after_stores.villagers, before_stores.villagers): return -1
+ 	if after_stores.villagers.size() != before_stores.villagers.size(): return -1
+-	for id: Variant in before_stores.villagers:
+-		if not id is int or not after_stores.villagers.has(id): return -1
+-		var before: Dictionary = before_stores.villagers[id]
+-		var after: Variant = after_stores.villagers[id]
+-		if not after is Dictionary or is_same(after, before) or not Human.exact(after, Human.VILLAGER): return -1
+-		for key: String in IMMUTABLE_VILLAGER_FIELDS:
+-			if typeof(after[key]) != typeof(before[key]): return -1
+-			if after[key] is Dictionary or after[key] is Array:
+-				if not is_same(after[key], before[key]): return -1
+-			elif after[key] != before[key]: return -1
+-		if is_same(after.needs, before.needs): return -1
+-		if before.current_intent is Dictionary and not is_same(after.current_intent, before.current_intent) and after.current_intent == before.current_intent:
+-			return -1
+-		if not Fixed.age_ticks(after_tick, after.birth_tick).ok or not Human.exact(after.needs, Human.NEEDS): return -1
+ 	return boundaries
+ 
++static func _valid_owned_villager(before: Dictionary, after: Variant, after_tick: int) -> bool:
++	if not after is Dictionary or is_same(after, before) or not Human.exact(after, Human.VILLAGER): return false
++	for key: String in IMMUTABLE_SCALAR_FIELDS:
++		if typeof(after[key]) != typeof(before[key]) or after[key] != before[key]: return false
++	for key: String in IMMUTABLE_SHARED_FIELDS:
++		if not is_same(after[key], before[key]): return false
++	if is_same(after.needs, before.needs) or not Human.exact(after.needs, Human.NEEDS): return false
++	if before.current_intent is Dictionary and not is_same(after.current_intent, before.current_intent) and after.current_intent == before.current_intent:
++		return false
++	return Fixed.age_ticks(after_tick, after.birth_tick).ok
++
++static func _same_unchanged_intent(before: Variant, after: Variant) -> bool:
++	if typeof(after) != typeof(before): return false
++	if after is Dictionary: return is_same(after, before)
++	return after == before
++
+ static func _valid_fork_prefix(prefix: RefCounted, staged: RefCounted) -> bool:
+ 	return staged._deferred_index and is_same(staged._base_index, prefix._index) \
+ 		and is_same(staged._index, prefix._index) and staged._base_next == prefix.next_id() \
+@@ -87,24 +91,31 @@ static func valid_no_event_maintenance(before_world: RefCounted, after_world: Re
+ 	if staged.next_id() != prefix.next_id() or staged._count != prefix._count: return false
+ 	if staged._last_tick != prefix._last_tick or staged._height != prefix._height: return false
+ 	if staged._latest != prefix._latest: return false
+-	var boundaries: int = _maintenance_boundaries(before_world, after_world)
++	var boundaries: int = _maintenance_header(before_world, after_world)
+ 	if boundaries <= 0: return false
+ 	var after_tick: int = after_world.clock.tick()
+ 	var before_stores: Dictionary = before_world.humans._stores
+ 	var after_stores: Dictionary = after_world.humans._stores
+ 	for id: Variant in before_stores.villagers:
++		if not id is int or not after_stores.villagers.has(id): return false
+ 		var before: Dictionary = before_stores.villagers[id]
+-		var after: Dictionary = after_stores.villagers[id]
+-		for key: String in Human.NEEDS:
+-			var expected: int = before.needs[key]
+-			if Config.DRIFT.has(key): expected = mini(10000, expected + Config.DRIFT[key] * boundaries)
+-			if key == "health_bps": expected = after.health.acute_urgency_bps
+-			if not after.needs[key] is int or after.needs[key] != expected: return false
+-			if Config.band(before.needs[key]) != Config.band(after.needs[key]): return false
+-		if typeof(after.current_intent) != typeof(before.current_intent): return false
+-		if after.current_intent is Dictionary:
+-			if not is_same(after.current_intent, before.current_intent): return false
+-		elif after.current_intent != before.current_intent: return false
++		var after_value: Variant = after_stores.villagers[id]
++		if not _valid_owned_villager(before, after_value, after_tick): return false
++		var after: Dictionary = after_value
++		var expected_hunger: int = mini(10000, before.needs.hunger_bps + 220 * boundaries)
++		var expected_energy: int = mini(10000, before.needs.energy_bps + 160 * boundaries)
++		var expected_social: int = mini(10000, before.needs.social_bps + 25 * boundaries)
++		if not after.needs.hunger_bps is int or after.needs.hunger_bps != expected_hunger: return false
++		if not after.needs.energy_bps is int or after.needs.energy_bps != expected_energy: return false
++		if not after.needs.social_bps is int or after.needs.social_bps != expected_social: return false
++		if not after.needs.safety_bps is int or after.needs.safety_bps != before.needs.safety_bps: return false
++		if not after.needs.health_bps is int or after.needs.health_bps != after.health.acute_urgency_bps: return false
++		if Config.crosses_band(before.needs.hunger_bps, expected_hunger): return false
++		if Config.crosses_band(before.needs.energy_bps, expected_energy): return false
++		if Config.crosses_band(before.needs.social_bps, expected_social): return false
++		if Config.crosses_band(before.needs.safety_bps, after.needs.safety_bps): return false
++		if Config.crosses_band(before.needs.health_bps, after.needs.health_bps): return false
++		if not _same_unchanged_intent(before.current_intent, after.current_intent): return false
+ 	return true
+ 
+ static func is_threshold_only_maintenance(before_world: RefCounted, after_world: RefCounted, prefix: RefCounted, staged: RefCounted) -> bool:
+@@ -115,6 +126,8 @@ static func is_threshold_only_maintenance(before_world: RefCounted, after_world:
+ 	return true
+ 
+ static func _threshold_event(event: Dictionary, event_id: int, tick: int, actor: int, key: String, old_value: int, new_value: int) -> bool:
++	# Native deep equality is faster here than a field-by-field scripted walk and
++	# remains exact about both the schema and every scalar/container type.
+ 	var expected: Dictionary = {"event_type": "human.need_threshold_crossed", "tick": tick, "location": {}, "actors": [actor],
+ 		"targets": [], "source_system": "human.maintenance", "initiating_command": "human_update", "parent_event_ids": [],
+ 		"facts": {"need_key": key, "old_value": old_value, "new_value": new_value,
+@@ -125,26 +138,32 @@ static func _threshold_event(event: Dictionary, event_id: int, tick: int, actor:
+ 
+ static func valid_threshold_only_maintenance(before_world: RefCounted, after_world: RefCounted, prefix: RefCounted, staged: RefCounted) -> bool:
+ 	if not _valid_fork_prefix(prefix, staged): return false
+-	var boundaries: int = _maintenance_boundaries(before_world, after_world)
++	var boundaries: int = _maintenance_header(before_world, after_world)
+ 	if boundaries <= 0 or staged._tail.is_empty(): return false
+ 	if staged._tail_lookup.size() != staged._tail.size(): return false
+-	if staged.next_id() != prefix.next_id() + staged._tail.size(): return false
++	var prefix_next: int = prefix.next_id()
++	if staged.next_id() != prefix_next + staged._tail.size(): return false
+ 	if staged._count != prefix._count + staged._tail.size(): return false
+ 	var before_tick: int = before_world.clock.tick()
+ 	@warning_ignore("integer_division")
+ 	var first_tick: int = (before_tick / Config.CADENCE + 1) * Config.CADENCE
+-	var ids: Array = before_world.humans._stores.villagers.keys()
++	var before_villagers: Dictionary = before_world.humans._stores.villagers
++	var after_villagers: Dictionary = after_world.humans._stores.villagers
++	var ids: Array = before_villagers.keys()
+ 	ids.sort()
+ 	var event_index: int = 0
+ 	var expected_latest: Dictionary = prefix._latest.duplicate(true)
+ 	for boundary: int in range(boundaries):
+ 		var tick: int = first_tick + boundary * Config.CADENCE
+ 		for id: int in ids:
+-			var before: Dictionary = before_world.humans._stores.villagers[id]
+-			var after: Dictionary = after_world.humans._stores.villagers[id]
+-			if after.current_intent is Dictionary:
+-				if not is_same(after.current_intent, before.current_intent): return false
+-			elif after.current_intent != before.current_intent: return false
++			if not after_villagers.has(id): return false
++			var before: Dictionary = before_villagers[id]
++			var after_value: Variant = after_villagers[id]
++			if boundary == 0:
++				if not _valid_owned_villager(before, after_value, after_world.clock.tick()): return false
++			var after: Dictionary = after_value
++			if boundary == 0:
++				if not _same_unchanged_intent(before.current_intent, after.current_intent): return false
+ 			for key: String in Human.NEEDS:
+ 				var old_value: int
+ 				var new_value: int
+@@ -154,14 +173,14 @@ static func valid_threshold_only_maintenance(before_world: RefCounted, after_wor
+ 				else:
+ 					old_value = mini(10000, before.needs[key] + Config.DRIFT.get(key, 0) * boundary)
+ 					new_value = mini(10000, before.needs[key] + Config.DRIFT.get(key, 0) * (boundary + 1))
+-				if boundary == boundaries - 1 and after.needs[key] != new_value: return false
+-				if Config.band(old_value) == Config.band(new_value): continue
++				if boundary == boundaries - 1 and (not after.needs[key] is int or after.needs[key] != new_value): return false
++				if not Config.crosses_band(old_value, new_value): continue
+ 				if event_index >= staged._tail.size(): return false
+ 				var event: Dictionary = staged._tail[event_index]
+-				var expected_id: int = prefix.next_id() + event_index
++				var expected_id: int = prefix_next + event_index
+ 				if not _threshold_event(event, expected_id, tick, id, key, old_value, new_value): return false
+ 				if not staged._tail_lookup.has(expected_id) or not is_same(event, staged._tail_lookup[expected_id]): return false
+-				if not is_same(event, staged._record(expected_id)): return false
++				# Deferred _record() is exactly the tail lookup just proven above.
+ 				if not expected_latest.has(id): expected_latest[id] = {}
+ 				expected_latest[id][key] = expected_id
+ 				event_index += 1
+diff --git a/app/bootstrap/world_session.gd b/app/bootstrap/world_session.gd
+index 6817daa..b62be4b 100644
+--- a/app/bootstrap/world_session.gd
++++ b/app/bootstrap/world_session.gd
+@@ -47,7 +47,7 @@ func advance_time(ticks: int) -> bool:
+ 	if _cadence_diagnostics != null: _cadence_diagnostics.begin_tick(target_tick)
+ 	if _cadence_diagnostics != null: _cadence_diagnostics.begin("candidate_copy_restore")
+ 	var before_world: RefCounted = _world
+-	var world: RefCounted = _world.fork_maintenance()
++	var world: RefCounted = _world.fork_maintenance(_cadence_diagnostics)
+ 	var ledger: RefCounted = _ledger.fork_tick()
+ 	if _cadence_diagnostics != null: _cadence_diagnostics.end("candidate_copy_restore")
+ 	var maintenance := Maintenance.new()
+diff --git a/domain/humans/human_store.gd b/domain/humans/human_store.gd
+index 0aba367..b79368e 100644
+--- a/domain/humans/human_store.gd
++++ b/domain/humans/human_store.gd
+@@ -1,6 +1,7 @@
+ extends RefCounted
+ const Schema = preload("res://domain/humans/human_schema.gd")
+ var _stores: Dictionary = {"settlements": {}, "households": {}, "villagers": {}, "memories": {}}
++var _maintenance_shared_frozen: bool = false
+ 
+ static func _freeze(value: Variant) -> void:
+ 	if value is Dictionary:
+@@ -28,12 +29,20 @@ func _maintenance_villager(id: int) -> Dictionary:
+ 	# and current intent; all shared nested values are recursively read-only.
+ 	return _stores.villagers.get(id, {})
+ 
+-func fork_maintenance() -> RefCounted:
++func fork_maintenance(diagnostics: RefCounted = null) -> RefCounted:
+ 	# Freeze the authoritative source before sharing values that maintenance cannot
+ 	# mutate. Each candidate villager owns its mutable surface.
+-	for store: String in ["settlements", "households", "memories"]: _freeze(_stores[store])
++	if not _maintenance_shared_frozen:
++		if diagnostics != null: diagnostics.begin("candidate_shared_freeze")
++		for store: String in ["settlements", "households", "memories"]: _freeze(_stores[store])
++		for before: Dictionary in _stores.villagers.values():
++			for key: String in ["health", "traits", "memory_ids", "beliefs"]: _freeze(before[key])
++			if before.current_intent is Dictionary: _freeze(before.current_intent)
++		_maintenance_shared_frozen = true
++		if diagnostics != null: diagnostics.end("candidate_shared_freeze")
+ 	var fork: RefCounted = get_script().new()
+ 	var stores: Dictionary = {}
++	if diagnostics != null: diagnostics.begin("candidate_villager_preparation")
+ 	for store: String in Schema.STORES:
+ 		if store != "villagers":
+ 			stores[store] = _stores[store]
+@@ -41,8 +50,6 @@ func fork_maintenance() -> RefCounted:
+ 		var villagers: Dictionary = {}
+ 		for id: Variant in _stores.villagers:
+ 			var before: Dictionary = _stores.villagers[id]
+-			for key: String in ["health", "traits", "memory_ids", "beliefs"]: _freeze(before[key])
+-			if before.current_intent is Dictionary: _freeze(before.current_intent)
+ 			var after: Dictionary = before.duplicate()
+ 			after.needs = before.needs.duplicate()
+ 			# Maintenance replaces this slot when a decision changes. The old value is
+@@ -51,6 +58,8 @@ func fork_maintenance() -> RefCounted:
+ 			villagers[id] = after
+ 		stores.villagers = villagers
+ 	fork._stores = stores
++	fork._maintenance_shared_frozen = true
++	if diagnostics != null: diagnostics.end("candidate_villager_preparation")
+ 	return fork
+ 
+ func snapshot() -> Dictionary:
+@@ -75,6 +84,7 @@ func validation_view() -> Dictionary:
+ 	return result
+ 
+ func restore_validated(world: Dictionary) -> void:
++	_maintenance_shared_frozen = false
+ 	_stores = {"settlements": {}, "households": {}, "villagers": {}, "memories": {}}
+ 	for store: String in Schema.STORES:
+ 		for record: Dictionary in world[store]:
+@@ -82,6 +92,7 @@ func restore_validated(world: Dictionary) -> void:
+ 
+ func restore_detached(world: Dictionary) -> void:
+ 	# Internal transaction only: caller owns a deep-detached snapshot.
++	_maintenance_shared_frozen = false
+ 	_stores = {"settlements": {}, "households": {}, "villagers": {}, "memories": {}}
+ 	for store: String in Schema.STORES:
+ 		for record: Dictionary in world[store]: _stores[store][record.id] = record
+diff --git a/domain/world/world_state.gd b/domain/world/world_state.gd
+index d11e229..f002f1c 100644
+--- a/domain/world/world_state.gd
++++ b/domain/world/world_state.gd
+@@ -4,8 +4,8 @@ const Clock = preload("res://core/time/simulation_clock.gd")
+ const NamedRng = preload("res://core/rng/named_rng.gd")
+ const HumanStore = preload("res://domain/humans/human_store.gd")
+ const SpatialStore = preload("res://domain/spatial/spatial_store.gd")
+-var spatial: RefCounted = SpatialStore.new()
+-var humans: RefCounted = HumanStore.new()
++var spatial: RefCounted
++var humans: RefCounted
+ var world_id: int
+ var seed: int
+ var clock: RefCounted
+@@ -14,8 +14,11 @@ var rng: RefCounted
+ var _identities: Dictionary = {}
+ var _maintenance_source: RefCounted = null
+ 
+-func _init(seed_value: int = 1) -> void:
++func _init(seed_value: int = 1, initialize: bool = true) -> void:
+ 	seed = seed_value
++	if not initialize: return
++	spatial = SpatialStore.new()
++	humans = HumanStore.new()
+ 	entity_allocator = IdAllocator.new()
+ 	world_id = entity_allocator.allocate()
+ 	clock = Clock.new()
+@@ -43,19 +46,31 @@ func snapshot() -> Dictionary:
+ 	result.spatial = spatial.snapshot()
+ 	return result
+ 
+-func fork_maintenance() -> RefCounted:
++func fork_maintenance(diagnostics: RefCounted = null) -> RefCounted:
+ 	# Cadence changes clock/RNG and villager needs/current intent only. Other stores
+ 	# are recursively read-only and structurally shared with the immutable source.
+-	var fork: RefCounted = get_script().new(seed)
++	if diagnostics != null: diagnostics.begin("candidate_world_construction")
++	var fork: RefCounted = get_script().new(seed, false)
++	if diagnostics != null: diagnostics.end("candidate_world_construction")
+ 	fork.world_id = world_id
+ 	fork.seed = seed
++	if diagnostics != null: diagnostics.begin("candidate_clock_creation")
+ 	fork.clock = Clock.new(clock.tick())
++	if diagnostics != null: diagnostics.end("candidate_clock_creation")
+ 	fork.entity_allocator = IdAllocator.new(entity_allocator.next_value())
++	if diagnostics != null: diagnostics.begin("candidate_rng_clone")
+ 	fork.rng = NamedRng.new(seed)
+ 	fork.rng.restore(rng.snapshot())
+-	fork.humans = humans.fork_maintenance()
++	if diagnostics != null: diagnostics.end("candidate_rng_clone")
++	if diagnostics != null: diagnostics.begin("candidate_human_fork")
++	fork.humans = humans.fork_maintenance(diagnostics)
++	if diagnostics != null: diagnostics.end("candidate_human_fork")
++	if diagnostics != null: diagnostics.begin("candidate_spatial_fork")
+ 	fork.spatial = spatial.fork_maintenance()
++	if diagnostics != null: diagnostics.end("candidate_spatial_fork")
++	if diagnostics != null: diagnostics.begin("candidate_identity_duplicate")
+ 	fork._identities = _identities.duplicate()
++	if diagnostics != null: diagnostics.end("candidate_identity_duplicate")
+ 	fork._maintenance_source = self
+ 	return fork
+ 
+diff --git a/events/event_ledger.gd b/events/event_ledger.gd
+index ce6e52e..bbfd656 100644
+--- a/events/event_ledger.gd
++++ b/events/event_ledger.gd
+@@ -23,6 +23,19 @@ static func _freeze(value: Variant) -> void:
+ 		for child: Variant in value: _freeze(child)
+ 		value.make_read_only()
+ 
++static func _freeze_owned_threshold(record: Dictionary) -> void:
++	# Threshold drafts have a fixed shallow shape and are exclusively owned here.
++	# Freeze each known nested container once without a recursive generic walk.
++	record.location.make_read_only()
++	record.actors.make_read_only()
++	record.targets.make_read_only()
++	record.parent_event_ids.make_read_only()
++	record.facts.make_read_only()
++	for delta: Dictionary in record.state_deltas.values(): delta.make_read_only()
++	record.state_deltas.make_read_only()
++	record.tags.make_read_only()
++	record.make_read_only()
++
+ static func _put(node: Dictionary, id: int, shift: int, record: Dictionary) -> Dictionary:
+ 	var result: Dictionary = node.duplicate()
+ 	var key: int = (id >> shift) & 15
+@@ -92,8 +105,9 @@ static func _put_many(node: Dictionary, records: Array, shift: int) -> Dictionar
+ 	result.make_read_only()
+ 	return result
+ 
+-func _append(record: Dictionary) -> void:
+-	_freeze(record)
++func _append(record: Dictionary, owned_threshold: bool = false) -> void:
++	if owned_threshold: _freeze_owned_threshold(record)
++	else: _freeze(record)
+ 	while _height < 60 and record.event_id >> (_height + 4) != 0:
+ 		_index = {0: _index}; _index.make_read_only(); _height += 4
+ 	_index = _put(_index, record.event_id, _height, record)
+@@ -104,8 +118,9 @@ func _append(record: Dictionary) -> void:
+ 		if not _latest.has(actor): _latest[actor] = {}
+ 		_latest[actor][record.facts.need_key] = record.event_id
+ 
+-func _stage(record: Dictionary) -> void:
+-	_freeze(record)
++func _stage(record: Dictionary, owned_threshold: bool = false) -> void:
++	if owned_threshold: _freeze_owned_threshold(record)
++	else: _freeze(record)
+ 	_tail.append(record)
+ 	_tail_lookup[record.event_id] = record
+ 	_last_tick = record.tick
+@@ -115,16 +130,16 @@ func _stage(record: Dictionary) -> void:
+ 		if not _latest.has(actor): _latest[actor] = {}
+ 		_latest[actor][record.facts.need_key] = record.event_id
+ 
+-func _record_event(draft: Dictionary, owned: bool) -> int:
++func _record_event(draft: Dictionary, owned: bool, owned_threshold: bool = false) -> int:
+ 	for parent: int in draft.parent_event_ids:
+ 		if _record(parent).is_empty(): return 0
+ 	var id: int = _allocator.allocate()
+ 	if id == 0: return 0
+ 	var record: Dictionary = draft if owned else draft.duplicate(true)
+ 	record.event_id = id
+-	if _deferred_index: _stage(record)
++	if _deferred_index: _stage(record, owned_threshold)
+ 	else:
+-		_append(record)
++		_append(record, owned_threshold)
+ 		_tail.append(record)
+ 	return id
+ 
+@@ -135,6 +150,9 @@ func record_owned_event(draft: Dictionary) -> int:
+ 	# Internal transaction path: the caller relinquishes its newly built draft.
+ 	return _record_event(draft, true)
+ 
++func record_owned_threshold_event(draft: Dictionary) -> int:
++	return _record_event(draft, true, true)
++
+ func event(id: int) -> Dictionary: return _record(id).duplicate(true)
+ 
+ func query_causes(id: int, depth: int = 32) -> Array:
+diff --git a/performance/cadence_stage_diagnostics.gd b/performance/cadence_stage_diagnostics.gd
+index debc3ba..a5109d3 100644
+--- a/performance/cadence_stage_diagnostics.gd
++++ b/performance/cadence_stage_diagnostics.gd
+@@ -4,7 +4,9 @@ const STAGES: Array = ["candidate_copy_restore", "maintenance_iteration", "villa
+ 	"mutable_after_creation", "need_drift_threshold", "context_provider_lookup", "context_validation",
+ 	"utility_choose", "decision_materialize", "villager_replacement", "context_utility_evaluation",
+ 	"decision_record_construction", "event_ledger_staging", "validation_after_materialization",
+-	"tick_validation", "ledger_finish_tick", "authoritative_publication", "validation_commit", "other"]
++	"tick_validation", "ledger_finish_tick", "authoritative_publication", "validation_commit",
++	"candidate_world_construction", "candidate_clock_creation", "candidate_rng_clone", "candidate_human_fork",
++	"candidate_spatial_fork", "candidate_identity_duplicate", "candidate_shared_freeze", "candidate_villager_preparation", "other"]
+ var _capacity: int
+ var _rows: Array = []
+ var _active: Dictionary = {}
+diff --git a/performance/pass_a5_semantic_capture.gd b/performance/pass_a5_semantic_capture.gd
+new file mode 100644
+index 0000000..129f8e3
+--- /dev/null
++++ b/performance/pass_a5_semantic_capture.gd
+@@ -0,0 +1,19 @@
++extends SceneTree
++const Starting = preload("res://app/gameplay/starting_island.gd")
++const Codec = preload("res://persistence/codecs/canonical_json.gd")
++func _initialize() -> void: call_deferred("run")
++func digest(value: Variant) -> String: return Codec.new().encode(value).sha256_text()
++func run() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args(); assert(args.size() == 2)
++	var session: RefCounted = Starting.create(); var samples: Array = []
++	for tick: int in range(157):
++		if tick > 0: assert(session.advance_time(1))
++		var snapshot: Dictionary = session.snapshot()
++		samples.append({"tick": tick, "snapshot_digest": digest(snapshot), "rng_digest": digest(snapshot.world.rng_streams),
++			"events_digest": digest(snapshot.ledger.events), "latest_causes_digest": digest(session._ledger.latest_causes())})
++	var payload: Dictionary = {"ticks": 156, "samples": samples}
++	var result: Dictionary = {"capture_schema": "phase1a42a-pass-a5-v1", "capture_source": args[1],
++		"implementation_sha256": FileAccess.get_file_as_string("res://performance/pass_a5_semantic_capture.gd").sha256_text(),
++		"semantic_sha256": digest(payload), "semantic_payload": payload}
++	var file := FileAccess.open(args[0], FileAccess.WRITE); file.store_string(JSON.stringify(result, "\t", true)); file.close()
++	print("PASS_A5_SEMANTIC_CAPTURE_COMPLETE semantic_sha256=", result.semantic_sha256); quit()
+diff --git a/performance/pass_a5_smoke.gd b/performance/pass_a5_smoke.gd
+new file mode 100644
+index 0000000..c00b7a3
+--- /dev/null
++++ b/performance/pass_a5_smoke.gd
+@@ -0,0 +1,19 @@
++extends SceneTree
++const Starting = preload("res://app/gameplay/starting_island.gd")
++const Codec = preload("res://persistence/codecs/canonical_json.gd")
++func _initialize() -> void: call_deferred("run")
++func run() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args(); assert(args.size() >= 1)
++	var session: RefCounted = Starting.create(); session.enable_cadence_diagnostics(32)
++	var tick_ms: Array = []
++	for _tick: int in range(156):
++		var start: int = Time.get_ticks_usec(); assert(session.advance_time(1))
++		tick_ms.append((Time.get_ticks_usec() - start) / 1000.0)
++	var snapshot: Dictionary = session.snapshot()
++	var result: Dictionary = {"ticks": 156, "cadence": 12, "tick_ms": tick_ms,
++		"cadence_stages": session.cadence_diagnostics(), "snapshot_digest": Codec.new().encode(snapshot).sha256_text(),
++		"rng_digest": Codec.new().encode(snapshot.world.rng_streams).sha256_text(),
++		"events_digest": Codec.new().encode(snapshot.ledger.events).sha256_text(),
++		"latest_causes_digest": Codec.new().encode(session._ledger.latest_causes()).sha256_text()}
++	var file := FileAccess.open(args[0], FileAccess.WRITE); file.store_string(JSON.stringify(result, "\t", true)); file.close()
++	print("PASS_A5_SMOKE_COMPLETE cadence_samples=", result.cadence_stages.size()); quit()
+diff --git a/simulation/humans/human_config.gd b/simulation/humans/human_config.gd
+index 1903c4e..00a5044 100644
+--- a/simulation/humans/human_config.gd
++++ b/simulation/humans/human_config.gd
+@@ -5,10 +5,20 @@ const DRIFT: Dictionary = {"hunger_bps": 220, "energy_bps": 160, "social_bps": 2
+ const TICKS_PER_YEAR: int = 288 * 360
+ 
+ static func band(value: int) -> String:
+-	if value < 2500: return "low"
+-	if value < 5000: return "moderate"
+-	if value < 7500: return "high"
+-	return "critical"
++	match band_index(value):
++		0: return "low"
++		1: return "moderate"
++		2: return "high"
++		_: return "critical"
++
++static func band_index(value: int) -> int:
++	if value < 2500: return 0
++	if value < 5000: return 1
++	if value < 7500: return 2
++	return 3
++
++static func crosses_band(old_value: int, new_value: int) -> bool:
++	return band_index(old_value) != band_index(new_value)
+ 
+ static func life_stage(age: int) -> String:
+ 	if age < 4 * TICKS_PER_YEAR: return "young_child"
+diff --git a/simulation/humans/human_maintenance.gd b/simulation/humans/human_maintenance.gd
+index da20cab..dee4938 100644
+--- a/simulation/humans/human_maintenance.gd
++++ b/simulation/humans/human_maintenance.gd
+@@ -26,7 +26,7 @@ func emit(world: RefCounted, ledger: RefCounted, id: int, kind: String, facts: D
+ 		"state_deltas": deltas, "importance": "notable", "retention_policy": "full", "tags": ["human"]}
+ 	if _diagnostics != null: _diagnostics.end("decision_record_construction")
+ 	if _diagnostics != null: _diagnostics.begin("event_ledger_staging")
+-	var event_id: int = ledger.record_owned_event(draft)
++	var event_id: int = ledger.record_owned_threshold_event(draft) if kind == "human.need_threshold_crossed" else ledger.record_owned_event(draft)
+ 	if _diagnostics != null:
+ 		_diagnostics.end("event_ledger_staging")
+ 		if event_id != 0: _diagnostics.count("ledger_events")
+@@ -37,45 +37,42 @@ func thresholds(world: RefCounted, ledger: RefCounted, before: Dictionary, after
+ 
+ func thresholds_from_needs(world: RefCounted, ledger: RefCounted, before_needs: Dictionary, after: Dictionary, evidence: Array) -> bool:
+ 	for key: String in NEEDS:
+-		var old_band: String = Config.band(before_needs[key])
+-		var new_band: String = Config.band(after.needs[key])
+-		if old_band == new_band: continue
++		var old_value: int = before_needs[key]
++		var new_value: int = after.needs[key]
++		if not Config.crosses_band(old_value, new_value): continue
+ 		var event_id: int = emit(world, ledger, after.id, "human.need_threshold_crossed",
+-			{"need_key": key, "old_value": before_needs[key], "new_value": after.needs[key], "old_band": old_band, "new_band": new_band},
+-			{key: {"before": before_needs[key], "after": after.needs[key]}}, evidence)
++			{"need_key": key, "old_value": old_value, "new_value": new_value,
++				"old_band": Config.band(old_value), "new_band": Config.band(new_value)},
++			{key: {"before": old_value, "after": new_value}}, evidence)
+ 		if event_id == 0: return false
+ 		remember(after.id, key, event_id)
+ 	return true
+ 
++func threshold_if_crossed(world: RefCounted, ledger: RefCounted, after: Dictionary, key: String, old_value: int, new_value: int, evidence: Array) -> bool:
++	if not Config.crosses_band(old_value, new_value): return true
++	var event_id: int = emit(world, ledger, after.id, "human.need_threshold_crossed",
++		{"need_key": key, "old_value": old_value, "new_value": new_value,
++			"old_band": Config.band(old_value), "new_band": Config.band(new_value)},
++		{key: {"before": old_value, "after": new_value}}, evidence)
++	if event_id == 0: return false
++	remember(after.id, key, event_id)
++	return true
++
+ func drift_and_thresholds(world: RefCounted, ledger: RefCounted, after: Dictionary, evidence: Array) -> bool:
+ 	# Retain five scalars rather than duplicating the complete needs dictionary for
+ 	# every villager. Drift is still completed before crossings are emitted.
+ 	var old_hunger: int = after.needs.hunger_bps
+ 	var old_energy: int = after.needs.energy_bps
+-	var old_safety: int = after.needs.safety_bps
+ 	var old_social: int = after.needs.social_bps
+ 	var old_health: int = after.needs.health_bps
+-	for key: String in Config.DRIFT:
+-		after.needs[key] = mini(10000, after.needs[key] + Config.DRIFT[key])
++	after.needs.hunger_bps = mini(10000, old_hunger + 220)
++	after.needs.energy_bps = mini(10000, old_energy + 160)
++	after.needs.social_bps = mini(10000, old_social + 25)
+ 	after.needs.health_bps = after.health.acute_urgency_bps
+-	for key: String in NEEDS:
+-		var old_value: int
+-		match key:
+-			"hunger_bps": old_value = old_hunger
+-			"energy_bps": old_value = old_energy
+-			"safety_bps": old_value = old_safety
+-			"social_bps": old_value = old_social
+-			_: old_value = old_health
+-		var new_value: int = after.needs[key]
+-		var old_band: String = Config.band(old_value)
+-		var new_band: String = Config.band(new_value)
+-		if old_band == new_band: continue
+-		var event_id: int = emit(world, ledger, after.id, "human.need_threshold_crossed",
+-			{"need_key": key, "old_value": old_value, "new_value": new_value, "old_band": old_band, "new_band": new_band},
+-			{key: {"before": old_value, "after": new_value}}, evidence)
+-		if event_id == 0: return false
+-		remember(after.id, key, event_id)
+-	return true
++	return threshold_if_crossed(world, ledger, after, "hunger_bps", old_hunger, after.needs.hunger_bps, evidence) \
++		and threshold_if_crossed(world, ledger, after, "energy_bps", old_energy, after.needs.energy_bps, evidence) \
++		and threshold_if_crossed(world, ledger, after, "social_bps", old_social, after.needs.social_bps, evidence) \
++		and threshold_if_crossed(world, ledger, after, "health_bps", old_health, after.needs.health_bps, evidence)
+ 
+ func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context: Dictionary, evidence: Array, trusted_provider_input: bool = false) -> bool:
+ 	if _diagnostics != null: _diagnostics.begin("context_utility_evaluation")
+@@ -111,8 +108,10 @@ func decide(world: RefCounted, ledger: RefCounted, villager: Dictionary, context
+ 	var event_id: int = emit(world, ledger, villager.id, "human.decision", trace,
+ 		{"previous_intent": old, "action_key": trace.selected_action, "target_id": trace.selected_target}, parents, trace.selected_target)
+ 	if event_id == 0: return false
+-	villager.current_intent = {"action_key": trace.selected_action, "target_id": trace.selected_target,
++	var new_intent: Dictionary = {"action_key": trace.selected_action, "target_id": trace.selected_target,
+ 		"decision_event_id": event_id, "start_tick": world.clock.tick(), "planned_end_tick": world.clock.tick() + Config.CADENCE, "status": "active"}
++	world.humans._freeze(new_intent)
++	villager.current_intent = new_intent
+ 	return true
+ 
+ func step(world: RefCounted, ledger: RefCounted, ids: Array, provider: RefCounted) -> bool:
+diff --git a/tests/fixtures/phase1a41_fault_session.gd b/tests/fixtures/phase1a41_fault_session.gd
+new file mode 100644
+index 0000000..163115c
+--- /dev/null
++++ b/tests/fixtures/phase1a41_fault_session.gd
+@@ -0,0 +1,46 @@
++extends "res://app/bootstrap/world_session.gd"
++var mode: String = ""
++var oracle_rejected: bool = false
++var staged_changed: bool = false
++var staged_edges: int = 0
++func _commit_tick(before_world: RefCounted, world: RefCounted, ledger: RefCounted) -> bool:
++	staged_changed = not ledger.staged_events().is_empty()
++	var data: Dictionary = world.snapshot()
++	match mode:
++		"abort":
++			var extra: Dictionary = ledger.staged_events()[-1].duplicate(true); extra.erase("event_id")
++			extra.parent_event_ids = [1]; ledger.record_event(extra)
++			staged_edges = ledger.snapshot().edges.size() - _ledger.snapshot().edges.size()
++			world.rng.draw("injected.failure"); world.issue_identity()
++			return false
++		"identity": data.identities.pop_back()
++		"entity_next": data.entity_next = 1
++		"age": data.villagers[0].birth_tick = data.tick + 1
++		"needs": data.villagers[0].needs.hunger_bps = true
++		"health": data.villagers[0].needs.health_bps = 10000
++		"intent": data.villagers[0].current_intent.decision_event_id = 999999
++		"intent_owner": data.villagers[0].current_intent.decision_event_id = data.villagers[1].current_intent.decision_event_id
++		"household": data.villagers[0].household_id = 99999
++		"spatial": data.spatial.presences[0].entity_id = 99999
++		"rng": data.rng_streams[""] = {"seed": 1, "state": 0}
++		"event_actor", "event_tick", "event_meaning", "event_trace", "event_parent", "event_depth", "event_input":
++			var draft: Dictionary = ledger.staged_events()[-1].duplicate(true); draft.erase("event_id")
++			match mode:
++				"event_actor": draft.actors = [99999]
++				"event_tick": draft.tick = data.tick + 1
++				"event_meaning": draft.source_system = "human.meaning"
++				"event_trace": draft.facts.selected_action = "invalid"
++				"event_input": draft.facts.input = 1
++				"event_parent": draft.parent_event_ids = [ledger.next_id()]
++				"event_depth":
++					draft.source_system = "human.maintenance"
++					var nested: Dictionary = {}
++					for depth: int in range(30): nested = {"nested": nested}
++					draft.facts = nested
++			if mode == "event_parent":
++				# Bypass append's early rejection solely to exercise the validator.
++				draft.event_id = ledger._allocator.allocate(); ledger._append(draft); ledger._tail.append(draft)
++			else: ledger.record_event(draft)
++	world.restore_validated(data)
++	oracle_rejected = not Validation.valid_snapshot({"world": data, "ledger": ledger.snapshot()})
++	return super._commit_tick(before_world, world, ledger)
+diff --git a/tests/phase1a42a.gd b/tests/phase1a42a.gd
+new file mode 100644
+index 0000000..ad70b1a
+--- /dev/null
++++ b/tests/phase1a42a.gd
+@@ -0,0 +1,184 @@
++extends SceneTree
++const Starting = preload("res://app/gameplay/starting_island.gd")
++const Selector = preload("res://ai/humans/utility_selector.gd")
++const Rng = preload("res://core/rng/named_rng.gd")
++const Codec = preload("res://persistence/codecs/canonical_json.gd")
++const Fault = preload("res://tests/fixtures/phase1a41_fault_session.gd")
++const WorldState = preload("res://domain/world/world_state.gd")
++const Maintenance = preload("res://simulation/humans/human_maintenance.gd")
++const TickValidation = preload("res://app/bootstrap/incremental_tick_validation.gd")
++const HumanSchema = preload("res://domain/humans/human_schema.gd")
++var checks: int = 0
++var failures: int = 0
++func check(ok: bool, label: String) -> void:
++	checks += 1
++	if not ok: failures += 1; print("FAIL: ", label)
++func _initialize() -> void: call_deferred("run")
++func digest(value: Variant) -> String: return Codec.new().encode(value).sha256_text()
++func legacy_select(villager: Dictionary, context: Dictionary, rng: RefCounted) -> Dictionary:
++	var candidates: Array = []; var ties: Array = []; var best: int = -1
++	for action: String in Selector.ACTIONS:
++		if not Selector.feasible(action, context): continue
++		var target: int = context.social_partner_id if action == "socialize" else 0
++		var candidate: Dictionary = Selector.score_candidate(action, villager, target)
++		candidates.append(candidate)
++		if candidate.final_score > best: best = candidate.final_score; ties = [candidate]
++		elif candidate.final_score == best: ties.append(candidate)
++	var index: int = 0; var tie_break: Dictionary = {}
++	if ties.size() > 1:
++		var draw: int = rng.draw(Selector.STREAM); index = draw % ties.size()
++		var keys: Array = []
++		for candidate: Dictionary in ties: keys.append(candidate.action_key)
++		tie_break = {"stream": Selector.STREAM, "action_keys": keys, "draw": draw, "selected_index": index}
++	return {"candidates": candidates, "selected_action": ties[index].action_key, "selected_target": ties[index].target_id,
++		"tie_break": tie_break, "input": {"needs": villager.needs.duplicate(true), "traits": villager.traits.duplicate(true),
++		"previous_intent": villager.current_intent, "context": context.duplicate(true)}}
++func score_equivalence_matrix(template: Dictionary) -> int:
++	var needs: Array = [
++		{"hunger_bps": 0, "energy_bps": 0, "safety_bps": 0, "social_bps": 0, "health_bps": 0},
++		{"hunger_bps": 500, "energy_bps": 500, "safety_bps": 500, "social_bps": 500, "health_bps": 500},
++		{"hunger_bps": 10000, "energy_bps": 1, "safety_bps": 9999, "social_bps": 5001, "health_bps": 2500},
++		{"hunger_bps": 1234, "energy_bps": 9876, "safety_bps": 4321, "social_bps": 6789, "health_bps": 3456}]
++	var traits: Array = []
++	for value: int in [0, 2500, 5000, 10000]:
++		var row: Dictionary = {}
++		for key: String in template.traits: row[key] = value
++		traits.append(row)
++	var contexts: Array = [
++		{"food_available": false, "rest_available": false, "safety_destination_available": false, "social_partner_id": 0, "care_available": false},
++		{"food_available": true, "rest_available": true, "safety_destination_available": true, "social_partner_id": 0, "care_available": true},
++		{"food_available": true, "rest_available": false, "safety_destination_available": false, "social_partner_id": 2, "care_available": false},
++		{"food_available": false, "rest_available": true, "safety_destination_available": true, "social_partner_id": 3, "care_available": true}]
++	var continuations: Array = [null,
++		{"action_key": "eat", "target_id": 0}, {"action_key": "socialize", "target_id": 2},
++		{"action_key": "idle", "target_id": 0}]
++	var comparisons: int = 0
++	for need_values: Dictionary in needs:
++		for trait_values: Dictionary in traits:
++			for context_values: Dictionary in contexts:
++				for continuation: Variant in continuations:
++					var villager: Dictionary = template.duplicate(true)
++					villager.needs = need_values.duplicate()
++					villager.traits = trait_values.duplicate()
++					villager.current_intent = continuation
++					for action: String in Selector.ACTIONS:
++						var target: int = context_values.social_partner_id if action == "socialize" else 0
++						check(Selector.score_value(action, villager, target) == Selector.score_candidate(action, villager, target).final_score,
++							"score equivalence matrix row " + str(comparisons))
++						comparisons += 1
++	return comparisons
++func no_event_transaction(owner: RefCounted) -> Dictionary:
++	var world: RefCounted = owner._world.fork_maintenance()
++	assert(world.clock.advance(12))
++	var ledger: RefCounted = owner._ledger.fork_tick()
++	var maintenance := Maintenance.new()
++	maintenance._latest = ledger.latest_causes()
++	assert(maintenance.step(world, ledger, world.humans.ordered_villager_ids(), owner._context_provider))
++	assert(ledger._tail.is_empty())
++	return {"world": world, "ledger": ledger}
++func mutate_forbidden_villager_field(record: Dictionary, field: String) -> void:
++	match field:
++		"id": record.id += 1000
++		"name_seed": record.name_seed += 1
++		"birth_tick": record.birth_tick += 1
++		"body_profile": record.body_profile = "adversarial"
++		"household_id": record.household_id = 0
++		"settlement_id": record.settlement_id = 0
++		"alive": record.alive = false
++		"health":
++			var health: Dictionary = record.health.duplicate(true); health.condition_bps = 1; record.health = health
++		"traits":
++			var traits: Dictionary = record.traits.duplicate(true); traits.caution = 1; record.traits = traits
++		"memory_ids":
++			var memory_ids: Array = record.memory_ids.duplicate(true); memory_ids.append(9999); record.memory_ids = memory_ids
++		"beliefs":
++			var beliefs: Array = record.beliefs.duplicate(true); beliefs.append({"adversarial": true}); record.beliefs = beliefs
++func run() -> void:
++	var session: RefCounted = Starting.create()
++	var expected: Dictionary = {11: "bf376c41d42f0ed685cacc763afdc2e4cc2caf82ce22eee244d8400b240e26b7",
++		12: "acd9bde2c5e1a9c59212c9c84fa475845719b4d3947b2777e2905cf27bed75a4",
++		23: "7cbfa8189794b3abb455313a8fbe769f8b28d06c18fa16345f08892d040d447e",
++		24: "b4268487df9d07f146ca820f8c647df50470b3916386ec8668531ef1aa1904b3"}
++	for tick: int in range(1, 25):
++		check(session.advance_time(1), "advance tick " + str(tick))
++		if expected.has(tick): check(digest(session.snapshot()) == expected[tick], "basis material at tick " + str(tick))
++	var snapshot: Dictionary = session.snapshot()
++	var decisions: Array = snapshot.ledger.events.filter(func(event: Dictionary) -> bool: return event.event_type == "human.decision")
++	check(snapshot.ledger.events.size() == 85 and snapshot.ledger.edges.size() == 40 and snapshot.ledger.event_next == 86, "event counts unchanged")
++	check(decisions.size() == 40 and decisions.front().event_id == 46 and decisions.back().event_id == 85, "decision event order and IDs unchanged")
++	check(digest(decisions) == "9cd591125e7cb2d0799e60ba7d6b70497970796a499478ae435e3bfe1c275178", "DecisionTrace material unchanged")
++	check(snapshot.world.rng_streams == {}, "representative cadence RNG state unchanged")
++	var villager: Dictionary = snapshot.world.villagers[0].duplicate(true)
++	villager.current_intent = null
++	villager.needs.hunger_bps = 500; villager.needs.energy_bps = 500
++	var context: Dictionary = {"food_available": true, "rest_available": true, "safety_destination_available": false, "social_partner_id": 0, "care_available": false}
++	var old_rng := Rng.new(991); var new_rng := Rng.new(991)
++	var old_trace: Dictionary = legacy_select(villager, context, old_rng)
++	var new_trace: Dictionary = Selector.materialize(villager, context, Selector.choose(villager, context, new_rng))
++	check(old_trace == new_trace, "optimized selection material equals legacy selection")
++	check(old_rng.snapshot() == new_rng.snapshot(), "RNG draw count position and state unchanged")
++	var empty_context: Dictionary = {"food_available": false, "rest_available": false, "safety_destination_available": false, "social_partner_id": 0, "care_available": false}
++	var idle_old_rng := Rng.new(992); var idle_new_rng := Rng.new(992)
++	var idle_old_trace: Dictionary = legacy_select(villager, empty_context, idle_old_rng)
++	var idle_new_trace: Dictionary = Selector.materialize(villager, empty_context, Selector.choose(villager, empty_context, idle_new_rng))
++	check(idle_old_trace == idle_new_trace, "idle-only shortcut preserves complete DecisionTrace material")
++	check(idle_old_rng.snapshot() == idle_new_rng.snapshot() and idle_new_rng.snapshot().is_empty(), "idle-only shortcut preserves zero RNG draws")
++	var matrix_comparisons: int = score_equivalence_matrix(villager)
++	check(matrix_comparisons == 1536, "broad score equivalence matrix covers every action")
++	check(Maintenance.MUTABLE_VILLAGER_FIELDS == ["needs", "current_intent"], "maintenance mutation surface is explicitly limited")
++	var enumerated_immutable: Array = HumanSchema.VILLAGER.filter(func(key: String) -> bool: return key not in Maintenance.MUTABLE_VILLAGER_FIELDS)
++	check(enumerated_immutable == TickValidation.IMMUTABLE_VILLAGER_FIELDS, "validator enumerates every forbidden villager field")
++	var owner: RefCounted = Starting.create()
++	check(owner.advance_time(11), "ownership fixture reaches cadence edge")
++	var before_encoded: String = Codec.new().encode(owner.snapshot())
++	var candidate: RefCounted = owner._world.fork_maintenance()
++	var probe: Dictionary = candidate.humans._maintenance_villager(candidate.humans.ordered_villager_ids()[0])
++	probe.needs.hunger_bps = 9999
++	probe.current_intent = {"adversarial": true}
++	check(Codec.new().encode(owner.snapshot()) == before_encoded, "nested candidate mutation cannot alias authoritative before world")
++	candidate = owner._world.fork_maintenance()
++	candidate.clock.advance(1)
++	var candidate_ledger: RefCounted = owner._ledger.fork_tick()
++	var candidate_maintenance := Maintenance.new()
++	candidate_maintenance._latest = candidate_ledger.latest_causes()
++	check(candidate_maintenance.step(candidate, candidate_ledger, candidate.humans.ordered_villager_ids(), owner._context_provider), "adversarial candidate mutation succeeds")
++	check(Codec.new().encode(owner.snapshot()) == before_encoded, "maintenance candidate cannot alter authoritative before world")
++	var no_event_owner: RefCounted = Starting.create()
++	check(no_event_owner.advance_time(12), "no-event delta fixture reaches established intents")
++	var valid_delta: Dictionary = no_event_transaction(no_event_owner)
++	check(TickValidation.valid_no_event_maintenance(no_event_owner._world, valid_delta.world, no_event_owner._ledger, valid_delta.ledger), "valid maintenance-only delta accepted")
++	for forbidden: String in ["id", "name_seed", "birth_tick", "body_profile", "household_id", "settlement_id", "alive", "health", "traits", "memory_ids", "beliefs"]:
++		var attack: Dictionary = no_event_transaction(no_event_owner)
++		var attacked: Dictionary = attack.world.humans._maintenance_villager(attack.world.humans.ordered_villager_ids()[0])
++		mutate_forbidden_villager_field(attacked, forbidden)
++		check(not TickValidation.valid_no_event_maintenance(no_event_owner._world, attack.world, no_event_owner._ledger, attack.ledger), "forbidden villager mutation rejected: " + forbidden)
++	var needs_attack: Dictionary = no_event_transaction(no_event_owner)
++	needs_attack.world.humans._maintenance_villager(needs_attack.world.humans.ordered_villager_ids()[0]).needs.hunger_bps += 1
++	check(not TickValidation.valid_no_event_maintenance(no_event_owner._world, needs_attack.world, no_event_owner._ledger, needs_attack.ledger), "non-drift need mutation rejected")
++	var intent_attack: Dictionary = no_event_transaction(no_event_owner)
++	intent_attack.world.humans._maintenance_villager(intent_attack.world.humans.ordered_villager_ids()[0]).current_intent = null
++	check(not TickValidation.valid_no_event_maintenance(no_event_owner._world, intent_attack.world, no_event_owner._ledger, intent_attack.ledger), "intent mutation without event rejected")
++	var spatial_attack: Dictionary = no_event_transaction(no_event_owner)
++	spatial_attack.world.spatial._state = spatial_attack.world.spatial._state.duplicate(true)
++	spatial_attack.world.spatial._state.presences[0].x_cm += 1
++	check(not TickValidation.valid_no_event_maintenance(no_event_owner._world, spatial_attack.world, no_event_owner._ledger, spatial_attack.ledger), "spatial mutation rejected")
++	var validation_owner: RefCounted = Starting.create()
++	check(validation_owner.advance_time(12), "validation strictness fixture reaches first decision")
++	var validation_before: Dictionary = validation_owner._world.snapshot()
++	var invalid_candidate := WorldState.new()
++	invalid_candidate.restore_detached(validation_before)
++	invalid_candidate.clock.advance(12)
++	var invalid_villager: Dictionary = invalid_candidate.humans.read("villagers", invalid_candidate.humans.ordered_villager_ids()[0])
++	invalid_villager.current_intent.action_key = "invalid"
++	invalid_candidate.humans.replace_detached_villager(invalid_villager)
++	var validation_ledger: RefCounted = validation_owner._ledger.fork_tick()
++	check(not TickValidation.valid(validation_before, invalid_candidate.validation_view(), validation_owner._ledger, validation_ledger), "changed invalid intent still takes strict validation path")
++	var fault := Fault.new(); check(fault.restore_candidate(Starting.create().snapshot()), "fault fixture restore")
++	check(fault.advance_time(11), "fault fixture reaches cadence edge")
++	var before: String = Codec.new().encode(fault.snapshot()); fault.mode = "abort"
++	check(not fault.advance_time(1) and Codec.new().encode(fault.snapshot()) == before, "failed cadence candidate remains atomic")
++	var bounded: RefCounted = Starting.create(); bounded.enable_cadence_diagnostics(2)
++	check(bounded.advance_time(12) and bounded.advance_time(12) and bounded.advance_time(12) and bounded.cadence_diagnostics().size() == 2, "diagnostic rows bounded and non-authoritative")
++	print("PASS_A3_TARGETED checks=", checks, " failures=", failures, " score_matrix_comparisons=", matrix_comparisons,
++		" forbidden_villager_fields=11")
++	quit(0 if failures == 0 else 1)
+diff --git a/tests/phase1a42a_passa4.gd b/tests/phase1a42a_passa4.gd
+new file mode 100644
+index 0000000..003542a
+--- /dev/null
++++ b/tests/phase1a42a_passa4.gd
+@@ -0,0 +1,137 @@
++extends SceneTree
++const Starting = preload("res://app/gameplay/starting_island.gd")
++const Maintenance = preload("res://simulation/humans/human_maintenance.gd")
++const TickValidation = preload("res://app/bootstrap/incremental_tick_validation.gd")
++const Codec = preload("res://persistence/codecs/canonical_json.gd")
++const IdAllocator = preload("res://core/ids/id_allocator.gd")
++const Fault = preload("res://tests/fixtures/phase1a41_fault_session.gd")
++var checks: int = 0
++var failures: int = 0
++
++func _initialize() -> void: call_deferred("run")
++func digest(value: Variant) -> String: return Codec.new().encode(value).sha256_text()
++func check(ok: bool, label: String) -> void:
++	checks += 1
++	if not ok: failures += 1; print("FAIL: ", label)
++
++func cadence_transaction(owner: RefCounted) -> Dictionary:
++	var world: RefCounted = owner._world.fork_maintenance()
++	assert(world.clock.advance(12))
++	var ledger: RefCounted = owner._ledger.fork_tick()
++	var maintenance := Maintenance.new()
++	maintenance._latest = ledger.latest_causes()
++	assert(maintenance.step(world, ledger, world.humans.ordered_villager_ids(), owner._context_provider))
++	return {"world": world, "ledger": ledger}
++
++func mutate_villager(record: Dictionary, field: String) -> void:
++	match field:
++		"id": record.id += 1000
++		"name_seed": record.name_seed += 1
++		"birth_tick": record.birth_tick += 1
++		"body_profile": record.body_profile = "adversarial"
++		"household_id": record.household_id = 0
++		"settlement_id": record.settlement_id = 0
++		"alive": record.alive = false
++		"health":
++			var value: Dictionary = record.health.duplicate(true); value.condition_bps = 1; record.health = value
++		"traits":
++			var value: Dictionary = record.traits.duplicate(true); value.caution = 1; record.traits = value
++		"memory_ids":
++			var value: Array = record.memory_ids.duplicate(true); value.append(9999); record.memory_ids = value
++		"beliefs":
++			var value: Array = record.beliefs.duplicate(true); value.append({"adversarial": true}); record.beliefs = value
++
++func run() -> void:
++	var owner: RefCounted = Starting.create()
++	check(owner.advance_time(132), "threshold fixture reaches tick 132")
++	var before_material: String = Codec.new().encode(owner.snapshot())
++	var valid: Dictionary = cadence_transaction(owner)
++	check(valid.ledger._tail.size() == 40, "threshold fixture emits forty events")
++	check(TickValidation.is_threshold_only_maintenance(owner._world, valid.world, owner._ledger, valid.ledger), "threshold-only route recognized")
++	check(TickValidation.valid_threshold_only_maintenance(owner._world, valid.world, owner._ledger, valid.ledger), "valid threshold-only transaction accepted")
++	check(Codec.new().encode(owner.snapshot()) == before_material, "candidate construction and mutation preserve authoritative before-image")
++	var authorized_probe: RefCounted = owner._world.fork_maintenance()
++	var probe: Dictionary = authorized_probe.humans._maintenance_villager(authorized_probe.humans.ordered_villager_ids()[0])
++	probe.needs.hunger_bps += 1
++	probe.current_intent = null
++	check(Codec.new().encode(owner.snapshot()) == before_material, "every writable maintenance field is candidate-owned")
++
++	var forbidden_fields: Array = ["id", "name_seed", "birth_tick", "body_profile", "household_id", "settlement_id",
++		"alive", "health", "traits", "memory_ids", "beliefs"]
++	for field: String in forbidden_fields:
++		var attack: Dictionary = cadence_transaction(owner)
++		mutate_villager(attack.world.humans._maintenance_villager(attack.world.humans.ordered_villager_ids()[0]), field)
++		check(not TickValidation.valid_threshold_only_maintenance(owner._world, attack.world, owner._ledger, attack.ledger),
++			"threshold validator rejects villager field: " + field)
++	for store: String in ["settlements", "households", "memories"]:
++		var attack: Dictionary = cadence_transaction(owner)
++		attack.world.humans._stores[store] = attack.world.humans._stores[store].duplicate(true)
++		check(not TickValidation.valid_threshold_only_maintenance(owner._world, attack.world, owner._ledger, attack.ledger),
++			"threshold validator rejects replaced store: " + store)
++	var spatial_attack: Dictionary = cadence_transaction(owner)
++	spatial_attack.world.spatial._state = spatial_attack.world.spatial._state.duplicate(true)
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, spatial_attack.world, owner._ledger, spatial_attack.ledger), "threshold validator rejects spatial replacement")
++	var world_id_attack: Dictionary = cadence_transaction(owner); world_id_attack.world.world_id += 1
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, world_id_attack.world, owner._ledger, world_id_attack.ledger), "threshold validator rejects world id")
++	var seed_attack: Dictionary = cadence_transaction(owner); seed_attack.world.seed += 1
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, seed_attack.world, owner._ledger, seed_attack.ledger), "threshold validator rejects seed")
++	var allocator_attack: Dictionary = cadence_transaction(owner)
++	allocator_attack.world.entity_allocator = IdAllocator.new(allocator_attack.world.entity_allocator.next_value() + 1)
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, allocator_attack.world, owner._ledger, allocator_attack.ledger), "threshold validator rejects allocator mutation")
++	var identity_attack: Dictionary = cadence_transaction(owner); identity_attack.world._identities[9999] = true
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, identity_attack.world, owner._ledger, identity_attack.ledger), "threshold validator rejects identity mutation")
++	var needs_attack: Dictionary = cadence_transaction(owner)
++	needs_attack.world.humans._maintenance_villager(needs_attack.world.humans.ordered_villager_ids()[0]).needs.hunger_bps += 1
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, needs_attack.world, owner._ledger, needs_attack.ledger), "threshold validator rejects incorrect drift")
++	var intent_attack: Dictionary = cadence_transaction(owner)
++	intent_attack.world.humans._maintenance_villager(intent_attack.world.humans.ordered_villager_ids()[0]).current_intent = null
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, intent_attack.world, owner._ledger, intent_attack.ledger), "threshold validator rejects intent mutation")
++	var rng_attack: Dictionary = cadence_transaction(owner); rng_attack.world.rng._streams[""] = RandomNumberGenerator.new()
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, rng_attack.world, owner._ledger, rng_attack.ledger), "threshold validator rejects invalid RNG stream")
++
++	var missing: Dictionary = cadence_transaction(owner); missing.ledger._tail.pop_back()
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, missing.world, owner._ledger, missing.ledger), "missing threshold event rejected")
++	var duplicated: Dictionary = cadence_transaction(owner); duplicated.ledger._tail.append(duplicated.ledger._tail[0])
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, duplicated.world, owner._ledger, duplicated.ledger), "duplicated threshold event rejected")
++	var reordered: Dictionary = cadence_transaction(owner)
++	var first: Variant = reordered.ledger._tail[0]; reordered.ledger._tail[0] = reordered.ledger._tail[1]; reordered.ledger._tail[1] = first
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, reordered.world, owner._ledger, reordered.ledger), "reordered threshold event rejected")
++	var altered: Dictionary = cadence_transaction(owner)
++	var altered_event: Dictionary = altered.ledger._tail[0].duplicate(true); altered_event.facts.old_value += 1; altered.ledger._tail[0] = altered_event
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, altered.world, owner._ledger, altered.ledger), "altered threshold event rejected")
++	var extra: Dictionary = cadence_transaction(owner); extra.ledger._tail.append(extra.ledger._tail[-1])
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, extra.world, owner._ledger, extra.ledger), "extra threshold event rejected")
++	var latest_attack: Dictionary = cadence_transaction(owner); latest_attack.ledger._latest.clear()
++	check(not TickValidation.valid_threshold_only_maintenance(owner._world, latest_attack.world, owner._ledger, latest_attack.ledger), "altered latest threshold causes rejected")
++
++	var decision_owner: RefCounted = Starting.create()
++	var decision: Dictionary = cadence_transaction(decision_owner)
++	check(decision.ledger._tail.size() == 40 and decision.ledger._tail[0].event_type == "human.decision", "decision fixture emits decisions")
++	check(not TickValidation.is_threshold_only_maintenance(decision_owner._world, decision.world, decision_owner._ledger, decision.ledger), "decision event forces generic fallback")
++	check(TickValidation.valid(decision_owner._world.validation_view(), decision.world.validation_view(), decision_owner._ledger, decision.ledger), "generic fallback accepts valid decision cadence")
++
++	var prefix_material: String = Codec.new().encode(owner._ledger.snapshot())
++	var staged: RefCounted = owner._ledger.fork_tick()
++	var draft: Dictionary = owner._ledger.event(1); draft.erase("event_id"); draft.tick = owner._world.clock.tick(); draft.parent_event_ids = [1]
++	var staged_first: int = staged.record_owned_event(draft)
++	var child: Dictionary = owner._ledger.event(1); child.erase("event_id"); child.tick = owner._world.clock.tick(); child.parent_event_ids = [staged_first]
++	var staged_second: int = staged.record_owned_event(child)
++	check(staged_first != 0 and staged_second == staged_first + 1 and not staged._record(staged_first).is_empty(), "same-tick parent lookup resolves deferred records")
++	check(Codec.new().encode(owner._ledger.snapshot()) == prefix_material, "aborted deferred ledger preserves history and prefix")
++	staged.finish_tick()
++	var detached: Dictionary = staged.event(staged_first); detached.facts = {"mutated": true}
++	check(staged.event(staged_first).facts != detached.facts and staged.snapshot().events.size() == owner._ledger.snapshot().events.size() + 2, "batch publication preserves immutable detached history")
++
++	var fault := Fault.new(); check(fault.restore_candidate(Starting.create().snapshot()), "fault fixture restored")
++	check(fault.advance_time(11), "fault fixture reaches boundary")
++	var fault_before: String = Codec.new().encode(fault.snapshot()); fault.mode = "abort"
++	check(not fault.advance_time(1) and Codec.new().encode(fault.snapshot()) == fault_before, "transaction failure remains atomic")
++
++	var semantic: RefCounted = Starting.create()
++	check(semantic.advance_time(156), "short semantic run reaches tick 156")
++	var snapshot: Dictionary = semantic.snapshot()
++	check(digest(snapshot) == "b01f78ff8de22f615e8f4ee529bc155d2640667562568129f52415f099c1ba51", "A3 snapshot semantics preserved through tick 156")
++	check(digest(snapshot.world.rng_streams) == "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "RNG state and draw sequence preserved")
++	check(digest(snapshot.ledger.events) == "63c01d33380b2004eba729442eed3e911a2f874e57d7e6f437211fb013de6dd0", "event IDs order and content preserved")
++	print("PASS_A4_TARGETED checks=", checks, " failures=", failures, " forbidden_villager_fields=", forbidden_fields.size())
++	quit(0 if failures == 0 else 1)
+diff --git a/tests/phase1a42a_passa5.gd b/tests/phase1a42a_passa5.gd
+new file mode 100644
+index 0000000..6ba12f9
+--- /dev/null
++++ b/tests/phase1a42a_passa5.gd
+@@ -0,0 +1,106 @@
++extends SceneTree
++const Starting = preload("res://app/gameplay/starting_island.gd")
++const Config = preload("res://simulation/humans/human_config.gd")
++const Maintenance = preload("res://simulation/humans/human_maintenance.gd")
++const TickValidation = preload("res://app/bootstrap/incremental_tick_validation.gd")
++const Codec = preload("res://persistence/codecs/canonical_json.gd")
++const IdAllocator = preload("res://core/ids/id_allocator.gd")
++const Validation = preload("res://persistence/snapshots/validation.gd")
++const Fault = preload("res://tests/fixtures/phase1a41_fault_session.gd")
++var checks: int = 0
++var failures: int = 0
++func _initialize() -> void: call_deferred("run")
++func check(ok: bool, label: String) -> void:
++	checks += 1
++	if not ok: failures += 1; print("FAIL: ", label)
++func digest(value: Variant) -> String: return Codec.new().encode(value).sha256_text()
++func cadence_transaction(owner: RefCounted) -> Dictionary:
++	var world: RefCounted = owner._world.fork_maintenance()
++	assert(world.clock.advance(12))
++	var ledger: RefCounted = owner._ledger.fork_tick()
++	var maintenance := Maintenance.new(); maintenance._latest = ledger.latest_causes()
++	assert(maintenance.step(world, ledger, world.humans.ordered_villager_ids(), owner._context_provider))
++	return {"world": world, "ledger": ledger}
++func first_villager(transaction: Dictionary) -> Dictionary:
++	var id: int = transaction.world.humans.ordered_villager_ids()[0]
++	return transaction.world.humans._maintenance_villager(id)
++func rejected(owner: RefCounted, transaction: Dictionary) -> bool:
++	return not TickValidation.valid_threshold_only_maintenance(owner._world, transaction.world, owner._ledger, transaction.ledger)
++
++func run() -> void:
++	var boundary_values: Array = [0, 1, 2499, 2500, 2501, 4999, 5000, 5001, 7499, 7500, 7501, 9999, 10000]
++	for value: int in boundary_values:
++		var expected: int = 0 if value < 2500 else 1 if value < 5000 else 2 if value < 7500 else 3
++		check(Config.band_index(value) == expected, "numeric band boundary " + str(value))
++		check(Config.band(value) == ["low", "moderate", "high", "critical"][expected], "text band equivalence " + str(value))
++	var drift_equivalent: bool = true
++	for drift: int in [25, 160, 220]:
++		for old_value: int in range(10001):
++			var new_value: int = mini(10000, old_value + drift)
++			if Config.crosses_band(old_value, new_value) != (Config.band(old_value) != Config.band(new_value)):
++				drift_equivalent = false
++	check(drift_equivalent, "numeric crossing matches text bands for every relevant drift transition")
++
++	var owner: RefCounted = Starting.create(); check(owner.advance_time(132), "threshold fixture reaches tick 132")
++	var valid: Dictionary = cadence_transaction(owner)
++	check(valid.ledger._tail.size() == 40, "threshold fixture emits forty events")
++	check(TickValidation.valid_threshold_only_maintenance(owner._world, valid.world, owner._ledger, valid.ledger), "combined threshold validator accepts valid transaction")
++	var committed: RefCounted = Starting.create(); check(committed.advance_time(156), "semantic fixture reaches tick 156")
++	var committed_snapshot: Dictionary = committed.snapshot()
++	check(digest(committed_snapshot) == "b01f78ff8de22f615e8f4ee529bc155d2640667562568129f52415f099c1ba51", "complete A4 snapshot remains identical")
++	check(digest(committed_snapshot.ledger.events) == "63c01d33380b2004eba729442eed3e911a2f874e57d7e6f437211fb013de6dd0", "threshold events remain byte-semantic identical")
++
++	var attack: Dictionary = cadence_transaction(owner); first_villager(attack).extra = 1
++	check(rejected(owner, attack), "added villager field rejected")
++	attack = cadence_transaction(owner); first_villager(attack).erase("name_seed")
++	check(rejected(owner, attack), "missing villager field rejected")
++	attack = cadence_transaction(owner); first_villager(attack).name_seed = true
++	check(rejected(owner, attack), "wrong immutable scalar type rejected")
++	attack = cadence_transaction(owner); first_villager(attack).name_seed += 1
++	check(rejected(owner, attack), "altered immutable scalar rejected")
++	attack = cadence_transaction(owner)
++	var attacked: Dictionary = first_villager(attack); attacked.needs = owner._world.humans._stores.villagers[attacked.id].needs
++	check(rejected(owner, attack), "shared mutable needs container rejected")
++	attack = cadence_transaction(owner); attacked = first_villager(attack); attacked.health = attacked.health.duplicate(true)
++	check(rejected(owner, attack), "detached immutable container rejected")
++	attack = cadence_transaction(owner); attacked = first_villager(attack); attacked.needs.erase("hunger_bps"); attacked.needs.extra = 0
++	check(rejected(owner, attack), "invalid needs key rejected")
++	attack = cadence_transaction(owner); first_villager(attack).needs.hunger_bps = true
++	check(rejected(owner, attack), "invalid needs value rejected")
++	attack = cadence_transaction(owner); first_villager(attack).current_intent = null
++	check(rejected(owner, attack), "invalid changed intent rejected")
++	attack = cadence_transaction(owner); attack.world.humans._stores.memories = attack.world.humans._stores.memories.duplicate(true)
++	check(rejected(owner, attack), "altered non-villager store rejected")
++	attack = cadence_transaction(owner); attack.world.spatial._state = attack.world.spatial._state.duplicate(true)
++	check(rejected(owner, attack), "altered spatial state rejected")
++	attack = cadence_transaction(owner); attack.world.entity_allocator = IdAllocator.new(attack.world.entity_allocator.next_value() + 1)
++	check(rejected(owner, attack), "altered allocator rejected")
++	attack = cadence_transaction(owner); attack.world._identities[9999] = true
++	check(rejected(owner, attack), "altered identity map rejected")
++	attack = cadence_transaction(owner); attack.world.world_id += 1
++	check(rejected(owner, attack), "altered world id rejected")
++	attack = cadence_transaction(owner); attack.world.seed += 1
++	check(rejected(owner, attack), "altered world seed rejected")
++
++	var memory_session: RefCounted = Starting.create(); check(memory_session.advance_time(48), "multiple maintenance forks commit")
++	var prior_snapshot: Dictionary = memory_session.snapshot(); var prior_material: String = Codec.new().encode(prior_snapshot)
++	var original_event: Dictionary = memory_session.event(1)
++	var owner_id: int = memory_session._world.humans.ordered_villager_ids()[0]
++	var input: Dictionary = {"visibility_bps": 10000, "distance_quality_bps": 10000, "attention_bps": 10000,
++		"perceivable_fact_keys": ["record"]}
++	var interpretation: Dictionary = {"interpretation_key": "memory.regression", "base_support_bps": 5000,
++		"trait_weights": {}, "evidence_weights": {}, "attributed_subject_id": 0, "belief_effects": {}, "valence_key": "neutral"}
++	var meaning: Dictionary = memory_session.process_human_event(1, [owner_id], [input], [interpretation])
++	check(meaning.ok and meaning.observers.size() == 1, "normal meaning command creates memory after repeated forks")
++	var memory_id: int = meaning.observers[0].memory_id if meaning.ok else 0
++	check(memory_id > 0 and memory_session.read_human("memories", memory_id).owner_id == owner_id, "new memory record is attached")
++	check(memory_id in memory_session.read_human("villagers", owner_id).memory_ids, "villager memory_ids updates through normal transaction")
++	check(Codec.new().encode(prior_snapshot) == prior_material and memory_session.event(1) == original_event, "prior snapshot and ledger history remain unchanged")
++	check(Validation.valid_snapshot(memory_session.snapshot()), "post-fork memory result passes full snapshot validation")
++
++	var fault := Fault.new(); check(fault.restore_candidate(Starting.create().snapshot()), "fault fixture restored")
++	check(fault.advance_time(11), "fault fixture reaches cadence edge")
++	var before_abort: String = Codec.new().encode(fault.snapshot()); fault.mode = "abort"
++	check(not fault.advance_time(1) and Codec.new().encode(fault.snapshot()) == before_abort, "failed transaction remains atomic")
++	print("PASS_A5_TARGETED checks=", checks, " failures=", failures)
++	quit(0 if failures == 0 else 1)

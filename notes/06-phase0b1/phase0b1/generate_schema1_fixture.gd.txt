@@ -1,0 +1,24 @@
+extends SceneTree
+const Session = preload("res://app/bootstrap/world_session.gd")
+const Save = preload("res://persistence/save_service.gd")
+const Codec = preload("res://persistence/codecs/canonical_json.gd")
+func _initialize() -> void:
+	var s := Session.new(-703)
+	var state: Dictionary = s.snapshot()
+	state.world.entity_next = 9007199254740993
+	state.ledger.event_next = 9007199254741003
+	assert(s.restore_candidate(state))
+	for tick: int in range(1, 4):
+		assert(s.advance_time(1))
+		var id: int = s.allocate_entity()
+		var parents: Array = [] if tick == 1 else [9007199254741001 + tick]
+		assert(s.record_event({"event_type":"golden.checkpoint", "tick":tick, "location":{}, "actors":[id], "targets":[], "source_system":"golden_fixture", "initiating_command":"checkpoint", "parent_event_ids":parents, "facts":{"draw":s.draw_random("golden.primary")}, "state_deltas":{}, "importance":"foundational", "retention_policy":"full", "tags":["golden"]}) > 0)
+	s.draw_random("golden.secondary")
+	var save := Save.new()
+	assert(save.save_snapshot("schema1_golden",s.snapshot()).ok)
+	var file := FileAccess.open("res://tests/fixtures/schema1_golden.json",FileAccess.WRITE)
+	file.store_string(FileAccess.get_file_as_string(save.slot_path("schema1_golden")))
+	file.close()
+	print("GOLDEN_BASE=cf65261bf8f359dd2b70881f1074e1dc19f9c3b6")
+	print("GOLDEN_SHA256=",FileAccess.get_sha256("res://tests/fixtures/schema1_golden.json"))
+	quit()

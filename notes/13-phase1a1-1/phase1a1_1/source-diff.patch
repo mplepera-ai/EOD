@@ -1,0 +1,68 @@
+diff --git a/domain/spatial/spatial_schema.gd b/domain/spatial/spatial_schema.gd
+index 83810c3..cfc501c 100644
+--- a/domain/spatial/spatial_schema.gd
++++ b/domain/spatial/spatial_schema.gd
+@@ -54,7 +54,9 @@ static func validate(spatial: Variant, world: Dictionary) -> bool:
+ 	var villagers: Dictionary = {}
+ 	for name: String in ["settlements", "households", "villagers", "memories"]:
+ 		for record: Dictionary in world[name]: typed[record.id] = true
+-	for record: Dictionary in world.villagers: villagers[record.id] = true
++	for record: Dictionary in world.villagers:
++		villagers[record.id] = true
++		for belief: Dictionary in record.beliefs: typed[belief.subject_id] = true
+ 	if not identities.has(island.island_id) or typed.has(island.island_id): return false
+ 	typed[island.island_id] = true
+ 	var sites: Dictionary = {}
+diff --git a/tests/phase1a1.gd b/tests/phase1a1.gd
+index d8cd57a..eec5516 100644
+--- a/tests/phase1a1.gd
++++ b/tests/phase1a1.gd
+@@ -169,6 +169,7 @@ func test_validation() -> void:
+ 	var invalid: Dictionary = clean.duplicate(true)
+ 	invalid.world.spatial.island = 1
+ 	reject(s, invalid, "malformed island scalar")
++	test_belief_subject_collisions()
+ 
+ func test_migration() -> void:
+ 	check(FileAccess.get_sha256("res://tests/fixtures/schema2_golden.json") == GOLDEN_HASH, "frozen real schema2 fixture hash")
+@@ -268,3 +269,40 @@ func test_dependencies() -> void:
+ 	check(migration.contains("schema2_envelope.gd") and migration.contains("spatial_schema.gd") and not migration.contains("world_session.gd") and not migration.contains("save_service.gd"), "migration uses schema/integrity without app/save cycle")
+ 	check(t.renderable_nodes == 0 and int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)) == t.initial_nodes, "spatial foundation creates no nodes")
+ 	print("P1_DEPENDENCIES domain/spatial pure; simulation/spatial -> domain/spatial; migration -> frozen schema2 + spatial schema + integrity; negative controls PASS")
++
++func test_belief_subject_collisions() -> void:
++	var f: Dictionary = fixture()
++	var s: RefCounted = f.session
++	# Two current beliefs on the second villager exercise both nested traversals.
++	var subjects: Array = [f.subject_id, s.allocate_entity()]
++	for subject: int in subjects:
++		var result: Dictionary = s.process_human_event(Scenario.actual(s), [5], [Scenario.perception()], [Scenario.candidate("subject", subject, 10000)])
++		check(result.ok and result.observers[0].belief_updated_event_id > 0, "production meaning creates a real reserved-subject belief")
++	var clean: Dictionary = s.snapshot()
++	check(clean.world.villagers[0].beliefs.is_empty() and clean.world.villagers[1].beliefs.size() == 2, "subject reservations come from every villager and every belief")
++	check(s.restore_candidate(clean) and s.snapshot() == clean, "non-aliasing belief/spatial state positive restore control")
++	var save := Save.new("test")
++	check(save.validate(save.make_envelope(clean)).ok, "non-aliasing belief/spatial state positive signed-save control")
++	for subject: int in subjects:
++		for kind: String in ["island", "site", "object"]:
++			var bad: Dictionary = clean.duplicate(true)
++			var spatial: Dictionary = bad.world.spatial
++			match kind:
++				"island": spatial.island.island_id = subject
++				"site":
++					spatial.sites[0].site_id = subject
++					spatial.sites.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.site_id < b.site_id)
++					for presence: Dictionary in spatial.presences:
++						if presence.site_id == f.site_id: presence.site_id = subject
++				"object":
++					spatial.objects[0].entity_id = subject
++					for presence: Dictionary in spatial.presences:
++						if presence.entity_id == f.object_id: presence.entity_id = subject
++					spatial.presences.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.entity_id < b.entity_id)
++			# Preserve all non-spatial contracts, and repair ordering/reciprocity above
++			# so the only new conflict is the currently referenced belief subject.
++			var prior: Dictionary = save.make_envelope(bad)
++			prior.schema_version = 2
++			prior.snapshot.world.erase("spatial")
++			check(Old.valid(Integrity.sign_envelope(prior)), "alias fixture retains valid historical human/meaning state: " + kind)
++			reject(s, bad, "current belief subject aliases " + kind + " " + str(subject))

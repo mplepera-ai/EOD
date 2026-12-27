@@ -1,0 +1,640 @@
+{
+	"cadence": 12,
+	"cadence_stages": [
+		{
+			"decision_events": 40,
+			"ledger_events": 40,
+			"no_decision": 0,
+			"stage_us": {
+				"authoritative_publication": 4,
+				"candidate_copy_restore": 370,
+				"context_provider_lookup": 39,
+				"context_utility_evaluation": 214,
+				"context_validation": 26,
+				"decision_materialize": 707,
+				"decision_record_construction": 899,
+				"event_ledger_staging": 770,
+				"ledger_finish_tick": 52,
+				"maintenance_iteration": 2726,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 309,
+				"other": 0,
+				"tick_validation": 5180,
+				"utility_choose": 89,
+				"validation_after_materialization": 50,
+				"validation_commit": 5241,
+				"villager_replacement": 30,
+				"villager_retrieval_copy": 57
+			},
+			"tick": 12
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 3,
+				"candidate_copy_restore": 255,
+				"context_provider_lookup": 39,
+				"context_utility_evaluation": 139,
+				"context_validation": 24,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 729,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 286,
+				"other": 0,
+				"tick_validation": 613,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 624,
+				"villager_replacement": 28,
+				"villager_retrieval_copy": 54
+			},
+			"tick": 24
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 3,
+				"candidate_copy_restore": 223,
+				"context_provider_lookup": 30,
+				"context_utility_evaluation": 126,
+				"context_validation": 20,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 653,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 264,
+				"other": 0,
+				"tick_validation": 607,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 615,
+				"villager_replacement": 19,
+				"villager_retrieval_copy": 44
+			},
+			"tick": 36
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 264,
+				"context_provider_lookup": 27,
+				"context_utility_evaluation": 111,
+				"context_validation": 20,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 621,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 250,
+				"other": 0,
+				"tick_validation": 624,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 632,
+				"villager_replacement": 31,
+				"villager_retrieval_copy": 43
+			},
+			"tick": 48
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 205,
+				"context_provider_lookup": 33,
+				"context_utility_evaluation": 110,
+				"context_validation": 25,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 622,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 252,
+				"other": 0,
+				"tick_validation": 596,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 603,
+				"villager_replacement": 22,
+				"villager_retrieval_copy": 41
+			},
+			"tick": 60
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 229,
+				"context_provider_lookup": 33,
+				"context_utility_evaluation": 114,
+				"context_validation": 21,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 1,
+				"maintenance_iteration": 626,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 250,
+				"other": 0,
+				"tick_validation": 605,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 613,
+				"villager_replacement": 28,
+				"villager_retrieval_copy": 44
+			},
+			"tick": 72
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 198,
+				"context_provider_lookup": 32,
+				"context_utility_evaluation": 113,
+				"context_validation": 25,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 621,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 248,
+				"other": 0,
+				"tick_validation": 621,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 629,
+				"villager_replacement": 20,
+				"villager_retrieval_copy": 44
+			},
+			"tick": 84
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 187,
+				"context_provider_lookup": 35,
+				"context_utility_evaluation": 111,
+				"context_validation": 24,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 621,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 249,
+				"other": 0,
+				"tick_validation": 608,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 616,
+				"villager_replacement": 25,
+				"villager_retrieval_copy": 44
+			},
+			"tick": 96
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 197,
+				"context_provider_lookup": 33,
+				"context_utility_evaluation": 115,
+				"context_validation": 23,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 1,
+				"maintenance_iteration": 640,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 262,
+				"other": 0,
+				"tick_validation": 603,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 610,
+				"villager_replacement": 22,
+				"villager_retrieval_copy": 45
+			},
+			"tick": 108
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 195,
+				"context_provider_lookup": 33,
+				"context_utility_evaluation": 114,
+				"context_validation": 29,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 628,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 250,
+				"other": 0,
+				"tick_validation": 597,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 604,
+				"villager_replacement": 24,
+				"villager_retrieval_copy": 51
+			},
+			"tick": 120
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 2,
+				"candidate_copy_restore": 238,
+				"context_provider_lookup": 35,
+				"context_utility_evaluation": 113,
+				"context_validation": 23,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 629,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 253,
+				"other": 0,
+				"tick_validation": 608,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 616,
+				"villager_replacement": 29,
+				"villager_retrieval_copy": 47
+			},
+			"tick": 132
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 40,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 4,
+				"candidate_copy_restore": 277,
+				"context_provider_lookup": 36,
+				"context_utility_evaluation": 126,
+				"context_validation": 24,
+				"decision_materialize": 0,
+				"decision_record_construction": 122,
+				"event_ledger_staging": 492,
+				"ledger_finish_tick": 52,
+				"maintenance_iteration": 1554,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 1134,
+				"other": 0,
+				"tick_validation": 882,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 943,
+				"villager_replacement": 28,
+				"villager_retrieval_copy": 53
+			},
+			"tick": 144
+		},
+		{
+			"decision_events": 0,
+			"ledger_events": 0,
+			"no_decision": 40,
+			"stage_us": {
+				"authoritative_publication": 6,
+				"candidate_copy_restore": 216,
+				"context_provider_lookup": 33,
+				"context_utility_evaluation": 114,
+				"context_validation": 23,
+				"decision_materialize": 0,
+				"decision_record_construction": 0,
+				"event_ledger_staging": 0,
+				"ledger_finish_tick": 2,
+				"maintenance_iteration": 629,
+				"mutable_after_creation": 0,
+				"need_drift_threshold": 254,
+				"other": 0,
+				"tick_validation": 603,
+				"utility_choose": 0,
+				"validation_after_materialization": 0,
+				"validation_commit": 614,
+				"villager_replacement": 26,
+				"villager_retrieval_copy": 46
+			},
+			"tick": 156
+		}
+	],
+	"events_digest": "63c01d33380b2004eba729442eed3e911a2f874e57d7e6f437211fb013de6dd0",
+	"latest_causes": {
+		"6": {
+			"hunger_bps": 86
+		},
+		"7": {
+			"hunger_bps": 87
+		},
+		"8": {
+			"hunger_bps": 88
+		},
+		"9": {
+			"hunger_bps": 89
+		},
+		"10": {
+			"hunger_bps": 90
+		},
+		"11": {
+			"hunger_bps": 91
+		},
+		"12": {
+			"hunger_bps": 92
+		},
+		"13": {
+			"hunger_bps": 93
+		},
+		"14": {
+			"hunger_bps": 94
+		},
+		"15": {
+			"hunger_bps": 95
+		},
+		"18": {
+			"hunger_bps": 96
+		},
+		"19": {
+			"hunger_bps": 97
+		},
+		"20": {
+			"hunger_bps": 98
+		},
+		"21": {
+			"hunger_bps": 99
+		},
+		"22": {
+			"hunger_bps": 100
+		},
+		"23": {
+			"hunger_bps": 101
+		},
+		"24": {
+			"hunger_bps": 102
+		},
+		"25": {
+			"hunger_bps": 103
+		},
+		"26": {
+			"hunger_bps": 104
+		},
+		"27": {
+			"hunger_bps": 105
+		},
+		"30": {
+			"hunger_bps": 106
+		},
+		"31": {
+			"hunger_bps": 107
+		},
+		"32": {
+			"hunger_bps": 108
+		},
+		"33": {
+			"hunger_bps": 109
+		},
+		"34": {
+			"hunger_bps": 110
+		},
+		"35": {
+			"hunger_bps": 111
+		},
+		"36": {
+			"hunger_bps": 112
+		},
+		"37": {
+			"hunger_bps": 113
+		},
+		"38": {
+			"hunger_bps": 114
+		},
+		"39": {
+			"hunger_bps": 115
+		},
+		"42": {
+			"hunger_bps": 116
+		},
+		"43": {
+			"hunger_bps": 117
+		},
+		"44": {
+			"hunger_bps": 118
+		},
+		"45": {
+			"hunger_bps": 119
+		},
+		"46": {
+			"hunger_bps": 120
+		},
+		"47": {
+			"hunger_bps": 121
+		},
+		"48": {
+			"hunger_bps": 122
+		},
+		"49": {
+			"hunger_bps": 123
+		},
+		"50": {
+			"hunger_bps": 124
+		},
+		"51": {
+			"hunger_bps": 125
+		}
+	},
+	"rng_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+	"snapshot_digest": "b01f78ff8de22f615e8f4ee529bc155d2640667562568129f52415f099c1ba51",
+	"tick_ms": [
+		0.061,
+		0.046,
+		0.044,
+		0.043,
+		0.042,
+		0.043,
+		0.043,
+		0.043,
+		0.042,
+		0.043,
+		0.042,
+		8.406,
+		0.05,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.048,
+		0.043,
+		1.697,
+		0.056,
+		0.046,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		1.555,
+		0.048,
+		0.044,
+		0.043,
+		0.042,
+		0.042,
+		0.043,
+		0.043,
+		0.042,
+		0.042,
+		0.042,
+		0.042,
+		1.58,
+		0.049,
+		0.046,
+		0.045,
+		0.046,
+		0.045,
+		0.046,
+		0.045,
+		0.045,
+		0.046,
+		0.045,
+		0.043,
+		1.492,
+		0.047,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		1.529,
+		0.048,
+		0.044,
+		0.044,
+		0.043,
+		0.043,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		1.508,
+		0.046,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.042,
+		0.043,
+		0.043,
+		0.043,
+		0.042,
+		0.044,
+		1.485,
+		0.048,
+		0.044,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.044,
+		0.044,
+		0.043,
+		1.509,
+		0.046,
+		0.044,
+		0.043,
+		0.044,
+		0.058,
+		0.045,
+		0.044,
+		0.043,
+		0.045,
+		0.043,
+		0.044,
+		1.487,
+		0.047,
+		0.043,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.042,
+		0.042,
+		0.042,
+		0.043,
+		1.544,
+		0.047,
+		0.043,
+		0.044,
+		0.043,
+		0.042,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.043,
+		0.044,
+		2.838,
+		0.049,
+		0.044,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.044,
+		0.043,
+		0.043,
+		0.043,
+		0.044,
+		1.543
+	],
+	"ticks": 156
+}

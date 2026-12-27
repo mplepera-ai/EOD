@@ -1,0 +1,7 @@
+PASS git -c core.autocrlf=false apply --check and apply against supplied accepted_source.
+LF line endings explicitly retained when applying outside a Git checkout on Windows.
+All 121 resulting files match final candidate source bytes exactly.
+Text patch SHA256 a736f621160353ac675de79da1bb1d9e720379cd80f3f5802546395346d11f62
+Canonical parent cfe760f574e8c5b134a0f12bdf5c654d9c4f30e6
+Only existing source files changed: project.godot (main scene) and tests/run.gd (additive wiring).
+All other canonical parent tracked files remain Git-identical; all supplied accepted source file hashes were verified before work.

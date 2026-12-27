@@ -1,0 +1,26 @@
+Echoes of Divinity Phase 1A.4.2a Pass A2 — 72-tick diagnostic smoke
+
+Accepted basis: 85797512ffd7219bbfdb0e5f8c8567a102c3a542
+Pass A parent:  cf1d6730503391b15d3d6560a4fe024a84354929
+Pass A2 candidate: a8b776a3b5dfa5971764fc7aca575f058a7a34e4
+
+Historical lighter probes:
+                           basis       Pass A
+cadence mean               5.7848 ms   5.2497 ms
+first decision cadence    11.5230 ms  11.7580 ms
+no-decision cadence mean   4.6372 ms   3.9480 ms
+
+Matched expanded probes:
+                           Pass A      Pass A2
+cadence mean               6.5143 ms   5.4643 ms
+first decision cadence    14.0510 ms  13.5150 ms
+no-decision cadence mean   5.0070 ms   3.8542 ms
+validation/commit          2.2708 ms   1.5286 ms  (no-decision)
+after materialization      0.4136 ms   0.0328 ms  (no-decision)
+TickValidation.valid()     1.7328 ms   1.3654 ms  (no-decision)
+maintenance                2.2056 ms   1.8212 ms  (no-decision)
+
+Final authoritative digest:
+88c1a02fac67bd1348ce178a103188bba8efd3d99d900a850846b0c79bb45702
+
+Diagnostic only. This is not Phase 1A.4.2a acceptance evidence.

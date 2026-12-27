@@ -1,0 +1,5 @@
+M	app/bootstrap/incremental_tick_validation.gd
+A	performance/pass_a61_overlay_bench.gd
+A	performance/pass_a61_semantic_capture.gd
+A	performance/pass_a61_smoke.gd
+A	tests/phase1a42a_passa61.gd
