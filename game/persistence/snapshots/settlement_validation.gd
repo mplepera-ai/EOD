@@ -12,9 +12,9 @@ const Spatial = preload("res://domain/spatial/spatial_schema.gd")
 static func origin(saved: Dictionary, events: Array, ledger: RefCounted) -> Dictionary:
 	var data := saved.duplicate(true)
 	var spatial: Dictionary = data.spatial
-	var drought: bool = saved.spell.profile in ["drought","focus"]
+	var drought: bool = saved.spell.profile in ["drought","focus","village"]
 	if drought and saved.tick > 24*(events.size()+1): return {}
-	var focus: bool = saved.spell.profile=="focus"
+	var focus: bool = saved.spell.profile in ["focus","village"]
 	var extra: int = spatial.objects.size()-3
 	if spatial.sites.size()!=(18 if focus else 17 if drought else 12) or spatial.presences.size()!=43+extra or events.size()<45: return {}
 	var layout := Routine.sites()
@@ -81,7 +81,7 @@ static func valid(saved: Dictionary, events: Array) -> bool:
 		if e.source_system==Spell.SOURCE and e.facts.has("command"): commands.append(e)
 	# PR #9 and earlier recorded untagged moves. Replay that prefix
 	# exactly, then disallow any downgrade after the first v2 move.
-	var protected_moves := false
+	var protected_moves: bool = saved.spell.profile=="village"
 	var index := 0
 	for tick in range(saved.tick+1):
 		if tick and not Routine.advance(world,ledger,maintenance,ids): return false

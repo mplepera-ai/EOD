@@ -143,7 +143,11 @@ def views():
                 data = log(f"{phase}-{scene}-{rate}", "PROBE_END " + scene)
                 assert f"expected={correct} actual={wrong if broken else correct}" in data
                 assert f"{key} {scene} started={str(not broken).lower()}" in data
-    for name, marker in dict(smoke="Forward Mobile", clock="PORT_CLOCK_OK", profiles="PROFILES_OK 8",
+    # The immutable eight-scene archive is also copied by test_fast.py.
+    archived = (OUT/"logs/profiles.log").read_bytes() == (HERE/"evidence/logs/profiles.log").read_bytes()
+    if not archived:
+        log("profiles", "PROFILE village_life.tscn village village EODZ")
+    for name, marker in dict(smoke="Forward Mobile", clock="PORT_CLOCK_OK", profiles="PROFILES_OK 8" if archived else "PROFILES_OK 9",
                              edges="EDGES_OK", paired="PAIRED_OK", shutdown="QUIT_OK 56").items():
         log(name, marker)
     log("smoke-port", "Forward Mobile")

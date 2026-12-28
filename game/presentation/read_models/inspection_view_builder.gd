@@ -13,17 +13,17 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 		card.kind = "villager"
 		if world.get("spell",{}).get("profile") == "witnesses":
 			card.evidence = direct_evidence(snapshot,villager)
-		elif world.get("spell",{}).get("profile") in ["stories","settlement","drought","focus"]:
+		elif world.get("spell",{}).get("profile") in ["stories","settlement","drought","focus","village"]:
 			card.evidence = story_evidence(snapshot,villager.id)
-		if world.get("spell",{}).get("profile") in ["settlement","drought","focus"]:
+		if world.get("spell",{}).get("profile") in ["settlement","drought","focus","village"]:
 			card.activity = activity(snapshot,villager)
-		if world.get("spell",{}).get("profile")=="focus": card.judgment=judgment(snapshot,villager)
+		if world.get("spell",{}).get("profile") in ["focus","village"]: card.judgment=judgment(snapshot,villager)
 		card.label = "Villager " + str(entity_id)
 		card.household_id = villager.household_id
 		card.settlement_id = villager.settlement_id
 		card.alive = villager.alive
 		card.action = "No current intent" if villager.current_intent == null else str(villager.current_intent.action_key).left(64)
-		if world.get("spell",{}).get("profile") in ["drought","focus"]: card.action=card.action.replace("_"," ")
+		if world.get("spell",{}).get("profile") in ["drought","focus","village"]: card.action=card.action.replace("_"," ")
 		card.health = "Good" if villager.health.condition_bps >= 7500 else ("Reduced" if villager.health.condition_bps >= 3500 else "Poor")
 		card.cues = []
 		for key: String in ["hunger", "energy", "safety", "social"]:
@@ -36,7 +36,7 @@ static func build(snapshot: Dictionary, entity_id: int) -> RefCounted:
 			card.kind = "world_object"
 			card.object_type = str(item.object_type).left(64)
 			card.label = card.object_type.capitalize() + " " + str(entity_id)
-			if card.object_type=="sacred_focus" and world.get("spell",{}).get("profile")=="focus":
+			if card.object_type=="sacred_focus" and world.get("spell",{}).get("profile") in ["focus","village"]:
 				card.label="The stone clearing"
 				card.activity="A shared sacred focus"
 				card.history=focus_history(snapshot,entity_id)
@@ -107,6 +107,28 @@ static func story_evidence(snapshot: Dictionary, id: int) -> Dictionary:
 	return {"title":"No story yet","line":"I haven’t seen or heard anything."}
 
 static func activity(snapshot: Dictionary, v: Dictionary) -> String:
+	var s: Dictionary=snapshot.world.spell
+	if s.get("profile")=="village":
+		for job: Dictionary in s.jobs:
+			if job.actor==v.id: return daily_activity(job)
+		for trip: Dictionary in s.response.trips:
+			if trip.actor!=v.id: continue
+			if trip.phase=="cancelled": return "Going home · no dry beds" if trip.reason=="No dry beds" else "Job ended · heading home"
+			if trip.phase=="completed" and snapshot.world.tick==trip.effect: return "Watered a row" if trip.action=="fetch_water" else "Tending moist crops"
+			if trip.phase=="completed": return "Homeward · "+("watered" if trip.action=="fetch_water" else "tended")+" crops"
+			if trip.phase=="reserved" and snapshot.world.tick==trip.start: return "Dry crops · pond trip next" if trip.action=="fetch_water" else "Moist crops · tend next"
+			if trip.phase=="pickup" and snapshot.world.tick==trip.effect-1: return "Pouring water on crops"
+		if s.daily.denied.has(str(v.id)):
+			return "Missed a table place" if s.daily.denied[str(v.id)]=="eat" else "Missed a rest mat"
+		if v.current_intent!=null:
+			if v.current_intent.action_key=="idle": return "At home · free time"
+			if v.current_intent.action_key=="socialize":
+				for e: Dictionary in snapshot.ledger.events:
+					if e.event_type=="human.claim_shared" and v.current_intent.decision_event_id in e.parent_event_ids:
+						if snapshot.world.tick==e.tick:
+							return ("Telling " if e.actors==[v.id] else "Listening to ")+str(v.current_intent.target_id)
+						return "Spoke earlier with "+str(v.current_intent.target_id)
+				return "At home · no reply"
 	var pending: Dictionary = snapshot.world.spell.get("sacred",{}).get("pending",{})
 	for row: Dictionary in pending.get("people",[]):
 		if row.id!=v.id: continue
@@ -240,3 +262,21 @@ static func judgment(snapshot: Dictionary, v: Dictionary) -> String:
 		var account := _account(events,personal[i])
 		if account: return account.line+"\nNo belief recorded"
 	return "No belief recorded"
+
+static func daily_activity(j: Dictionary) -> String:
+	if j.phase=="home": return "Back home · free time"
+	if j.phase=="cancelled": return "Stopped · task interrupted"
+	if j.action=="socialize":
+		var who:=str(j.target)
+		match j.phase:
+			"reserved": return "Invited to chat with "+who
+			"departed": return "Joining neighbor "+who
+			"arrived": return "Chatting with "+who
+			_: return "Heading home from "+who
+	var why: String={"set_table":"Table full","eat":"Hungry","rest":"Tired"}[j.action]
+	var place: String={"set_table":"set a place","eat":"meal table","rest":"rest mat"}[j.action]
+	match j.phase:
+		"reserved": return why+" · "+place+" next"
+		"departed": return why+" · off to "+place
+		"arrived": return {"set_table":"Setting an extra place","eat":"Eating · hunger","rest":"Resting · fatigue"}[j.action]
+	return {"set_table":"Place set · heading home","eat":"Fed · heading home","rest":"Rested · heading home"}[j.action]

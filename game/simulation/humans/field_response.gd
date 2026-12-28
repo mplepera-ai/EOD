@@ -79,6 +79,9 @@ static func reserve(world: RefCounted, ledger: RefCounted, ids: Array) -> bool:
 			"site":field.site_id,"plot":plot,"home":p.site_id,"origin":[p.x_cm,p.z_cm],"anchor":0,
 			"goal":[field.center_x_cm,field.center_z_cm+(-700 if plot==1 else 700)],
 			"effect":t+(DELIVERY if water else TEND),"end":t+CADENCE}
+		if world.spell.profile=="village":
+			j.village=true
+			if not water and plot!=1: j.goal[1]=-1800
 		r.trips.append(j)
 		if field.site_id in taken or (water and (r.free==0 or r.held>0)):
 			var reason := "Last load claimed" if water and r.free==0 else "Place taken"
@@ -92,6 +95,7 @@ static func reserve(world: RefCounted, ledger: RefCounted, ids: Array) -> bool:
 	return true
 
 static func waypoint(j: Dictionary, age: int, pond: int) -> Dictionary:
+	if j.get("village",false): return village_point(j,age,pond)
 	var duration: int = j.effect-j.start
 	var a: Array = j.origin
 	var b: Array = j.goal
@@ -198,3 +202,44 @@ static func cancel(ledger: RefCounted, t: int, j: Dictionary, p: Dictionary, r: 
 	j.turn=t-j.start if turn<0 else turn
 	j.back=[p.x_cm,p.z_cm]
 	return record(ledger,t,j,p,"cancelled",delta,reason)
+
+# Follow the open row ends, along the south or north lip of the plots.
+# The central stones stay between the two traversals. Use the same steps
+# in reverse on a pickup cancellation so the return cannot cut the fence.
+static func village_point(j: Dictionary, age: int, pond: int) -> Dictionary:
+	var a: Array=j.origin
+	var b: Array=j.goal
+	var x: int=a[0]
+	var apron := [x,-145]
+	var gate := [-1100,-145]
+	var route: Array
+	var water: bool=j.action=="fetch_water"
+	if water:
+		var out: Array=[a,apron,[(x+gate[0])/2,-145],gate,POND]
+		var back: Array=apron
+		if j.plot==1:
+			var bank := -950 if x<0 else 960
+			var end: Array=[bank,150]
+			out=[a,[bank,1460],end,[-1050,150],POND]
+			back=end
+		if j.get("turn",-1)==PICKUP:
+			route=out.duplicate()
+			for i in range(4,0,-1):
+				route.append([(out[i][0]+out[i-1][0])/2,(out[i][1]+out[i-1][1])/2])
+				route.append(out[i-1])
+		else:
+			var ford: Array=[-1100,150] if j.plot==1 else gate
+			var span: int=b[0]-ford[0]
+			route=out+[ford,[ford[0]+span/3,ford[1]],[ford[0]+2*span/3,ford[1]],[b[0],ford[1]],b,b,back,a]
+	else:
+		var turn: Array=[x,-1820] if j.plot!=1 else [signi(x)*960,150]
+		route=[a,turn,b,b]
+		for i in range(1,10):
+			var start: Array=b if i<=4 else turn
+			var end: Array=turn if i<=4 else a
+			var n: int=i if i<=4 else i-4
+			var length:=4 if i<=4 else 5
+			route.append([start[0]+(end[0]-start[0])*n/length,start[1]+(end[1]-start[1])*n/length])
+	var at: Array=route[clampi(age,0,CADENCE)]
+	var site: int=j.home if age in [0,12] else pond if at==POND else j.site if at==b else 0
+	return {"x_cm":at[0],"z_cm":at[1],"state":"stationary" if site else "walking","site_id":site}

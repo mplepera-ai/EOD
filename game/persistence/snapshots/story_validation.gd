@@ -27,11 +27,12 @@ static func valid(world: Dictionary, events: Array) -> bool:
 		while cursor<events.size() and events[cursor].tick<tick:
 			history.append(events[cursor])
 			cursor += 1
-		var pairs := Exchange.plan(people,world.villagers,history,tick,world.spell.profile in ["drought","focus"])
+		var pairs := Exchange.plan(people,world.villagers,history,tick,world.spell.profile in ["drought","focus","village"])
 		var partners := {}
 		for pair: Dictionary in pairs:
 			partners[pair.speaker] = pair.listener
 			partners[pair.listener] = pair.speaker
+		var company := {}
 		var claims := []
 		var weather := false
 		for j in range(cursor,events.size()):
@@ -41,24 +42,32 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			if event.source_system=="human.utility":
 				if weather or not claims.is_empty(): return false
 				var owner: int = event.actors[0]
-				if event.facts.input.context.social_partner_id!=partners.get(owner,0): return false
+				var partner: int=event.facts.input.context.social_partner_id
+				if partner!=partners.get(owner,0):
+					# Settlement replay already proves the exact opportunity. Verify
+					# ordinary company is reciprocal and disjoint from every story.
+					if world.spell.profile!="village" or not partner or partners.has(owner) or partners.has(partner): return false
+					if event.facts.selected_action!="socialize": return false
+					company[owner]=partner
 				choices[owner] = event
 			if event.source_system==Exchange.SOURCE:
 				if weather: return false
 				claims.append(event)
+		for id in company:
+			if company.get(company[id])!=id: return false
 		var index := 0
 		for pair: Dictionary in pairs:
 			var decisions := {}
 			for id in [pair.speaker,pair.listener]:
 				if not choices.has(id): return false
 				var decision: Dictionary = choices[id]
-				if world.spell.profile in ["settlement","drought","focus"] and decision.tick!=tick: continue
+				if world.spell.profile in ["settlement","drought","focus","village"] and decision.tick!=tick: continue
 				if decision.facts.selected_action=="socialize" and decision.facts.selected_target==partners[id]:
 					decisions[id] = decision.event_id
 			if decisions.size()!=2: continue
 			if index>=claims.size(): return false
 			var expected := Exchange.draft(pair,tick,decisions,random.draw(Exchange.STREAM),index+1)
-			if world.spell.profile in ["settlement","drought","focus"]: Exchange.locate(expected,people)
+			if world.spell.profile in ["settlement","drought","focus","village"]: Exchange.locate(expected,people)
 			expected.event_id = claims[index].event_id
 			if not Same.same_data(expected,claims[index]): return false
 			index += 1

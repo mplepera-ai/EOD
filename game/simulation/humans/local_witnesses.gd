@@ -36,7 +36,7 @@ static func deliver(world: RefCounted, ledger: RefCounted, first: Variant) -> bo
 				past.append(world.humans.read("memories",m))
 			var prior := Readings.familiar(id,past,row.seen.perceived_facts.sight)
 			if prior.is_empty(): return false
-			var catalog := Readings.build(row.seen.perceived_facts,row.seen.quality_bps,prior.known,s.legend,s.profile=="focus")
+			var catalog := Readings.build(row.seen.perceived_facts,row.seen.quality_bps,prior.known,s.legend,s.profile in ["focus","village"])
 			var result := Meaning.process(world,ledger,event_id,[id],[row.input],catalog)
 			if not result.ok or result.observers.size() != 1: return false
 	return true

@@ -23,14 +23,14 @@ static func valid(world: Dictionary, events: Array, legacy := false) -> bool:
 	var s: Variant = world.spell
 	if not s is Dictionary or not s.get("divine") is Dictionary: return false
 	var god: Variant = s.divine.get("god")
-	if not god is int or not god in world.identities or (s.get("profile") not in ["witnesses","stories","settlement","drought","focus"] and god != world.entity_next-1): return false
-	if (s.get("profile") not in ["drought","focus"] and world.tick > Spell.DURATION) or world.spatial.island == null or world.villagers.size() != 40: return false
+	if not god is int or not god in world.identities or (s.get("profile") not in ["witnesses","stories","settlement","drought","focus","village"] and god != world.entity_next-1): return false
+	if (s.get("profile") not in ["drought","focus","village"] and world.tick > Spell.DURATION) or world.spatial.island == null or world.villagers.size() != 40: return false
 	for group: Array in [world.villagers,world.households,world.settlements,world.memories,world.spatial.sites,world.spatial.objects]:
 		for r: Dictionary in group:
 			if god in [r.get("id"),r.get("site_id"),r.get("entity_id")]: return false
 	if god == world.spatial.island.island_id: return false
 	var profile: Variant = "rain" if legacy else s.get("profile")
-	if profile in ["settlement","drought","focus"]:
+	if profile in ["settlement","drought","focus","village"]:
 		return WitnessCheck.valid_header(world) and SettlementCheck.valid(world,events) and WitnessCheck.valid(world,events)
 	if not profile is String or profile not in ["rain","powers","witnesses","stories"]: return false
 	if profile in ["witnesses","stories"] and not WitnessCheck.valid_header(world): return false

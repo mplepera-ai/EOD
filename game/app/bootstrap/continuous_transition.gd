@@ -78,7 +78,7 @@ static func prove(a: Dictionary, ticks: int, command: Dictionary, data: Dictiona
 		if e.source_system!="human.utility": continue
 		if e.event_type!="human.decision" or e.actors.size()!=1: return {}
 		var actor: int = e.actors[0]
-		if not people.has(actor) or not Selector.valid_trace(e.facts,actor,people,true,a.spell.profile=="focus"): return {}
+		if not people.has(actor) or not Selector.valid_trace(e.facts,actor,people,true,a.spell.profile in ["focus","village"],a.spell.profile=="village"): return {}
 		if not Same.same_data(e.facts.input.previous_intent,intents[actor]): return {}
 		var target: int = e.facts.selected_target
 		if e.targets!=([target] if target else []): return {}

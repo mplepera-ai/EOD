@@ -3,7 +3,7 @@ extends SceneTree
 const Job=preload("res://app/gameplay/checkpoint_job.gd")
 const SCENES={"first_miracle":"rain","divine_powers":"powers","local_witnesses":"witnesses",
 	"stories_travel":"stories","working_settlement":"settlement","drought_silence":"drought",
-	"sacred_focus":"focus","touch_discovery":"focus"}
+	"sacred_focus":"focus","touch_discovery":"focus","village_life":"village"}
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -21,7 +21,7 @@ func run() -> void:
 		scenes+=1
 		assert(SCENES.has(file.get_basename()),"Register new scenario and storage expectations")
 		var profile: String=SCENES[file.get_basename()]
-		var continuous:=profile in ["focus","drought"]
+		var continuous:=profile in ["focus","drought","village"]
 		var slot: String="dry_spell" if profile=="rain" else profile
 		var view=load("res://preview/"+file).instantiate()
 		root.add_child(view)
@@ -30,7 +30,7 @@ func run() -> void:
 		assert(view.fields.profile==profile and view.checkpoint_slot()==slot)
 		assert((view.play_clock!=null)==continuous)
 		var state: Dictionary=view.session.snapshot()
-		for target: String in ["focus","drought","dry_spell","rain","ungoverned"]:
+		for target: String in ["focus","drought","village","dry_spell","rain","ungoverned"]:
 			assert(policy._accepts_slot(target,state)==(continuous and target==profile))
 		var path: String=view.store.slot_path(slot)
 		if continuous:

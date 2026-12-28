@@ -1,5 +1,6 @@
 extends RefCounted
 ## One bounded service window per household. All times are absolute simulation ticks.
+const Daily = preload("res://simulation/humans/daily_life.gd")
 const Focus = preload("res://simulation/humans/sacred_focus.gd")
 const Response = preload("res://simulation/humans/field_response.gd")
 const Config = preload("res://simulation/humans/human_config.gd")
@@ -58,6 +59,7 @@ static func observations(world: RefCounted, ids: Array) -> Dictionary:
 
 static func offers(world: RefCounted, ids: Array, view: Dictionary) -> RefCounted:
 	var provider := Context.new()
+	if world.spell.profile=="village": return provider
 	var spatial: Dictionary = view.spatial
 	for id: int in ids:
 		var v: Dictionary = view.roster[id]
@@ -68,7 +70,7 @@ static func offers(world: RefCounted, ids: Array, view: Dictionary) -> RefCounte
 		for action in NEED:
 			var d := destination(spatial,p.site_id,action)
 			var key := "food_available" if action=="eat" else "rest_available"
-			c[key] = available(spatial,p.site_id,d.get("site_id"),action,world.clock.tick(),world.spell.profile in ["drought","focus"])
+			c[key] = available(spatial,p.site_id,d.get("site_id"),action,world.clock.tick(),world.spell.profile in ["drought","focus","village"])
 		provider.supply(id,c)
 	return provider
 
@@ -108,6 +110,7 @@ static func emit(ledger: RefCounted, j: Dictionary, tick: int, p: Dictionary, ph
 	return true
 
 static func reserve(world: RefCounted, ledger: RefCounted, ids: Array) -> bool:
+	if world.spell.profile=="village": return Daily.reserve(world,ledger,ids)
 	var tick: int = world.clock.tick()
 	var spatial: Dictionary = world.spatial.snapshot()
 	var occupied := {}
@@ -146,6 +149,7 @@ static func travel(p: Dictionary, a: Array, b: Array, elapsed: int, duration: in
 
 static func progress(world: RefCounted, ledger: RefCounted, maintenance: RefCounted) -> bool:
 	var tick: int = world.clock.tick()
+	if world.spell.profile=="village": return Daily.progress(world,ledger,maintenance)
 	# Reject a replayed boundary before examining the approach waypoint.
 	# A person already seated is not an interrupted walker.
 	for pending: Dictionary in world.spell.jobs:
@@ -198,7 +202,7 @@ static func progress(world: RefCounted, ledger: RefCounted, maintenance: RefCoun
 			if not emit(ledger,j,tick,p,"cancelled",{},"left before service"): return false
 			continue
 		if tick!=j.effect: continue
-		if not available(spatial,j.home,j.site,j.action,tick,world.spell.profile in ["drought","focus"]):
+		if not available(spatial,j.home,j.site,j.action,tick,world.spell.profile in ["drought","focus","village"]):
 			if not emit(ledger,j,tick,p,"blocked",{},"service unavailable"): return false
 			continue
 		var key: String = NEED[j.action]
@@ -216,18 +220,19 @@ static func open(world: RefCounted, ledger: RefCounted) -> bool:
 	var view := observations(world,ids)
 	var provider := offers(world,ids,view)
 	var maintenance := Maintenance.new()
+	if world.spell.profile=="village": Daily.offer(world,provider,view)
 	for id: int in ids:
 		var v: Dictionary = world.humans.read("villagers",id)
-		if not on_lane(v.name_seed): continue
+		if world.spell.profile!="village" and not on_lane(v.name_seed): continue
 		if not maintenance.decide(world,ledger,v,provider.context_for(id),[]): return false
 		world.humans.replace_villager(v)
 	return reserve(world,ledger,ids)
 
 static func step(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array) -> bool:
 	if not progress(world,ledger,maintenance): return false
-	var drought: bool = world.spell.profile in ["drought","focus"]
+	var drought: bool = world.spell.profile in ["drought","focus","village"]
 	if drought and not Response.progress(world,ledger): return false
-	var sacred: bool = world.spell.profile=="focus"
+	var sacred: bool = world.spell.profile in ["focus","village"]
 	if sacred and not Focus.progress(world,ledger): return false
 	if world.clock.tick()%Config.CADENCE!=0: return true
 	world.spell.jobs = []
@@ -251,7 +256,7 @@ static func advance(world: RefCounted, ledger: RefCounted, maintenance: RefCount
 	if not world.clock.advance(1) or not step(world,ledger,maintenance,ids): return false
 	var work := Spell.new(world.spell,world.clock.tick(),ledger.next_id())
 	work.weather()
-	if world.spell.profile in ["drought","focus"]: work.check_fields()
+	if world.spell.profile in ["drought","focus","village"]: work.check_fields()
 	return publish(world,ledger,work)
 
 static func cast(world: RefCounted, ledger: RefCounted, expected: Dictionary) -> bool:

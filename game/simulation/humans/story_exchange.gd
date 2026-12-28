@@ -140,20 +140,21 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 	var frames: Array = world.spell.gatherings
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
-	var pairs := plan(people,villagers,ledger.social_records(),tick,world.spell.profile in ["drought","focus"])
+	var pairs := plan(people,villagers,ledger.social_records(),tick,world.spell.profile in ["drought","focus","village"])
 	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:
 			var context: Dictionary = provider.context_for(id)
 			context.social_partner_id = pair.listener if id==pair.speaker else pair.speaker
 			provider.supply(id,context)
+	if world.spell.profile=="village": preload("res://simulation/humans/daily_life.gd").offer(world,provider,view)
 	if not maintenance.step(world,ledger,ids,provider): return false
 	var ordinal := 0
 	for pair: Dictionary in pairs:
 		var decisions := {}
 		for id in [pair.speaker,pair.listener]:
 			var intent: Dictionary = world.humans.read("villagers",id).current_intent
-			if world.spell.profile in ["settlement","drought","focus"] and intent.start_tick!=tick: continue
+			if world.spell.profile in ["settlement","drought","focus","village"] and intent.start_tick!=tick: continue
 			if intent.action_key=="socialize" and intent.target_id==provider.context_for(id).social_partner_id:
 				decisions[id] = intent.decision_event_id
 		if decisions.size()!=2: continue
@@ -166,11 +167,11 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 		if known.is_empty(): return false
 		ordinal += 1
 		var claim := draft(pair,tick,decisions,world.rng.draw(STREAM),ordinal)
-		if world.spell.profile in ["settlement","drought","focus"]: locate(claim,people)
+		if world.spell.profile in ["settlement","drought","focus","village"]: locate(claim,people)
 		var source: int = ledger.record_event(claim)
 		if source==0: return false
 		var row := perception(public_words(claim.facts))
-		var catalog := Readings.build(row.seen.perceived_facts,row.seen.quality_bps,known.known,world.spell.legend,world.spell.profile=="focus")
+		var catalog := Readings.build(row.seen.perceived_facts,row.seen.quality_bps,known.known,world.spell.legend,world.spell.profile in ["focus","village"])
 		var result := Meaning.process(world,ledger,source,[pair.listener],[row.input],catalog)
 		if not result.ok or result.observers.size()!=1: return false
 	return true
