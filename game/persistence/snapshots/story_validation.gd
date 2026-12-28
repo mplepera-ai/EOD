@@ -15,6 +15,11 @@ static func valid(world: Dictionary, events: Array) -> bool:
 	var cursor := 0
 	var random := Random.new(world.seed)
 	for e: Dictionary in events:
+		# At 0 a neighbor may already have chosen the same partner as a
+		# later report offer. Carry that real decision into the first window.
+		# The same-tick test below still bars it from authorizing a claim.
+		if world.spell.profile=="village" and e.tick==0 and e.source_system=="human.utility":
+			choices[e.actors[0]]=e
 		if e.source_system==Exchange.SOURCE or e.event_type==Exchange.TYPE:
 			if e.source_system!=Exchange.SOURCE or e.event_type!=Exchange.TYPE: return false
 			if e.tick<=0 or e.tick%Config.CADENCE!=0: return false
