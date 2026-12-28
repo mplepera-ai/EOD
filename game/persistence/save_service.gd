@@ -138,18 +138,29 @@ func _readback(path: String, expected: PackedByteArray) -> bool:
 	var file := _read_bytes(path)
 	return file.ok and file.bytes == expected
 
+# Generic slots accept any verified world. A specialized caller may further
+# restrict both generation selection and which primary may replace a backup.
+func _accepts_slot(_slot: String, _snapshot: Dictionary) -> bool:
+	return true
+
+func _read_generation(path: String, slot: String) -> Dictionary:
+	var result := _read(path)
+	if result.ok and not _accepts_slot(slot, result.snapshot):
+		return _failure("Checkpoint scenario does not match slot")
+	return result
+
 func load_slot(slot: String, allow_backup: bool = true) -> Dictionary:
 	var path: String = slot_path(slot)
 	if path.is_empty():
 		return _failure("Invalid slot")
-	var primary: Dictionary = _read(path)
+	var primary: Dictionary = _read_generation(path, slot)
 	if primary.ok:
 		primary.erase("stored")
 		primary.source = path
 		primary.recovered = false
 		return primary
 	if allow_backup:
-		var backup: Dictionary = _read(path + ".bak")
+		var backup: Dictionary = _read_generation(path + ".bak", slot)
 		if backup.ok:
 			backup.erase("stored")
 			backup.source = path + ".bak"
@@ -162,12 +173,12 @@ func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 	var path: String = slot_path(slot)
 	# Never hold the caller's mutable revision across an I/O callback.
 	snapshot = snapshot.duplicate(true)
-	if path.is_empty() or not Validation.valid_snapshot(snapshot):
+	if path.is_empty() or not _accepts_slot(slot, snapshot) or not Validation.valid_snapshot(snapshot):
 		return _failure("Invalid slot or snapshot")
 	var absolute_root: String = ProjectSettings.globalize_path(_root)
 	if DirAccess.make_dir_recursive_absolute(absolute_root) != OK:
 		return _failure("Cannot create profile directory")
-	var previous: Dictionary = _read(path)
+	var previous: Dictionary = _read_generation(path, slot)
 	var created: String = ""
 	if previous.ok:
 		created = previous.envelope.created_utc
