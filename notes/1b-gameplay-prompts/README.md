@@ -1,6 +1,14 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Playtest feedback received.** [Owner observations and activity measurements](post-audit/Owner_Observations_1E_1.md) cover the village's response to a miracle and extended inactivity. Review these findings when scoping 1E.2. Use [draft #14](https://github.com/mplepera-ai/EOD/pull/14) at `e9fa6552f42b059f3483ce630908e9f852abb69b` as the reviewed gameplay reference. The original 1E.2 outline below still names the superseded #10 branch. Update the handoff before dispatch.
+**Next proposed assignment — [1E.1b · Village Life and Daily Routines](post-audit/Codex_1E_1b_Village_Life.md)**. [Owner feedback and activity measurements](post-audit/Owner_Observations_1E_1.md) set the priorities. Keep the uncertainty surrounding miracles and address both prolonged inactivity and daily actions that are hard to see. The reviewed starting point is [#14](https://github.com/mplepera-ai/EOD/pull/14) at `e9fa6552f42b059f3483ce630908e9f852abb69b`.
+
+## Dispatch to Codex
+
+```text
+Work in mplepera-ai/EOD. Fetch origin and execute this assignment only.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_1b_Village_Life.md
+Use the reviewed #14 head, implement 1E.1b on a new branch, deliver a playable build with before/after evidence and open a draft PR. Stop before 1E.2. No merge or hardware work.
+```
 
 | Stage | Record | Disposition |
 |---|---|---|
@@ -12,7 +20,7 @@
 | 1E.1a | [V1 correction](post-audit/Codex_1E_1a_V1.md) · [Chief verification](post-audit/Review_1E_1a.md) | Fast checker verified. See the review for engine and evidence limits. |
 | Separate line | [A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, independent of gameplay |
 
-Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. Keep 1E.2 queued for scope review.
+Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. Revisit 1E.2 after village life review. Its original outline still names the superseded #10 prototype. Update that handoff before dispatch.
 
 The original [Claude report](post-audit/evidence/INDEPENDENT_AUDIT.md), [commands](post-audit/evidence/COMMANDS.md), [inventory](post-audit/evidence/SHA_INVENTORY.md), [probes](post-audit/evidence/probes/), logs and eight rendered captures are archived unchanged. Original ZIP SHA-256 `b3a629924f7434417ab23dabaf1a258523fd699e07da3e344b5865c80a95e350`. The report records recommendations at audit time. Use the new prompts for planned dispatch order and branch choices.
 
