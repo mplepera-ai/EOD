@@ -1,0 +1,50 @@
+4.7.2.stable.official.ed1daf0bf
+8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  /usr/local/bin/godot
+Linux 6.18.64 x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+Xvfb :93, 1600x900x24. Vulkan, Forward Mobile, Mesa llvmpipe. Audio Dummy. --max-fps 15 --disable-vsync
+Benchmark settings and entry scene
+config/name="Echoes of Divinity Renderer Benchmark"
+run/main_scene="res://performance/android_launcher.tscn"
+Original refs
+c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3	refs/heads/main
+f255459194de00e6c5dd6d790260f7b2878906ee	refs/pull/1/head
+e2d20e8817d31e60788e9af316e5213f9694d02d	refs/pull/10/head
+ef043c4837d6691943a49830da3863d1de4d2e33	refs/pull/11/head
+f49e7e2f2c2dd5a0ff7d6d9ee2f0c8fd2a36af87	refs/pull/12/head
+1474a1c7579f8d23de8eee382693fc6587644369	refs/pull/13/head
+77c52aabf42df69ce5c3ab7b88910ecd8d42c697	refs/pull/2/head
+6ea7be0aadc851f4d06e2be9144eeac5c71719e9	refs/pull/3/head
+d44d8624b1fe76add592626ef09b6f63d56211e0	refs/pull/4/head
+cd8483be31ca42bf9776d75f91d5280c351c20ff	refs/pull/5/head
+ff23bfee00978b5fe47b4c15286cf9fdbbda2180	refs/pull/6/head
+4123de1aaafd260b320aa798cf31a6a4a50eb83c	refs/pull/7/head
+52c4d6c293b245b042431f1f51802f232ed473c6	refs/pull/8/head
+71b7832bd48e8c072a1bbeeb8b7012a705fe6078	refs/pull/9/head
+78be78bef9000a1a8fa5826aa676a671aeaab4b8 efd99d9d912556b1fef00616ada3a142e1d3d533 Record 1D.3.3a recovery evidence and pinned verification handoff
+e2d20e8817d31e60788e9af316e5213f9694d02d 71b7832bd48e8c072a1bbeeb8b7012a705fe6078 Add the continuous Touch and Discovery island, gesture ownership, accessible HUD and viewport exercises
+71b7832bd48e8c072a1bbeeb8b7012a705fe6078 f3441fbe2e6dc9a34e21ce31126c6de0ad17238d Hand off 1D.3 verification and rendered review evidence and retire the temporary branch runner
+e8c0adc18ade80317fa280f67f163a7e0607fc6d 41b8c2c9ee8443f0a3970d9e3f8b1261e315b426 Record D1 verification, document prototype conflicts and prepare the 1E.1 port
+ancestor 71b7832bd48e8c072a1bbeeb8b7012a705fe6078 -> ef043c4837d6691943a49830da3863d1de4d2e33
+ancestor ef043c4837d6691943a49830da3863d1de4d2e33 -> f49e7e2f2c2dd5a0ff7d6d9ee2f0c8fd2a36af87
+ancestor f49e7e2f2c2dd5a0ff7d6d9ee2f0c8fd2a36af87 -> 1474a1c7579f8d23de8eee382693fc6587644369
+ancestor 1474a1c7579f8d23de8eee382693fc6587644369 -> 78be78bef9000a1a8fa5826aa676a671aeaab4b8
+Donor files and byte comparisons in unchanged overlay
+A	game/presentation/interaction/discovery_pointer.gd
+A	game/presentation/ui/discovery_hud.gd
+A	game/preview/discovery_capture.gd
+A	game/preview/touch_discovery.gd
+A	game/preview/touch_discovery.tscn
+MATCH 46aefa59086d96568a91a98255d701c7b62f2307 game/presentation/interaction/discovery_pointer.gd
+MATCH 81fd3886a600b3e751e6a127cd005fb2892f5f3b game/presentation/ui/discovery_hud.gd
+MATCH fc239a79a72197c0441ef96207346d1999caddaf game/preview/discovery_capture.gd
+MATCH debac8cf92abf9fa964a40486de955b07a7dd4aa game/preview/touch_discovery.gd
+MATCH a54fdeda57a0101939bd3e3cd916aa150c6c77c2 game/preview/touch_discovery.tscn
+Port
+56fc6b7a1598a069bbc9b7e32a8ebd97f26d7a58 78be78bef9000a1a8fa5826aa676a671aeaab4b8 Port Touch and Discovery to the continuous Focus scene and inherited checkpoint clock
+A	game/presentation/interaction/discovery_pointer.gd
+A	game/presentation/ui/discovery_hud.gd
+A	game/preview/discovery_capture.gd
+A	game/preview/touch_discovery.gd
+A	game/preview/touch_discovery.tscn
+32b0137d23c7d52090cba3532c9d4fb5e7e5d43c
