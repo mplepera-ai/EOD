@@ -1,0 +1,60 @@
+=== case-final-write ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GENERIC_OK legacy_copy my_notes rain_source
+RECOVERY_OK focus control, foreign, plain, rain, no eligible generation
+REFUSAL_OK focus primary, backup and temporary bytes unchanged
+ROTATION_OK focus successful replacement preserves good backup
+FINAL_FAILURE_OK focus live=14 backup=12
+RECOVERY_OK drought control, foreign, plain, rain, no eligible generation
+REFUSAL_OK drought primary, backup and temporary bytes unchanged
+ROTATION_OK drought successful replacement preserves good backup
+FINAL_FAILURE_OK drought live=14 backup=12
+SCENARIO_OK
+EXIT 0
+
+=== case-final-read ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RESTART_OK focus 12 -> 24
+RESTART_OK drought 12 -> 24
+EXIT 0
+
+=== final-forgeries ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CASE reserve_plus_one plain+compressed accepted=false
+CASE cell_water_plus_one plain+compressed accepted=false
+CASE water_unit_free_plus_one plain+compressed accepted=false
+CASE drop_last_event plain+compressed accepted=false
+CASE villager_moved_1cm plain+compressed accepted=false
+CASE belief_devotion_plus_one plain+compressed accepted=false
+CASE rng_state_changed plain+compressed accepted=false
+CASE float_tick plain+compressed accepted=false
+CASE control_unchanged plain+compressed accepted=true
+FORGERIES_OK
+EXIT 0
+
+=== final-readback ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REJECT foreign Candidate validation failed
+REJECT lie Candidate validation failed
+REJECT backup Backup validation failed
+READBACK_OK
+EXIT 0
+
+=== limit-write ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAST 4223 16774119 530175
+REFUSED 4224 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved.
+HORIZON_OK write 4236 cccd78b4431431a1bdd4898cd230500979250dd448aa79bc9d6b77813d67db8b
+EXIT 0
+
+=== limit-read ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HORIZON_OK read 4236 cccd78b4431431a1bdd4898cd230500979250dd448aa79bc9d6b77813d67db8b
+EXIT 0
+

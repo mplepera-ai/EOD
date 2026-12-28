@@ -1,0 +1,357 @@
+=== clock ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CLOCK delays now=4000000 active=4000000 paused=0 suspended=0 requested=4000000 credited=4000000 tick=4 debt=0.0 rate=1x error=
+CLOCK regular_alternating now=9000000 active=9000000 paused=0 suspended=0 requested=9000000 credited=9000000 tick=9 debt=0.0 rate=1x error=
+CLOCK stall now=22200000 active=22200000 paused=0 suspended=0 requested=22200000 credited=22200000 tick=13 debt=9.2 rate=1x error=
+CLOCK mixed now=62425000 active=22425000 paused=40000000 suspended=0 requested=22800000 credited=22800000 tick=13 debt=9.8 rate=Pause error=
+CLOCK suspended now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=13 debt=9.9 rate=1x error=
+CLOCK drain now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reverse now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reject now=304855000 active=22855000 paused=40000000 suspended=242000000 requested=23230000 credited=23230000 tick=22 debt=1.23 rate=Pause error=Simulation advance rejected
+CLOCK retry now=305855000 active=22855000 paused=41000000 suspended=242000000 requested=23230000 credited=23230000 tick=23 debt=0.23 rate=1x error=
+CLOCK delays now=4000000 active=4000000 paused=0 suspended=0 requested=4000000 credited=4000000 tick=4 debt=0.0 rate=1x error=
+CLOCK regular_alternating now=9000000 active=9000000 paused=0 suspended=0 requested=9000000 credited=9000000 tick=9 debt=0.0 rate=1x error=
+CLOCK stall now=22200000 active=22200000 paused=0 suspended=0 requested=22200000 credited=22200000 tick=13 debt=9.2 rate=1x error=
+CLOCK mixed now=62425000 active=22425000 paused=40000000 suspended=0 requested=22800000 credited=22800000 tick=13 debt=9.8 rate=Pause error=
+CLOCK suspended now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=13 debt=9.9 rate=1x error=
+CLOCK drain now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reverse now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reject now=304855000 active=22855000 paused=40000000 suspended=242000000 requested=23230000 credited=23230000 tick=22 debt=1.23 rate=Pause error=Simulation advance rejected
+CLOCK retry now=305855000 active=22855000 paused=41000000 suspended=242000000 requested=23230000 credited=23230000 tick=23 debt=0.23 rate=1x error=
+CLOCK_OK
+EXIT 0
+
+=== storage ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRESERVED partial
+PRESERVED substitute
+PRESERVED backup
+PRESERVED primary
+REJECT byte 0 Invalid or unsupported save container
+REJECT byte 4 Invalid or unsupported save container
+REJECT byte 6 Invalid or unsupported save container
+REJECT byte 8 Invalid or unsupported save container
+REJECT byte 12 Invalid or unsupported save container
+REJECT byte 16 Invalid or unsupported save container
+REJECT byte 48 Invalid or unsupported save container
+REJECT byte 80 Invalid or unsupported save container
+REJECT byte 14517 Invalid or unsupported save container
+REJECT length 0 Invalid or unsupported save container
+REJECT length 16777217 Invalid or unsupported save container
+REJECT length 4294967295 Invalid or unsupported save container
+REJECT short Invalid or unsupported save container
+REJECT truncated Invalid or unsupported save container
+REJECT trailing Invalid or unsupported save container
+REJECT joined Invalid or unsupported save container
+REJECT invalid Malformed JSON
+REJECT integrity Invalid source integrity or checksum mismatch
+REJECT semantic Invalid authoritative state
+REJECT oversize Save exceeds hard size limit
+STORAGE_OK malformed=20 failures=4 retry=1
+EXIT 0
+
+=== faults ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REJECT cost retry=20 next=217
+REJECT witness retry=20 next=217
+REJECT alias retry=20 next=217
+REJECT typed retry=20 next=217
+REJECT last retry=56 next=487
+REJECT actor retry=56 next=487
+REJECT order retry=56 next=487
+REJECT cause retry=56 next=487
+REJECT ghost retry=56 next=487
+REJECT allocator retry=56 next=487
+REJECT index retry=56 next=487
+REJECT delta retry=56 next=487
+REJECT null retry=56 next=487
+REJECT stale retry=56 next=487
+REJECT rng retry=56 next=487
+REJECT twice retry=34 next=268
+FAULTS_OK 16 atomic faults, 2 broken anchors, invalid and stale commands, external allocator gap
+EXIT 0
+
+=== storage_read ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RECOVERY_OK plain and compressed, continuation 36 c013ac51dbcb2b66188a01d7d54da3080dca63cb92ca89e1d6e5e1839cc76d50
+EXIT 0
+
+=== failure ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REFUSAL_OK failed stone 2, no publication, clean retry
+EXIT 0
+
+=== startup ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+START plain 40/4/43/3 identities=45069344309713f814e56ce1f97502045f1b7cc21dc2b051cfa782db447dec5c initial=bbd06bbdaf5e73114e24ee0509a5f4ce0dbb485df778f622198e6abbfa184531 next=0f0c71e96b131b4075bd53f18ac929e18778d78e33d2263f870cdff19e8f7b0c
+START rain 40/4/43/3 identities=f55aec4bc8628417e88381e6165c9d2d7b1d6915d47414b2e1e5de55e4051594 initial=fd603d595079fc2cafea2c2d8ed5b77db18dc1045d819902fea2ffff9030dd93 next=68437882b2092821861f846037e3b86cf19c597da622b3a92ce47f9b9534bfee
+START powers 40/4/43/3 identities=f55aec4bc8628417e88381e6165c9d2d7b1d6915d47414b2e1e5de55e4051594 initial=ac3d5b4d2c13f82daf20fcdde0b36529a87da1b76abd03b3a1c0f084a6e298fe next=1cbca741aef9194b7de8ffb4ace5cc0c9ba6409c3af50f2204a7949249bad59f
+START witnesses 40/4/43/3 identities=7bfac36a684ed8ae67f458f1b88dad0e0530046ca24699e9ce4715928574bcc9 initial=d8dc0baff32d014cbb40c92a278e27da284de4cff73b648cba9b861c44ad12a6 next=2140c336607076a6ebe16d2d40225ce7a3d8fc0295c0196b09730310bb8f3ed8
+START stories 40/4/43/3 identities=7bfac36a684ed8ae67f458f1b88dad0e0530046ca24699e9ce4715928574bcc9 initial=3fc4de7f49decb7a95ee1b29c1ad26d3d73b7ff7d37bd9ad054b98e464834ad2 next=67b759874e688ea391505248d59c931007ff2c8279586bf58f1b0ef06522cb77
+START settlement 40/12/43/3 identities=d66e1e54e929bd04250110eafb224f576f0f7d0641e4937c71a59c1e9820da2e initial=d81f7e824130eb02f21e103d40093a0623d58488eb64576e56dd84d0154fa279 next=a02a2eac466c703fee204bf86b253d0875d80990e670f14cbc8b6ad8f11e2ce4
+START drought 40/17/43/3 identities=f6558fdf72dd10293ac7ab35fe5cec53e8028fbe62dc99f4645d69c3852b9a8e initial=998081c751c265b292dac5402533590c47f44c5251c9ffd8661917a5cd459fbd next=02f204769f9cdb2f654b3cc610a87dd4fb47a9d5aa6f940f44e9a1491d80721d
+START focus 40/18/43/3 identities=f6558fdf72dd10293ac7ab35fe5cec53e8028fbe62dc99f4645d69c3852b9a8e initial=1306cc3f16e56a6abd4ebe8b6d4972bfc9170fc48dfa02960b0f5dfa4586d53f next=fefdce146490a29919aac295e7b8749d4014760a393c950376524e64a4732a66
+STARTUP_OK profiles=8 fallback=1
+EXIT 0
+
+=== cards ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+6 Basis · Heard from 7 · rain · Perhaps the valley keeper.
+Recognition 210  ·  Devotion 0
+Trust 0  ·  Reverence 105
+Fear 0  ·  Dependence 0  (bps)
+7 Saw rain · I’m unsure.
+No belief recorded
+12 Basis · Saw rain · Perhaps the valley keeper.
+Later · Heard from 13 · rain? · I’m unsure.
+Recognition 212  ·  Devotion 130
+Trust 100  ·  Reverence 0
+Fear 0  ·  Dependence 0  (bps)
+13 Basis · Saw rain · Perhaps the valley keeper.
+Recognition 231  ·  Devotion 141
+Trust 109  ·  Reverence 0
+Fear 0  ·  Dependence 0  (bps)
+105 7 saw rain at West Ridge and told 6.
+6 · heard · reverence
+12 · saw · devotion
+13 · saw · devotion
+Each chose to bring a stone.
+They built this cairn together at 56 s.
+UNRELATED_OK memory=110 tick=50
+CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory
+EXIT 0
+
+=== placement ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SITE eat center=(820, 2250) inclusive=230 allowed=(820, 2019)
+SITE rest center=(1500, 2140) inclusive=230 allowed=(1731, 2140)
+SITE field center=(-2000, -1000) inclusive=1100 allowed=(-2000, 101)
+SITE water center=(-1260, 480) inclusive=200 allowed=(-1260, 279)
+SITE clearing center=(-3400, -600) inclusive=400 allowed=(-3400, -199)
+OLD_OK table at 2, moved away at 4, mixed history reload to 18 f380934f695074b2bef60bf592d780e14be6e64c3cd36de3d85024630f1ac23b
+PLACEMENT_OK services=5 probes=20 forged=4
+EXIT 0
+
+=== allocator ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ALLOC plain id=55 next=56 continued=c6b5e0578e21ac83dd1126a62e8c36358eee5effc1fdfc9966bc137886edb4a6
+ALLOC rain id=0 next=56 continued=ef24bb1527966f4f83a9fefe480fb003bce9914f7b778197bde9108f839c4dd2
+ALLOC powers id=0 next=56 continued=430abce6f68e9cfa599d4f8462a93d3002dd49abeb50059ca9ff70b7bb00685a
+ALLOC witnesses id=0 next=57 continued=235e4c78efbd8190f82ef30bdd5cbff7e10ed443c36d0ba4acac62d8760a0e8c
+ALLOC stories id=0 next=57 continued=23707439cb8412e65a56b4ad285484148cc6f6a04e114af351e7373b2bfd78f2
+ALLOC settlement id=0 next=65 continued=ab29f015ff03613f55a877ee5f0364eb5f59a776bf4458824abd9deea8bd4770
+ALLOC drought id=0 next=70 continued=313584d73e791a60fcb7c06a47eb35590863be2d695368a4584d06e352cd21dd
+ALLOC focus id=0 next=70 continued=b5d66adf129dccb13cc93402941607259e9cf53cf489884250b832c7e624b5e0
+ALLOCATOR_OK profiles=8
+EXIT 0
+
+=== sacred_focus ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIXTURE { "source_system": "human.focus", "event_type": "human.focus_built", "initiating_command": "construct_sacred_focus", "tick": 56, "actors": [6, 12, 13], "targets": [105], "location": { "x_cm": -3400, "z_cm": -600 }, "parent_event_ids": [476], "facts": { "origin": 176, "claim": 241, "people": [{ "id": 6, "update": 245, "home": 4, "start": [-3500, -2850], &"decision": 416 }, { "id": 12, "update": 204, "home": 4, "start": [-3000, -1550], &"decision": 420 }, { "id": 13, "update": 208, "home": 4, "start": [-2500, -1550], &"decision": 421 }], "site": 65, "object": 105 }, "state_deltas": { "stones": 3 }, "importance": "notable", "retention_policy": "full", "tags": ["human"], &"event_id": 486 } authority=0402f750fd210a70ef9a4a359b419a10d734b16b24c7e3d80bae2a833ff57b3c
+SACRED_FOCUS checks=122 failures=0
+EXIT 0
+
+=== drought_boundaries ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CHAIN evidence=165 decision=185 reserved=206 pickup=240 water=263 cells=[[1, 1150, 5950], [2, 1360, 6160], [3, 1570, 6370]]
+CONTENTION [[23, "reserved", ""], [24, "blocked", "Last load claimed"], [25, "blocked", "Last load claimed"], [26, "blocked", "Last load claimed"], [27, "blocked", "Last load claimed"], [34, "blocked", "Last load claimed"], [42, "blocked", "Last load claimed"]]
+EDGE bed=4 rain=37 state=recovering
+EDGE bed=4 rain=38 state=damaged
+RAIN t=24 supply=[2, 0, 0, 0]
+RAIN t=29 supply=[2, 0, 0, 0]
+RAIN t=34 supply=[1, 0, 0, 1]
+BOUNDARIES checks=134 failures=0
+EXIT 0
+
+=== drought ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MATRIX silence [] plots=[[0, 3, 0, 6], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[3, 0, 3] reserve=5 supply=[0, 0, 0, 2] actions=[[34, 15, "water_crops", 0], [38, 11, "tend_crops", 0], [46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[12, 14, 19, 33, 43] meals/rest after 72=7 t96=1e07cd6fd6bca91ba05a216ccb684a28309a89bc35da27393627b5fa77694dbe
+MATRIX early [[20, "rain", 0]] plots=[[6, 3, 0, 0], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[9, 0, 3] reserve=3 supply=[1, 0, 0, 1] actions=[[46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[6, 9, 12, 15, 33, 43] meals/rest after 72=7 t96=8ab3fe49d2f2aa832be4b16da706ceb42ad477ab8f8af21c261af259ddb03f55
+MATRIX late [[42, "rain", 0]] plots=[[5, 0, 0, 4], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[5, 0, 3] reserve=3 supply=[0, 0, 0, 2] actions=[[34, 15, "water_crops", 0], [38, 11, "tend_crops", 0], [46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[12, 14, 19, 33, 43] meals/rest after 72=6 t96=390e90f44bec5cbe8b5bc2b8b7f4258d084b4f2bf7175607c687d6d9f8ac7f03
+MATRIX repeat [[20, "rain", 0], [32, "rain", 0]] plots=[[9, 0, 0, 0], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[9, 0, 3] reserve=1 supply=[1, 0, 0, 1] actions=[[46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[6, 9, 12, 15, 33, 43] meals/rest after 72=7 t96=86ff4fa4ccc25099111ac83d08d8c64edde14cd2c3fd4bb09e97f17c520e4408
+MATRIX growth [[20, "rain", 0], [20, "growth", 0]] plots=[[6, 3, 0, 0], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[9, 0, 3] reserve=2 supply=[1, 0, 0, 1] actions=[[46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[6, 9, 12, 15, 33, 43] meals/rest after 72=7 t96=6702eb448da4e780b9ef51d57d6d85b21d929a2e02232d93075233969b135d99
+MATRIX two_fields [[20, "rain", 0], [32, "rain", 1]] plots=[[6, 3, 0, 0], [9, 0, 0, 0], [3, 0, 0, 6]] beds=[9, 9, 3] reserve=1 supply=[1, 0, 0, 1] actions=[[46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[6, 9, 12, 15, 33, 36] meals/rest after 72=8 t96=3959a7fdfeb1405355ef116272d35293d5ad4605304a12df0edf0e23820e835b
+MATRIX heal [[3, "heal", 9], [20, "rain", 0]] plots=[[6, 3, 0, 0], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[9, 0, 3] reserve=1 supply=[1, 0, 0, 1] actions=[[46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[7, 10, 6, 12, 15, 33, 43] meals/rest after 72=6 t96=7daecbb95ba0a50ba2509e1f55e8785781161e268330834c57963c1b4d0fe4d2
+MATRIX move_sign [[0, "move", { "entity_id": 67, "x_cm": 1600, "z_cm": 700 }], [4, "sign", { "x_cm": 1200, "z_cm": -500 }]] plots=[[0, 3, 0, 6], [0, 0, 0, 9], [3, 0, 0, 6]] beds=[3, 0, 3] reserve=3 supply=[0, 0, 0, 2] actions=[[34, 15, "water_crops", 0], [38, 11, "tend_crops", 0], [46, 23, "water_crops", 2], [50, 23, "tend_crops", 2]] listeners=[19, 21, 12, 14, 33, 43] meals/rest after 72=7 t96=c3a807600a5e6fa9e2b23f8045d8013c677ea8d6cd1178ea0581e2bd43ee0343
+DROUGHT checks=160 failures=0
+EXIT 0
+
+=== powers ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DIVINE_POWERS checks=372 failures=0
+EXIT 0
+
+=== stories ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TRACE 104 island.rain [55] -> [] parents=[86, 90, 91, 95, 96, 97, 101, 102, 103]  {  }
+TRACE 114 human.observation [7] -> [] parents=[104]  {  }
+TRACE 115 human.interpretation [7] -> [] parents=[114] unsure {  }
+TRACE 116 human.memory_created [7] -> [60] parents=[114, 115]  {  }
+TRACE 146 human.decision [6] -> [7] parents=[]  {  }
+TRACE 147 human.decision [7] -> [6] parents=[]  {  }
+TRACE 150 human.claim_shared [7] -> [6] parents=[116, 146, 147]  {  }
+TRACE 151 human.observation [6] -> [] parents=[150]  {  }
+TRACE 152 human.interpretation [6] -> [] parents=[151] possible_keeper {  }
+TRACE 153 human.memory_created [6] -> [69] parents=[151, 152]  {  }
+TRACE 154 human.belief_updated [6] -> [56] parents=[152, 153]  { "recognition_bps": 210, "devotion_bps": 0, "trust_bps": 0, "fear_bps": 0, "reverence_bps": 0, "dependence_bps": 0 }
+CARD 7 { "title": "Saw · Rain at West Ridge", "line": "Told Villager 6" }
+CARD 6 { "title": "Heard from 7", "line": "Rain at West Ridge" }
+CARD 9 { "title": "Saw · Rain at West Ridge", "line": "Heard from 8 · Rain at West Ridge" }
+CARD 25 { "title": "No story yet", "line": "I haven’t seen or heard anything." }
+DISTANCE 599 heard=1
+DISTANCE 600 heard=1
+DISTANCE 601 heard=0
+Rejected malformed claims, mismatched anchors, cycles and re-signed changes
+PRIVATE soil T20 vs T21 scores 816d577d91b70e7781b8ddfb074d6569cc8e8bacd19481d7bd39baa1a39f19cb 816d577d91b70e7781b8ddfb074d6569cc8e8bacd19481d7bd39baa1a39f19cb
+DENSE 40 villagers, windows={ 24: 2, 36: 2, 48: 2 } origins={ 95: 3, 272: 3 } max recipients=1 depth=1
+STORIES checks=91 failures=0
+EXIT 0
+
+=== decision_commit ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+fault=prior prior=46 eating=87 boundaries=1 accepted=false
+tick=156 events=126 control=126
+fault=null prior=46 eating=87 boundaries=1 accepted=false
+tick=156 events=126 control=126
+fault=owner prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=end prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=start prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=target prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=action prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+fault=unchanged prior=46 eating=87 boundaries=2 accepted=false
+tick=168 events=127 control=127
+DECISION_COMMIT checks=32 failures=0
+EXIT 0
+
+=== settlement ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ROUTE 1 actor 9 [-2000, -2850] site=0 Walking to the table hunger=2100
+ROUTE 3 actor 9 [-1528, -2610] site=0 Walking to the table hunger=2100
+ROUTE 5 actor 9 [-1056, -2370] site=0 Walking to the table hunger=2100
+ROUTE 6 actor 9 [-820, -2250] site=52 Eating at the table hunger=2100
+ROUTE 7 actor 9 [-820, -2250] site=52 Eating at the table hunger=2100
+ROUTE 8 actor 9 [-820, -2250] site=52 Done · Hunger  21% → 9% hunger=900
+ROUTE 9 actor 9 [-1115, -2400] site=0 Returning · Hunger  21% → 9% hunger=900
+ROUTE 11 actor 9 [-1705, -2700] site=0 Returning · Hunger  21% → 9% hunger=900
+ROUTE 12 actor 9 [-2000, -2850] site=4 At home · idle hunger=1120
+EVENT 58 t=0 [8] human.task_reserved targets=[53] parents=[46] {  }
+EVENT 59 t=0 [9] human.task_reserved targets=[52] parents=[47] {  }
+EVENT 60 t=0 [10] human.task_blocked targets=[52] parents=[48] {  }
+EVENT 70 t=1 [8] human.task_departed targets=[53] parents=[46, 58] {  }
+EVENT 71 t=1 [9] human.task_departed targets=[52] parents=[47, 59] {  }
+EVENT 78 t=6 [8] human.task_arrived targets=[53] parents=[46, 70] {  }
+EVENT 79 t=6 [9] human.task_arrived targets=[52] parents=[47, 71] {  }
+EVENT 86 t=8 [8] human.task_completed targets=[53] parents=[46, 78] { "energy_bps": { "before": 1900, "after": 900 } }
+EVENT 87 t=8 [9] human.task_completed targets=[52] parents=[47, 79] { "hunger_bps": { "before": 2100, "after": 900 } }
+EVENT 94 t=12 [8] human.task_home targets=[53] parents=[46, 86] {  }
+EVENT 95 t=12 [9] human.task_home targets=[52] parents=[47, 87] {  }
+FAULT superseded cancelled no relief
+FAULT cancelled cancelled no relief
+FAULT travel interrupted cancelled no relief
+FAULT invalid site cancelled no relief
+FAULT missing target cancelled no relief
+FAULT occupied cancelled no relief
+FAULT forged decision cancelled no relief
+FAULT wrong site cancelled no relief
+FAULT unavailable blocked no relief
+ROLLBACK complete, exact retry through 72, signed stale/null intent rejected
+SOCIAL 220 [172, 202, 203] { "x_cm": -3000, "z_cm": -2850 } { "report": "shower", "heard_from": 7, "tone": "plain", &"place": "West Ridge", "origin": 160, "draw": 455431588, "ordinal": 1, "depth": 1, &"status": "shared" }
+SPEED 1x actor=9 Done · Hunger  21% → 9% digest=6adeba3f17222bf7a9ceb8f72552307e7dcb3addae56994052c558e85767ea00
+SPEED Fast actor=9 Done · Hunger  21% → 9% digest=6adeba3f17222bf7a9ceb8f72552307e7dcb3addae56994052c558e85767ea00
+SETTLEMENT checks=157 failures=0
+EXIT 0
+
+=== power_input ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+POWER_INPUT checks=9 failures=0
+EXIT 0
+
+=== witnesses ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+104 7 598 unsure 6393
+104 8 1659 unsure 5937
+104 9 1659 unsure 5937
+104 10 1659 unsure 5937
+104 11 5142 passing_cloud 5366
+104 12 8327 possible_keeper 5897
+104 13 9390 possible_keeper 6407
+104 14 9390 possible_keeper 6407
+104 15 9390 possible_keeper 6407
+shower [7, 8, 9, 10, 11, 12, 13, 14, 15]
+SIGHT 6 -3500 -2850 d2=2822500 out of range
+SIGHT 7 -3000 -2850 d2=2072500 eligible
+SIGHT 11 -3500 -1550 d2=1002500 eligible
+SIGHT 13 -2500 -1550 d2=2500 eligible
+SIGHT 25 2500 -1550 d2=16002500 out of range
+CATALOG original=7dc209799e5c5e81a44afdf0b7a1e0448979af9d9958cabcec141c4a855127e4 hidden=7dc209799e5c5e81a44afdf0b7a1e0448979af9d9958cabcec141c4a855127e4
+145 12 6613 good_soil 5527
+145 14 8679 possible_keeper 6066
+145 15 8679 possible_keeper 6066
+145 25 8679 possible_keeper 6066
+shoots [12, 14, 15, 25]
+161 8 5102 second_wind 5361
+161 9 7600 second_wind 5636
+161 10 5102 second_wind 5361
+steadier [8, 9, 10]
+104 42 4166 loose_stone 5258
+104 43 2647 unsure 5512
+displacement [42, 43]
+111 13 9982 possible_keeper 6691
+111 23 891 unsure 6267
+111 24 621 unsure 6383
+111 42 8685 possible_keeper 6069
+111 43 8415 possible_keeper 5939
+111 44 7248 sun_glint 5597
+111 45 5183 sun_glint 5370
+111 46 2220 unsure 5695
+111 47 1681 unsure 5927
+111 48 1411 unsure 6043
+glow [13, 23, 24, 42, 43, 44, 45, 46, 47, 48]
+touch 13 13 { "title": "Shower · West Ridge", "line": "Could it be the valley keeper?" }
+touch 11 11 { "title": "Shower · West Ridge", "line": "Just a passing cloud, I think." }
+touch 7 7 { "title": "Shower · West Ridge", "line": "I couldn’t tell what caused it." }
+touch 25 25 { "title": "No direct memory", "line": "Nothing unusual caught my eye." }
+WITNESSES checks=149 failures=0
+EXIT 0
+
+=== test_miracle ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIRST_MIRACLE checks=26 failures=0
+EXIT 0
+
+=== dry_spell ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SHOWERS [] survived=0 events=139
+SHOWERS [[0, 0]] survived=9 events=131
+SHOWERS [[48, 0]] survived=0 events=140
+SHOWERS [[20, 0], [26, 0]] survived=9 events=150
+SHOWERS [[38, 1]] survived=9 events=149
+SHOWERS [[20, 0], [32, 1]] survived=18 events=168
+DRY_SPELL checks=115 failures=0
+EXIT 0
+
