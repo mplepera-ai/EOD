@@ -102,7 +102,7 @@ func run() -> void:
 					assert(game.panel.card().entity_id==id)
 					print("CARD ",tick," ",JSON.stringify(game.panel.card()))
 				if tick>=mark+6 and tick-count<mark+6: game.panel.clear_requested.emit()
-		if tick>=goal and (not load_ms or frames>=16): break
+		if tick>=goal and (frames>=16 if load_ms else deadline): break
 	game.set_speed("Pause")
 	if measured: print("STOP ",game.play_clock.requested_us," ",game.coordinator.runner.status().pending_ticks)
 	print("END ",tick," ",times[goal]," ",previous-start," ",engine," ",failures," ",frames," ",Time.get_datetime_string_from_system(true))

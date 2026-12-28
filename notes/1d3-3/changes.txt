@@ -1,0 +1,13 @@
+M	game/app/gameplay/checkpoint_job.gd
+A	game/app/gameplay/play_clock.gd
+M	game/app/gameplay/simulation_runner.gd
+M	game/persistence/save_service.gd
+M	game/preview/divine_powers.gd
+M	game/preview/drought_capture.gd
+M	game/preview/drought_silence.gd
+M	game/preview/first_miracle.gd
+M	game/preview/focus_capture.gd
+M	game/simulation/humans/field_response.gd
+M	game/simulation/humans/sacred_focus.gd
+M	game/simulation/humans/settlement_routine.gd
+M	game/simulation/humans/story_exchange.gd
