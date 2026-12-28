@@ -1,4 +1,5 @@
 """Validate archived or newly collected Linux evidence without starting Godot."""
+from datetime import datetime
 from pathlib import Path
 import json
 import re
@@ -35,26 +36,95 @@ def photo(name, label, size):
     assert d.startswith(b"\x89PNG") and struct.unpack(">II", d[16:24]) == size, (name, label)
 
 
-def live(name, mode, goal):
+def records(data, tag):
+    # Include bare and badly spaced tags so a malformed duplicate cannot hide.
+    return [line for line in data.splitlines() if line.split(maxsplit=1)[:1] == [tag]]
+
+
+def single(data, tag, name):
+    found = records(data, tag)
+    if len(found) != 1:
+        raise SystemExit(f"{name}: expected exactly one {tag} record, found {len(found)}")
+    return found[0]
+
+
+def route_tick(row, name):
+    match = re.fullmatch(
+        r"ROUTE ([0-9]+) events=[0-9]+ ledger=[0-9a-f]{64} rng=[0-9a-f]{64} "
+        r"spell=[0-9a-f]{64} authority=[0-9a-f]{64}", row)
+    if not match:
+        raise SystemExit(f"{name}: malformed ROUTE record: {row}")
+    return int(match[1])
+
+
+def references():
+    # The parent emits rain first and then a new silence world. Both visit 68 and 108.
+    if not (OUT / "logs" / "reference.log").is_file():
+        raise SystemExit("Unverified: missing parent reference log")
+    data = records(log("reference", "REFERENCE_OK"), "ROUTE")
+    rain, silence = data[:7], data[7:]
+    if [route_tick(row, "rain reference") for row in rain] != [20, 24, 32, 56, 60, 68, 108]:
+        raise SystemExit("Missing, duplicate or out-of-order rain reference")
+    ticks = [route_tick(row, "silence reference") for row in silence]
+    if len(set(ticks)) != len(ticks):
+        raise SystemExit("Duplicate silence reference in " + str(ticks))
+    # The immutable archive ends at 108. Fresh runs must supply the full extension.
+    if ticks not in ([68, 108], [68, 108, 109, 110, 111]):
+        raise SystemExit(f"Unverified: missing or unexpected silence reference in {ticks}")
+    return rain, dict(zip(ticks, silence))
+
+
+def live(name, mode, goal, silence=None):
     data = log(name, f"LIVE_OK {mode} {goal}")
     assert "Forward Mobile" in data
     previous = tick = backlog = stalls = caught = worst = 0
-    for i, row in enumerate(rows(data, "F"), 1):
+    frames = records(data, "F")
+    if not frames:
+        raise SystemExit(f"{name}: missing F records")
+    for i, row in enumerate(frames, 1):
+        if not re.fullmatch(r"F (?:[0-9]+ ){4}[0-9]+(?:\.[0-9]+)? (?:[0-9]+ ){4}[01] [01]", row):
+            raise SystemExit(f"{name}: malformed F record: {row}")
         _, frame, elapsed, gap, mark, debt, count, sim, last, admitted, pending, visible = row.split()
-        assert int(frame) == i and int(elapsed) == int(gap) + previous, row
-        assert int(mark) == tick + int(count) and 0 <= int(count) <= 4, row
-        assert int(admitted) == int(mark)*1000000 + round(float(debt)*1000000), row
-        assert pending == visible, row
+        if int(frame) != i or int(elapsed) != int(gap) + previous:
+            raise SystemExit(f"{name}: inconsistent F sequence or elapsed time: {row}")
+        if int(mark) != tick + int(count) or not 0 <= int(count) <= 4:
+            raise SystemExit(f"{name}: inconsistent F tick or step count: {row}")
+        if int(admitted) != int(mark)*1000000 + round(float(debt)*1000000):
+            raise SystemExit(f"{name}: inconsistent F credit: {row}")
+        if pending != visible:
+            raise SystemExit(f"{name}: inconsistent F catch-up status: {row}")
         caught += int(pending)
         backlog = max(backlog, float(debt))
         worst = max(worst, int(gap))
         stalls += int(gap) >= 500000
         previous, tick = int(elapsed), int(mark)
-    end = rows(data, "END")[0].split()
-    assert (tick, previous, i) == tuple(int(end[k]) for k in [1,3,4])
+    end = single(data, "END", name).split()
+    try:
+        if len(end) != 6 or not all(n.isascii() and n.isdecimal() for n in end[1:5]):
+            raise ValueError
+        datetime.strptime(end[5], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        raise SystemExit(f"{name}: malformed END record: {end}")
+    if (tick, int(last), previous, i) != tuple(map(int, end[1:5])):
+        raise SystemExit(f"{name}: END {end[1:5]} disagrees with final F at tick {tick}")
+    if mode == "Fast":
+        actual = single(data, "ROUTE", name)
+        reported = route_tick(actual, name)
+        if reported != tick:
+            raise SystemExit(f"Fast ROUTE tick {reported} disagrees with END and final F tick {tick}")
+        if tick not in range(108, 112) or tick not in silence:
+            raise SystemExit(f"Unverified: no Fast silence reference for tick {tick}")
+        expected = silence[tick]
+        if actual != expected:
+            raise SystemExit(f"Fast ROUTE mismatch at tick {tick}\nExpected {expected}\nReceived {actual}")
     assert tick >= goal and previous >= goal*1000000/(4 if mode == "Fast" else 1)
-    assert len(rows(data, "DEADLINE")) == 1
-    stop = rows(data, "STOP")[0].split()
+    deadline = single(data, "DEADLINE", name)
+    if not re.fullmatch(r"DEADLINE (?:[0-9]+ ){3}[0-9]+(?:\.[0-9]+)?", deadline):
+        raise SystemExit(f"{name}: malformed DEADLINE record")
+    stop = single(data, "STOP", name)
+    if not re.fullmatch(r"STOP [0-9]+ [0-9]+(?:\.[0-9]+)? active_us=[0-9]+ paused_us=[0-9]+", stop):
+        raise SystemExit(f"{name}: malformed STOP record")
+    stop = stop.split()
     assert int(stop[1]) == tick*1000000 + round(float(stop[2])*1000000)
     if mode == "1x":
         assert tick == 1800 and len(rows(data, "RAIN")) == 1
@@ -82,9 +152,8 @@ def views():
     assert [int(x.split()[1]) for x in rows(jobs,"DISPATCH")] == list(range(1,8))
     assert rows(jobs,"FOREIGN_TO_FOCUS")[0].split()[1] == rows(jobs,"TRUNCATED_TO_FOCUS")[0].split()[1]
     assert "VISIBLE Saving" in jobs
-    reference = rows(log("reference","REFERENCE_OK"), "ROUTE")
-    assert [int(r.split()[1]) for r in reference] == [20,24,32,56,60,68,108,68,108]
-    assert rows(log("meaning","MEANING_OK"),"ROUTE") == reference[:7]
+    rain, silence = references()
+    assert rows(log("meaning","MEANING_OK"),"ROUTE") == rain
     captured = {}
     for name in "actions normal normal-restart small tablet wide orbit quiet reduced grow silence late".split():
         route = name.split("-")[-1]
@@ -99,7 +168,7 @@ def views():
             target = next(d for d in map(lambda r: json.loads(r[5:]), rows(oracle,"HASH")) if d["mark"] == 1800)
             assert rows(data,"ROUTE")[0].endswith("authority=" + target["state"])
             continue
-        expected = reference[7:8] if route == "silence" else reference[:3]
+        expected = [silence[68]] if route == "silence" else rain[:3]
         assert rows(data, "ROUTE") == expected, name
     all_powers = "".join(captured[k] for k in ("actions", "grow", "normal"))
     for power in ("rain","growth","heal","move","sign"):
@@ -116,9 +185,7 @@ def views():
         ("desktop","endpoint",(832,468)), ("fast","endpoint",(960,540))]:
         for label in labels.split():
             photo(name,label,size)
-    fast = live("fast","Fast",108)
-    if fast[0].startswith("ROUTE 108 "):
-        assert fast == reference[-1:]
+    live("fast", "Fast", 108, silence)
     assert live("desktop","1x",1800) == rows(captured["late"],"ROUTE")
     print("VIEW_ROUTES_OK")
 

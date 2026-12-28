@@ -13,7 +13,7 @@ func run() -> void:
 		current_scene=game
 		game.set_process(false)
 		game.play_clock=game.PlayClock.new(func(): return simulated_us)
-		for t in ([20,24,32,56,60,68,108] if rain else [68,108]):
+		for t in ([20,24,32,56,60,68,108] if rain else [68,108,109,110,111]):
 			game.time_controls.buttons.Fast.pressed.emit()
 			for i in t:
 				if game.fields.tick>=t: break
