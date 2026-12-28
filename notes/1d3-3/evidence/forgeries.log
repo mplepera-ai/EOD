@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FG {"case":"reserve_plus_one","error":"Invalid authoritative state","loaded":false}
+FG {"case":"cell_water_plus_one","error":"Invalid authoritative state","loaded":false}
+FG {"case":"water_unit_free_plus_one","error":"Invalid authoritative state","loaded":false}
+FG {"case":"drop_last_event","error":"Invalid authoritative state","loaded":false}
+FG {"case":"villager_moved_1cm","error":"Invalid authoritative state","loaded":false}
+FG {"case":"belief_devotion_plus_one","error":"Invalid authoritative state","loaded":false}
+FG {"case":"rng_state_changed","error":"Invalid authoritative state","loaded":false}
+FG {"case":"float_tick","error":"Invalid source format/schema","loaded":false}
+FG {"case":"control_unchanged","error":"","loaded":true}
+EXIT 0

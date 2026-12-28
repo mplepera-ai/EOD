@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+clock 16 real 2.552071 credited 2.570182 tick 2 { "speed": "1x", "pending_ticks": 0.570182, "catching_up": false, "error": "" }
+clock 250 real 4.429916 credited 4.429627 tick 6 { "speed": "1x", "pending_ticks": 0.999809, "catching_up": false, "error": "" }
+clock 16 real 2.36686 credited 2.367285 tick 9 { "speed": "1x", "pending_ticks": 0.367094, "catching_up": false, "error": "" }
+EXIT 0

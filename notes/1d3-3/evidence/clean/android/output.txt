@@ -1,0 +1,98 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ENGINE=4.7.2-stable (official)
+DISPLAY=headless
+PASS A EntityId (1003 checks)
+PASS B EventId independence (3 checks)
+PASS C Named RNG (103 checks)
+PASS D Integer clock (95 checks)
+PASS E Append-only events and causality (11 checks)
+PASS F Save round trip (19 checks)
+PASS G Nonzero-tick deterministic continuation (96 checks)
+PASS H Persisted allocator counters (10 checks)
+PASS I Atomic save failure and backup recovery (27 checks)
+PASS Additional three-slot autosave recovery (15 checks)
+PASS J Explicit stable ordering after load (35 checks)
+SCAN domain files=6 violations=[]
+SCAN simulation files=13 violations=[]
+SCAN events files=1 violations=[]
+SCAN ai files=2 violations=[]
+SCAN core files=4 violations=[]
+SCAN app files=8 violations=[]
+SCAN persistence files=15 violations=[]
+PASS K Structural boundary scan (10 checks)
+PASS M Strict serialization validation (45 checks)
+PASS Correction migration pipeline (32 checks)
+PASS Correction build compatibility (6 checks)
+MEASURE 10000 empty ticks us=78721
+MEASURE empty save bytes=770 save_us=26395 load_us=1306
+PASS Additional endurance and measurements (141 checks)
+PASS B1 Fixed point (32 checks)
+PASS B1 Atomic human registration (24 checks)
+PASS B1 Exact human validation (159 checks)
+PASS B1 Optional intent storage shape (22 checks)
+PASS B1 Memory record storage (63 checks)
+HUMAN_STORAGE 100 villagers creation/save/load_us=6087124 bytes=191925
+PASS B1 Sorted human persistence (70 checks)
+GOLDEN schema1 sha256=804f237b690b48ccfb6f12509618de95ad0e5c29968e583ae5827fba05a28b93 preservation=PASS re-sign=PASS
+PASS B1 Golden schema1 migration (21 checks)
+DEPENDENCIES save/migration -> integrity -> canonical codec; reverse-edge negative controls PASS
+PASS B1 Integrity dependencies (8 checks)
+PASS B2 Cadence maintenance and ordering (68 checks)
+PASS B2 Life stage and rollback (33 checks)
+PASS B2 Context and action semantics (39 checks)
+PASS B2 ADR033 formula and production WHY (48 checks)
+PASS B2 Ties hysteresis and continuation (16 checks)
+B2_STANDARD population=40 households=12 days=30 create_us=5461119 advance_30days_us=41220364 save_us=5994914 load_us=3407684 bytes=570956 events=493
+B2_STRESS population=100 days=30 advance_us=48417428 bytes=1423119 events=1226
+PASS B2 Standard determinism and growth (281 checks)
+PASS B3 Perception and non-observer ignorance (42 checks)
+PASS B3 Generic interpretation math and diversity (26 checks)
+PASS B3 Independent beliefs memory and WHY (186 checks)
+PASS B3 Interpretation ties and atomic rollback (15 checks)
+PASS B3 Persisted meaning validation (24 checks)
+B3_STANDARD villagers=40 households=12 days=30 observers=9 create_us=1280931 advance_us=25258141 meaning_us=372209 save_us=1788671 load_us=1454929 bytes=368845 events=485 digest=cbcc880b3003be0de9583b614f937f6b032a75cbea959a1073102b8fea409120
+B3_STRESS villagers=100 days=30 observers=24 advance_us=15413152 meaning_us=2059720 bytes=928361 events=1211 digest=f3a7aebbc2543098c5a86752b7019b37e6acf4854b70e4553ef0df777e46132a
+PASS B3 Integrated determinism and budgets (15 checks)
+HEADLESS renderable_nodes_created=0 gameplay_children=0 initial_nodes=1 final_nodes=1
+PASS L Headless isolation (4 checks)
+BASELINE_FLOOR groups=37 checks=2848 failures=0
+PASS P1A1 Spatial registration and isolation (39 checks)
+PASS P1A1 Deterministic spatial queries (37 checks)
+PASS P1A1 Adversarial spatial validation (301 checks)
+P1_MIGRATION schema2_sha256=fc417cd5d1737cc0ebd313684a01a5d54a759443fd04e9d3d13f6c0e6797770c old_events=485 preservation=PASS empty_spatial=PASS re-sign=PASS
+PASS P1A1 Real schema2 migration (20 checks)
+P1_SPATIAL population=40 presences=41 bytes=325550 events=453 digest=e26cd9b198de5b5fcc121983434aed809c065b45ff4dc8f2485fbc2ce0e1116d
+P1_SPATIAL population=100 presences=101 bytes=808899 events=1126 digest=c9c4705e460dd4f2921abb60f0a14ba201b7975f7b3d5dbf46928c22583b662b
+PASS P1A1 Spatial save and continuation (32 checks)
+P1_DEPENDENCIES domain/spatial pure; simulation/spatial -> domain/spatial; migration -> frozen schema2 + spatial schema + integrity; negative controls PASS
+PASS P1A1 Spatial dependency boundaries (13 checks)
+PHASE1A1_FLOOR groups=43 checks=3290 failures=0
+P1A2_VIEW villagers=40 objects=3 sites=4 digest=52dc8ce540a07256d1949840b2feba3784362553c637d7fa6b35e6ce25bdf2f9
+PASS P1A2 Detached projection and fidelity (143 checks)
+P1A2_POOL villager_capacity=50 object_capacity=8 reuse=PASS removal=PASS exhaustion=EXPLICIT_ATOMIC authority=UNCHANGED
+PASS P1A2 Production refresh and pool (166 checks)
+P1A2_SCENE production=WorldRoot shell=FirstMiracleIslandShell smoke=PASS; boundary_files=19 reverse_dependency_negative_control=PASS
+PASS P1A2 Boundaries and production scene smoke (33 checks)
+PHASE1A2_FLOOR groups=46 checks=3632 failures=0
+P1A3_CAMERA pan/pinch/rotate/wheel/right-drag bounds=PASS conflicts=PASS authority=UNCHANGED
+PASS P1A3 Camera and gesture conflicts (54 checks)
+P1A3_SELECTION nearest/tie/radius/hidden/remap/removal/empty=PASS
+PASS P1A3 Screen selection and identity (15 checks)
+P1A3_INSPECTION detached=PASS bounded=PASS private_sentinel_leaks=0
+PASS P1A3 Bounded detached inspection (12 checks)
+P1A3_RUNNER tick_size=UNCHANGED 1x=1 Fast=4 budget=4 backlog=RETAINED pause=ZERO deterministic=PASS
+PASS P1A3 Fixed tick scheduler (117 checks)
+FAIL: production gameplay shell runnable from project
+P1A3_BOUNDARIES files=19 negative_controls=PASS shell=PRODUCTION UI_authority=UNCHANGED
+FAIL P1A3 Gameplay shell and boundaries (60 checks)
+PHASE1A3_FLOOR groups=51 checks=3890 failures=1
+P1A4_METRICS bounded=PASS percentiles=nearest_rank unavailable=null overflow=EXPLICIT
+PASS P1A4 Bounded benchmark metrics (8 checks)
+P1A4_SPIKE particles=560 crops=256 shadow_casters=64 lights=2 authority=UNCHANGED removable=PASS production_shell=PASS
+PASS P1A4 Representative load isolation and caps (318 checks)
+PHASE1A4_FLOOR groups=53 checks=4216 failures=1
+PASS P1A41 Atomic failures and full-validation oracle (162 checks)
+PASS P1A41 Immutable ledger forks (109 checks)
+PASS P1A41 Golden semantic equivalence (690 checks)
+SUMMARY groups=56 checks=5177 failures=1

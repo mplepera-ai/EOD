@@ -1,0 +1,10 @@
+Linux 6.18.64 x86_64
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+400000 100000
+17179869184
+4.7.2.stable.official.ed1daf0bf
+8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  /usr/local/bin/godot
+30f8f77bcc447f44eaf752431eec3d2bad365ada
+e95c007fcac89256fb30cf746d2636debdf3372a
+0b0744d3f6f1def817fc08e20186bbc9565b7139

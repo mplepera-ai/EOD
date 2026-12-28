@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TC {"events":302,"ms_med":71,"ms_min":19,"profile":"focus","tick":26}
+TC {"events":486,"ms_med":16,"ms_min":15,"profile":"focus","tick":58}
+TC {"events":765,"ms_med":11,"ms_min":11,"profile":"focus","tick":110}
+TC {"events":1082,"ms_med":16,"ms_min":14,"profile":"focus","tick":202}
+TC {"events":1411,"ms_med":11,"ms_min":11,"profile":"focus","tick":302}
+TC {"events":1920,"ms_med":15,"ms_min":13,"profile":"focus","tick":452}
+TC {"events":2361,"ms_med":20,"ms_min":20,"profile":"focus","tick":602}
+EXIT 0

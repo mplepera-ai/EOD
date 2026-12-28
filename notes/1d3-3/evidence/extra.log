@@ -1,0 +1,62 @@
+CLOCK retry now=305855000 active=22855000 paused=41000000 suspended=242000000 requested=23230000 credited=23230000 tick=23 debt=0.23 rate=1x error=
+CLOCK_OK
+EXIT 0
+clock 250 real 4.429916 credited 4.429627 tick 6 { "speed": "1x", "pending_ticks": 0.999809, "catching_up": false, "error": "" }
+clock 16 real 2.36686 credited 2.367285 tick 9 { "speed": "1x", "pending_ticks": 0.367094, "catching_up": false, "error": "" }
+EXIT 0
+REJECT twice retry=34 next=268
+FAULTS_OK 16 atomic faults, 2 broken anchors, invalid and stale commands, external allocator gap
+EXIT 0
+REJECT oversize Save exceeds hard size limit
+STORAGE_OK malformed=20 failures=4 retry=1
+EXIT 0
+
+RECOVERY_OK plain and compressed, continuation 36 c013ac51dbcb2b66188a01d7d54da3080dca63cb92ca89e1d6e5e1839cc76d50
+EXIT 0
+
+XW {"bytes":27439,"continued":true,"digest_after_12":"40a3c25b54d2b56804b85513b83c17aa491f238b3561ebd427d1512b41ed34b5","ok":true,"slot":"focus60","tick":60}
+EXIT 0
+FG {"case":"float_tick","error":"Invalid source format/schema","loaded":false}
+FG {"case":"control_unchanged","error":"","loaded":true}
+EXIT 0
+FG {"case":"float_tick","error":"Invalid source format/schema","loaded":false}
+FG {"case":"control_unchanged","error":"","loaded":true}
+EXIT 0
+PREFIX tick=96 14da9438a902b97a615e21e8b8f06e83ad1672c525b450e800e9a40220319465
+LEGAL_MOVE_OK
+EXIT 0
+LIVE tick=96 c3a807600a5e6fa9e2b23f8045d8013c677ea8d6cd1178ea0581e2bd43ee0343
+LEGAL_MOVE_OK
+EXIT 0
+ST {"eat_blocked_by_household":{"0":5,"1":6,"3":4,"4":5},"eat_completed_by_household":{"0":5,"1":5,"3":5,"4":5},"household4_hunger":[3280,3280,3280,3280,3280,480,1680,2580,3280,328
+ST {"eat_blocked_by_household":{"0":5,"1":6,"3":4,"4":5},"eat_completed_by_household":{"0":5,"1":5,"3":5,"4":5},"household4_hunger":[3280,3280,3280,3280,3280,480,1680,2580,3280,328
+EXIT 0
+CARD same_after_reload=true same_snapshot=true
+CARD broken_chain="The story of these stones is incomplete."
+EXIT 0
+LIVE tick=96 c3a807600a5e6fa9e2b23f8045d8013c677ea8d6cd1178ea0581e2bd43ee0343
+LEGAL_MOVE_OK
+EXIT 0
+ST {"eat_blocked_by_household":{"0":5,"1":6,"3":4,"4":5},"eat_completed_by_household":{"0":5,"1":5,"3":5,"4":5},"household4_hunger":[3280,3280,3280,3280,3280,480,1680,2580,3280,328
+ST {"eat_blocked_by_household":{"0":5,"1":6,"3":4,"4":5},"eat_completed_by_household":{"0":5,"1":5,"3":5,"4":5},"household4_hunger":[3280,3280,3280,3280,3280,480,1680,2580,3280,328
+EXIT 0
+CARD same_after_reload=true same_snapshot=true
+CARD broken_chain="The story of these stones is incomplete."
+EXIT 0
+LEGACY_EXACT
+TRACE 1800 [1, 76, 68, 0] {"appended":23,"prefix":5718,"proof":{"claims":18,"collected":0,"display":0,"fork_refs":355,"lookup":120,"social":70},"published":{"claims":18,"collected"
+TRACE_OK [1, 76, 68, 0] [2, 80, 69, 0]
+EXIT 0
+READS 1800 {"event_ledger_event":22,"human_maintenance_decide":80,"human_store_read":404,"human_store_snapshot":2,"spatial_store_read":22,"spatial_store_snapshot":10,"utility_selec
+READS_OK
+EXIT 0
+READS 1800 {"event_ledger_event":34,"human_maintenance_decide":80,"human_store_read":442,"human_store_snapshot":2,"sacred_focus_evidence":4,"spatial_store_read":20,"spatial_store_s
+READS_OK
+EXIT 0
+READS 1800 {"event_ledger_event":22,"human_maintenance_decide":80,"human_store_read":404,"human_store_snapshot":2,"spatial_store_read":22,"spatial_store_snapshot":10,"utility_selec
+READS_OK
+EXIT 0
+READS 1800 {"event_ledger_event":20,"human_maintenance_decide":80,"human_store_read":432,"human_store_snapshot":2,"spatial_store_read":20,"spatial_store_snapshot":10,"utility_selec
+READS_OK
+EXIT 0
+EXTRA_OK

@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FIXTURE { "source_system": "human.focus", "event_type": "human.focus_built", "initiating_command": "construct_sacred_focus", "tick": 56, "actors": [6, 12, 13], "targets": [105], "location": { "x_cm": -3400, "z_cm": -600 }, "parent_event_ids": [476], "facts": { "origin": 176, "claim": 241, "people": [{ "id": 6, "update": 245, "home": 4, "start": [-3500, -2850], &"decision": 416 }, { "id": 12, "update": 204, "home": 4, "start": [-3000, -1550], &"decision": 420 }, { "id": 13, "update": 208, "home": 4, "start": [-2500, -1550], &"decision": 421 }], "site": 65, "object": 105 }, "state_deltas": { "stones": 3 }, "importance": "notable", "retention_policy": "full", "tags": ["human"], &"event_id": 486 } authority=0402f750fd210a70ef9a4a359b419a10d734b16b24c7e3d80bae2a833ff57b3c
+SACRED_FOCUS checks=122 failures=0

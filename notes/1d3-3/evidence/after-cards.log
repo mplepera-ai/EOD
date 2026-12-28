@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CARD live={"12":"Basis · Saw rain · Perhaps the valley keeper.\nLater · Heard from 13 · rain? · I’m unsure.\nRecognition 212  ·  Devotion 130\nTrust 100  ·  Reverence 0\nFear 0  ·  Dependence 0  (bps)","13":"Basis · Saw rain · Perhaps the valley keeper.\nRecognition 231  ·  Devotion 141\nTrust 109  ·  Reverence 0\nFear 0  ·  Dependence 0  (bps)","6":"Basis · Heard from 7 · rain · Perhaps the valley keeper.\nRecognition 210  ·  Devotion 0\nTrust 0  ·  Reverence 105\nFear 0  ·  Dependence 0  (bps)","7":"Saw rain · I’m unsure.\nNo belief recorded","history":"7 saw rain at West Ridge and told 6.\n6 · heard · reverence\n12 · saw · devotion\n13 · saw · devotion\nEach chose to bring a stone.\nThey built this cairn together at 56 s."}
+CARD same_after_reload=true same_snapshot=true
+CARD broken_chain="The story of these stones is incomplete."
+EXIT 0

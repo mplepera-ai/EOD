@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READS 600 {"event_ledger_event":22,"human_maintenance_decide":80,"human_store_read":1684,"human_store_snapshot":6,"sacred_focus_evidence":1200,"spatial_store_read":206,"spatial_store_snapshot":14,"utility_selector_valid_trace":11}
+READS 1800 {"event_ledger_event":22,"human_maintenance_decide":80,"human_store_read":1684,"human_store_snapshot":6,"sacred_focus_evidence":1200,"spatial_store_read":206,"spatial_store_snapshot":14,"utility_selector_valid_trace":11}
+READS_OK
+EXIT 0

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SITE eat center=(820, 2250) inclusive=230 allowed=(820, 2019)
+SITE rest center=(1500, 2140) inclusive=230 allowed=(1731, 2140)
+SITE field center=(-2000, -1000) inclusive=1100 allowed=(-2000, 101)
+SITE water center=(-1260, 480) inclusive=200 allowed=(-1260, 279)
+SITE clearing center=(-3400, -600) inclusive=400 allowed=(-3400, -199)
+OLD_OK table at 2, moved away at 4, mixed history reload to 18 f380934f695074b2bef60bf592d780e14be6e64c3cd36de3d85024630f1ac23b
+PLACEMENT_OK services=5 probes=20 forged=4

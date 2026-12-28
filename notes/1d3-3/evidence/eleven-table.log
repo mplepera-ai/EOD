@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ST {"eat_blocked_by_household":{"0":5,"1":6,"3":4,"4":5},"eat_completed_by_household":{"0":5,"1":5,"3":5,"4":5},"household4_hunger":[3280,3280,3280,3280,3280,480,1680,2580,3280,3280],"log":[],"move":false}
+ST {"eat_blocked_by_household":{"0":5,"1":6,"3":4,"4":5},"eat_completed_by_household":{"0":5,"1":5,"3":5,"4":5},"household4_hunger":[3280,3280,3280,3280,3280,480,1680,2580,3280,3280],"log":["ok",true,"Keep the table clear"],"move":true}
+EXIT 0

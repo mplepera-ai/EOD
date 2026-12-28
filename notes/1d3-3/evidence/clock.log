@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CLOCK delays now=4000000 active=4000000 paused=0 suspended=0 requested=4000000 credited=4000000 tick=4 debt=0.0 rate=1x error=
+CLOCK regular_alternating now=9000000 active=9000000 paused=0 suspended=0 requested=9000000 credited=9000000 tick=9 debt=0.0 rate=1x error=
+CLOCK stall now=22200000 active=22200000 paused=0 suspended=0 requested=22200000 credited=22200000 tick=13 debt=9.2 rate=1x error=
+CLOCK mixed now=62425000 active=22425000 paused=40000000 suspended=0 requested=22800000 credited=22800000 tick=13 debt=9.8 rate=Pause error=
+CLOCK suspended now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=13 debt=9.9 rate=1x error=
+CLOCK drain now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reverse now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reject now=304855000 active=22855000 paused=40000000 suspended=242000000 requested=23230000 credited=23230000 tick=22 debt=1.23 rate=Pause error=Simulation advance rejected
+CLOCK retry now=305855000 active=22855000 paused=41000000 suspended=242000000 requested=23230000 credited=23230000 tick=23 debt=0.23 rate=1x error=
+CLOCK delays now=4000000 active=4000000 paused=0 suspended=0 requested=4000000 credited=4000000 tick=4 debt=0.0 rate=1x error=
+CLOCK regular_alternating now=9000000 active=9000000 paused=0 suspended=0 requested=9000000 credited=9000000 tick=9 debt=0.0 rate=1x error=
+CLOCK stall now=22200000 active=22200000 paused=0 suspended=0 requested=22200000 credited=22200000 tick=13 debt=9.2 rate=1x error=
+CLOCK mixed now=62425000 active=22425000 paused=40000000 suspended=0 requested=22800000 credited=22800000 tick=13 debt=9.8 rate=Pause error=
+CLOCK suspended now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=13 debt=9.9 rate=1x error=
+CLOCK drain now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reverse now=304525000 active=22525000 paused=40000000 suspended=242000000 requested=22900000 credited=22900000 tick=22 debt=0.9 rate=1x error=
+CLOCK reject now=304855000 active=22855000 paused=40000000 suspended=242000000 requested=23230000 credited=23230000 tick=22 debt=1.23 rate=Pause error=Simulation advance rejected
+CLOCK retry now=305855000 active=22855000 paused=41000000 suspended=242000000 requested=23230000 credited=23230000 tick=23 debt=0.23 rate=1x error=
+CLOCK_OK
+EXIT 0
