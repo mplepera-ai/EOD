@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INVALID us=122
+CAST us=487283
+STEP {"advance_us":1113643,"events":477,"maintenance":false,"refresh_us":174155,"tick":55}
+STEP {"advance_us":1308968,"events":486,"maintenance":false,"refresh_us":198380,"tick":56}
+DIGEST 56 0b67ef7cddf92a1a5abaf23cb86b1a86cc603127393f9d37026bddcc326ffcde
+STEP {"advance_us":1093430,"events":486,"maintenance":false,"refresh_us":176044,"tick":57}
+STEP {"advance_us":1899890,"events":732,"maintenance":false,"refresh_us":265853,"tick":107}
+STEP {"advance_us":1924768,"events":765,"maintenance":true,"refresh_us":254101,"tick":108}
+DIGEST 108 0402f750fd210a70ef9a4a359b419a10d734b16b24c7e3d80bae2a833ff57b3c
+STEP {"advance_us":1843048,"events":765,"maintenance":false,"refresh_us":259949,"tick":109}
+STEP {"advance_us":5334576,"events":1389,"maintenance":false,"refresh_us":399578,"tick":299}
+STEP {"advance_us":5549349,"events":1411,"maintenance":true,"refresh_us":482445,"tick":300}
+DIGEST 300 4552a8434890475f19d828561526c3762adef92ed72b84a18515af33b5bf6b04
+STEP {"advance_us":5230426,"events":1411,"maintenance":false,"refresh_us":501343,"tick":301}
+STEP {"advance_us":12600392,"events":2329,"maintenance":false,"refresh_us":744013,"tick":599}
+STEP {"advance_us":12834884,"events":2354,"maintenance":true,"refresh_us":799948,"tick":600}
+DIGEST 600 dbbace9cfdad5ba42292f955e4bd74dd27dc491c7629a353766fe22043e2047e
+STEP {"advance_us":12959590,"events":2361,"maintenance":false,"refresh_us":927112,"tick":601}
+STEP {"advance_us":28563365,"events":3699,"maintenance":false,"refresh_us":1418734,"tick":1079}
+STEP {"advance_us":30901036,"events":3718,"maintenance":true,"refresh_us":1475659,"tick":1080}
+DIGEST 1080 8a9641c741dee20ead86a4386bc597ed10461335b779e5906148f13b059c5e14
+STEP {"advance_us":29424580,"events":3725,"maintenance":false,"refresh_us":1379849,"tick":1081}
+STEP {"advance_us":69998629,"events":5718,"maintenance":false,"refresh_us":2141191,"tick":1799}
+STEP {"advance_us":70996735,"events":5741,"maintenance":true,"refresh_us":2507275,"tick":1800}
+DIGEST 1800 197c6705a27f8e9186e0fc9d40f20f7544ff77a60b597a227405cc6af1d5bcf6
+STEP {"advance_us":67932963,"events":5749,"maintenance":false,"refresh_us":2517300,"tick":1801}
+MEASURE_OK 1801
+EXIT 0

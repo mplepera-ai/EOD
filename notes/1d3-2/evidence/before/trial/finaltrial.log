@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TRIAL drought_rain20_108.json raw=1077905 zstd=35292 gzip=46734
+TRIAL drought_rain20_1080.json raw=4571762 zstd=144044 gzip=186830
+TRIAL drought_rain20_1800.json raw=7092975 zstd=221459 gzip=287120
+TRIAL drought_rain20_300.json raw=1823885 zstd=58456 gzip=78902
+TRIAL drought_rain20_56.json raw=739280 zstd=24996 gzip=31886
+TRIAL drought_rain20_600.json raw=2895712 zstd=91858 gzip=120480
+TRIAL drought_silence_108.json raw=989136 zstd=31715 gzip=42819
+TRIAL drought_silence_1080.json raw=4436079 zstd=141307 gzip=182499
+TRIAL drought_silence_1800.json raw=6923573 zstd=218124 gzip=281675
+TRIAL drought_silence_300.json raw=1707467 zstd=54227 gzip=73223
+TRIAL drought_silence_56.json raw=681776 zstd=22802 gzip=28911
+TRIAL drought_silence_600.json raw=2792228 zstd=88766 gzip=116975
+TRIAL focus_rain20_108.json raw=1103783 zstd=37191 gzip=49163
+TRIAL focus_rain20_1080.json raw=4937171 zstd=161217 gzip=211281
+TRIAL focus_rain20_1800.json raw=7678250 zstd=246971 gzip=324389
+TRIAL focus_rain20_300.json raw=1930351 zstd=64432 gzip=87239
+TRIAL focus_rain20_56.json raw=750035 zstd=26195 gzip=33052
+TRIAL focus_rain20_600.json raw=3106340 zstd=101710 gzip=135450
+TRIAL focus_silence_108.json raw=989375 zstd=31801 gzip=42886
+TRIAL focus_silence_1080.json raw=4436318 zstd=141380 gzip=182564
+TRIAL focus_silence_1800.json raw=6923812 zstd=218168 gzip=281736
+TRIAL focus_silence_300.json raw=1707706 zstd=54212 gzip=73291
+TRIAL focus_silence_56.json raw=682015 zstd=22862 gzip=28972
+TRIAL focus_silence_600.json raw=2792467 zstd=88833 gzip=117041
+TRIAL_OK
+EXIT 0

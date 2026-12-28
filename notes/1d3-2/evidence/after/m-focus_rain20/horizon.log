@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SAVE {"bytes":316206,"mark":2400,"raw":9910376,"total_us":84453274,"verify_us":37532097,"write_us":23686}
+CONTINUE 2400 2a617170732799f6ce60b8c20de7527436419066b1ad98d3a2fa54e373d26561
+SAVE {"bytes":457027,"mark":3600,"raw":14453157,"total_us":74436276,"verify_us":43699124,"write_us":961}
+CONTINUE 3600 bb705f87197ec1d06de7b1cccba93f77c5ebfcc1cd98254b2e1b47b8d9dd5ace
+SAVE {"bytes":528979,"mark":4200,"raw":16732479,"total_us":81528694,"verify_us":50003358,"write_us":2758}
+CONTINUE 4200 db1020adb987f0c662ffd4c2e3a2c33a816ff45a64f09194f6f45d6d98f8f9cf
+LIMIT 4400 raw=17491735 Cannot encode save within decoded safety limit
+MATRIX_OK focus_rain20 horizon
+EXIT 0

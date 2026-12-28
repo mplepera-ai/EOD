@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TRIAL drought_rain20_108.json raw=1077905 zstd=35292 gzip=46734
+TRIAL drought_rain20_300.json raw=1823885 zstd=58456 gzip=78902
+TRIAL drought_rain20_56.json raw=739280 zstd=24996 gzip=31886
+TRIAL drought_silence_108.json raw=989136 zstd=31715 gzip=42819
+TRIAL drought_silence_300.json raw=1707467 zstd=54227 gzip=73223
+TRIAL drought_silence_56.json raw=681776 zstd=22802 gzip=28911
+TRIAL focus_rain20_108.json raw=1103783 zstd=37191 gzip=49163
+TRIAL focus_rain20_300.json raw=1930351 zstd=64432 gzip=87239
+TRIAL focus_rain20_56.json raw=750035 zstd=26195 gzip=33052
+TRIAL focus_silence_108.json raw=989375 zstd=31801 gzip=42886
+TRIAL focus_silence_300.json raw=1707706 zstd=54212 gzip=73291
+TRIAL focus_silence_56.json raw=682015 zstd=22862 gzip=28972
+TRIAL_OK
+EXIT 0

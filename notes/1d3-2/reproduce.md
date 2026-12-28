@@ -119,3 +119,32 @@ Compare every restart transcript to the same command from the reviewed parent. C
 ## Desktop
 
 Use Xvfb and software Vulkan on Linux, the Mobile renderer and a fresh home including XDG directories per run. The speed test intentionally omits `--quit-after`, `--fixed-fps` and synthetic deltas. The first user argument is an existing output directory. Run `res://preview/focus_capture.gd`, `res://preview/drought_capture.gd`, `notes/1d3-1/paired.gd` and `notes/1d3-1/table_capture.gd` at 1280×720, then `feedback.gd` with argument 1800. The walkthroughs use injected input and synthetic advances. The feedback test uses a batched setup and real asynchronous operations. See the run record for desktop resolution, frame cap, controls, timings and limits.
+
+With the X display running, a Vulkan software device selected and `godot` on PATH, use the following commands for the clock and checkpoint runs. The Linux host had a four-core quota and five logical CPUs available. For timing repeats use a single pinned CPU (`taskset -c 0` here) with the other jobs stopped. For the solo audit repeats use the original TC command above with a new profile named `solo` on each tree. Run the long desktop test by itself.
+
+```bash
+scene() (
+  cd "$A/after"
+  export HOME="$PWD/$1" LP_NUM_THREADS=4
+  export XDG_DATA_HOME=$HOME/data XDG_CONFIG_HOME=$HOME/config XDG_CACHE_HOME=$HOME/cache
+  mkdir -p "$HOME"
+  size=$2
+  script=$3
+  shift 3
+  status=0
+  timeout 3600 godot --path game --rendering-method mobile --resolution "$size" \
+    --audio-driver Dummy --max-fps 15 --disable-vsync --script "$script" \
+    -- "$HOME" "$@" >"$HOME/render.log" 2>&1 || status=$?
+  echo EXIT "$status" >>"$HOME/render.log"
+  test "$status" = 0
+  ! grep -E 'ERROR:|WARNING:|Assertion failed|FATAL|FAIL:' "$HOME/render.log"
+)
+scene feedback 1280x720 "$N/feedback.gd" 1800
+scene fast 960x540 "$N/desktop.gd" Fast 108
+scene warm 1280x720 "$N/feedback.gd" 1800 warm
+scene desktop 832x468 "$N/desktop.gd" 1x 1800
+```
+
+The long-run harness waits six frames on Pause before pressing the selected speed. It uses the normal frame loop. It injects a West Ridge touch and confirmation at 20, checks the builders and event at 56, taps 12 at 60 and the cairn at 600 and 1080, then clears each inspection. Each T row gives tick, elapsed microseconds, pending fraction, cumulative frames and latest frame gap in microseconds. GAP rows list all intervals of at least 150 ms. The script waits for both 1800 elapsed seconds and 1800 simulation ticks on 1×. The endpoint image and hash are taken after pausing. No user input is needed. Compare with the independent headless states at 108 and 1800.
+
+Both feedback runs inject F7, repeat while busy, check elapsed status and wheel input, reject a speed change, advance twelve ticks after save, then do the same with F8 and compare the restored checkpoint. The second run draws twelve extra paused frames after setup before starting the timer. Frame gaps include the test's screenshot readback. Require `FEEDBACK_OK 1800` for both, `DESKTOP_OK` and the expected final digest for each speed.

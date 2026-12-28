@@ -13,6 +13,8 @@ func run() -> void:
 	assert(game.session.advance_time(mark-20) and game.refresh())
 	game._sync()
 	var checkpoint: Dictionary = game.session.snapshot()
+	if "warm" in OS.get_cmdline_user_args():
+		for i in 12: await process_frame
 	for key in [KEY_F7,KEY_F8]:
 		var start := Time.get_ticks_usec()
 		var previous := start
