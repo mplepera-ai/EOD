@@ -19,6 +19,8 @@ var pending := {}
 var notice := ""
 const Job = preload("res://app/gameplay/checkpoint_job.gd")
 var checkpoint_worker: Thread
+const PlayClock = preload("res://app/gameplay/play_clock.gd")
+var play_clock: RefCounted
 var store := Saves.new("development")
 
 func start_session() -> bool:
@@ -75,6 +77,8 @@ func _ready() -> void:
 	fill.set_corner_radius_all(4)
 	clock.add_theme_stylebox_override("fill",fill)
 	_layout()
+	if fields.profile in ["drought","focus"]:
+		play_clock = PlayClock.new(Time.get_ticks_usec)
 	set_speed("1x")
 	_update_fields()
 
@@ -95,13 +99,19 @@ func _layout() -> void:
 	clock.size = Vector2(236,8)
 	_hint.text = "Dry spell   ·   %ds left   ·   %d showers" % [Fields.DURATION-fields.tick,fields.reserve]
 	if ended: _hint.text = "Dry spell ended   ·   %d showers used" % fields.divine.showers
-	if coordinator.last_error == "" and not coordinator.runner.status().catching_up:
+	if coordinator.last_error == "" and coordinator.runner.status().error.is_empty() and not coordinator.runner.status().catching_up:
 		time_controls._status.text = "Drag to pan   ·   Pinch to zoom   ·   Twist to orbit"
 
 func blocks_world(point: Vector2) -> bool:
 	return card.get_global_rect().has_point(point) or (panel.visible and panel.get_global_rect().has_point(point)) or (time_controls.visible and time_controls.get_global_rect().has_point(point))
 
 func _notification(what: int) -> void:
+	if play_clock and coordinator:
+		match what:
+			NOTIFICATION_APPLICATION_FOCUS_OUT: play_clock.focus(coordinator.runner,false)
+			NOTIFICATION_APPLICATION_FOCUS_IN: play_clock.focus(coordinator.runner,true)
+			NOTIFICATION_APPLICATION_PAUSED: play_clock.suspend(coordinator.runner,true)
+			NOTIFICATION_APPLICATION_RESUMED: play_clock.suspend(coordinator.runner,false)
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and fields != null and card.is_inside_tree(): cancel_target()
 
 func _unhandled_key_input(e: InputEvent) -> void:
@@ -185,14 +195,29 @@ func confirm() -> void:
 
 func set_speed(speed: String) -> void:
 	if checkpoint_worker: return
+	if play_clock: play_clock.sample(coordinator.runner)
 	super.set_speed("Pause" if ended else speed)
 
 func _process(delta: float) -> void:
-	if ended or coordinator.runner.status().speed == "Pause": return
+	if ended: return
 	var state: Dictionary = coordinator.runner.status()
-	var budget: float = Fields.DURATION-fields.tick-state.pending_ticks+0.0000001
-	var rate: float = coordinator.runner.SPEEDS[state.speed]
-	if coordinator.step(delta if fields.profile in ["drought","focus"] else minf(delta,maxf(0.0,budget)/rate)) <= 0: return
+	if play_clock:
+		if not play_clock.sample(coordinator.runner):
+			coordinator.runner.set_speed("Pause")
+			refresh_ui()
+			return
+		if not play_clock.foreground() or state.speed == "Pause": return
+		var done: int = coordinator.step(0.0)
+		if not coordinator.runner.status().error.is_empty():
+			# Keep the rejected tick and charge through the refusal. A manual
+			# resume retries it without spinning on every subsequent frame.
+			set_speed("Pause")
+		if done == 0: return
+	else:
+		if state.speed == "Pause": return
+		var budget: float = Fields.DURATION-fields.tick-state.pending_ticks+0.0000001
+		var rate: float = coordinator.runner.SPEEDS[state.speed]
+		if coordinator.step(minf(delta,maxf(0.0,budget)/rate)) <= 0: return
 	notice = ""
 	_sync()
 

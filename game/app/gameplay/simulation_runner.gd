@@ -18,6 +18,17 @@ func set_speed(value: String) -> bool:
 	_speed = value
 	return true
 
+# Already rate-weighted by the continuous scene. Control events can accrue
+# debt but only step() may drain it, once per active frame. Round back to the
+# microsecond lattice before summing to avoid missing an exact tick boundary.
+func credit_us(amount: int) -> bool:
+	var current := roundi(_pending * 1000000.0)
+	if amount < 0 or amount > int(MAX_PENDING_TICKS) * 1000000 - current:
+		_last_error = "Elapsed time exceeds scheduler range"
+		return false
+	_pending = (current + amount) / 1000000.0
+	return true
+
 func step(elapsed: float) -> int:
 	if not is_finite(elapsed) or elapsed < 0.0:
 		_last_error = "Invalid elapsed time"

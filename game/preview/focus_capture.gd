@@ -17,6 +17,7 @@ func run() -> void:
 	root.add_child(game)
 	current_scene=game
 	game.set_process(false)
+	game.play_clock = game.PlayClock.new(func(): return simulated_us)
 	await process_frame
 	await process_frame
 	game.set_speed("Pause")

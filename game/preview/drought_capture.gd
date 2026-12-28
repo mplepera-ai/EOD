@@ -1,11 +1,14 @@
 extends "res://preview/witness_capture.gd"
 const Drought = preload("res://preview/drought_silence.tscn")
 
+# Scripted screenshots advance an injected source, never the live clock.
+var simulated_us := 0
 func advance_to(t: int) -> void:
 	game.time_controls.buttons.Fast.pressed.emit()
 	while game.fields.tick<t:
 		var before: int = game.fields.tick
-		game._process(mini(4,t-before)/4.0)
+		simulated_us += mini(4,t-before)*250000
+		game._process(0.0)
 		assert(game.fields.tick>before)
 	game.time_controls.buttons.Pause.pressed.emit()
 	game.animate_attention(0.7 if t==24 else 4.0)
@@ -19,6 +22,7 @@ func replay() -> void:
 	await scene_changed
 	game=current_scene
 	game.set_process(false)
+	game.play_clock = game.PlayClock.new(func(): return simulated_us)
 	game.set_speed("Pause")
 	assert(game.previous==previous and game.fields.tick==0 and game.fields.reserve==5)
 	assert(game.response.harvest.is_empty() and game.response.free==2)
@@ -41,6 +45,7 @@ func run() -> void:
 	root.add_child(game)
 	current_scene=game
 	game.set_process(false)
+	game.play_clock = game.PlayClock.new(func(): return simulated_us)
 	await process_frame
 	await process_frame
 	game.set_speed("Pause")
