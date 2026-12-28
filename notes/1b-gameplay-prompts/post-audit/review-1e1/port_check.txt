@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CLOCK sacred_focus Pause expected=0.25 actual=0.25
+FOCUS_OUT sacred_focus foreground=false
+F7 sacred_focus started=true
+PROBE_END sacred_focus
+EXIT 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CLOCK sacred_focus Fast expected=1.25 actual=1.25
+FOCUS_OUT sacred_focus foreground=false
+F8 sacred_focus started=true
+PROBE_END sacred_focus
+EXIT 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CLOCK touch_discovery Pause expected=0.25 actual=0.0
+FOCUS_OUT touch_discovery foreground=false
+F7 touch_discovery started=false
+PROBE_END touch_discovery
+EXIT 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CLOCK touch_discovery Fast expected=1.25 actual=2.0
+FOCUS_OUT touch_discovery foreground=false
+F8 touch_discovery started=false
+PROBE_END touch_discovery
+EXIT 0
