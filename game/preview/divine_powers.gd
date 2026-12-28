@@ -61,6 +61,7 @@ func blocks_world(p: Vector2) -> bool:
 	return super.blocks_world(p) or (bar.visible and bar.get_global_rect().has_point(p))
 
 func arm(key: String) -> void:
+	if checkpoint_worker: return
 	var old := power
 	cancel_target()
 	clear_selection()
@@ -114,6 +115,7 @@ func pick(tap: Vector2, hit: Variant) -> void:
 	_update_fields()
 
 func confirm() -> void:
+	if checkpoint_worker: return
 	if pending.is_empty(): return
 	var request := pending
 	pending = {}

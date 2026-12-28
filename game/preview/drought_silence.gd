@@ -29,6 +29,7 @@ func _ready() -> void:
 	_sync()
 
 func _replay() -> void:
+	if checkpoint_worker: return
 	if not response.harvest.is_empty():
 		get_tree().root.set_meta(LAST,response.harvest.duplicate(true))
 	get_tree().reload_current_scene()

@@ -259,7 +259,12 @@ func _update_fields() -> void:
 	cast.text = quote.get("error","Call rain   ·   1 shower")
 	_layout()
 
+func _start_job(task: Callable) -> Error:
+	return checkpoint_worker.start(task)
+
 func _continuous_checkpoint(restore: bool) -> void:
+	var owner_session := session
+	var revision: Dictionary = session._revision
 	checkpoint_worker = Thread.new()
 	for b: Button in time_controls.buttons.values()+[restart]: b.disabled=true
 	var label := "Checking saved history" if restore else "Saving and checking history"
@@ -268,13 +273,15 @@ func _continuous_checkpoint(restore: bool) -> void:
 	await RenderingServer.frame_post_draw
 	var slot := checkpoint_slot()
 	var error: Error
-	if restore:
-		error = checkpoint_worker.start(Job.read.bind(slot))
+	if not is_same(session,owner_session) or not is_same(session._revision,revision):
+		error = ERR_BUSY
+	elif restore:
+		error = _start_job(Job.read.bind(slot))
 	else:
 		var boundary := {}
 		session.request_checkpoint(func(data): boundary.snapshot=data)
 		while boundary.is_empty(): await get_tree().process_frame
-		error = checkpoint_worker.start(Job.write.bind(slot,boundary.snapshot))
+		error = _start_job(Job.write.bind(slot,boundary.snapshot))
 	var result := {"ok":false}
 	if error==OK:
 		while checkpoint_worker.is_alive():
@@ -283,10 +290,17 @@ func _continuous_checkpoint(restore: bool) -> void:
 		result = checkpoint_worker.wait_to_finish()
 	checkpoint_worker = null
 	for b: Button in time_controls.buttons.values()+[restart]: b.disabled=false
+	if not is_same(session,owner_session) or not is_same(session._revision,revision):
+		notice = "Checkpoint finished for a previous state. Current play unchanged."
+		return
 	if not result.ok:
-		notice = "No valid development save" if restore else "Save failed · "+result.get("error","Worker unavailable")
+		if error!=OK: notice = "Could not start checkpoint. Try again."
+		elif restore: notice = "No valid development save"
+		else: notice = "Save failed · "+result.get("error","Worker unavailable")
 		return
 	if restore:
+		# A newly verified world gets a fresh paused runner. The old
+		# runner keeps its debt until this exact publication succeeds.
 		session = result.session
 		fields.session = session
 		coordinator.replace_session(session)
@@ -300,4 +314,5 @@ func _continuous_checkpoint(restore: bool) -> void:
 	if result.warning: notice += " · Save size warning (2 MB)"
 
 func _exit_tree() -> void:
-	if checkpoint_worker and checkpoint_worker.is_started(): checkpoint_worker.wait_to_finish()
+	if checkpoint_worker and checkpoint_worker.is_started():
+		checkpoint_worker.wait_to_finish()

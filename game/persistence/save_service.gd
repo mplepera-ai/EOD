@@ -1,5 +1,6 @@
 extends RefCounted
 const Codec = preload("res://persistence/codecs/canonical_json.gd")
+const Same = preload("res://persistence/snapshots/meaning_validation.gd")
 const Validation = preload("res://persistence/snapshots/validation.gd")
 const Migrations = preload("res://persistence/migrations/migration_registry.gd")
 const Integrity = preload("res://persistence/integrity.gd")
@@ -37,12 +38,28 @@ func validate(source: Variant) -> Dictionary:
 	# Source shapes may differ from the current schema. Verify before transforming.
 	if not source is Dictionary or source.get("format") != "EOD_WORLD_SAVE" or not source.get("schema_version") is int:
 		return _failure("Invalid source format/schema")
+	# Keep an operation-local copy. A migration can change even nested fields.
+	source = source.duplicate(true)
 	if not _valid_integrity(source):
 		return _failure("Invalid source integrity or checksum mismatch")
 	var migration: Dictionary = _migrate(source.duplicate(true))
 	if not migration.get("ok") is bool or not migration.get("ok", false) or not migration.has("candidate"):
 		return _failure("Migration failed or returned no candidate")
 	var candidate: Variant = migration.candidate
+	var metadata := _metadata(candidate)
+	if not metadata.ok: return metadata
+	if not Same.same_data(candidate,source) and not _valid_integrity(candidate):
+		return _failure("Invalid candidate integrity or checksum mismatch")
+	if not _verify_snapshot(candidate.snapshot):
+		return _failure("Invalid authoritative state")
+	if not _matches(candidate,candidate.snapshot):
+		return _failure("Envelope/snapshot mismatch")
+	return {"ok": true, "snapshot": candidate.snapshot.duplicate(true), "envelope": candidate.duplicate(true)}
+
+func _matches(candidate: Dictionary, snapshot: Dictionary) -> bool:
+	return candidate.world_id == snapshot.world.world_id and candidate.sim_tick == snapshot.world.tick and candidate.rng_streams == snapshot.world.rng_streams
+
+func _metadata(candidate: Variant) -> Dictionary:
 	if not Validation.exact(candidate, ["format", "schema_version", "game_build", "engine_version", "world_id", "created_utc", "saved_utc", "sim_tick", "content_manifest_version", "rng_streams", "snapshot", "event_retention", "integrity"]):
 		return _failure("Invalid candidate envelope fields")
 	if candidate.format != "EOD_WORLD_SAVE" or not candidate.schema_version is int or candidate.schema_version != Migrations.CURRENT_SCHEMA:
@@ -57,13 +74,10 @@ func validate(source: Variant) -> Dictionary:
 		return _failure("Invalid timestamps")
 	if candidate.event_retention != {"mode": "full", "compaction": false}:
 		return _failure("Unsupported retention")
-	if not _valid_integrity(candidate):
-		return _failure("Invalid candidate integrity or checksum mismatch")
-	if not Validation.valid_snapshot(candidate.snapshot):
-		return _failure("Invalid authoritative state")
-	if candidate.world_id != candidate.snapshot.world.world_id or candidate.sim_tick != candidate.snapshot.world.tick or candidate.rng_streams != candidate.snapshot.world.rng_streams:
-		return _failure("Envelope/snapshot mismatch")
-	return {"ok": true, "snapshot": candidate.snapshot.duplicate(true), "envelope": candidate.duplicate(true)}
+	return {"ok":true}
+
+func _verify_snapshot(snapshot: Variant) -> bool:
+	return Validation.valid_snapshot(snapshot)
 
 func _valid_integrity(envelope: Dictionary) -> bool:
 	return Integrity.verify(envelope)
@@ -72,7 +86,7 @@ func _migrate(verified_source: Dictionary) -> Dictionary:
 	# Overridable transform seam; production registry owns actual schema steps.
 	return Migrations.migrate(verified_source)
 
-func _read(path: String) -> Dictionary:
+func _read_bytes(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return _failure("Save not found: " + path)
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -85,6 +99,10 @@ func _read(path: String) -> Dictionary:
 	var bytes := file.get_buffer(length)
 	file.close()
 	if bytes.size()!=length: return _failure("Incomplete save")
+	return {"ok":true,"bytes":bytes}
+
+func _decode_bytes(bytes: PackedByteArray) -> Dictionary:
+	var length := bytes.size()
 	# Only a JSON object (possibly with BOM and whitespace) is legacy.
 	# Once classified, a failed container never falls back to text.
 	var start := 3 if bytes.slice(0,3)==PackedByteArray([239,187,191]) else 0
@@ -97,14 +115,28 @@ func _read(path: String) -> Dictionary:
 	var envelope: Variant = _codec.decode(content)
 	if not _codec.error.is_empty():
 		return _failure(_codec.error)
-	var result := validate(envelope)
+	return {"ok":true,"envelope":envelope,"raw_bytes":raw.size(),"compressed":compressed}
+
+func _read(path: String) -> Dictionary:
+	var file := _read_bytes(path)
+	if not file.ok: return file
+	var decoded := _decode_bytes(file.bytes)
+	if not decoded.ok: return decoded
+	var result := validate(decoded.envelope)
 	if result.ok:
-		result.bytes = length
-		result.raw_bytes = raw.size()
-		result.compressed = compressed
-		result.warning = length>=WARNING_BYTES
-		result.file_digest = Storage.digest(bytes)
+		result.bytes = file.bytes.size()
+		result.raw_bytes = decoded.raw_bytes
+		result.compressed = decoded.compressed
+		result.warning = result.bytes>=WARNING_BYTES
+		result.file_digest = Storage.digest(file.bytes)
+		result.stored = file.bytes
 	return result
+
+# A transaction compares the actual temporary bytes to its private originals.
+# No digest cache or path-based shortcut survives this call.
+func _readback(path: String, expected: PackedByteArray) -> bool:
+	var file := _read_bytes(path)
+	return file.ok and file.bytes == expected
 
 func load_slot(slot: String, allow_backup: bool = true) -> Dictionary:
 	var path: String = slot_path(slot)
@@ -112,12 +144,14 @@ func load_slot(slot: String, allow_backup: bool = true) -> Dictionary:
 		return _failure("Invalid slot")
 	var primary: Dictionary = _read(path)
 	if primary.ok:
+		primary.erase("stored")
 		primary.source = path
 		primary.recovered = false
 		return primary
 	if allow_backup:
 		var backup: Dictionary = _read(path + ".bak")
 		if backup.ok:
+			backup.erase("stored")
 			backup.source = path + ".bak"
 			backup.recovered = true
 			backup.primary_error = primary.error
@@ -126,6 +160,8 @@ func load_slot(slot: String, allow_backup: bool = true) -> Dictionary:
 
 func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 	var path: String = slot_path(slot)
+	# Never hold the caller's mutable revision across an I/O callback.
+	snapshot = snapshot.duplicate(true)
 	if path.is_empty() or not Validation.valid_snapshot(snapshot):
 		return _failure("Invalid slot or snapshot")
 	var absolute_root: String = ProjectSettings.globalize_path(_root)
@@ -135,12 +171,14 @@ func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 	var created: String = ""
 	if previous.ok:
 		created = previous.envelope.created_utc
-	var envelope: Dictionary = make_envelope(snapshot, created)
+	var envelope: Dictionary = make_envelope(snapshot.duplicate(true), created)
 	var text: String = _codec.encode(envelope)
 	var raw := text.to_utf8_buffer()
 	var continuous: bool = snapshot.world.get("spell",{}).get("profile") in ["drought","focus"]
 	var bytes := Storage.pack(raw) if continuous else raw
-	if bytes.is_empty(): return _failure("Cannot encode save within decoded safety limit")
+	if continuous and raw.size()>Storage.MAX_DECODED:
+		return _failure("History exceeds the 16 MiB decoded safety limit. No new checkpoint saved.")
+	if bytes.is_empty(): return _failure("Could not encode checkpoint")
 	if continuous and bytes.size()>=CONTINUOUS_BYTES: return _failure("Save reaches 5 MB hard limit")
 	if bytes.size() > MAX_BYTES:
 		return _failure("Save exceeds hard size limit")
@@ -148,18 +186,24 @@ func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 	var written := _write_buffer(candidate,bytes) if continuous else _write_candidate(candidate,text)
 	if not written:
 		return _failure("Candidate write interrupted/failed")
-	var validated: Dictionary = _read(candidate)
-	if not validated.ok:
-		return _failure("Candidate validation failed: " + validated.error)
-	if validated.file_digest!=Storage.digest(bytes):
-		return _failure("Temporary file differs from requested save")
+	if continuous:
+		# Replay above proves the detached snapshot. Bind that proof to this
+		# one current-schema encoding only. Check the entire decoded signed
+		# envelope, not just its hash, before publishing the candidate.
+		if not _verified_copy(candidate,bytes,envelope,snapshot):
+			return _failure("Candidate validation failed")
+	else:
+		var validated: Dictionary = _read(candidate)
+		if not validated.ok or validated.stored!=bytes:
+			return _failure("Candidate validation failed")
 	# Prepare and validate backup without touching the last valid primary.
 	if previous.ok:
 		var backup_temp: String = path + ".bak.tmp"
 		if DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(backup_temp)) != OK:
 			return _failure("Backup copy failed")
-		var backup := _read(backup_temp)
-		if not backup.ok or backup.file_digest!=previous.file_digest:
+		# The prior primary underwent full external validation above. Require
+		# byte-for-byte identity, even when it was a legacy plain save.
+		if not _readback(backup_temp,previous.stored):
 			return _failure("Backup validation failed")
 		if not _replace(backup_temp, path + ".bak"):
 			return _failure("Backup replacement failed")
@@ -168,6 +212,14 @@ func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 		return _failure("Primary replacement failed")
 	return {"ok":true,"path":path,"bytes":bytes.size(),"raw_bytes":raw.size(),
 		"compressed":continuous,"warning":bytes.size()>=WARNING_BYTES}
+
+func _verified_copy(path: String, bytes: PackedByteArray, envelope: Dictionary, original: Dictionary) -> bool:
+	var temp := _read_bytes(path)
+	if not temp.ok or temp.bytes != bytes: return false
+	var decoded := _decode_bytes(temp.bytes)
+	if not decoded.ok or not decoded.compressed or not _metadata(decoded.envelope).ok: return false
+	var copy: Dictionary = decoded.envelope
+	return _valid_integrity(copy) and _matches(copy,original) and Same.same_data(copy,envelope) and Same.same_data(copy.snapshot,original)
 
 func _write_candidate(path: String, content: String) -> bool:
 	return _write_buffer(path,content.to_utf8_buffer())
