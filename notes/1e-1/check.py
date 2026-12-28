@@ -205,8 +205,15 @@ def inherited():
             log(name,f"checks={n} failures=0",folder)
         for name in ["scenario-write","scenario-read","forgeries","readback","clock","faults","storage-write","storage-read"]:
             log(name,folder=folder)
-        log("benchmark","SUMMARY groups=56 checks=5177 failures=1",folder,True)
-        log("history","SUMMARY groups=56 checks=5177 failures=0",folder)
+        original = (OUT/"logs/profiles.log").read_bytes() == (HERE/"evidence/logs/profiles.log").read_bytes()
+        total = 5177 if phase=="parent" or original else 5179
+        benchmark = log("benchmark",f"SUMMARY groups=56 checks={total} failures=1",folder,True)
+        history = log("history",f"SUMMARY groups=56 checks={total} failures=0",folder)
+        if total==5179:
+            for data in (benchmark,history):
+                for marker in ("SCAN simulation files=14 violations=[]", "boundary_files=20 reverse_dependency_negative_control=PASS",
+                               "P1A3_BOUNDARIES files=20 negative_controls=PASS"):
+                    assert data.count(marker)==1, marker
         for scenario in ["focus", "drought"]:
             for event in ["rain20", "silence"]:
                 route = scenario + "_" + event
@@ -214,7 +221,7 @@ def inherited():
         horizon = log("limit-write","HORIZON_OK write 4236",folder)
         assert "LAST 4223" in horizon and "REFUSED 4224" in horizon
         assert rows(horizon,"HORIZON_OK")[0].split()[-1] == rows(log("limit-read","HORIZON_OK read 4236",folder),"HORIZON_OK")[0].split()[-1]
-        print(phase,"D1_OK 1367 focused, 5177 history, known launcher only")
+        print(phase,f"D1_OK 1367 focused, {total} history, known launcher only")
     for phase in "1c1 1c2 1d1 1d2 1d3".split():
         name = "restart-" + phase
         expected = sorted((BASE / name).glob("*.txt"))

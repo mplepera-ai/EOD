@@ -33,6 +33,12 @@ static func valid(world: Dictionary, events: Array) -> bool:
 			history.append(events[cursor])
 			cursor += 1
 		var pairs := Exchange.plan(people,world.villagers,history,tick,world.spell.profile in ["drought","focus","village"])
+		if world.spell.profile=="village":
+			var previous := {}
+			for id in choices:
+				var f: Dictionary=choices[id].facts
+				if f.selected_action=="socialize": previous[id]=f.selected_target
+			pairs=Exchange.fresh_pairs(pairs,previous)
 		var partners := {}
 		for pair: Dictionary in pairs:
 			partners[pair.speaker] = pair.listener

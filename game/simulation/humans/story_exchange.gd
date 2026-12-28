@@ -127,6 +127,15 @@ static func locate(claim: Dictionary, people: Array) -> void:
 			claim.facts.status = "shared"
 			return
 
+# An unchanged selection keeps its old decision. It cannot authorize a
+# new report. Leave both neighbors available for other offers this window.
+static func fresh_pairs(pairs: Array, previous: Dictionary) -> Array:
+	var result := []
+	for pair: Dictionary in pairs:
+		if previous.get(pair.speaker)==pair.listener or previous.get(pair.listener)==pair.speaker: continue
+		result.append(pair)
+	return result
+
 static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array, provider: RefCounted = null, view := {}) -> bool:
 	var tick: int = world.clock.tick()
 	var people := []
@@ -141,6 +150,12 @@ static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefC
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
 	var pairs := plan(people,villagers,ledger.social_records(),tick,world.spell.profile in ["drought","focus","village"])
+	if world.spell.profile=="village":
+		var previous := {}
+		for v: Dictionary in villagers:
+			if v.current_intent!=null and v.current_intent.action_key=="socialize":
+				previous[v.id]=v.current_intent.target_id
+		pairs=fresh_pairs(pairs,previous)
 	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:

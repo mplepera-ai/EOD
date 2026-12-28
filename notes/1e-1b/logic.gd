@@ -220,6 +220,10 @@ func _initialize() -> void:
 		return
 	var s:=fresh()
 	var d: Dictionary=s.snapshot()
+	var pair:=[{"speaker":6,"listener":7}]
+	check(Routine.Stories.fresh_pairs(pair,{6:7}).is_empty(),"continued speaker")
+	check(Routine.Stories.fresh_pairs(pair,{7:6}).is_empty(),"continued listener")
+	check(Routine.Stories.fresh_pairs(pair,{6:8,7:9})==pair,"different previous partners")
 	selection(d)
 	interrupts(d)
 	transactions(d)
