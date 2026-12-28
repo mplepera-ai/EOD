@@ -1,0 +1,17 @@
+108 108 accepted
+108 109 refused
+108 110 refused
+108 111 refused
+109 108 refused
+109 109 accepted
+109 110 refused
+109 111 refused
+110 108 refused
+110 109 refused
+110 110 accepted
+110 111 refused
+111 108 refused
+111 109 refused
+111 110 refused
+111 111 accepted
+CROSS_ENDPOINT_OK accepted=4 refused=12
