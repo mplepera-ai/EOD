@@ -1,13 +1,13 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Next build — [1E.1 · Touch and Discovery on the corrected island](post-audit/Codex_1E_1_Port.md).** D1 is closed on the F7/F8 path at `78be78bef9000a1a8fa5826aa676a671aeaab4b8`. See the [chief review and port diagnostics](post-audit/Review_1D_3_3a.md). [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) can proceed alongside this development. Owner acceptance and integration are separate.
+**Current review — [1E.1 · Touch and Discovery, draft #14](https://github.com/mplepera-ai/EOD/pull/14)** at `b6a390bb585c551bb358aa936acfbbdf5c87a72f`. [Chief review](post-audit/Review_1E_1.md) · [Desktop play](post-audit/Owner_Play_1E_1.md) · [Independent audit](post-audit/Claude_1E_1.md).
 
-## Dispatch to Codex
+## Dispatch to Claude
 
 ```text
-Work in mplepera-ai/EOD. Fetch origin. Read and execute only this assignment.
-git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_1_Port.md
-Use 78be78bef9000a1a8fa5826aa676a671aeaab4b8 as the parent on a fresh branch. Preserve #10 as a read-only donor. Address the two clock and keyboard transfer issues. Deliver a separate draft PR and stop for review. No merge, hardware work or 1E.2.
+In mplepera-ai/EOD fetch origin. Read and perform this independent review only.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Claude_1E_1.md
+Review draft #14 at b6a390bb585c551bb358aa936acfbbdf5c87a72f. Keep all branches and PRs unchanged. Return evidence, findings and a recommendation. Do not start 1E.2.
 ```
 
 | Stage | Record | Disposition |
@@ -16,10 +16,10 @@ Use 78be78bef9000a1a8fa5826aa676a671aeaab4b8 as the parent on a fresh branch. Pr
 | 1D.3.2 | [C3 review](post-audit/Review_1D_3_2.md) | #12 continuous play and storage carried forward |
 | 1D.3.3 | [#13 review](post-audit/Review_1D_3_3.md) and [audit brief](post-audit/Claude_1D_3_3.md) | Clock verified. D1 was present on this head. |
 | 1D.3.3a | [Verified correction](post-audit/Review_1D_3_3a.md) | D1 closed on the corrected head. 1D owner acceptance pending. |
-| Next | [1E.1 port](post-audit/Codex_1E_1_Port.md) | Use the new parent and a fresh branch. Preserve #10. |
+| 1E.1 | [Port assignment](post-audit/Codex_1E_1_Port.md) · [Review](post-audit/Review_1E_1.md) | #14 ready for independent review. Preserve #10 as the donor. |
 | Separate line | [A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, independent of gameplay |
 
-Keep existing drafts unmerged. Preserve the mobile review line and historical evidence. Only the new port assignment controls the 1E.1 parent and branch. The previous prompts below are historical references. 1E.2 and later work remain queued.
+Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. 1E.2 and later work remain queued.
 
 The original [Claude report](post-audit/evidence/INDEPENDENT_AUDIT.md), [commands](post-audit/evidence/COMMANDS.md), [inventory](post-audit/evidence/SHA_INVENTORY.md), [probes](post-audit/evidence/probes/), logs and eight rendered captures are archived unchanged. Original ZIP SHA-256 `b3a629924f7434417ab23dabaf1a258523fd699e07da3e344b5865c80a95e350`. The report records recommendations at audit time. Use the new prompts for planned dispatch order and branch choices.
 
