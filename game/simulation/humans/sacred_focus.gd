@@ -41,9 +41,8 @@ static func accrue(d: Dictionary, counts: Dictionary) -> int:
 	d.carry=0 if d.reserve==Spell.POWER_RESERVE or d.earned==LIMIT else d.carry-COST
 	return 1
 
-static func reward(world: RefCounted, ledger: RefCounted) -> bool:
+static func reward(world: RefCounted, ledger: RefCounted, people: Array) -> bool:
 	var d: Dictionary = world.spell.divine
-	var people: Array = world.humans.snapshot().villagers
 	var counts := totals(people,d.god)
 	if not accrue(d,counts): return true
 	var parents := []
@@ -124,27 +123,37 @@ static func record(world: RefCounted, ledger: RefCounted, plan: Dictionary, phas
 
 ## One clearing, first supported story in ledger order. Field work gets
 ## first use of the single optional site offer. Meals and talk still compete.
-static func propose(world: RefCounted, ledger: RefCounted, provider: RefCounted, ids: Array) -> bool:
+static func propose(world: RefCounted, ledger: RefCounted, provider: RefCounted, ids: Array, view := {}) -> bool:
 	var t: int = world.clock.tick()
 	var state: Dictionary = world.spell.sacred
 	if t%24 or not state.pending.is_empty(): return true
-	var spatial: Dictionary = world.spatial.snapshot()
+	var spatial: Dictionary = world.spatial.snapshot() if view.is_empty() else view.spatial
 	var place: int = spatial.sites[-1].site_id
 	if not usable(spatial,place,state.object,[]): return true
 	var history: Array = ledger.claims()
+	if history.is_empty(): return true
+	var built_claim: int = ledger.event(state.cause).facts.claim if state.object else 0
+	# Eligibility, location and competing work are claim-independent.
+	# Recheck the precise memory and interpretation for each claim below.
+	var candidates := []
+	for id: int in ids:
+		if provider.context_for(id).has("field"): continue
+		var p: Dictionary = Spell.Targets.find(spatial.presences,id) if view.is_empty() else view.presence[id]
+		if p.state!="stationary" or not p.site_id: continue
+		var v: Dictionary = world.humans.read("villagers",id) if view.is_empty() else view.roster[id]
+		if eligible(v,world.spell.divine.god): candidates.append([v,p])
 	for claim: Dictionary in history:
 		if claim.event_type!="human.claim_shared": continue
-		if state.object and ledger.event(state.cause).facts.claim!=claim.event_id: continue
+		if state.object and built_claim!=claim.event_id: continue
 		var listener: int = claim.targets[0]
 		var origin: int = claim.facts.origin
 		var people := []
 		var action := BUILD
 		if state.object: action="pray" if t%48==0 else "attend_focus"
-		for id: int in ids:
-			if provider.context_for(id).has("field"): continue
-			var p := Spell.Targets.find(spatial.presences,id)
-			if p.state!="stationary" or not p.site_id: continue
-			var v: Dictionary = world.humans.read("villagers",id)
+		for pair: Array in candidates:
+			var v: Dictionary = pair[0]
+			var p: Dictionary = pair[1]
+			var id: int = v.id
 			var update := evidence(world,ledger,v,origin,claim.event_id if listener==id else 0)
 			if not update: continue
 			if action=="pray" and belief(v,world.spell.divine.god).devotion_bps<DEVOTION: continue

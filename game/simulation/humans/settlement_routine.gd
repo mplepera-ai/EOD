@@ -46,13 +46,23 @@ static func available(spatial: Dictionary, home: Variant, site: Variant, action:
 	var d := destination(spatial,home,action)
 	return not d.is_empty() and d.site_id==site and d.site_type==action and d.radius_cm>0
 
-static func offers(world: RefCounted, ids: Array) -> RefCounted:
-	var provider := Context.new()
+# Read once per fork after travel. All offers precede decisions. Never retain
+# this detached view across a mutation of positions or villagers.
+static func observations(world: RefCounted, ids: Array) -> Dictionary:
 	var spatial: Dictionary = world.spatial.snapshot()
+	var by_id := {}
+	for p: Dictionary in spatial.presences: by_id[p.entity_id] = p
+	var roster := {}
+	for id: int in ids: roster[id] = world.humans.read("villagers",id)
+	return {"spatial":spatial,"presence":by_id,"roster":roster}
+
+static func offers(world: RefCounted, ids: Array, view: Dictionary) -> RefCounted:
+	var provider := Context.new()
+	var spatial: Dictionary = view.spatial
 	for id: int in ids:
-		var v: Dictionary = world.humans.read("villagers",id)
+		var v: Dictionary = view.roster[id]
 		if not v.alive or not on_lane(v.name_seed): continue
-		var p: Dictionary = world.spatial.read("presences",id)
+		var p: Dictionary = view.presence[id]
 		if p.state!="stationary": continue
 		var c := Context.empty()
 		for action in NEED:
@@ -203,7 +213,8 @@ static func progress(world: RefCounted, ledger: RefCounted, maintenance: RefCoun
 
 static func open(world: RefCounted, ledger: RefCounted) -> bool:
 	var ids: Array = world.humans.ordered_villager_ids()
-	var provider := offers(world,ids)
+	var view := observations(world,ids)
+	var provider := offers(world,ids,view)
 	var maintenance := Maintenance.new()
 	for id: int in ids:
 		var v: Dictionary = world.humans.read("villagers",id)
@@ -220,10 +231,11 @@ static func step(world: RefCounted, ledger: RefCounted, maintenance: RefCounted,
 	if sacred and not Focus.progress(world,ledger): return false
 	if world.clock.tick()%Config.CADENCE!=0: return true
 	world.spell.jobs = []
-	var provider := offers(world,ids)
-	if drought: Response.offer(world,provider,ids)
-	if sacred and (not Focus.reward(world,ledger) or not Focus.propose(world,ledger,provider,ids)): return false
-	if not Stories.opportunity(world,ledger,maintenance,ids,provider): return false
+	var view := observations(world,ids)
+	var provider := offers(world,ids,view)
+	if drought: Response.offer(world,provider,ids,view)
+	if sacred and (not Focus.reward(world,ledger,view.roster.values()) or not Focus.propose(world,ledger,provider,ids,view)): return false
+	if not Stories.opportunity(world,ledger,maintenance,ids,provider,view): return false
 	if drought and not Response.reserve(world,ledger,ids): return false
 	if sacred and not Focus.reserve(world,ledger): return false
 	return reserve(world,ledger,ids)

@@ -127,13 +127,20 @@ static func locate(claim: Dictionary, people: Array) -> void:
 			claim.facts.status = "shared"
 			return
 
-static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array, provider: RefCounted = null) -> bool:
+static func opportunity(world: RefCounted, ledger: RefCounted, maintenance: RefCounted, ids: Array, provider: RefCounted = null, view := {}) -> bool:
 	var tick: int = world.clock.tick()
-	var people := Local.capture(world)
+	var people := []
+	var villagers: Array
+	if view.is_empty():
+		people = Local.capture(world)
+		villagers = world.humans.snapshot().villagers
+	else:
+		for id: int in ids: people.append(view.presence[id])
+		villagers = view.roster.values()
 	var frames: Array = world.spell.gatherings
 	if frames.is_empty() or frames[-1].people != people:
 		frames.append({"first":tick,"people":people})
-	var pairs := plan(people,world.humans.snapshot().villagers,ledger.social_records(),tick,world.spell.profile in ["drought","focus"])
+	var pairs := plan(people,villagers,ledger.social_records(),tick,world.spell.profile in ["drought","focus"])
 	if provider==null: provider = Context.new()
 	for pair: Dictionary in pairs:
 		for id in [pair.speaker,pair.listener]:

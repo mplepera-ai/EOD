@@ -19,13 +19,16 @@ static func sites() -> Array:
 	layout.append({"site_type":"wilderness","center_x_cm":-4500,"center_z_cm":0,"radius_cm":600,"tags":[]})
 	return layout
 
-static func offer(world: RefCounted, provider: RefCounted, ids: Array) -> void:
+static func offer(world: RefCounted, provider: RefCounted, ids: Array, view: Dictionary) -> void:
 	var s: Dictionary = world.spell
 	var r: Dictionary = s.response
-	var layout: Array = world.spatial.snapshot().sites
+	var layout: Array = view.spatial.sites
+	# Every offer reads the same field state. Check each encountered plot
+	# once, even when several people remember it.
+	var opportunities := {}
 	for id: int in ids:
-		var v: Dictionary = world.humans.read("villagers",id)
-		var p: Dictionary = world.spatial.read("presences",id)
+		var v: Dictionary = view.roster[id]
+		var p: Dictionary = view.presence[id]
 		if not v.alive or p.state!="stationary" or not p.site_id: continue
 		for key: int in v.memory_ids:
 			var m: Dictionary = world.humans.read("memories",key)
@@ -36,10 +39,12 @@ static func offer(world: RefCounted, provider: RefCounted, ids: Array) -> void:
 			var dx: int = p.x_cm-field.center_x_cm
 			var dz: int = p.z_cm-field.center_z_cm
 			if dx*dx+dz*dz>RANGE_CM*RANGE_CM: continue
-			var water: bool = r.free>0 and plot not in r.irrigated and not Spell.workable(s,plot,true).is_empty()
-			if not water and Spell.workable(s,plot,false).is_empty(): continue
+			if not opportunities.has(plot):
+				var fetch: bool = r.free>0 and plot not in r.irrigated and not Spell.workable(s,plot,true).is_empty()
+				opportunities[plot] = "fetch_water" if fetch else "tend_crops" if not Spell.workable(s,plot,false).is_empty() else ""
+			if opportunities[plot]=="": continue
 			var c: Dictionary = provider.context_for(id)
-			c.field={"action":"fetch_water" if water else "tend_crops","site":field.site_id,"evidence":m.interpretation_event_id}
+			c.field={"action":opportunities[plot],"site":field.site_id,"evidence":m.interpretation_event_id}
 			provider.supply(id,c)
 			break
 
