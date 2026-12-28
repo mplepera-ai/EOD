@@ -19,6 +19,8 @@ var pending := {}
 var notice := ""
 const Job = preload("res://app/gameplay/checkpoint_job.gd")
 var checkpoint_worker: Thread
+signal checkpoint_pulse
+var checkpoint_closing := false
 const PlayClock = preload("res://app/gameplay/play_clock.gd")
 var play_clock: RefCounted
 var store := Saves.new("development")
@@ -132,7 +134,7 @@ func checkpoint(load_saved: bool) -> void:
 	set_speed("Pause")
 	if fields.profile in ["drought","focus"]:
 		await _continuous_checkpoint(load_saved)
-		_sync()
+		if not checkpoint_closing: _sync()
 		return
 	if load_saved:
 		var result: Dictionary = store.load_slot(checkpoint_slot(),false)
@@ -259,6 +261,11 @@ func _update_fields() -> void:
 	cast.text = quote.get("error","Call rain   ·   1 shower")
 	_layout()
 
+# Never suspend an instance method directly on a global frame signal.
+# Only a connection owned by this node may wake the checkpoint.
+func _wake_checkpoint() -> void:
+	checkpoint_pulse.emit()
+
 func _start_job(task: Callable) -> Error:
 	return checkpoint_worker.start(task)
 
@@ -270,7 +277,9 @@ func _continuous_checkpoint(restore: bool) -> void:
 	var label := "Checking saved history" if restore else "Saving and checking history"
 	var start := Time.get_ticks_msec()
 	condition.text = label
-	await RenderingServer.frame_post_draw
+	RenderingServer.frame_post_draw.connect(_wake_checkpoint,CONNECT_ONE_SHOT)
+	await checkpoint_pulse
+	if checkpoint_closing: return
 	var slot := checkpoint_slot()
 	var error: Error
 	if not is_same(session,owner_session) or not is_same(session._revision,revision):
@@ -280,13 +289,18 @@ func _continuous_checkpoint(restore: bool) -> void:
 	else:
 		var boundary := {}
 		session.request_checkpoint(func(data): boundary.snapshot=data)
-		while boundary.is_empty(): await get_tree().process_frame
+		while boundary.is_empty():
+			get_tree().process_frame.connect(_wake_checkpoint,CONNECT_ONE_SHOT)
+			await checkpoint_pulse
+			if checkpoint_closing: return
 		error = _start_job(Job.write.bind(slot,boundary.snapshot))
 	var result := {"ok":false}
 	if error==OK:
 		while checkpoint_worker.is_alive():
 			condition.text = "%s · %d s · Paused" % [label,(Time.get_ticks_msec()-start)/1000]
-			await get_tree().process_frame
+			get_tree().process_frame.connect(_wake_checkpoint,CONNECT_ONE_SHOT)
+			await checkpoint_pulse
+			if checkpoint_closing: return
 		result = checkpoint_worker.wait_to_finish()
 	checkpoint_worker = null
 	for b: Button in time_controls.buttons.values()+[restart]: b.disabled=false
@@ -314,5 +328,10 @@ func _continuous_checkpoint(restore: bool) -> void:
 	if result.warning: notice += " · Save size warning (2 MB)"
 
 func _exit_tree() -> void:
-	if checkpoint_worker and checkpoint_worker.is_started():
-		checkpoint_worker.wait_to_finish()
+	if not checkpoint_worker: return
+	checkpoint_closing = true
+	for source: Signal in [RenderingServer.frame_post_draw,get_tree().process_frame]:
+		if source.is_connected(_wake_checkpoint): source.disconnect(_wake_checkpoint)
+	if checkpoint_worker.is_started(): checkpoint_worker.wait_to_finish()
+	checkpoint_worker = null
+	checkpoint_pulse.emit()

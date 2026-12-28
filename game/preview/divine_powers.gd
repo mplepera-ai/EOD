@@ -83,6 +83,7 @@ func checkpoint(load_saved: bool) -> void:
 	fx.reset()
 	for b: Button in buttons.values(): b.disabled=true
 	await super.checkpoint(load_saved)
+	if checkpoint_closing: return
 	for b: Button in buttons.values(): b.disabled=false
 
 func pick(tap: Vector2, hit: Variant) -> void:
