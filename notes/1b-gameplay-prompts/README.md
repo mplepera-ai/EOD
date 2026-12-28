@@ -1,24 +1,25 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**PR #12 is on hold.** Read the [1D.3.2 review](post-audit/Review_1D_3_2.md) and [technical decision](post-audit/ADR-1D.3.2.md). The next proposed assignment is [1D.3.3 · Active play time and checkpoints](post-audit/Codex_1D_3_3.md) on [PR #12](https://github.com/mplepera-ai/EOD/pull/12) at `f49e7e2f2c2dd5a0ff7d6d9ee2f0c8fd2a36af87`. Preserve [the 1E.1 prototype](https://github.com/mplepera-ai/EOD/pull/10).
+**PR #13 is on hold for independent review.** The clock met the 30-minute deadline. A supplemental test found a checkpoint recovery problem when a valid save belongs to another scenario. See the [1D.3.3 review](post-audit/Review_1D_3_3.md), [Claude audit assignment](post-audit/Claude_1D_3_3.md) and [owner play guide](post-audit/Owner_Play_1D_3_3.md). Keep owner play on disposable data and preserve [the 1E.1 prototype](https://github.com/mplepera-ai/EOD/pull/10).
 
-## Start one assignment
+## Next assignment · Independent audit
 
 ```text
-Work in mplepera-ai/EOD. Fetch origin. Read and execute only the following prompt.
-git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1D_3_3.md
-Use its pinned gameplay parent, complete the tests and prepare a draft correction PR. Leave PRs #1–12, main, hardware testing and the existing 1E.1 prototype untouched. Stop for review.
+Work in mplepera-ai/EOD. Fetch origin and execute the complete assignment below.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Claude_1D_3_3.md
+Review PR #13 at 1474a1c7579f8d23de8eee382693fc6587644369. Include the linked nine-part re-audit and independently challenge scenario-specific save recovery. Return evidence and recommendations. Do not implement, merge, update any PR or begin 1E.
 ```
 
 | Order | Assignment | Review status |
 | --- | --- | --- |
 | Reviewed | [C1/C2 · 1D.3.1](post-audit/Codex_1D_3_1.md) | PR #11 is the parent for C3 |
 | Hold | [C3 · 1D.3.2](post-audit/Codex_1D_3_2.md) | [PR #12 review](post-audit/Review_1D_3_2.md) · Save size passes at 1800. Timing and waits remain open. |
-| Proposed next | [1D.3.3](post-audit/Codex_1D_3_3.md) | Desktop clock accounting, checkpoint waits and a long-session design |
+| Hold | [1D.3.3](post-audit/Codex_1D_3_3.md) | [PR #13 review](post-audit/Review_1D_3_3.md) · Confirm scenario-specific recovery before acceptance. |
+| Next | [Independent Claude audit](post-audit/Claude_1D_3_3.md) and [owner play](post-audit/Owner_Play_1D_3_3.md) | Record risks and play feedback before choosing the next build. |
 | Separate line | [C4 · A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, no gameplay dependency |
 | Before resuming 1E | Independent re-audit and owner play | Confirm corrected evidence, including the desktop 30-minute route |
 
-**Keep all twelve drafts unmerged.** #1 is superseded. Preserve unique historical records. Keep the A6 review work separate from the gameplay stack. The existing `gameplay/1e1-touch-discovery` prototype at `e2d20e8817d31e60788e9af316e5213f9694d02d` is one unreviewed five-file commit on #9. Preserve it unchanged. After explicit resumption, port only its reviewed changes onto a new branch from the corrected parent. Retest the actual combined gameplay and UI. Keep 1E.2 and later assignments queued. The original assignments below remain reference documents.
+**Keep all thirteen drafts unmerged.** #1 is superseded. Preserve unique historical records. Keep the A6 review work separate from the gameplay stack. The existing `gameplay/1e1-touch-discovery` prototype at `e2d20e8817d31e60788e9af316e5213f9694d02d` is one unreviewed five-file commit on #9. Preserve it unchanged. After explicit resumption, port only its reviewed changes onto a new branch from the corrected parent. Retest the actual combined gameplay and UI. Keep 1E.2 and later assignments queued. The original assignments below remain reference documents.
 
 The original [Claude report](post-audit/evidence/INDEPENDENT_AUDIT.md), [commands](post-audit/evidence/COMMANDS.md), [inventory](post-audit/evidence/SHA_INVENTORY.md), [probes](post-audit/evidence/probes/), logs and eight rendered captures are archived unchanged. Original ZIP SHA-256 `b3a629924f7434417ab23dabaf1a258523fd699e07da3e344b5865c80a95e350`. The report records recommendations at audit time. Use the new prompts for planned dispatch order and branch choices.
 
