@@ -32,6 +32,7 @@ test "$(git rev-parse "$P:game")" = 32b0137d23c7d52090cba3532c9d4fb5e7e5d43c
 test "$(git rev-parse HEAD:game)" = 7ebca052deb3835f34657608954c08f0b967d248
 git diff --exit-code "$P" HEAD -- game/tests notes/1e-1/evidence
 git show cb1dc39e74610a6f5efc97d32a660b9b801f2e47:notes/1b-gameplay-prompts/post-audit/Codex_1E_1b_Village_Life.md
+e=notes/1e-1b/evidence
 work=$(mktemp -d)
 git worktree add --detach "$work/base" "$P"
 export LP_NUM_THREADS=3
@@ -40,7 +41,9 @@ godot --version
 # Xvfb :97 -screen 0 1600x1000x24 -nolisten tcp &
 # export DISPLAY=:97
 (
+  root=$PWD
   cd "$work/base"
+  python3 notes/1e-1/check.py "$root/$e/regression/legacy" | cmp - "$root/$e/regression/legacy/check.txt"
   python3 notes/1e-1/check.py | cmp - notes/1e-1/evidence/check.txt
   bash notes/1e-1/run.sh "$work/legacy"
   python3 notes/1e-1/test_fast.py "$work/legacy/logs/reference.log"

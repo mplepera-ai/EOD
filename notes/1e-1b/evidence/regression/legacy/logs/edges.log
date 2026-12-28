@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CORNERS (640, 360) safe=[P: (0.0, 0.0), S: (640.0, 360.0)]
+CORNERS (832, 468) safe=[P: (0.0, 0.0), S: (832.0, 468.0)]
+CORNERS (960, 432) safe=[P: (48.0, 8.0), S: (864.0, 408.0)]
+CORNERS (1024, 768) safe=[P: (0.0, 0.0), S: (1024.0, 768.0)]
+CORNERS (1280, 720) safe=[P: (0.0, 0.0), S: (1280.0, 720.0)]
+STATE move before=1306cc3f16e56a6abd4ebe8b6d4972bfc9170fc48dfa02960b0f5dfa4586d53f after=246e227132f6860bb7ecf33aa941706fdc7ecbfb7963b528c08e751e0984a70e rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=69 -> 82 ready=2
+CAST move serial=1 reserve=4 commands=1 Stone 66 moved.  −1 reserve
+EDGES_OK 17691
+EXIT 0

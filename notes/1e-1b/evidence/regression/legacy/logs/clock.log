@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BALANCE SacredFocus Fast 1250000 expected=1250000 tick=1 attempts=1
+BALANCE SacredFocus Pause 1250000 expected=1250000 tick=1 attempts=1
+BALANCE SacredFocus 1x 1350000 expected=1350000 tick=1 attempts=1
+BALANCE SacredFocus 1x 10350000 expected=10350000 tick=5 attempts=5
+BALANCE SacredFocus Pause 10350000 expected=10350000 tick=9 attempts=10
+BALANCE SacredFocus 1x 10350000 expected=10350000 tick=10 attempts=11
+BALANCE TouchDiscovery Fast 1250000 expected=1250000 tick=1 attempts=1
+BALANCE TouchDiscovery Pause 1250000 expected=1250000 tick=1 attempts=1
+BALANCE TouchDiscovery 1x 1350000 expected=1350000 tick=1 attempts=1
+BALANCE TouchDiscovery 1x 10350000 expected=10350000 tick=5 attempts=5
+BALANCE TouchDiscovery Pause 10350000 expected=10350000 tick=9 attempts=10
+BALANCE TouchDiscovery 1x 10350000 expected=10350000 tick=10 attempts=11
+BALANCE TouchDiscovery 1x 10500000 expected=10500000 tick=10 attempts=11
+BALANCE TouchDiscovery Pause 10700000 expected=10700000 tick=10 attempts=11
+BALANCE TouchDiscovery 1x 10700000 expected=10700000 tick=10 attempts=11
+BALANCE TouchDiscovery 1x 10750000 expected=10750000 tick=10 attempts=11
+PORT_CLOCK_OK 3174
+EXIT 0

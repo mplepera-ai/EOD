@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WORKER No valid development save elapsed_ms=5716
+DISPATCH 1 No valid development save debt=0.25 tick=12
+WORKER Could not start checkpoint. Try again. elapsed_ms=602
+DISPATCH 2 Could not start checkpoint. Try again. debt=0.25 tick=12
+VISIBLE Saving and checking history · 0 s · Paused
+WORKER Checkpoint saved elapsed_ms=1062
+DISPATCH 3 Checkpoint saved debt=0.25 tick=12
+WORKER Checkpoint restored from backup elapsed_ms=3578
+DISPATCH 4 Checkpoint restored from backup debt=0.0 tick=12
+FOREIGN_TO_FOCUS 16d0c98f3479af494c71ddb39921a89e94c7b3e550d95f10dce3a1a9739cebbc
+ROUTE 24 events=219 ledger=ed08d0581705cbd500abac0ad3ca499f6e6f68cd9a73ff9f78752fc0c9ecc990 rng=6c326fd7248f8aa303485399a5a5a566070a6a4fd92cff799b5e323c0fc7548a spell=e09eea2b9a93670dd80f7d0bfd9e1d5c17ef36ab0ec2273dfdf74be4a4454b71 authority=c4626e18097c0c1ffb4e1ecd67e34abcdaedc12ee3f75b2f59b3e8ba49c836ef
+WORKER Checkpoint saved elapsed_ms=6724
+DISPATCH 5 Checkpoint saved debt=0.0 tick=24
+WORKER Checkpoint restored from backup elapsed_ms=3173
+DISPATCH 6 Checkpoint restored from backup debt=0.0 tick=12
+TRUNCATED_TO_FOCUS 16d0c98f3479af494c71ddb39921a89e94c7b3e550d95f10dce3a1a9739cebbc
+WORKER Checkpoint finished for a previous state. Current play unchanged. elapsed_ms=1996
+DISPATCH 7 Checkpoint finished for a previous state. Current play unchanged. debt=0.0 tick=13
+WORKER_OK 3261
+EXIT 0
