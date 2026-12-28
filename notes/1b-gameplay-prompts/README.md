@@ -1,13 +1,13 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Current review — [1E.1 · Touch and Discovery, draft #14](https://github.com/mplepera-ai/EOD/pull/14)** at `b6a390bb585c551bb358aa936acfbbdf5c87a72f`. [Chief review](post-audit/Review_1E_1.md) · [Desktop play](post-audit/Owner_Play_1E_1.md) · [Independent audit](post-audit/Claude_1E_1.md).
+**Next assignment — [1E.1a · Fast endpoint verification](post-audit/Codex_1E_1a_V1.md)** for [draft #14](https://github.com/mplepera-ai/EOD/pull/14). The independent audit confirmed V1 in the checker. The archived tick-108 result stands. [Desktop play](post-audit/Owner_Play_1E_1.md) can proceed now in an isolated project.
 
-## Dispatch to Claude
+## Dispatch to Codex
 
 ```text
-In mplepera-ai/EOD fetch origin. Read and perform this independent review only.
-git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Claude_1E_1.md
-Review draft #14 at b6a390bb585c551bb358aa936acfbbdf5c87a72f. Keep all branches and PRs unchanged. Return evidence, findings and a recommendation. Do not start 1E.2.
+Fetch origin in mplepera-ai/EOD and execute only this assignment.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_1a_V1.md
+Verify draft #14 at b6a390bb585c551bb358aa936acfbbdf5c87a72f. Correct V1 in verification only. Keep game code and existing evidence unchanged. Return the results and stop for independent review. No merge or 1E.2.
 ```
 
 | Stage | Record | Disposition |
@@ -16,10 +16,10 @@ Review draft #14 at b6a390bb585c551bb358aa936acfbbdf5c87a72f. Keep all branches 
 | 1D.3.2 | [C3 review](post-audit/Review_1D_3_2.md) | #12 continuous play and storage carried forward |
 | 1D.3.3 | [#13 review](post-audit/Review_1D_3_3.md) and [audit brief](post-audit/Claude_1D_3_3.md) | Clock verified. D1 was present on this head. |
 | 1D.3.3a | [Verified correction](post-audit/Review_1D_3_3a.md) | D1 closed on the corrected head. 1D owner acceptance pending. |
-| 1E.1 | [Port assignment](post-audit/Codex_1E_1_Port.md) · [Review](post-audit/Review_1E_1.md) | #14 ready for independent review. Preserve #10 as the donor. |
+| 1E.1 | [Port assignment](post-audit/Codex_1E_1_Port.md) · [Review](post-audit/Review_1E_1.md) | [Independent audit assignment](post-audit/Claude_1E_1.md) completed. V1 and human play pending. Preserve #10. |
 | Separate line | [A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, independent of gameplay |
 
-Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. 1E.2 and later work remain queued.
+Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. Review the verified V1 correction and blind-play notes before dispatching 1E.2.
 
 The original [Claude report](post-audit/evidence/INDEPENDENT_AUDIT.md), [commands](post-audit/evidence/COMMANDS.md), [inventory](post-audit/evidence/SHA_INVENTORY.md), [probes](post-audit/evidence/probes/), logs and eight rendered captures are archived unchanged. Original ZIP SHA-256 `b3a629924f7434417ab23dabaf1a258523fd699e07da3e344b5865c80a95e350`. The report records recommendations at audit time. Use the new prompts for planned dispatch order and branch choices.
 
