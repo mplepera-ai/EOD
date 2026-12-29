@@ -9,13 +9,13 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / "audit-evidence"
+OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "1e-2a/evidence"
 PARENT = HERE.parent / "1e-1b/evidence"
 MARKS = [0, 7, 20, 24, 28, 34, 56, 108, 109, 110, 111, 300, 600, 1800]
 BAD = re.compile(r"ERROR:|WARNING:|Assertion failed|FATAL|FAIL:|Traceback|timed out", re.I)
 ENGINE = "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
 TOURS = dict(normal=13646, small=15985, wide=14396, tablet=12389, early=4015,
-             late=4113, water=2975, double=2537, locks=1916, offers=6383, film=34090)
+             late=4113, water=2975, double=2537, locks=1916, offers=6383, film=34108)
 WAITING = [(6, 110), (23, 124), (39, 137), (42, 138), (43, 139), (51, 147)]
 REFUSAL = "History exceeds the 16 MiB decoded safety limit. No new checkpoint saved."
 if not __debug__:
@@ -132,7 +132,8 @@ def live(name, control):
 
 def decisions():
     proof = log("proof", "WHY_OK 127")
-    assert "Only task offered · Set another place" in " ".join(one(proof, "TABLE"))
+    table = " ".join(one(proof, "TABLE"))
+    assert "Only task offered · Set another place" in table and "Hunger then · low." in table and "Hungry" not in table
     assert len(rows(proof, "MEETING")) == 2 and all("No story passed" in r for r in rows(proof, "MEETING"))
     pond = rows(proof, "POND")
     assert len(pond) == 3
@@ -166,7 +167,7 @@ def audited_offers():
             assert "Available tasks are unknown" in gap and "list of available tasks is incomplete" in gap
             d = json.loads(page[len(prefix):])
             text = d["copy"]
-            assert not any(term in text for term in ("every seat", "Table full", "Staying home", "won this time"))
+            assert not any(term in text for term in ("Hungry", "every seat", "Table full", "Staying home", "won this time"))
             if event == 751:
                 assert d["title"] == "Fern" and d["chapter"] == "Why · 96 s"
                 assert "Pray 18, Talk with Gale 20" in text and "Sociability lifted conversation from 18 to 20" in text
@@ -175,7 +176,7 @@ def audited_offers():
                 assert ("Still available" if tick == 12 else "Holly used it at 20 s") in text
                 assert "Task scores" not in text
             else:
-                assert "No task was offered. Hungry, with no meal offered. No recorded cause." in text
+                assert "No task was offered. No recorded cause." in text
                 assert "Task scores" not in text and "Only task" not in text
                 assert d["chapter"] == ("Why" if tick == 12 else "Earlier") + " · 12 s"
                 assert ("Missed" in text) == (tick == 12 and actor != 39)
@@ -266,6 +267,8 @@ def read_tour(data):
     assert pages["table"][:2] == (5, 6)
     assert "No meal was offered" in pages["table"][2]["copy"]
     assert "Only task offered" in pages["reason"][2]["copy"]
+    assert "Hunger then · low." in pages["reason"][2]["copy"]
+    assert all("Hungry" not in item[2]["copy"] for item in pages.values())
     # The panel can switch sides when the selected villager moves.
     assert pages["return"][:2] == pages["used"][:2] == (20, 6)
     assert pages["return"][2] == dict(pages["used"][2], left=False)
@@ -381,7 +384,7 @@ def regression():
 
 if __name__ == "__main__":
     decisions()
-    print(log("fit","FIT_OK 447077 pages 2522")[-2])
+    print(log("fit","FIT_OK 439531 pages 2481")[-2])
     print(log("navigation","NAV_OK 9153")[-2])
     audited_offers()
     adjacent()

@@ -45,7 +45,7 @@ func household() -> void:
 	var at:=["why",6,46]
 	b.bind(s,s.display_state())
 	var original: Dictionary=b.page(at)
-	check("Hungry" in original.copy and "Holly" not in original.copy,"original")
+	check("Hungry" not in original.copy and "No meal was offered." in original.copy and "Hunger then · low." in original.copy and "Holly" not in original.copy,"original")
 	check(not original.links and "Only task offered" in original.copy and "vs" not in original.copy,"single offer")
 	unavailable(b,["why",13,46])
 	unavailable(b,["site",104,0])
