@@ -331,7 +331,7 @@ func _choice(f: Dictionary, offers: Dictionary) -> String:
 	var jobs: Array=offers.jobs
 	var picked: Dictionary=offers.selected
 	var text:=""
-	if jobs.size()==1:
+	if jobs.size()==1 and picked.action_key=="idle":
 		text="\nOnly task offered · "+_task(jobs[0])+"."
 	elif jobs.size()>1:
 		var scores:=[]
@@ -447,10 +447,14 @@ func _why(v: Dictionary, id: int, current: String) -> Dictionary:
 	var outcome:=_outcome(e,links)
 	var chosen: String=TASK[e.facts.selected_action]
 	if e.facts.selected_action=="socialize": chosen+=" with "+name_of(e.facts.selected_target)
+	if offers.jobs.size()==1 and e.facts.selected_action!="idle":
+		chosen="Only task offered · "+chosen
 	var lines:=[chosen,_reason(e,offers)]
 	if outcome: lines.append(outcome)
 	elif not live and e.facts.selected_action!="idle": lines.append("No completion recorded.")
-	if live: lines.append("Now · "+current)
+	if live:
+		if current.begins_with("Missed"): current=current.trim_suffix(" · No recorded cause.")
+		lines.append("Now · "+current)
 	if e.facts.selected_action in ["construct_sacred_focus","pray","attend_focus"]:
 		var update:=event(e.facts.input.context.field.evidence,"human.belief_updated",v.id)
 		if update and update.targets==[_view.world.spell.divine.god] and update.event_id in e.parent_event_ids:
