@@ -88,13 +88,19 @@ def main():
     for name, count in counts.items():
         folder = "preview" if name == "test_miracle" else "tests"
         run(name, f"res://{folder}/{name}.gd", f"checks={count} failures=0")
-    run("benchmark", "res://tests/run.gd", "SUMMARY groups=56 checks=5177 failures=1", launcher=True)
+    # Daily Life adds one domain/simulation source to both dependency scans.
+    def boundaries(log):
+        for marker in ("SCAN simulation files=14 violations=[]", "boundary_files=20 reverse_dependency_negative_control=PASS",
+                       "P1A3_BOUNDARIES files=20 negative_controls=PASS"):
+            require(log.count(marker)==1, "Missing boundary check " + marker)
+
+    boundaries(run("benchmark", "res://tests/run.gd", "SUMMARY groups=56 checks=5179 failures=1", launcher=True))
     gameplay = out / "gameplay"
     shutil.copytree(game, gameplay, ignore=shutil.ignore_patterns(".godot"))
     cfg = gameplay / "project.godot"
     cfg.write_text(cfg.read_text().replace("performance/android_launcher", "app/gameplay/gameplay_shell")
                    .replace("Echoes of Divinity Renderer Benchmark", "Echoes of Divinity Phase 0A"))
-    run("history", "res://tests/run.gd", "SUMMARY groups=56 checks=5177 failures=0", project=gameplay)
+    boundaries(run("history", "res://tests/run.gd", "SUMMARY groups=56 checks=5179 failures=0", project=gameplay))
     for kind in ["focus","drought"]:
         for event in ["rain20","silence"]:
             route = kind + "_" + event

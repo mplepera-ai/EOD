@@ -3,11 +3,11 @@ extends RefCounted
 const Routine = preload("res://simulation/humans/settlement_routine.gd")
 const Session = preload("res://app/bootstrap/world_session.gd")
 const Store = preload("res://domain/humans/human_store.gd")
-static func create(minor_injury := false, social := false, routine := false, drought := false, focus := false) -> RefCounted:
-	return _build(Session.new(910003),minor_injury,social,routine,drought,focus)
+static func create(minor_injury := false, social := false, routine := false, drought := false, focus := false, village := false) -> RefCounted:
+	return _build(Session.new(910003),minor_injury,social,routine,drought,focus,village)
 
 # Publish only a complete island. Each registration owns the next ID in order.
-static func _build(session: RefCounted, minor_injury: bool, social: bool, routine: bool, drought: bool, focus: bool) -> RefCounted:
+static func _build(session: RefCounted, minor_injury: bool, social: bool, routine: bool, drought: bool, focus: bool, village := false) -> RefCounted:
 	var settlement: int = session.register_settlement(1, "island.starting_village")
 	if not settlement: return null
 	if not session.register_island({"width_cm": 16000, "depth_cm": 16000, "cell_size_cm": 100, "origin": "center_xz"}): return null
@@ -17,6 +17,10 @@ static func _build(session: RefCounted, minor_injury: bool, social: bool, routin
 		if not site: return null
 		var specs: Array = []
 		for index: int in range(10): specs.append(Store.villager_spec(ordinal + index, -2000000))
+		if village:
+			for spec in specs:
+				spec.traits.sociability=2000+(spec.name_seed*2371)%6001
+				spec.traits.caution=2400+(spec.name_seed*1289)%5201
 		if social:
 			for spec in specs: spec.needs.social_bps = 1800
 		if routine:

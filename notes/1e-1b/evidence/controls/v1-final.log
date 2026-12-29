@@ -1,0 +1,57 @@
+archive untouched exit 0 PORT_VERIFIED
+archive wrong count exit 1 Fast ROUTE mismatch at tick 108
+archive wrong tick and count exit 1 Fast ROUTE tick 109 disagrees with END and final F tick 108
+correct 109 beside 108 END/F exit 1 Fast ROUTE tick 109 disagrees with END and final F tick 108
+rain substituted for silence exit 1 Fast ROUTE mismatch at tick 108
+synthetic valid 108 exit 0 PORT_VERIFIED
+synthetic wrong authority 108 exit 1 Fast ROUTE mismatch at tick 108
+synthetic wrong count 108 exit 1 Fast ROUTE mismatch at tick 108
+missing reference 108 exit 1 Unverified: missing or unexpected silence reference in [68, 109, 110, 111]
+duplicate reference 108 exit 1 Duplicate silence reference in [68, 108, 108, 109, 110, 111]
+synthetic valid 109 exit 0 PORT_VERIFIED
+synthetic wrong authority 109 exit 1 Fast ROUTE mismatch at tick 109
+synthetic wrong count 109 exit 1 Fast ROUTE mismatch at tick 109
+missing reference 109 exit 1 Unverified: missing or unexpected silence reference in [68, 108, 110, 111]
+duplicate reference 109 exit 1 Duplicate silence reference in [68, 108, 109, 109, 110, 111]
+archive lacks 109 exit 1 Unverified: no Fast silence reference for tick 109
+relabelled 108 as 109 exit 1 Fast ROUTE mismatch at tick 109
+synthetic valid 110 exit 0 PORT_VERIFIED
+synthetic wrong authority 110 exit 1 Fast ROUTE mismatch at tick 110
+synthetic wrong count 110 exit 1 Fast ROUTE mismatch at tick 110
+missing reference 110 exit 1 Unverified: missing or unexpected silence reference in [68, 108, 109, 111]
+duplicate reference 110 exit 1 Duplicate silence reference in [68, 108, 109, 110, 110, 111]
+archive lacks 110 exit 1 Unverified: no Fast silence reference for tick 110
+relabelled 108 as 110 exit 1 Fast ROUTE mismatch at tick 110
+synthetic valid 111 exit 0 PORT_VERIFIED
+synthetic wrong authority 111 exit 1 Fast ROUTE mismatch at tick 111
+synthetic wrong count 111 exit 1 Fast ROUTE mismatch at tick 111
+missing reference 111 exit 1 Unverified: missing or unexpected silence reference in [68, 108, 109, 110]
+duplicate reference 111 exit 1 Duplicate silence reference in [68, 108, 109, 110, 111, 111]
+archive lacks 111 exit 1 Unverified: no Fast silence reference for tick 111
+relabelled 108 as 111 exit 1 Fast ROUTE mismatch at tick 111
+wrong ledger exit 1 Fast ROUTE mismatch at tick 110
+wrong rng exit 1 Fast ROUTE mismatch at tick 110
+wrong spell exit 1 Fast ROUTE mismatch at tick 110
+missing ROUTE exit 1 fast: expected exactly one ROUTE record, found 0
+duplicate ROUTE exit 1 fast: expected exactly one ROUTE record, found 2
+bare ROUTE exit 1 fast: malformed ROUTE record: ROUTE
+missing END exit 1 fast: expected exactly one END record, found 0
+duplicate END exit 1 fast: expected exactly one END record, found 2
+bare END exit 1 fast: malformed END record: ['END']
+invalid digest exit 1 fast: malformed ROUTE record: ROUTE 110 events=670 ledger=6432185444edabbc0b045a03f22b5e8b881a7c0659e7fb20af92b5267fd94080 rng=9098a1557e081ee88eb1204a04a7e5c10f8098310c87f3e34fc71289055f82d6 spell=585deeed463314cdc55ee4d8230102d90d6499bb7ee0c93db8ece00076e2a2b9 authority=zd44d7115e9c6e39eb99511d7102d46c6e3a031fc43e01433d503088e1f819c76
+invalid count exit 1 fast: malformed ROUTE record: ROUTE 110 events=-1 ledger=6432185444edabbc0b045a03f22b5e8b881a7c0659e7fb20af92b5267fd94080 rng=9098a1557e081ee88eb1204a04a7e5c10f8098310c87f3e34fc71289055f82d6 spell=585deeed463314cdc55ee4d8230102d90d6499bb7ee0c93db8ece00076e2a2b9 authority=d44d7115e9c6e39eb99511d7102d46c6e3a031fc43e01433d503088e1f819c76
+malformed reference exit 1 silence reference: malformed ROUTE record: ROUTE 110
+bad END timestamp exit 1 fast: malformed END record: ['END', '110', '27500000', '27500000', '28', '2026-12-28T00:00:99']
+END tick conflict exit 1 fast: END ['109', '27500000', '27500000', '28'] disagrees with final F at tick 110
+absent frames exit 1 fast: missing F records
+malformed F exit 1 fast: malformed F record: F bad
+F tick conflict exit 1 fast: inconsistent F tick or step count: F 28 27500000 1000000 111 0.0 4 0 27500000 110000000 0 0
+F credit conflict exit 1 fast: inconsistent F credit: F 28 27500000 1000000 110 0.0 4 0 27500000 110000001 0 0
+F status conflict exit 1 fast: inconsistent F catch-up status: F 28 27500000 1000000 110 0.0 4 0 27500000 110000000 0 1
+live valid 109 exit 0 PORT_VERIFIED
+live wrong authority 109 exit 1 Fast ROUTE mismatch at tick 109
+live valid 110 exit 0 PORT_VERIFIED
+live wrong authority 110 exit 1 Fast ROUTE mismatch at tick 110
+live valid 111 exit 0 PORT_VERIFIED
+live wrong authority 111 exit 1 Fast ROUTE mismatch at tick 111
+FAST_CONTROLS_OK accepted=8 refused=48 live=3

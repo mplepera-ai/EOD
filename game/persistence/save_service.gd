@@ -185,7 +185,7 @@ func save_snapshot(slot: String, snapshot: Dictionary) -> Dictionary:
 	var envelope: Dictionary = make_envelope(snapshot.duplicate(true), created)
 	var text: String = _codec.encode(envelope)
 	var raw := text.to_utf8_buffer()
-	var continuous: bool = snapshot.world.get("spell",{}).get("profile") in ["drought","focus"]
+	var continuous: bool = snapshot.world.get("spell",{}).get("profile") in ["drought","focus","village"]
 	var bytes := Storage.pack(raw) if continuous else raw
 	if continuous and raw.size()>Storage.MAX_DECODED:
 		return _failure("History exceeds the 16 MiB decoded safety limit. No new checkpoint saved.")

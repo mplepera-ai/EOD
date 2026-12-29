@@ -79,7 +79,7 @@ func _ready() -> void:
 	fill.set_corner_radius_all(4)
 	clock.add_theme_stylebox_override("fill",fill)
 	_layout()
-	if fields.profile in ["drought","focus"]:
+	if fields.profile in ["drought","focus","village"]:
 		play_clock = PlayClock.new(Time.get_ticks_usec)
 	set_speed("1x")
 	_update_fields()
@@ -132,7 +132,7 @@ func checkpoint(load_saved: bool) -> void:
 	if checkpoint_worker: return
 	cancel_target()
 	set_speed("Pause")
-	if fields.profile in ["drought","focus"]:
+	if fields.profile in ["drought","focus","village"]:
 		await _continuous_checkpoint(load_saved)
 		if not checkpoint_closing: _sync()
 		return
@@ -225,7 +225,7 @@ func _process(delta: float) -> void:
 
 func _sync() -> void:
 	fields.read(coordinator.display())
-	ended = fields.profile not in ["drought","focus"] and fields.tick == Fields.DURATION
+	ended = fields.profile not in ["drought","focus","village"] and fields.tick == Fields.DURATION
 	time_controls.visible = not ended
 	if ended:
 		selected = -1

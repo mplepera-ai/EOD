@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOUNDARY after
+tick=76 events=550 memories=30 ledger=10508306b013a7a9575a5a16f06783c1ae792b15bdf16873f3099226a2bc74ee anchors=48516f00da4e465278ddfc69ee019d917f9b43d0bc60af533c218faa5c2a5604 rng=cd5f26a95df81e60b976cb614c7e3750ad18a0dff40f2a363e253c87b84102d6 authority=4e75d0036cf2fb40cea4b5b351acb9c33369c347d8b960cb92638d74f832cbed
+supply=[0, 0, 0, 2] harvest={ "beds": [3, 0, 3], "delivered": 2, "healed": 0, "showers": 0 } claims=[[198, 11, 12], [202, 13, 14], [322, 20, 19], [455, 34, 33], [459, 42, 43], [526, 13, 12], [530, 14, 15]] cells=a71a65fe98cd107cd692fa1664d734e1072867eee87f3750a5e102d10706e784 trips=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 spatial=e25ebb30f730bc5b9448795e906efd709423b76befa7d7f69948834676dc971a
+BOUNDARY continued
+tick=96 events=645 memories=39 ledger=895c75074fe365da8a8e7edbfe3da2ef60fc1bb0bce70123643b2e3c28e21adc anchors=b758d35f7f0656b1639a9dd10951ce24d02cb09d2946daf68b9e955078e2a2e9 rng=6055fbe9372edcb40133ce29ceae18b8f961156c161f60157516dd02218edc4b authority=792e335f7808fae9d9509b159e2dd6a72cdd3c9c0d84e845b6726f8c5cfff732
+supply=[0, 0, 0, 2] harvest={ "beds": [3, 0, 3], "delivered": 2, "healed": 0, "showers": 0 } claims=[[198, 11, 12], [202, 13, 14], [322, 20, 19], [455, 34, 33], [459, 42, 43], [526, 13, 12], [530, 14, 15], [609, 18, 19], [630, 13, 12]] cells=9418933ac8276cdf023a8eb9d78e2fb514941101bc8209544a901fe336c7f7e1 trips=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 spatial=5e5fd6c7d33c9789188d407d985ba6adbce3a1368de31369e5125ca0460695f8
+next=2439769024
+DROUGHT_RESTART_OK

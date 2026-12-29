@@ -165,6 +165,8 @@ static func propose(world: RefCounted, ledger: RefCounted, provider: RefCounted,
 			people.erase(heard[0])
 			people=people.slice(0,2)+heard
 			people.sort_custom(func(a,b):return a.id<b.id)
+		if world.spell.profile=="village":
+			for row: Dictionary in people: row.village=true
 		var plan := {"action":action,"site":place,"start":t,"origin":origin,"claim":claim.event_id,
 			"people":people,"phase":"proposed"}
 		if not supported(world,ledger,plan): continue
@@ -220,6 +222,14 @@ static func waypoint(row: Dictionary, index: int, age: int, site_id: int) -> Dic
 		elif age in [2,3]: at=near+(far-near)*(age-1)/2
 		elif age in [4,5]: at=far+(goal-far)*(age-3)/3
 		elif age in [9,10]: at=goal+(far-goal)*(age-8)/2
+	if row.get("village",false):
+		# Follow the home row to the outer west path, clear of both cottages.
+		var edge:=Vector2i(home.x,signi(home.y)*(2850 if absi(home.y)>2200 else 1830))
+		var corner:=Vector2i(-3850-120*index,edge.y)
+		var turn:=Vector2i(corner.x,-1200 if home.y<0 else 500)
+		var third:=(corner-edge)/3
+		var path:=[home,edge,edge+third,corner-third,corner,turn,goal,goal,goal,turn,corner,edge,home]
+		at=path[clampi(age,0,12)]
 	var place: int = row.home if age in [0,12] else site_id if age>=6 and age<=8 else 0
 	return {"entity_id":row.id,"site_id":place,"state":"stationary" if place else "walking","x_cm":at.x,"z_cm":at.y}
 

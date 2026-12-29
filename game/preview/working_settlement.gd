@@ -96,6 +96,7 @@ func _animate() -> void:
 
 func _draw_attention() -> void:
 	super._draw_attention()
+	if fields.profile=="village": return
 	for j: Dictionary in work:
 		if j.phase not in ["departed","arrived"]: continue
 		var center: Vector2 = camera.unproject_position(world.pool().visual_position(j.actor)+Vector3.UP*3.0)-Vector2(0,9)

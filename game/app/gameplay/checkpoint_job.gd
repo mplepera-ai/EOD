@@ -7,7 +7,7 @@ const Session = preload("res://app/bootstrap/world_session.gd")
 # Only continuous development checkpoints bind a slot to a scenario.
 class Continuous extends Saves:
 	func _accepts_slot(slot: String, snapshot: Dictionary) -> bool:
-		if slot not in ["focus", "drought"]: return false
+		if slot not in ["focus", "drought", "village"]: return false
 		var world: Variant = snapshot.get("world")
 		if not world is Dictionary: return false
 		var spell: Variant = world.get("spell")

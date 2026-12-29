@@ -10,15 +10,15 @@ static func empty() -> Dictionary:
 
 const SACRED := ["attend_focus","construct_sacred_focus","pray"]
 
-static func valid_work(value: Variant, focus := false) -> bool:
+static func valid_work(value: Variant, focus := false, village := false) -> bool:
 	if not value is Dictionary or value.size()!=3: return false
-	return (value.get("action") in ["fetch_water","tend_crops"] or (focus and value.get("action") in SACRED)) \
+	return (value.get("action") in ["fetch_water","tend_crops"] or (village and value.get("action")=="set_table") or (focus and value.get("action") in SACRED)) \
 		and value.get("site") is int and value.site>0 and value.get("evidence") is int and value.evidence>0
 
-static func valid(value: Variant, owner: int, humans: RefCounted, drought := false, focus := false) -> bool:
+static func valid(value: Variant, owner: int, humans: RefCounted, drought := false, focus := false, village := false) -> bool:
 	if not value is Dictionary: return false
 	if value.has("field"):
-		if not drought or value.size()!=6 or not valid_work(value.field,focus): return false
+		if not drought or value.size()!=6 or not valid_work(value.field,focus,village): return false
 	elif value.size()!=5: return false
 	for key: String in FLAGS:
 		if not value.get(key) is bool: return false
