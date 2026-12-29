@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+STATE rain before=99ff684e2f416bbcc307c7ab76f72d0281a7aa3916d96a4f9343baaf373ee1d2 after=82f1574085dbd25c620aae65fbe3e8c41743fc042e59ec3ce1ddf0da49905c69 rng=6c326fd7248f8aa303485399a5a5a566070a6a4fd92cff799b5e323c0fc7548a -> 6c326fd7248f8aa303485399a5a5a566070a6a4fd92cff799b5e323c0fc7548a events=264 -> 308 ready=35
+CAST rain serial=1 reserve=3 commands=1 Rain reached 9 beds at West Ridge.  −2 reserve
+STATE rain before=0d8f1cf7b5412c10970bdf14c0c440da835b4c998c36bd710e039d79e63039d8 after=0e4bb136ab3e772f2091ae54936a9ad78f1289248d347961d0246c0d7f4195e3 rng=7ccfacfc18e055bc946605d46d95ad397c76a00fbded47aa53eb807d3a490b36 -> 7ccfacfc18e055bc946605d46d95ad397c76a00fbded47aa53eb807d3a490b36 events=429 -> 467 ready=48
+CAST rain serial=2 reserve=1 commands=2 Rain reached 9 beds at East Meadow.  −2 reserve
+PAGE cloud 56 7 {"actions":{"account":"Memory","back":"Back","close":"Close"},"chapter":"Beliefs","copy":"Saw rain at West Ridge.\nA passing cloud seems likely.\nNo settled belief about the keeper.","face":7,"invalid":false,"left":false,"title":"Briar","valid":false}
+TOUR_OK double checks=2537 frames=0
+EXIT 0

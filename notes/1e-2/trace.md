@@ -1,6 +1,6 @@
 # Before UI · record map at 76e07b0
 
-The reviewed #15 head matches the assigned game tree and contains #14. The dispatch branch at ab82a9f contains the handoff and owner observations. No later audit fault or review comment was attached. The handoff reviews records only. No acceptance inferred.
+The reviewed #15 head matches the assigned game tree and contains #14. The updated audit disposition and recovery request at `3df1bdd` supersede the initial handoff. The chief developer cleared read-only development. Independent review and play remain open.
 
 A fresh 4.7.2 read of the starting island showed these links. IDs below are fixture assertions only.
 
@@ -40,4 +40,14 @@ The ordinary HUD remains a player overview, including the existing population co
 
 ## Audit addendum · investigation before the correction
 
-At the reviewed head, 46 contains idle and set_table. It has no eat candidate or preserved queue comparison. The previous notebook inferred every seat had been taken and compared setting to staying home. Neither explains the household offer. At 12, decisions 110/124/137/138/139/147 have false food availability, positive hunger pressure and zero non-idle offers. The transient denial map cannot establish earlier ranks. At 96 on West rain, 751 has pray (18) and socialize with 12 (20). Both base scores were 18. The selected social row's only nonzero contribution is sociability, and the recorded trait modifier raises 18 to 20. These are the player's available facts. The audit also calls for distinguishing 13's rain sight (83, passing cloud) from later recovery (88, unsure).
+On the Village Life fixture, 46 contains idle and set_table. It has no eat candidate or preserved queue comparison. The previous notebook inferred every seat had been taken and compared setting to staying home. Neither explains the household offer. At 12, decisions 110/124/137/138/139/147 have false food availability, positive hunger pressure and zero non-idle offers. The transient denial map cannot establish earlier ranks. At 96 on West rain, 751 has pray (18) and socialize with 12 (20). Both base scores were 18. The selected social row's only nonzero contribution is sociability, and the recorded trait modifier raises 18 to 20. These are the player's available facts. The audit also calls for distinguishing 13's rain sight (83, passing cloud) from later recovery (88, unsure).
+
+## Evidence for the correction
+
+| Inspect this question | Evidence to read | Failure condition |
+|---|---|---|
+| What could Alder do? | [Card and reason](audit-evidence/logs/normal.log), [decision 46 at 12](audit-evidence/logs/offer-12-write.log), [reload at 24](audit-evidence/logs/offer-24-read.log) | Any supposed preference for home, seat count, priority or diner before consumption |
+| Why is Pip still waiting? | [12](audit-evidence/logs/offer-12-read.log) and [24](audit-evidence/logs/offer-24-read.log), address 23/124. Compare the separate DENIED snapshots. | A current denial attached to the old choice, even when the intent ID is retained |
+| Did Fern have a choice? | [Original event and actor](audit-evidence/logs/revised-rain-write.log), [reloaded page](audit-evidence/logs/offer-96-read.log), [extracted build](audit-evidence/pics/extracted/options.png) | Treating idle as offered work, importing a missing alternative or naming a modifier without the recorded change |
+| What if part of the evidence is gone? | [Detached view mutations](offers.gd) and the GAPS lines for all fifteen addresses across three saves | Saying no task was offered when the trace is missing or incomplete, or changing the opening card after altering hidden ranks |
+| Who saw what? | [Reports and private terms](audit-evidence/logs/proof.log), [Holly's two observations](audit-evidence/logs/offers.log), [two-cast world](audit-evidence/logs/revised-double.log) | Assigning knowledge by ancestry, losing the speaker, interpreting recovery as the earlier shower, or assuming construction |

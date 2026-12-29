@@ -1,0 +1,47 @@
+activity silence mean moving 3.067 zero 54 never [6, 7, 12, 13, 14, 21, 22, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 36, 42, 43, 44, 45, 46, 50, 51]
+activity rain mean moving 3.667 zero 39 never [7, 14, 15, 21, 22, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 36, 42, 43, 44, 45, 46, 50, 51]
+activity-village silence mean moving 14.508 zero 2 never []
+activity-village rain mean moving 14.817 zero 2 never []
+village-rain outcome 317 26 human.field_cancelled [14] [60] [250, 291]
+village-rain outcome 442 46 island.water_crops [24] [62] [341, 348, 414, 421]
+village-rain outcome 494 50 island.tend_crops [27] [62] [443, 444, 445, 490]
+village-rain outcome 511 56 human.focus_built [6, 11, 14] [104] [504]
+village-rain outcome 660 82 island.water_crops [14] [60] [562, 566, 579, 637]
+village-rain service by 120 40 including 28 formerly excluded
+  last first service (68, 14) longest service gap (s, actor, from, through) (84, 11, 608, 692) extra settings used 181 still ready 3
+  1 120 max without engagement (s, actor) (38, 48) blocked incl carry-in 50 then served 43
+  121 600 max without engagement (s, actor) (39, 46) blocked incl carry-in 212 then served 203
+  601 1800 max without engagement (s, actor) (48, 34) blocked incl carry-in 466 then served 454
+  1 1800 max without engagement (s, actor) (48, 34) blocked incl carry-in 724 then served 712
+  6 {'line': 'Rain at West Ridge', 'title': 'Heard from 7'} Basis · Heard from 7 · rain · Perhaps the valley keeper. / Recognition 210  ·  Devotion 0 / Trust 0  ·  Reverence 105 / Fear 0  ·  Dependence 0  (bps)
+  7 {'line': 'Told Villager 6', 'title': 'Saw · Rain at West Ridge'} Saw rain · I’m unsure. / No belief recorded
+  39 {'line': 'I haven’t seen or heard anything.', 'title': 'No story yet'} No belief recorded
+  {'Heard from 7': 1, 'Saw · Rain at West Ridge': 9, 'No story yet': 22, 'Saw · Wilting crops at East Meadow': 6, 'Saw · Wilting crops at Mill Field': 2}
+village-silence outcome 291 34 island.water_crops [15] [60] [148, 153, 174, 263]
+village-silence outcome 368 38 island.tend_crops [14] [60] [292, 293, 294, 360]
+village-silence outcome 401 46 island.water_crops [24] [62] [285, 296, 363, 375]
+village-silence outcome 455 50 island.tend_crops [27] [62] [402, 403, 404, 452]
+village-silence service by 120 40 including 28 formerly excluded
+  last first service (56, 14) longest service gap (s, actor, from, through) (96, 13, 20, 116) extra settings used 179 still ready 3
+  1 120 max without engagement (s, actor) (38, 48) blocked incl carry-in 47 then served 41
+  121 600 max without engagement (s, actor) (39, 46) blocked incl carry-in 239 then served 224
+  601 1800 max without engagement (s, actor) (51, 46) blocked incl carry-in 538 then served 525
+  1 1800 max without engagement (s, actor) (51, 46) blocked incl carry-in 820 then served 807
+  6 {'line': 'I haven’t seen or heard anything.', 'title': 'No story yet'} No belief recorded
+  7 {'line': 'I haven’t seen or heard anything.', 'title': 'No story yet'} No belief recorded
+  39 {'line': 'I haven’t seen or heard anything.', 'title': 'No story yet'} No belief recorded
+  {'No story yet': 26, 'Saw · Wilting crops at West Ridge': 5, 'Heard from 21': 1, 'Saw · Wilting crops at East Meadow': 6, 'Saw · Wilting crops at Mill Field': 2}
+village-repeat outcome 335 34 human.field_cancelled [15] [60] [211, 263]
+village-repeat outcome 487 46 human.field_cancelled [24] [62] [393, 428]
+village-repeat outcome 694 82 island.water_crops [14] [60] [610, 612, 622, 674]
+village-repeat outcome 747 86 island.tend_crops [14] [60] [695, 696, 697, 746]
+village-repeat service by 120 40 including 28 formerly excluded
+  last first service (44, 43) longest service gap (s, actor, from, through) (72, 51, 1447, 1519) extra settings used 183 still ready 3
+  1 120 max without engagement (s, actor) (38, 48) blocked incl carry-in 49 then served 43
+  121 600 max without engagement (s, actor) (50, 27) blocked incl carry-in 233 then served 219
+  601 1800 max without engagement (s, actor) (51, 46) blocked incl carry-in 531 then served 523
+  1 1800 max without engagement (s, actor) (51, 46) blocked incl carry-in 811 then served 803
+  6 {'line': 'I saw it myself.', 'title': 'Saw · Rain at West Ridge'} Saw rain · A passing cloud. / No belief recorded
+  7 {'line': 'I saw it myself.', 'title': 'Saw · Rain at West Ridge'} Saw rain · A passing cloud. / No belief recorded
+  39 {'line': 'I haven’t seen or heard anything.', 'title': 'No story yet'} No belief recorded
+  {'Saw · Rain at West Ridge': 10, 'Saw · Rain at East Meadow': 9, 'Saw · Wilting crops at East Meadow': 1, 'No story yet': 18, 'Saw · Wilting crops at Mill Field': 2}

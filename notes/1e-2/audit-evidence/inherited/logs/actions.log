@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+VIEW actions [P: (0.0, 0.0), S: (1280.0, 720.0)] safe=[P: (0.0, 0.0), S: (1280.0, 720.0)]
+INVALID move Stone out of reach unchanged=1306cc3f16e56a6abd4ebe8b6d4972bfc9170fc48dfa02960b0f5dfa4586d53f
+CANCEL move unchanged=1306cc3f16e56a6abd4ebe8b6d4972bfc9170fc48dfa02960b0f5dfa4586d53f
+STATE move before=1306cc3f16e56a6abd4ebe8b6d4972bfc9170fc48dfa02960b0f5dfa4586d53f after=246e227132f6860bb7ecf33aa941706fdc7ecbfb7963b528c08e751e0984a70e rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=69 -> 82 ready=2
+CAST move serial=1 reserve=4 commands=1 Stone 66 moved.  −1 reserve
+INVALID heal Choose a living villager unchanged=246e227132f6860bb7ecf33aa941706fdc7ecbfb7963b528c08e751e0984a70e
+CANCEL heal unchanged=246e227132f6860bb7ecf33aa941706fdc7ecbfb7963b528c08e751e0984a70e
+STATE heal before=246e227132f6860bb7ecf33aa941706fdc7ecbfb7963b528c08e751e0984a70e after=e063f722aa71a4bc5525884028e93728271902dc39da7467954fb0ad4e86163b rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=82 -> 92 ready=5
+CAST heal serial=2 reserve=2 commands=2 Villager 9 recovered.  −2 reserve
+INVALID sign Choose an island location unchanged=e063f722aa71a4bc5525884028e93728271902dc39da7467954fb0ad4e86163b
+CANCEL sign unchanged=e063f722aa71a4bc5525884028e93728271902dc39da7467954fb0ad4e86163b
+STATE sign before=e063f722aa71a4bc5525884028e93728271902dc39da7467954fb0ad4e86163b after=9cc34a0f044410a02ad583f9c2d32133bf00ddf672437e2f8e1a6451ead20c26 rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=92 -> 123 ready=4
+CAST sign serial=3 reserve=1 commands=3 A light appeared for 4 seconds.  −1 reserve
+INVALID growth Already fully grown unchanged=9cc34a0f044410a02ad583f9c2d32133bf00ddf672437e2f8e1a6451ead20c26
+STALE No cast. Target changed. Select again. unchanged=e0d7ee28c4f6609feee642802c24ac751ad4d0055f3857b712ebf7b43f053633
+DISCOVERY_OK actions checks=14082
+EXIT 0
