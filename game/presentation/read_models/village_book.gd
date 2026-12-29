@@ -107,7 +107,7 @@ func index_links() -> void:
 				if e.event_type=="human.claim_shared":
 					for ref in refs: _shared[ref]=id
 			"human.memory_created":
-				if valid(f.record.id): _made[f.record.id]=id
+				if f.get("record") is Dictionary and valid(f.record.get("id")): _made[f.record.id]=id
 			"human.belief_updated":
 				if valid(f.get("memory_created_event_id")): _updates[f.memory_created_event_id]=id
 			"human.focus_built","human.focus_visited","human.focus_interrupted","human.focus_arrived","human.focus_willing":
@@ -130,16 +130,17 @@ func _memory(person: int, id: Variant) -> Dictionary:
 	if not valid(id) or not _people.has(person) or not _people[person].memory_ids.has(id): return {}
 	var m: Dictionary=_memories.get(id,{})
 	if not valid(m.get("owner_id")) or m.owner_id!=person or not valid(m.get("source_event_id")): return {}
-	var seen:=event(m.observation_event_id,"human.observation",person)
-	var reading:=event(m.interpretation_event_id,"human.interpretation",person)
+	if not m.get("encoded_facts") is Dictionary or not m.get("created_tick") is int: return {}
+	var seen:=event(m.get("observation_event_id"),"human.observation",person)
+	var reading:=event(m.get("interpretation_event_id"),"human.interpretation",person)
 	var made:=event(_made.get(id),"human.memory_created",person)
-	if not seen or not reading or not made or made.targets!=[id] or made.facts.record!=m: return {}
+	if not seen or not reading or not made or made.targets!=[id] or made.facts.get("record")!=m: return {}
 	if not valid(seen.facts.get("source_event_id")) or not valid(reading.facts.get("observation_event_id")): return {}
 	if seen.parent_event_ids!=[m.source_event_id] or seen.facts.source_event_id!=m.source_event_id: return {}
 	if reading.parent_event_ids!=[seen.event_id] or reading.facts.observation_event_id!=seen.event_id: return {}
 	if made.parent_event_ids!=[seen.event_id,reading.event_id]: return {}
 	var f: Dictionary=m.encoded_facts
-	if seen.facts.perceived_facts!=f: return {}
+	if seen.facts.get("perceived_facts")!=f: return {}
 	var heard:=f.has("heard_from")
 	var topic: String=TOPIC.get(f.get("report" if heard else "sight"),"")
 	var meaning: String=READING.get(reading.facts.get("selected_key"),"")
@@ -319,11 +320,18 @@ func _reason(e: Dictionary, offers: Dictionary) -> String:
 	if action in ["fetch_water","tend_crops"]:
 		why="Water was available for dry crops." if action=="fetch_water" else "There were moist beds to tend."
 		var field: Dictionary=f.input.context.get("field",{})
+		if field.evidence not in e.parent_event_ids: return why
 		for mid in _people[e.actors[0]].memory_ids:
+			if not valid(mid): continue
 			var m: Dictionary=_memories.get(mid,{})
-			if not valid(field.get("evidence")) or m.get("interpretation_event_id")!=field.evidence or not valid(m.get("owner_id")): continue
-			if m.encoded_facts.get("sight")=="wilting" and _memory(e.actors[0],mid) and m.encoded_facts.get("place") in ["West Ridge","Mill Field","East Meadow"]:
+			if not valid(m.get("interpretation_event_id")) or m.interpretation_event_id!=field.evidence: continue
+			# A person card can precede every history page. Resolve the creation
+			# receipt through the same incremental index before verifying ownership.
+			index_links()
+			if not _memory(e.actors[0],mid) or m.created_tick>e.tick: continue
+			if m.encoded_facts.get("sight")=="wilting" and m.encoded_facts.get("place") in ["West Ridge","Mill Field","East Meadow"]:
 				why="Saw wilting crops at "+m.encoded_facts.place+". "+why
+				break
 	return why
 
 func _choice(f: Dictionary, offers: Dictionary) -> String:
