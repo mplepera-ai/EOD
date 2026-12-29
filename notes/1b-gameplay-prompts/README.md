@@ -1,13 +1,15 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Next proposed assignment — [1E.1b · Village Life and Daily Routines](post-audit/Codex_1E_1b_Village_Life.md)**. [Owner feedback and activity measurements](post-audit/Owner_Observations_1E_1.md) set the priorities. Keep the uncertainty surrounding miracles and address both prolonged inactivity and daily actions that are hard to see. The reviewed starting point is [#14](https://github.com/mplepera-ai/EOD/pull/14) at `e9fa6552f42b059f3483ce630908e9f852abb69b`.
+**Current review — [Village Life, draft #15](https://github.com/mplepera-ai/EOD/pull/15)** at `76e07b073d5c47e57dbcc759085ce8253df879a3`. [Chief handoff and Claude prompt](post-audit/Review_1E_1b.md) · [Windows play guide](https://github.com/mplepera-ai/EOD/blob/76e07b073d5c47e57dbcc759085ce8253df879a3/notes/1e-1b/PLAY.md).
 
-## Dispatch to Codex
+**Next build — [1E.2 · Why Villagers Act and Believe](post-audit/Codex_1E_2_Village_Why.md)**. Review #15 findings and owner feedback before dispatch. Resolve any blockers on a verified successor. This is a read-only inspection feature. Retain the earlier-save-limit finding for 1E.3.
+
+## Codex dispatch after review
 
 ```text
-Work in mplepera-ai/EOD. Fetch origin and execute this assignment only.
-git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_1b_Village_Life.md
-Use the reviewed #14 head, implement 1E.1b on a new branch, deliver a playable build with before/after evidence and open a draft PR. Stop before 1E.2. No merge or hardware work.
+In mplepera-ai/EOD fetch origin and execute only this assignment.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_2_Village_Why.md
+Use the reviewed Village Life parent. Deliver the playable inspection feature and evidence in a separate draft PR. Stop before 1E.3. No merge or hardware work.
 ```
 
 | Stage | Record | Disposition |
@@ -18,9 +20,10 @@ Use the reviewed #14 head, implement 1E.1b on a new branch, deliver a playable b
 | 1D.3.3a | [Verified correction](post-audit/Review_1D_3_3a.md) | D1 closed on the corrected head. 1D owner acceptance pending. |
 | 1E.1 | [Port assignment](post-audit/Codex_1E_1_Port.md) · [Review](post-audit/Review_1E_1.md) | [Independent audit assignment](post-audit/Claude_1E_1.md) completed. Owner feedback recorded. Preserve #10. |
 | 1E.1a | [V1 correction](post-audit/Codex_1E_1a_V1.md) · [Chief verification](post-audit/Review_1E_1a.md) | Fast checker verified. See the review for engine and evidence limits. |
+| 1E.1b | [Village Life](post-audit/Codex_1E_1b_Village_Life.md) · [Review](post-audit/Review_1E_1b.md) | #15 pending independent review and owner play. |
 | Separate line | [A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, independent of gameplay |
 
-Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. Revisit 1E.2 after village life review. Its original outline still names the superseded #10 prototype. Update that handoff before dispatch.
+Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. Use the new 1E.2 handoff. The original #10 starting point is superseded.
 
 The original [Claude report](post-audit/evidence/INDEPENDENT_AUDIT.md), [commands](post-audit/evidence/COMMANDS.md), [inventory](post-audit/evidence/SHA_INVENTORY.md), [probes](post-audit/evidence/probes/), logs and eight rendered captures are archived unchanged. Original ZIP SHA-256 `b3a629924f7434417ab23dabaf1a258523fd699e07da3e344b5865c80a95e350`. The report records recommendations at audit time. Use the new prompts for planned dispatch order and branch choices.
 
@@ -43,7 +46,7 @@ These are existing delivery candidates. Verify their current state before reuse.
 | 1D.2 | [Drought and silence](EOD_1D2_drought_silence_Codex_Prompt.md) | Let the village attempt its own rescue, then compare silence with early and late intervention. |
 | 1D.3 | [Recognition and sacred focus](EOD_1D3_sacred_focus_Codex_Prompt.md) | See a small sacred place emerge when villagers’ individual histories support it. |
 | 1E.1 | [Current port](post-audit/Codex_1E_1_Port.md) · [Original brief](EOD_1E1_touch_discovery_Codex_Prompt.md) | Find trouble, inspect a villager and try or decline a miracle without a mandatory tutorial. |
-| 1E.2 | [Why villagers act and believe](EOD_1E2_why_history_Codex_Prompt.md) | Trace a choice or a changing belief through the villager’s own evidence. |
+| 1E.2 | [Village Life handoff](post-audit/Codex_1E_2_Village_Why.md) · [Original outline](EOD_1E2_why_history_Codex_Prompt.md) | Trace a choice or a changing belief through the villager’s own evidence. |
 | 1E.3 | [Save, Resume and integration](EOD_1E3_save_resume_Codex_Prompt.md) | Close the game and return to the right world, even after an interrupted save. |
 | 1F.1 | [Software hardening](EOD_1F1_software_hardening_Codex_Prompt.md) | Reproduce the complete slice from a clean checkout and repair demonstrated software defects. |
 | 1F.2 | [Device qualification and optimization](EOD_1F2_device_qualification_Codex_Prompt.md) | **HOLD.** Measure the full game on physical devices, then fix measured bottlenecks and retest. |
