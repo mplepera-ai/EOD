@@ -63,7 +63,7 @@ def summary(name, values):
 
 
 def live(name, control):
-    fast = name == "fast"
+    fast = name in ("fast","package")
     data = log(name, "LIVE_OK Fast 108" if fast else "LIVE_OK 1x 1800")
     tick = previous = credit = peak = 0
     gaps = [[], []]
@@ -114,10 +114,10 @@ def screenshots():
         ("early",(832,468),"released"), ("late",(832,468),"result"),
         ("water",(832,468),"result"), ("locks",(832,468),"busy"),
         ("double",(832,468),"cloud"), ("film",(640,360),"home"),
-        ("desktop",(832,468),"endpoint"), ("fast",(960,540),"endpoint")]:
+        ("desktop",(832,468),"endpoint"), ("fast",(960,540),"endpoint"), ("package",(960,540),"endpoint")]:
         png = (OUT / "pics" / name / (tag+".png")).read_bytes()
         assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == size, name
-        if name in ("desktop", "fast"):
+        if name in ("desktop", "fast", "package"):
             continue
         data = log(name, "TOUR_OK "+name+" ")
         assert any("Forward Mobile" in line for line in data)
@@ -163,14 +163,20 @@ def regression():
                     current = [x.split()[:3] for x in current]
                     previous = [x.split()[:3] for x in previous]
                 assert current == previous, (name,tag)
+    for name in ["access.txt","stats.json"]:
+        assert (village/name).read_bytes() == (PARENT/name).read_bytes()
+    assert (village/"activity.md").read_bytes() == (PARENT.parent/"activity.md").read_bytes()
     print("VILLAGE_VERIFIED 258, 26 checkpoint pairs, continuation and size parity")
 
 
 if __name__ == "__main__":
     print(log("proof","WHY_OK 127")[-2])
     print(log("fit","FIT_OK ")[-2])
+    print(log("navigation","NAV_OK ")[-2])
     live("desktop",controls("rain"))
-    live("fast",controls("silence"))
+    silence = controls("silence")
+    live("fast",silence)
+    live("package",silence)
     screenshots()
     regression()
     print("WHY_VERIFIED")

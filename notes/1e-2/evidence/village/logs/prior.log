@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+FILM 0 0
+FILM 100 10
+FILM 200 20
+FILM 300 30
+FILM 400 40
+FILM 500 50
+FILM 600 60
+FILM 700 70
+FILM 800 80
+FILM 900 90
+FILM 1000 100
+FILM 1100 110
+FILM 1200 120
+ROUTE 120 events=698 ledger=6974f2ad7cf2fccd3d21b7cef009956edbe33046386511efd8afd13f835276d3 rng=e75e7bb9e4446b2d927dce17e6d88a187c5284795d920f971916623810046286 spell=1a5f5e7dbe26e9575b73f664474bf2057644b1d48c976ac139c8cf7bedef851e authority=736e4c596f269fb5d5aa82f0fad59ac69d1717c743a5bdc35d1ea595f8c735f4
+FILM_OK
+EXIT 0

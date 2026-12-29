@@ -1,0 +1,4 @@
+write exit 0 matches uninterrupted run
+repeat exit 0 matches uninterrupted run
+before exit 0 matches uninterrupted run
+after exit 0 matches uninterrupted run

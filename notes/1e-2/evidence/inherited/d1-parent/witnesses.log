@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+104 7 598 unsure 6393
+104 8 1659 unsure 5937
+104 9 1659 unsure 5937
+104 10 1659 unsure 5937
+104 11 5142 passing_cloud 5366
+104 12 8327 possible_keeper 5897
+104 13 9390 possible_keeper 6407
+104 14 9390 possible_keeper 6407
+104 15 9390 possible_keeper 6407
+shower [7, 8, 9, 10, 11, 12, 13, 14, 15]
+SIGHT 6 -3500 -2850 d2=2822500 out of range
+SIGHT 7 -3000 -2850 d2=2072500 eligible
+SIGHT 11 -3500 -1550 d2=1002500 eligible
+SIGHT 13 -2500 -1550 d2=2500 eligible
+SIGHT 25 2500 -1550 d2=16002500 out of range
+CATALOG original=7dc209799e5c5e81a44afdf0b7a1e0448979af9d9958cabcec141c4a855127e4 hidden=7dc209799e5c5e81a44afdf0b7a1e0448979af9d9958cabcec141c4a855127e4
+145 12 6613 good_soil 5527
+145 14 8679 possible_keeper 6066
+145 15 8679 possible_keeper 6066
+145 25 8679 possible_keeper 6066
+shoots [12, 14, 15, 25]
+161 8 5102 second_wind 5361
+161 9 7600 second_wind 5636
+161 10 5102 second_wind 5361
+steadier [8, 9, 10]
+104 42 4166 loose_stone 5258
+104 43 2647 unsure 5512
+displacement [42, 43]
+111 13 9982 possible_keeper 6691
+111 23 891 unsure 6267
+111 24 621 unsure 6383
+111 42 8685 possible_keeper 6069
+111 43 8415 possible_keeper 5939
+111 44 7248 sun_glint 5597
+111 45 5183 sun_glint 5370
+111 46 2220 unsure 5695
+111 47 1681 unsure 5927
+111 48 1411 unsure 6043
+glow [13, 23, 24, 42, 43, 44, 45, 46, 47, 48]
+touch 13 13 { "title": "Shower · West Ridge", "line": "Could it be the valley keeper?" }
+touch 11 11 { "title": "Shower · West Ridge", "line": "Just a passing cloud, I think." }
+touch 7 7 { "title": "Shower · West Ridge", "line": "I couldn’t tell what caused it." }
+touch 25 25 { "title": "No direct memory", "line": "Nothing unusual caught my eye." }
+WITNESSES checks=149 failures=0
+EXIT 0

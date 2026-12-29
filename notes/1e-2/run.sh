@@ -32,6 +32,7 @@ run() {
 }
 run proof head logic
 run fit head fit
+run navigation head navigation
 for route in rain silence; do
     GAME="$a/base/game" run parent-$route head routes "$route" plain 1x
     for rate in 1x Fast; do
@@ -69,4 +70,9 @@ e=notes/1e-1b/evidence
     echo EXIT 0
 } >"$a/logs/v1.log"
 bash notes/1e-1b/run.sh "$a/village"
+git archive --format=zip -o "$a/play.zip" HEAD game notes/1e-2/PLAY.md
+unzip -qt "$a/play.zip"
+unzip -q "$a/play.zip" -d "$a/project"
+GAME="$a/project/game" run project head inspect _ normal
+GAME="$a/project/game" run package 960x540 live Fast 108
 python3 "$here/verify.py" "$a"

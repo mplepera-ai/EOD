@@ -1,0 +1,32 @@
+actions DISCOVERY_OK actions checks=14082
+normal DISCOVERY_OK normal checks=3039
+normal-restart DISCOVERY_OK restart checks=896
+small DISCOVERY_OK small checks=4287
+tablet DISCOVERY_OK tablet checks=3210
+wide DISCOVERY_OK wide checks=3850
+orbit DISCOVERY_OK orbit checks=3291
+quiet DISCOVERY_OK quiet checks=2832
+reduced DISCOVERY_OK reduced checks=2831
+grow DISCOVERY_OK grow checks=3038
+silence DISCOVERY_OK silence checks=225
+late DISCOVERY_OK late checks=2994
+fast 108 ticks, 34 draws, 27.921575s, worst gap 1510005us, 34 gaps >=500ms, 4 catch-up frames, peak queue 2.506624s, stop debt 3.874552s
+desktop 1800 ticks, 5044 draws, 1800.418838s, worst gap 2905019us, 714 gaps >=500ms, 0 catch-up frames, peak queue 0.999948s, stop debt 0.448265s
+VIEW_ROUTES_OK
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence 7 parent hashes and 6 continuation pairs matched
+parent D1_OK 1367 focused, 5177 history, known launcher only
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence 7 parent hashes and 6 continuation pairs matched
+port D1_OK 1367 focused, 5179 history, known launcher only
+restart-1c1 4 identical
+restart-1c2 5 identical
+restart-1d1 5 identical
+restart-1d2 5 identical
+restart-1d3 6 identical
+INHERITED_OK
+PORT_VERIFIED
