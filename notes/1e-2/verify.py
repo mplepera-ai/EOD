@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / "evidence"
+OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / "audit-evidence"
 PARENT = HERE.parent / "1e-1b/evidence"
 MARKS = [0, 7, 20, 24, 28, 34, 56, 108, 109, 110, 111, 300, 600, 1800]
 BAD = re.compile(r"ERROR:|WARNING:|Assertion failed|FATAL|FAIL:")
@@ -107,9 +107,55 @@ def live(name, control):
     summary("to next draw", [int(x.split()[3]) for x in latencies])
 
 
+
+def audited_offers():
+    for tick in [12,24,96]:
+        trials = [log(f"offer-{tick}-{mode}",f"OFFERS_OK {tick} {mode}") for mode in ["write","read"]]
+        for tag in ["PAGE","GAPS","DENIED"]:
+            assert rows(trials[0],tag) == rows(trials[1],tag)
+        pages = rows(trials[0],"PAGE")
+        assert len(pages) == len(rows(trials[0],"GAPS")) == (1 if tick==96 else 7)
+        if tick == 96:
+            assert all(word in pages[0] for word in ["Pray 18","Talk with Gale 20","Sociability"])
+        else:
+            assert "Only task offered" in pages[0]
+            for page in pages[1:]:
+                assert "No task was offered" in page and "No recorded cause" in page
+                if tick==24:
+                    assert "Earlier" in page and "Missed" not in page
+    assert rows(log("base-double","DOUBLE_OK 1800"),"DOUBLE_OK") == rows(log("revised-double","DOUBLE_OK 1800"),"DOUBLE_OK")
+    print("Offers 12/24/96, gaps, reload, ranking isolation, two casts without construction through 1800")
+
+
+def adjacent():
+    for route, near, below, above in [("silence",2123,16722827,16804223),
+                                      ("rain",2063,16757927,16841730),("focus",4223,16774119,16827571)]:
+        controls = []
+        for build in ["base","revised"]:
+            writer, reader = [log(f"{build}-{route}-{mode}",f"ADJACENT_OK {route} {mode}") for mode in ["write","read"]]
+            states = rows(writer,"STATE")
+            assert [int(row.split()[1]) for row in states] == [1800,near,near+1]
+            assert [int(row.split()[2]) for row in states[1:]] == [below,above]
+            assert rows(reader,"STATE")==states[1:2]
+            assert one(writer,"END")==one(reader,"END") and int(one(reader,"END")[1])==near+13
+            assert all(re.fullmatch("[a-f0-9]{64}",s.split()[-1]) for s in states+rows(reader,"END"))
+            assert "both unchanged" in " ".join(one(writer,"REFUSED"))
+            if route!="focus":
+                counts=json.loads(rows(writer,"COUNTS")[0].split(" ",1)[1])
+                if route=="silence": assert sum(counts)==5464 and counts[2]==0
+                else:
+                    assert counts[2]==1
+                    multi=json.loads(rows(writer,"OPTIONS")[0][8:])
+                    assert (multi["event_id"],multi["tick"],multi["actors"])==(751,96,[11])
+                assert len(rows(writer,"OFFER"))==6
+                print(build,route,"no offer / one / multiple",counts)
+            controls.append(states+rows(writer,"END")+rows(writer,"OPTIONS")+rows(writer,"DIRECT")+rows(writer,"OFFER"))
+        assert controls[0]==controls[1]
+        print(route,"saved",near,below,"refused",near+1,above,"backup preserved, continued",near+13)
+
 def screenshots():
     for name, size, tag in [
-        ("normal",(1280,720),"used"), ("small",(640,360),"listener"),
+        ("offers",(1280,720),"options"), ("normal",(1280,720),"used"), ("small",(640,360),"listener"),
         ("wide",(960,432),"memory"), ("tablet",(1024,768),"clearing"),
         ("early",(832,468),"released"), ("late",(832,468),"result"),
         ("water",(832,468),"result"), ("locks",(832,468),"busy"),
@@ -173,6 +219,8 @@ if __name__ == "__main__":
     print(log("proof","WHY_OK 127")[-2])
     print(log("fit","FIT_OK ")[-2])
     print(log("navigation","NAV_OK ")[-2])
+    audited_offers()
+    adjacent()
     live("desktop",controls("rain"))
     silence = controls("silence")
     live("fast",silence)

@@ -16,7 +16,7 @@ git archive "$p" game | tar -xC "$a/base"
 run() {
     local name=$1 size=$2 script=$3 flags=(--headless --quit-after 600)
     shift 3
-    local home="$a/home/$name" dir="$a/pics/$name" log="$a/logs/$name.log" status=0
+    local home="$a/home/${PROFILE:-$name}" dir="$a/pics/$name" log="$a/logs/$name.log" status=0
     mkdir -p "$home" "$dir"
     if [[ "$size" = head ]];then
         size=1280x720
@@ -30,6 +30,19 @@ run() {
     if grep -E 'ERROR:|WARNING:|Assertion failed|FATAL|FAIL:' "$log"; then exit 1; fi
     test "$status" = 0
 }
+for scenario in rain silence focus; do
+    for op in write read; do
+        GAME="$a/base/game" PROFILE=base-$scenario run base-$scenario-$op head adjacent "$scenario" "$op"
+        PROFILE=revised-$scenario run revised-$scenario-$op head adjacent "$scenario" "$op"
+    done
+done
+for tick in 12 24 96; do
+    for op in write read; do
+        PROFILE=offer-$tick run offer-$tick-$op head offers "$tick" "$op"
+    done
+done
+GAME="$a/base/game" run base-double head double
+run revised-double head double
 run proof head logic
 run fit head fit
 run navigation head navigation
@@ -41,7 +54,7 @@ for route in rain silence; do
         done
     done
 done
-for pair in "locks 832x468" "normal 1280x720" "small 640x360" "wide 960x432" "tablet 1024x768" "early 832x468" "late 832x468" "water 832x468" "double 832x468" "film 640x360";do
+for pair in "offers 1280x720" "locks 832x468" "normal 1280x720" "small 640x360" "wide 960x432" "tablet 1024x768" "early 832x468" "late 832x468" "water 832x468" "double 832x468" "film 640x360";do
     read -r name res <<< "$pair"
     run "$name" "$res" inspect "$name"
 done
