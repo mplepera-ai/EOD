@@ -291,7 +291,9 @@ func _offers(f: Dictionary) -> Dictionary:
 		if action!="idle": jobs.append(row)
 		if action==f.get("selected_action") and f.get("selected_target") is int and row.target_id==f.selected_target:
 			selected=row
-	if expected or not selected or not f.input.needs.get("hunger_bps") is int: return {}
+	var hunger: Variant=f.input.needs.get("hunger_bps")
+	if expected or not selected or not hunger is int or hunger<0 or hunger>10000: return {}
+	if selected.get("pressure_key")=="hunger_bps" and (not selected.get("need_bps") is int or selected.need_bps!=hunger): return {}
 	return {"jobs":jobs,"selected":selected}
 
 func _task(row: Dictionary) -> String:
@@ -302,15 +304,13 @@ func _reason(e: Dictionary, offers: Dictionary) -> String:
 	if not offers: return "The list of available tasks is incomplete."
 	var f: Dictionary=e.facts
 	var action: String=f.selected_action
-	var hungry: bool=f.input.needs.hunger_bps>0
 	if action=="idle":
 		var line:="No task was offered." if not offers.jobs else "No task was accepted."
-		if hungry and not f.input.context.food_available: line+=" Hungry, with no meal offered."
 		return line+" No recorded cause."
 	var why: String={
 		"eat":"A meal was offered.",
 		"rest":"A rest mat was offered.",
-		"set_table":"Hungry. No meal was offered." if hungry and not f.input.context.food_available else "A place to set was offered.",
+		"set_table":"No meal was offered." if not f.input.context.food_available else "A place to set was offered.",
 		"socialize":"There was a chance for company.",
 		"construct_sacred_focus":"A belief about the keeper led to a joint building plan.",
 		"pray":"A belief about the keeper and a chance to pray mattered.",
@@ -507,6 +507,10 @@ func _site(id: int, kind: String, anchor: int) -> Dictionary:
 
 func activity(v: Dictionary) -> String:
 	var line:=preload("res://presentation/read_models/inspection_view_builder.gd").activity(_view,v)
+	# The generic cue prefixes a meal trip with a need judgement. Keep the
+	# actual travel phase here and let the separate live band describe need.
+	if line.begins_with("Hungry · "):
+		line="Off to the meal table" if "off to" in line else "Meal table next"
 	if line.begins_with("Table full"):
 		line="Off to set a place" if "off to" in line else "Assigned to set a place"
 	if line in ["Missed a table place","Missed a rest mat"]:
