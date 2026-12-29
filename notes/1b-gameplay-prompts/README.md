@@ -1,13 +1,13 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Next build — [1E.2 · Why Villagers Act and Believe](post-audit/Codex_1E_2_Village_Why.md)**. The [independent audit disposition](post-audit/Review_1E_1b.md#independent-audit-disposition) clears [draft #15](https://github.com/mplepera-ai/EOD/pull/15) for read-only inspection development. [Owner play](https://github.com/mplepera-ai/EOD/blob/76e07b073d5c47e57dbcc759085ce8253df879a3/notes/1e-1b/PLAY.md) can run in parallel. Keep changes to movement, social behavior, decision policy and storage in separate work.
+**Current work — [Resume 1E.2 on draft #16](post-audit/Resume_1E_2_PR16.md)**. Corrected household-offer and historical-decision work was reported locally. Verification and publication were interrupted. Compare the [published head](https://github.com/mplepera-ai/EOD/pull/16) against the recovered source before relying on the existing evidence. Use the [corrected assignment](post-audit/Codex_1E_2_Village_Why.md).
 
-## Codex dispatch
+## Codex dispatch in the original work session
 
 ```text
-Work in mplepera-ai/EOD. Fetch origin and execute only this assignment.
-git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_2_Village_Why.md
-Start from #15 at 76e07b073d5c47e57dbcc759085ce8253df879a3. Distinguish a single offer from a real choice and leave unrecorded allocation reasons unknown. Verify the exact adjacent save boundaries. Deliver a playable build and a separate draft PR. No merge, hardware work or 1E.3.
+Resume the existing mplepera-ai/EOD draft #16. Preserve all local edits, test outputs and checkpoints before changing anything. Fetch origin and follow this recovery handoff.
+git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Resume_1E_2_PR16.md
+Finish the corrected 1E.2 verification and packaging. Push to the existing draft only after verification. No merge or later-phase work.
 ```
 
 | Stage | Record | Disposition |
