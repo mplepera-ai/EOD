@@ -1,15 +1,13 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Current review — [Village Life, draft #15](https://github.com/mplepera-ai/EOD/pull/15)** at `76e07b073d5c47e57dbcc759085ce8253df879a3`. [Chief handoff and Claude prompt](post-audit/Review_1E_1b.md) · [Windows play guide](https://github.com/mplepera-ai/EOD/blob/76e07b073d5c47e57dbcc759085ce8253df879a3/notes/1e-1b/PLAY.md).
+**Next build — [1E.2 · Why Villagers Act and Believe](post-audit/Codex_1E_2_Village_Why.md)**. The [independent audit disposition](post-audit/Review_1E_1b.md#independent-audit-disposition) clears [draft #15](https://github.com/mplepera-ai/EOD/pull/15) for read-only inspection development. [Owner play](https://github.com/mplepera-ai/EOD/blob/76e07b073d5c47e57dbcc759085ce8253df879a3/notes/1e-1b/PLAY.md) can run in parallel. Keep changes to movement, social behavior, decision policy and storage in separate work.
 
-**Next build — [1E.2 · Why Villagers Act and Believe](post-audit/Codex_1E_2_Village_Why.md)**. Review #15 findings and owner feedback before dispatch. Resolve any blockers on a verified successor. This is a read-only inspection feature. Retain the earlier-save-limit finding for 1E.3.
-
-## Codex dispatch after review
+## Codex dispatch
 
 ```text
-In mplepera-ai/EOD fetch origin and execute only this assignment.
+Work in mplepera-ai/EOD. Fetch origin and execute only this assignment.
 git show origin/docs/1b-gameplay-prompts:notes/1b-gameplay-prompts/post-audit/Codex_1E_2_Village_Why.md
-Use the reviewed Village Life parent. Deliver the playable inspection feature and evidence in a separate draft PR. Stop before 1E.3. No merge or hardware work.
+Start from #15 at 76e07b073d5c47e57dbcc759085ce8253df879a3. Distinguish a single offer from a real choice and leave unrecorded allocation reasons unknown. Verify the exact adjacent save boundaries. Deliver a playable build and a separate draft PR. No merge, hardware work or 1E.3.
 ```
 
 | Stage | Record | Disposition |
@@ -20,7 +18,7 @@ Use the reviewed Village Life parent. Deliver the playable inspection feature an
 | 1D.3.3a | [Verified correction](post-audit/Review_1D_3_3a.md) | D1 closed on the corrected head. 1D owner acceptance pending. |
 | 1E.1 | [Port assignment](post-audit/Codex_1E_1_Port.md) · [Review](post-audit/Review_1E_1.md) | [Independent audit assignment](post-audit/Claude_1E_1.md) completed. Owner feedback recorded. Preserve #10. |
 | 1E.1a | [V1 correction](post-audit/Codex_1E_1a_V1.md) · [Chief verification](post-audit/Review_1E_1a.md) | Fast checker verified. See the review for engine and evidence limits. |
-| 1E.1b | [Village Life](post-audit/Codex_1E_1b_Village_Life.md) · [Review](post-audit/Review_1E_1b.md) | #15 pending independent review and owner play. |
+| 1E.1b | [Village Life](post-audit/Codex_1E_1b_Village_Life.md) · [Review](post-audit/Review_1E_1b.md) | Independent audit complete. Owner play pending. Keep #15 in draft. |
 | Separate line | [A6.2.1](post-audit/Codex_A6_2_1.md) | PR #2 decision validation, independent of gameplay |
 
 Keep drafts unmerged. [Owner play of 1D.3.3a](post-audit/Owner_Play_1D_3_3a.md) and acceptance of 1D remain separate from this interface review. Hardware and optimization are deferred. Use the new 1E.2 handoff. The original #10 starting point is superseded.
