@@ -180,9 +180,135 @@ func _animate() -> void:
 		_ring.position=world.pool().visual_position(selection.selected_id())+Vector3.UP*0.13
 	attention.queue_redraw()
 
+const Book=preload("res://presentation/read_models/village_book.gd")
+const VillageHud=preload("res://presentation/ui/village_hud.gd")
+const CAPTIONS={"why":"Why?","beliefs":"Beliefs","account":"Memory","values":"Levels","follow":"View",
+	"older":"Older","newer":"Newer","builders":"Builders","another":"Next","visits":"Visits"}
+var book:=Book.new()
+var reading:=[]
+var trail:=[]
+var _links:={}
+var _rendered:={}
+var _address:=[]
+var _revision:={}
+
+func _ready() -> void:
+	hud.free()
+	hud=VillageHud.new()
+	super._ready()
+
+func _clear_book() -> void:
+	reading.clear()
+	trail.clear()
+	_links.clear()
+	_rendered={}
+	_address=[]
+	_revision={}
+
+func cancel_mode() -> void:
+	_clear_book()
+	super.cancel_mode()
+
+func checkpoint(restore: bool) -> void:
+	if busy or checkpoint_worker: return
+	_clear_book()
+	book=Book.new()
+	await super.checkpoint(restore)
+
+func inspect_entity(id: int) -> void:
+	_clear_book()
+	super.inspect_entity(id)
+
 func inspection_card() -> Dictionary:
-	var d:=super.inspection_card()
-	if details.get("kind")=="villager" and selected<0 and not details.judgment.begins_with("Basis"):
-		var account: String=details.judgment.get_slice("\n",0)
-		if account.begins_with("Saw ") or account.begins_with("Heard "): d.copy+="\n"+account
-	return d
+	if selected>=0 or (details.get("kind")!="villager" and details.get("object_type")!="sacred_focus"):
+		return super.inspection_card()
+	var d: Dictionary=coordinator.display()
+	var id: int=selection.selected_id()
+	if book.bind(session,d):
+		_clear_book()
+		hud.page=0
+	var face: bool=details.kind=="villager"
+	var at:=reading if reading else Book.address("person" if face else "site",id)
+	if not is_same(d,_revision) or at!=_address:
+		_rendered=book.page(at) if id==at[1] and details.entity_id==id else book.missing()
+		_address=at.duplicate()
+		_revision=d
+	_links=_rendered.links.duplicate(true)
+	var actions:={"close":"Close"}
+	if trail: actions.back="Back"
+	for key: String in _links:
+		var link: Array=_links[key]
+		if key=="follow" and link[1]!=id:
+			actions[key]="View "+book.name_of(link[1]) if link[0]!="site" else "Cairn"
+		elif key=="follow" and link[0]=="memory": actions[key]="Memory"
+		elif key=="follow" and link[0]=="beliefs": actions[key]="Beliefs"
+		else: actions[key]=CAPTIONS[key]
+	if not trail and cluster.size()>1: actions.next="Next"
+	return {"left":left,"face":id if face else 0,"valid":false,"invalid":false,
+		"title":_rendered.title,"chapter":_rendered.chapter,"copy":_rendered.copy,"actions":actions}
+
+func _focus_person(id: int) -> void:
+	if selection.selected_id()==id: return
+	var pos: Vector3=world.pool().visual_position(id)
+	var screen:=camera.unproject_position(pos+Vector3.UP*1.5)
+	if not usable_area().grow(-88).has_point(screen):
+		camera_controller._focus=Vector3(pos.x,0,pos.z)
+		camera_controller.sync_camera()
+	cluster=[id]
+	super.inspect_entity(id)
+
+func _back() -> void:
+	if not trail:
+		cancel_mode()
+		return
+	var old: Dictionary=trail.pop_back()
+	if not world.pool().mapping().has(old.id):
+		cancel_mode()
+		return
+	reading=old.at
+	camera_controller._focus=old.focus
+	camera_controller._yaw=old.yaw
+	camera_controller._zoom=old.zoom
+	camera_controller.sync_camera()
+	cluster=old.cluster
+	super.inspect_entity(old.id)
+	hud.page=old.page
+	rebuild()
+
+func action(key: String) -> void:
+	if mode!=Mode.INSPECT or busy or checkpoint_worker or power or modal:
+		super.action(key)
+		return
+	if key=="back":
+		_back()
+		return
+	if not _links.has(key):
+		super.action(key)
+		return
+	var dest: Array=book.pin(_links[key].duplicate())
+	if not Book.valid(dest[1]) or not world.pool().mapping().has(dest[1]):
+		cancel_mode()
+		say("That person or place is no longer here.")
+		return
+	for i in trail.size():
+		if trail[i].at==dest:
+			trail.resize(i+1)
+			_back()
+			return
+	if trail.size()>=Book.LIMIT: trail.remove_at(1)
+	trail.append({"id":selection.selected_id(),"at":_address.duplicate(),"page":hud.page,
+		"cluster":cluster.duplicate(),"focus":camera_controller._focus,
+		"zoom":camera_controller._zoom,"yaw":camera_controller._yaw})
+	reading=dest
+	hud.page=0
+	_focus_person(dest[1])
+	rebuild()
+
+func _input(e: InputEvent) -> void:
+	if enabled and mode==Mode.INSPECT and e is InputEventKey and e.keycode in [KEY_ESCAPE,KEY_BACK]:
+		get_viewport().set_input_as_handled()
+		if e.pressed and not e.echo and not busy:
+			pointer.reset(self)
+			_back()
+		return
+	super._input(e)
