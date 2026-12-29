@@ -89,3 +89,168 @@ def red(path):
 
 if __name__=="__main__" and sys.argv[1]=="red":
     raise SystemExit(red(Path(sys.argv[2])))
+
+
+def payload(rows, start):
+    value, = [json.loads(r[len(start):]) for r in rows if r.startswith(start)]
+    return value
+
+
+def compare(root):
+    def neutral(text):
+        return (text.replace(" Hungry, with no meal offered.", "")
+                    .replace("Hungry. No meal was offered.", "No meal was offered.")
+                    .replace("Hungry · meal table next", "Meal table next"))
+    for route in EXPECTED:
+        old, original = census(root, "before", route)
+        new, corrected = census(root, "after", route)
+        for a, b in zip(original, corrected):
+            assert a[:7] == b[:7], f"decision facts {route} {b[0]}"
+            # These probes call Why first, so even the old person card is warm.
+            assert list(map(neutral, a[7:])) == b[7:], f"unexpected explanation {route} {b[0]}"
+        if route == "rain":
+            assert [r[0] for r in corrected if r[4] and r[5]=="idle"] == [675]
+            fern, = [r for r in corrected if len(r[4]) > 1]
+            assert fern[:3]==[751,96,11] and fern[4]==["pray","socialize"]
+            assert "Pray 18, Talk with Gale 20. Sociability lifted conversation from 18 to 20." in fern[7]
+        print(route, old, "->", new, "facts and all other wording identical")
+
+
+def pages(root):
+    from collections import Counter
+    def read(phase, marker, total):
+        rows = log(root/f"{phase}-breaks.log",marker)
+        data = [json.loads(r[6:]) for r in rows if r.startswith("PAGES ")]
+        assert len(data)==1119 and sum(r[2] for r in data)==total
+        return data
+    parent = read("before","FIT_OK 447077 pages 2522",2522)
+    candidate = read("after","FIT_OK 439531 pages 2481",2481)
+    changes = Counter()
+    for x,y in zip(parent,candidate):
+        assert x[:2]==y[:2]
+        if x[2]!=y[2]:
+            assert "Hungry" in x[3] and "Hungry" not in y[3]
+            changes[x[1][0],x[2],y[2]]+=1
+    assert changes=={("person",3,2):24,("why",2,1):14,("why",4,3):3}
+    print("Matched 1119 card addresses",dict(changes))
+
+
+def pictures(root):
+    import struct
+    n = 0
+    for w,h in ((640,360),(832,468),(1280,720)):
+        for size in ("normal","large"):
+            for phase in ("before","after"):
+                name=f"{phase}-{w}x{h}-{size}"
+                path=root/(name+".log")
+                data=transcript(path)
+                assert "Forward Mobile" in path.read_text()
+                assert f" {phase} ({w}, {h}) {size}" in path.read_text()
+                assert data["juniper"]["decision"]==211 and data["juniper"]["actor"]==15
+                assert data["idle"]["decision"]==219 and data["una"]["card"]["title"]=="Sage"
+                assert data["setting"]["decision"]==46 and data["alder"]["tick"]==0
+                if phase=="before":
+                    assert SAW not in data["juniper"]["card"]["copy"] and SAW in data["back"]["card"]["copy"]
+                    assert all("Hungry" in data[k]["card"]["copy"] for k in ("setting","idle","una","alder"))
+                else:
+                    hunger(data)
+                    order(data)
+                    assert "No meal was offered." in data["setting"]["card"]["copy"]
+                    assert SAW in data["fetch"]["card"]["copy"]
+                for key, item in data.items():
+                    shots=sorted((root.parent/"pics"/name).glob(key+"-*.png"))
+                    assert shots and item["paint"]
+                    for i, shot in enumerate(shots):
+                        assert shot.name==f"{key}-{i}.png"
+                        with shot.open("rb") as f:
+                            header=f.read(24)
+                        assert header[:8]==b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",header[16:])==(w,h)
+                        n+=1
+    print("12 Mobile captures", n, "screenshots")
+
+
+def records(root, t, op):
+    rows=log(root/f"records-{t}-{op}.log",f"RECORDS_OK {t} {op}")
+    values=[json.loads(r[5:]) for r in rows if r.startswith("NEED ")]
+    thresholds=[0,1,540,999,1000,1300,3499,3500,7499,7500]
+    assert [r[2] for r in values]=={0:thresholds[4:],24:thresholds,36:[]}[t]
+    for actor,event,h,person,why,later in values:
+        def band(n):
+            return "low" if n<3500 else "raised" if n<7500 else "urgent"
+        assert (actor,event)==((6,46) if t==0 else (26,219))
+        assert "Hunger "+band(h) in person["copy"] and "Hunger "+band(10000-h) in later["copy"]
+        assert "Hungry" not in str((person,why,later))
+        assert ("Hunger then · "+band(h)+"." if t==0 else "No task was offered. No recorded cause.") in why["copy"]
+    if t==24:
+        assert SAW in payload(rows,"DIRECT ")["copy"] and SAW not in payload(rows,"ADVANCED ")["copy"]
+        for tag in "absent foreign malformed unrelated wrong_owner float_link unlinked missing_record future".split():
+            copy=payload(rows,"ISOLATED "+tag+" ")["copy"]
+            assert SAW not in copy and "Water was available" in copy, "memory leak "+tag
+        gaps=[r.split(" ",2)[1:] for r in rows if r.startswith("GAP ")]
+        assert [k for k,_ in gaps]=="missing truncated float negative overflow wrong_actor future".split()
+        assert all("incomplete" in s and "No task" not in s for _,s in gaps)
+    real=[json.loads(r[5:]) for r in rows if r.startswith("REAL ")]
+    assert [a for a,_,_ in real]==([[6,46]] if not t else [[6,46],[26,219],[15,211]])
+    if t:
+        assert SAW in real[2][2]["copy"] and (SAW in real[2][1]["copy"])==(t==24)
+        assert "No task was offered. No recorded cause." in real[1][2]["copy"]
+    return rows[2:-2]
+
+
+def anchors(root):
+    rows=log(root/"anchors.log","ANCHORS_OK")
+    parents,setter,diner=payload(rows,"MEAL ")
+    assert parents==[117,86] and setter["links"]["follow"]==["why",13,117]
+    assert "Set a place at 7 s. Holly used it at 20 s. No meal for setting it." in setter["copy"], "table outcome"
+    assert "Ate at 20 s. Hunger fell. Alder set this place." in diner["copy"]
+    assert payload(rows,"BUILD focus ")==[486,"human.focus_built",[6,12,13],[105],56]
+    assert payload(rows,"BUILD village ")==[511,"human.focus_built",[6,11,14],[104],56]
+
+
+def openings(root):
+    import statistics
+    for phase in ("before","after"):
+        rows=log(root/f"{phase}-open.log","OPEN_OK")
+        for tick in (24,600,1800):
+            cold,warm,card=payload(rows,f"COST {tick} ")
+            assert len(cold)==len(warm)==31
+            print(phase,tick,"median us",statistics.median(cold),statistics.median(warm))
+            if tick==24:
+                back=payload(rows,"RETURN ")
+                assert SAW in back["copy"] and (card==back)==(phase=="after")
+                ids,field,reading,creation=payload(rows,"EVIDENCE ")
+                assert ids==[171] and field["evidence"]==reading["event_id"]==171
+                assert creation["event_id"]==172 and creation["actors"]==[15] and creation["targets"]==[76]
+    rows=log(root/"replacement.log","REPLACEMENT_OK 4308")
+    assert SAW in payload(rows,"QUIET ")[0]["copy"] and SAW not in payload(rows,"RAIN ")[0]["copy"]
+
+
+def integrated(root, fresh):
+    marks=[0,7,20,24,28,34,56,108,109,110,111,300,600,1800]
+    def proof(path):
+        rows=log(path,"MATCH_OK ")
+        data=[r for r in rows if r.startswith(("ROUTE ","PROOF "))]
+        assert [r.split()[:2] for r in data]==[[key,str(t)] for t in marks for key in ("ROUTE","PROOF")]
+        return data
+    for route in EXPECTED:
+        baseline=proof(root/f"integrated-{route}.log")
+        for tag in ["parent-"+route]+[f"{route}-{view}-{rate}" for view in ("plain","read") for rate in ("1x","Fast")]:
+            other=proof(fresh/"logs"/(tag+".log"))
+            for a,b in zip(baseline,other):
+                assert a==b, (tag,a,b)
+    print("112 candidate comparisons and 28 Village Life points against integrated develop")
+
+
+if __name__=="__main__":
+    root=Path(sys.argv[1])
+    compare(root)
+    pages(root)
+    pictures(root)
+    for tick in (0,24,36):
+        assert records(root,tick,"write")==records(root,tick,"read"),tick
+    anchors(root)
+    openings(root)
+    print("EXPLANATIONS_OK")
+    if len(sys.argv)==3:
+        integrated(root,Path(sys.argv[2]))
+        print("INTEGRATED_OK")
