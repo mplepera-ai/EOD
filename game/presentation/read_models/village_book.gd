@@ -438,7 +438,11 @@ func _why(v: Dictionary, id: int, current: String) -> Dictionary:
 		return _page(name_of(v.id),"Decision unavailable","The original decision is missing or incomplete. Available tasks are unknown.")
 	var offers:=_offers(e.facts)
 	if not offers: return _page(name_of(v.id),"Decision · %d s"%e.tick,_reason(e,offers))
-	var live: bool=v.current_intent!=null and v.current_intent.decision_event_id==id
+	# Repeated actions retain their first decision ID beyond the original
+	# window. The latest denial can only explain the current window.
+	var live: bool=v.current_intent!=null and valid(v.current_intent.decision_event_id) \
+		and v.current_intent.decision_event_id==id and v.current_intent.start_tick==e.tick \
+		and _view.world.tick<v.current_intent.planned_end_tick
 	var tag: String=("Why" if live else "Earlier")+" · %d s"%e.tick
 	var links:={}
 	var old: Variant=e.facts.input.get("previous_intent")
@@ -535,6 +539,8 @@ func page(at: Array) -> Dictionary:
 					links.why=address("why",person,v.current_intent.decision_event_id)
 				if not e:
 					lines.append("The original decision is unavailable.")
+				elif _view.world.tick>=v.current_intent.planned_end_tick:
+					lines.append("No new decision recorded. Why? shows the earlier one.")
 				else:
 					var offers:=_offers(e.facts)
 					if offers and e.facts.selected_action=="idle" and lines[0].begins_with("Missed"):
