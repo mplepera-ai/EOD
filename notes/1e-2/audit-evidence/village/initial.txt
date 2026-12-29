@@ -1,0 +1,26 @@
+Rain ticks 120 lane eligible 12
+Never moved 23 [7, 14, 15, 21, 22, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 36, 42, 43, 44, 45, 46, 50, 51] of which spoke 10 always at home label 12
+moving avg 3.67 peak 10 zero ticks 39
+idle avg 26.71 peak 40 zero ticks 11
+at home + idle avg 29.27 peak 40 zero ticks 0
+12 moving 8 idle 40 home incl idle 40
+20 moving 0 idle 40 home incl idle 40
+30 moving 8 idle 21 home incl idle 21
+45 moving 1 idle 29 home incl idle 29
+56 moving 3 idle 20 home incl idle 20
+60 moving 10 idle 36 home incl idle 36
+90 moving 1 idle 35 home incl idle 35
+120 moving 0 idle 25 home incl idle 25
+Silence ticks 120 lane eligible 12
+Never moved 25 [6, 7, 12, 13, 14, 21, 22, 24, 25, 26, 27, 30, 31, 32, 33, 34, 35, 36, 42, 43, 44, 45, 46, 50, 51] of which spoke 10 always at home label 14
+moving avg 3.07 peak 9 zero ticks 54
+idle avg 27.62 peak 40 zero ticks 11
+at home + idle avg 30.18 peak 40 zero ticks 0
+12 moving 8 idle 40 home incl idle 40
+20 moving 0 idle 40 home incl idle 40
+30 moving 9 idle 23 home incl idle 23
+45 moving 2 idle 26 home incl idle 26
+56 moving 2 idle 26 home incl idle 26
+60 moving 6 idle 36 home incl idle 36
+90 moving 0 idle 36 home incl idle 36
+120 moving 0 idle 26 home incl idle 26

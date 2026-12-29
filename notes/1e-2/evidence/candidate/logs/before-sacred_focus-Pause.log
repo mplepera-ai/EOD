@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CLOCK sacred_focus Pause expected=0.25 actual=0.25
+FOCUS_OUT sacred_focus foreground=false
+F7 sacred_focus started=true
+PROBE_END sacred_focus
+EXIT 0

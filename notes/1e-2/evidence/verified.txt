@@ -1,0 +1,28 @@
+WHY_OK 127
+FIT_OK 471722 pages 2661
+NAV_OK 9153
+rain parent and 4 variants match at [0, 7, 20, 24, 28, 34, 56, 108, 109, 110, 111, 300, 600, 1800] decoded endpoint 14736911
+desktop draws 2011 commit 1800 last commit us 1800527115 draw us 1801105562 credit us 1800441465 max pending 1.745101 deadline ['2010', '1800249173', '1799', '0.958416'] stop ['1801305252', '1.305252', 'active_us=1801305252', 'paused_us=5698296']
+closed n 1770 p50/p95/max us 789637 1673300 5629263 >=500ms 1538 >=1s 480
+open n 241 p50/p95/max us 936338 1900396 4298355 >=500ms 227 >=1s 96
+input incl checks n 30 p50/p95/max us 61683 640730 691826 >=500ms 2 >=1s 0
+to next draw n 30 p50/p95/max us 1063203 3010984 4125879 >=500ms 27 >=1s 19
+silence parent and 4 variants match at [0, 7, 20, 24, 28, 34, 56, 108, 109, 110, 111, 300, 600, 1800] decoded endpoint 14314431
+fast draws 29 commit 109 last commit us 41823083 draw us 42888992 credit us 163384803 max pending 54.384803 deadline ['20', '28202964', '73', '33.675979'] stop ['171856443', '62.856443', 'active_us=43118268', 'paused_us=6970804']
+closed n 11 p50/p95/max us 1512473 2147469 2147469 >=500ms 11 >=1s 8
+open n 18 p50/p95/max us 1473575 1844644 1844644 >=500ms 18 >=1s 18
+input incl checks n 18 p50/p95/max us 29259 54917 54917 >=500ms 0 >=1s 0
+to next draw n 18 p50/p95/max us 1453005 1906699 1906699 >=500ms 18 >=1s 18
+package draws 94 commit 108 last commit us 27257832 draw us 27470421 credit us 108693944 max pending 0.996572 deadline ['93', '27157242', '107', '0.702036'] stop ['109974040', '1.97404', 'active_us=27533299', 'paused_us=2325551']
+closed n 31 p50/p95/max us 267034 416045 436000 >=500ms 0 >=1s 0
+open n 63 p50/p95/max us 282498 412968 569917 >=500ms 1 >=1s 0
+input incl checks n 18 p50/p95/max us 5582 60880 60880 >=500ms 0 >=1s 0
+to next draw n 18 p50/p95/max us 272570 420649 420649 >=500ms 0 >=1s 0
+Uncut captures 380 frames, 95.0 seconds
+Viewport tours and endpoints verified
+inherited PORT_VERIFIED
+candidate PORT_VERIFIED
+FAST_CONTROLS_OK accepted=8 refused=48 live=3 FAST_CONTROLS_OK accepted=8 refused=48 live=3
+FAST_CONTROLS_OK accepted=5 refused=45 live=0
+VILLAGE_VERIFIED 258, 26 checkpoint pairs, continuation and size parity
+WHY_VERIFIED

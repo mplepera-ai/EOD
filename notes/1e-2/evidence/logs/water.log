@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PAGE fetch 24 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 24 s","copy":"Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nNow · Dry crops · pond trip next\nHunger at choice · low.\nChoice points · 17 vs 5 for stay home.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+PAGE pickup 28 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 24 s","copy":"Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s.\nNow · Carrying water to West Ridge\nHunger at choice · low.\nChoice points · 17 vs 5 for stay home.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+PAGE result 34 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 24 s","copy":"Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Watered 3 beds at 34 s.\nNow · Watered a row\nHunger at choice · low.\nChoice points · 17 vs 5 for stay home.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+PAGE home 36 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Earlier · 24 s","copy":"Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Watered 3 beds at 34 s. Back home at 36 s.\nHunger at choice · low.\nChoice points · 17 vs 5 for stay home.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+TOUR_OK water checks=3043 frames=0
+EXIT 0

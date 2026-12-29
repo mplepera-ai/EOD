@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/why/notes/1e-2/verify.py", line 383, in <module>
+    decisions()
+  File "/workspace/why/notes/1e-2/verify.py", line 135, in decisions
+    assert "Only task offered · Set another place" in " ".join(one(proof, "TABLE"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+EXIT 1

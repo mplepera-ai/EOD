@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+VIEW silence [P: (0.0, 0.0), S: (1280.0, 720.0)] safe=[P: (0.0, 0.0), S: (1280.0, 720.0)]
+ROUTE 68 events=479 ledger=542761006efcd0d7a15313ee2fddd0669c07de73e0836fb3622ac4fafff813ad rng=e5d59e45afb330b8f0f46b13e6ff7fc7beadf385b328bcbf85f6e45175eb1db6 spell=e4215b84531db817dca5e676b248314da7ef95f50395abced71ac960ec7ec2b5 authority=4f8e6c2a40284ac4cbfc4acbca1d23cc5c19b0723e308d1854e82ab9f71b8039
+DISCOVERY_OK silence checks=225
+EXIT 0

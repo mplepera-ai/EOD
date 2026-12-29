@@ -1,0 +1,118 @@
+2026-12-29T03:49:24Z Backup /workspace/PR16-recovery-4h2O0Z and bundle verified. Clean checkout f1e749d1db840bba8be408f955d2335b8c7e15e6 game ece162075f7c2b0af82dd29674770b2ef3a06f54 parent 76e07b073d5c47e57dbcc759085ce8253df879a3. Recovered PR16 99197c8 +4 commits. Probe digests in probes.sha256.
+2026-12-29T03:49:24Z ZIP inventory compared and byte identical. Incomplete desktop, quiet writers, rain plain 1x, village survey, benchmark and inherited smoke excluded.
+2026-12-29T03:49:30Z Start isolated desktop 832x468 live 1x 1800
+2026-12-29T03:50:18Z Recovered clean Godot logs and digests in reused.txt. Parent rain and silence controls, renders, fit, navigation, logic, both 1800 double probes, 12/24/96 offer reloads verified. Both adjacent rain continuations matched 2076.
+2026-12-29T03:52:41Z Scheduled remaining runs after both serial traces. Script after -> bulk; see *.out, *.done. Reused untouched simulation-only matrix, prior/after and parent control, inherited suites detailed in provenance.
+2026-12-29T03:55:41Z Extended plan to rerun the full 26-pair Village matrix fresh after each boundary lane. Previously copied matrix will be excluded. Verified recovered WHY 127, corrected tour markers, speaker/Back and extracted-offer comparison gates in progress.
+2026-12-29T03:56:44Z All nine original GDScript probes unchanged. Staged verifier work saved outside checkout with harness.sha256. Recovery hashes still refer to f1e749d. No game edits.
+2026-12-29T04:13:29Z Lost command sessions at 1395, interrupted-1395 excluded. Restart all serial runs on :96.
+2026-12-29T04:13:36Z Start isolated desktop 832x468 live 1x 1800
+2026-12-29T04:14:00Z Recorded stage recovery instructions and runner paths in RESUME.md. Current fresh live test on :96.
+2026-12-29T04:22:14Z desktop interim only. Tick 509 draws 3281 input responses 12 credit and catch-up consistent
+
+2026-12-29T04:35:05Z desktop interim only. Tick 1280 draws 8249 input responses 24 credit and catch-up consistent
+2026-12-29T04:43:55Z Clean exit desktop 832x468 live 1x 1800 END 1800 1800135945 1800287144 11719 2026-12-29T04:43:44 LIVE_OK 1x 1800
+2026-12-29T04:43:55Z Start isolated fast 960x540 live Fast 108
+2026-12-29T04:44:31Z Clean exit fast 960x540 live Fast 108 END 108 27182238 27332561 160 2026-12-29T04:44:29 LIVE_OK Fast 108
+2026-12-29T04:44:31Z Start isolated package 960x540 live Fast 108
+2026-12-29T04:45:05Z Clean exit package 960x540 live Fast 108 END 108 27056603 27230996 151 2026-12-29T04:45:04 LIVE_OK Fast 108
+2026-12-29T04:45:05Z Start isolated extracted 1280x720 inspect offers
+2026-12-29T04:45:19Z Clean exit extracted 1280x720 inspect offers TOUR_OK offers checks=6383 frames=0
+2026-12-29T04:45:19Z Start serial #15 life-desktop 832x468 1x 1800
+2026-12-29T04:45:27Z Verified 11719 desktop draws / 1800 matched Rain. Both Fast checked at 108 silence. Extracted offers PAGE comparison passed, game diff clean.
+2026-12-29T05:15:35Z Clean exit #15 life-desktop 832x468 1x 1800 END 1800 1800175411 1800335965 11570 2026-12-29T05:15:25 LIVE_OK 1x 1800
+2026-12-29T05:15:35Z Start serial #15 life-fast 960x540 Fast 108
+2026-12-29T05:16:10Z Clean exit #15 life-fast 960x540 Fast 108 END 108 27074281 27212982 181 2026-12-29T05:16:09 LIVE_OK Fast 108
+2026-12-29T05:16:10Z d1 start full D1 + benchmark + historical suites
+2026-12-29T05:16:10Z revised start revised-silence-write
+2026-12-29T05:16:10Z routes start rain-plain-1x
+2026-12-29T05:16:10Z base start base-silence-write
+2026-12-29T05:16:11Z village start stripped
+2026-12-29T05:16:14Z render assembled film
+2026-12-29T05:16:24Z village stripped START_OK 85e59fd6a4c29cc3b51270595f15b0360f06697fb4dcc80b329bf1867749f619 EXIT 0
+2026-12-29T05:16:24Z village start activity-village
+2026-12-29T05:16:26Z render archive TOUR_OK normal checks=10416 frames=0 EXIT 0
+2026-12-29T05:17:07Z village activity-village ACTIVITY_OK EXIT 0
+2026-12-29T05:17:07Z village start village-rain
+2026-12-29T05:17:14Z render ZIP scene launched
+2026-12-29T05:18:01Z render render-normal clean exit
+2026-12-29T05:18:10Z Verified direct F6 scene startup, normal tour 10416 and rendered offers 6383 from ZIP. Frames 356/356 decoded, 89s. Reviewed contact sheet and examples.
+2026-12-29T05:18:28Z render render-small clean exit
+2026-12-29T05:19:11Z render render-tablet clean exit
+2026-12-29T05:19:40Z render render-interrupt clean exit
+2026-12-29T05:20:06Z render render-power clean exit
+2026-12-29T05:20:30Z render render-actions clean exit
+2026-12-29T05:20:30Z village village-rain SURVEY_OK 100335 EXIT 0
+2026-12-29T05:20:31Z village start rain-inspect-Fast
+2026-12-29T05:21:27Z render start profiles
+2026-12-29T05:21:58Z render profiles PROFILES_OK 9 EXIT 0
+2026-12-29T05:22:01Z routes rain-plain-1x MATCH_OK [rain, plain, 1x] 2263 EXIT 0
+2026-12-29T05:22:01Z routes start rain-plain-Fast
+2026-12-29T05:22:35Z revised revised-silence-write ADJACENT_OK silence write EXIT 0
+2026-12-29T05:22:35Z revised start revised-silence-read
+2026-12-29T05:22:52Z render retained and candidate V1 controls
+2026-12-29T05:22:52Z render complete
+2026-12-29T05:22:56Z base base-silence-write ADJACENT_OK silence write EXIT 0
+2026-12-29T05:22:56Z base start base-silence-read
+2026-12-29T05:23:25Z village rain-inspect-Fast PAIRED_OK [rain, inspect, Fast] 11934 EXIT 0
+2026-12-29T05:23:25Z village start rain-inspect-1x
+2026-12-29T05:23:30Z revised revised-silence-read ADJACENT_OK silence read EXIT 0
+2026-12-29T05:23:30Z revised start revised-focus-write
+2026-12-29T05:24:17Z base base-silence-read ADJACENT_OK silence read EXIT 0
+2026-12-29T05:24:17Z base start base-focus-write
+2026-12-29T05:25:14Z Parent and candidate quiet 2123/2124 continued 2136. Rain 2063/2064 continued 2076. Counts, originals, V1 and 1367 focused rechecked.
+2026-12-29T05:26:35Z village rain-inspect-1x PAIRED_OK [rain, inspect, 1x] 13169 EXIT 0
+2026-12-29T05:26:35Z village start rain-plain-Fast
+2026-12-29T05:26:38Z routes rain-plain-Fast MATCH_OK [rain, plain, Fast] 1030 EXIT 0
+2026-12-29T05:26:38Z routes start rain-read-1x
+2026-12-29T05:26:44Z revised revised-focus-write ADJACENT_OK focus write EXIT 0
+2026-12-29T05:26:44Z revised start revised-focus-read
+2026-12-29T05:27:37Z revised revised-focus-read ADJACENT_OK focus read EXIT 0
+2026-12-29T05:27:37Z revised start rain-write
+2026-12-29T05:29:20Z village rain-plain-Fast PAIRED_OK [rain, plain, Fast] 1011 EXIT 0
+2026-12-29T05:29:20Z village start village-silence
+2026-12-29T05:29:45Z base base-focus-write ADJACENT_OK focus write EXIT 0
+2026-12-29T05:29:45Z base start base-focus-read
+2026-12-29T05:29:59Z revised rain-write MATRIX_OK [rain, write] EXIT 0
+2026-12-29T05:29:59Z revised start rain-read
+2026-12-29T05:31:14Z base base-focus-read ADJACENT_OK focus read EXIT 0
+2026-12-29T05:31:14Z base start silence-write
+2026-12-29T05:31:28Z routes rain-read-1x MATCH_OK [rain, read, 1x] 32379 EXIT 0
+2026-12-29T05:31:28Z routes start rain-read-Fast
+2026-12-29T05:31:56Z revised rain-read MATRIX_OK [rain, read] EXIT 0
+2026-12-29T05:31:56Z revised start rain-limit
+2026-12-29T05:32:14Z Adjacent verification passed all three parent and candidate pairs with backup, refusal and restored continuations 2136/2076/4236. Benchmark exit 1 solely production gameplay shell runnable from project.
+2026-12-29T05:32:27Z village village-silence SURVEY_OK 100635 EXIT 0
+2026-12-29T05:32:27Z village start silence-inspect-Fast
+2026-12-29T05:34:05Z village silence-inspect-Fast PAIRED_OK [silence, inspect, Fast] 11318 EXIT 0
+2026-12-29T05:34:05Z village start silence-inspect-1x
+2026-12-29T05:35:21Z routes rain-read-Fast MATCH_OK [rain, read, Fast] 31146 EXIT 0
+2026-12-29T05:35:21Z routes start silence-plain-1x
+2026-12-29T05:35:48Z base silence-write MATRIX_OK [silence, write] EXIT 0
+2026-12-29T05:35:48Z base start silence-read
+2026-12-29T05:35:51Z revised rain-limit LIMIT_OK 2160 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. continued=2172 EXIT 0
+2026-12-29T05:35:51Z revised complete
+2026-12-29T05:35:56Z village silence-inspect-1x PAIRED_OK [silence, inspect, 1x] 12553 EXIT 0
+2026-12-29T05:35:56Z village start silence-plain-Fast
+2026-12-29T05:37:12Z 5,179 gameplay checks passed with zero failures. Rain route all four variants match all 14 ticks. Pre-correction archive independently rejected by the new explanation check with exit 1.
+2026-12-29T05:37:26Z village silence-plain-Fast PAIRED_OK [silence, plain, Fast] 576 EXIT 0
+2026-12-29T05:37:26Z village start village-repeat
+2026-12-29T05:37:58Z base silence-read MATRIX_OK [silence, read] EXIT 0
+2026-12-29T05:37:58Z base start silence-limit
+2026-12-29T05:38:58Z routes silence-plain-1x MATCH_OK [silence, plain, 1x] 1828 EXIT 0
+2026-12-29T05:38:58Z routes start silence-plain-Fast
+2026-12-29T05:39:49Z village village-repeat SURVEY_OK 101046 EXIT 0
+2026-12-29T05:39:49Z village complete
+2026-12-29T05:40:48Z base silence-limit LIMIT_OK 2160 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. continued=2172 EXIT 0
+2026-12-29T05:40:48Z base complete
+2026-12-29T05:41:21Z routes silence-plain-Fast MATCH_OK [silence, plain, Fast] 595 EXIT 0
+2026-12-29T05:41:21Z routes start silence-read-1x
+2026-12-29T05:41:48Z Fresh Village Life checker VILLAGE_VERIFIED with FIRST_OK 122, LOGIC_OK 258, 26 writes, 26 fresh reads, all continuations, both coarse refusal samples and paired routes.
+2026-12-29T05:44:00Z routes silence-read-1x MATCH_OK [silence, read, 1x] 31428 EXIT 0
+2026-12-29T05:44:00Z routes start silence-read-Fast
+2026-12-29T05:46:53Z routes silence-read-Fast MATCH_OK [silence, read, Fast] 30195 EXIT 0
+2026-12-29T05:46:53Z routes complete
+2026-12-29T05:49:14Z d1 complete
+2026-12-29T05:49:22Z Village VILLAGE_VERIFIED
+2026-12-29T05:49:22Z Candidate PORT_VERIFIED
+2026-12-29T05:49:42Z Aggregate WHY_VERIFIED and seven rejection controls passed with restored positive.
