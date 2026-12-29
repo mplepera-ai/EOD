@@ -7,7 +7,7 @@ const Names = ["Alder","Briar","Clover","Dara","Elio","Fern","Gale","Holly","Iri
 	"Flint","Hazel","Ivy","Jade","Lark","Maple","Olive","Poppy","Robin","Willow"]
 const TASK = {"eat":"Eat a meal","rest":"Take a rest","set_table":"Set another place",
 	"socialize":"Talk","fetch_water":"Fetch water","tend_crops":"Tend the crops",
-	"construct_sacred_focus":"Build the cairn","attend_focus":"Visit the cairn","pray":"Pray","idle":"Stay home"}
+	"construct_sacred_focus":"Build the cairn","attend_focus":"Visit the cairn","pray":"Pray","idle":"At home"}
 const TOPIC = {"shower":"rain","shoots":"new shoots","steadier":"someone recovering","displacement":"a moving stone",
 	"glow":"a brief light","upright":"crops recovering","wilting":"wilting crops","lost":"withered crops"}
 const READING = {"possible_keeper":"Perhaps the valley keeper.","unsure":"Unsure what caused it.",
@@ -261,15 +261,57 @@ func _account(person: int, id: int) -> Dictionary:
 	else: body+="\nNo linked belief change."
 	return _page(name_of(person),"Memory · %d s"%a.tick,body,links)
 
-func _reason(e: Dictionary) -> String:
+# Only the recorded opportunity set is visible. Check it against the original
+# offer flags to catch a missing row, without rerunning allocation or scoring.
+func _offers(f: Dictionary) -> Dictionary:
+	if not f.get("candidates") is Array or not f.get("input") is Dictionary: return {}
+	if not f.input.get("context") is Dictionary or not f.input.get("needs") is Dictionary: return {}
+	var context: Dictionary=f.input.context
+	var expected:={"idle":0}
+	for key: String in ["food","rest","care","safety_destination"]:
+		if not context.get(key+"_available") is bool: return {}
+		if context[key+"_available"]:
+			expected[{"food":"eat","rest":"rest","care":"seek_care","safety_destination":"seek_safety"}[key]]=0
+	if not context.get("social_partner_id") is int: return {}
+	if context.social_partner_id:
+		if not valid(context.social_partner_id): return {}
+		expected.socialize=context.social_partner_id
+	if context.has("field"):
+		var field: Variant=context.field
+		if not field is Dictionary or not valid(field.get("site")) or not valid(field.get("evidence")): return {}
+		if field.get("action") not in ["pray","attend_focus","construct_sacred_focus","fetch_water","tend_crops","set_table"]: return {}
+		expected[field.action]=field.site
+	var jobs:=[]
+	var selected:={}
+	for row in f.candidates:
+		if not row is Dictionary or not expected.has(row.get("action_key")): return {}
+		var action: String=row.action_key
+		if not row.get("target_id") is int or expected[action]!=row.target_id or not row.get("final_score") is int: return {}
+		expected.erase(action)
+		if action!="idle": jobs.append(row)
+		if action==f.get("selected_action") and f.get("selected_target") is int and row.target_id==f.selected_target:
+			selected=row
+	if expected or not selected or not f.input.needs.get("hunger_bps") is int: return {}
+	return {"jobs":jobs,"selected":selected}
+
+func _task(row: Dictionary) -> String:
+	if row.action_key=="socialize": return "Talk with "+name_of(row.target_id)
+	return TASK.get(row.action_key,"Another task")
+
+func _reason(e: Dictionary, offers: Dictionary) -> String:
+	if not offers: return "The list of available tasks is incomplete."
 	var f: Dictionary=e.facts
 	var action: String=f.selected_action
+	var hungry: bool=f.input.needs.hunger_bps>0
+	if action=="idle":
+		var line:="No task was offered." if not offers.jobs else "No task was accepted."
+		if hungry and not f.input.context.food_available: line+=" Hungry, with no meal offered."
+		return line+" No recorded cause."
 	var why: String={
-		"eat":"Hungry, with a seat free.",
-		"rest":"Tired, with a mat free.",
-		"set_table":"Hungry, but every seat was taken.",
+		"eat":"A meal was offered.",
+		"rest":"A rest mat was offered.",
+		"set_table":"Hungry. No meal was offered." if hungry and not f.input.context.food_available else "A place to set was offered.",
 		"socialize":"There was a chance for company.",
-		"idle":"Staying home won this time.",
 		"construct_sacred_focus":"A belief about the keeper led to a joint building plan.",
 		"pray":"A belief about the keeper and a chance to pray mattered.",
 		"attend_focus":"A belief about the keeper and a chance to visit mattered."
@@ -284,25 +326,31 @@ func _reason(e: Dictionary) -> String:
 				why="Saw wilting crops at "+m.encoded_facts.place+". "+why
 	return why
 
-func _choice(e: Dictionary) -> String:
-	var f: Dictionary=e.facts
-	var picked:={}
-	var other:={}
-	for row: Dictionary in f.candidates:
-		if row.action_key==f.selected_action and row.target_id==f.selected_target: picked=row
-		elif not other or other.final_score<row.final_score: other=row
-	if not picked: return "Choice details unavailable."
+func _choice(f: Dictionary, offers: Dictionary) -> String:
+	if not offers: return ""
+	var jobs: Array=offers.jobs
+	var picked: Dictionary=offers.selected
 	var text:=""
-	var need: String={"hunger_bps":"Hunger","energy_bps":"Fatigue","social_bps":"Need for company"}.get(picked.pressure_key,"")
-	if need: text+="\n%s at choice · %s."%[need,"urgent" if picked.need_bps>=7500 else "raised" if picked.need_bps>=3500 else "low"]
-	for c: Dictionary in picked.trait_contributions:
-		if c.contribution_bps and c.trait_key in ["sociability","caution","boldness"]:
-			text+=" "+c.trait_key.capitalize()+(" added weight." if c.contribution_bps>0 else " reduced its weight.")
-	if picked.continuation_component: text+=" Continuing added weight."
-	if other and TASK.has(other.action_key):
-		text+="\nChoice points · %d vs %d for %s."%[picked.final_score,other.final_score,TASK[other.action_key].to_lower()]
-		if f.tie_break: text+=" A draw broke the tie."
-	else: text+="\nNo recorded alternative."
+	if jobs.size()==1:
+		text="\nOnly task offered · "+_task(jobs[0])+"."
+	elif jobs.size()>1:
+		var scores:=[]
+		for job: Dictionary in jobs: scores.append("%s %d"%[_task(job),job.final_score])
+		text="\nTask scores · "+", ".join(scores)+"."
+		if f.get("tie_break") and picked in jobs and picked.action_key in f.tie_break.action_keys:
+			text+=" A draw broke the tie."
+		# Attribute a difference only if the recorded steps isolate it.
+		elif jobs.size()==2 and picked in jobs:
+			var other: Dictionary=jobs[1] if jobs[0]==picked else jobs[0]
+			var traits: Array=picked.get("trait_contributions",[])
+			var mods: Array=picked.get("modifiers",[])
+			if traits.size()==1 and traits[0].get("trait_key")=="sociability" and mods and mods[0].get("key")=="trait" \
+					and picked.get("base_desire")==other.get("base_desire") and mods[0].get("input")==other.final_score \
+					and mods[0].get("output")==picked.final_score and picked.final_score>other.final_score:
+				text+=" Sociability lifted conversation from %d to %d."%[other.final_score,picked.final_score]
+	var need: String={"hunger_bps":"Hunger","energy_bps":"Fatigue","social_bps":"Need for company"}.get(picked.get("pressure_key"),"")
+	if need and picked.get("need_bps") is int:
+		text+="\n%s then · %s."%[need,"urgent" if picked.need_bps>=7500 else "raised" if picked.need_bps>=3500 else "low"]
 	return text
 
 func _outcome(e: Dictionary, links: Dictionary) -> String:
@@ -386,17 +434,20 @@ func _outcome(e: Dictionary, links: Dictionary) -> String:
 
 func _why(v: Dictionary, id: int, current: String) -> Dictionary:
 	var e:=event(id,"human.decision",v.id)
-	if not e or not TASK.has(e.facts.get("selected_action")) or not e.facts.get("selected_target") is int: return missing()
+	if not e or not TASK.has(e.facts.get("selected_action")) or not e.facts.get("selected_target") is int:
+		return _page(name_of(v.id),"Decision unavailable","The original decision is missing or incomplete. Available tasks are unknown.")
+	var offers:=_offers(e.facts)
+	if not offers: return _page(name_of(v.id),"Decision · %d s"%e.tick,_reason(e,offers))
 	var live: bool=v.current_intent!=null and v.current_intent.decision_event_id==id
 	var tag: String=("Why" if live else "Earlier")+" · %d s"%e.tick
 	var links:={}
-	var old: Variant=e.facts.input.previous_intent
+	var old: Variant=e.facts.input.get("previous_intent")
 	if old is Dictionary and valid(old.get("decision_event_id")) and old.decision_event_id<id:
 		links.older=address("why",v.id,old.decision_event_id)
 	var outcome:=_outcome(e,links)
 	var chosen: String=TASK[e.facts.selected_action]
 	if e.facts.selected_action=="socialize": chosen+=" with "+name_of(e.facts.selected_target)
-	var lines:=[chosen,_reason(e)]
+	var lines:=[chosen,_reason(e,offers)]
 	if outcome: lines.append(outcome)
 	elif not live and e.facts.selected_action!="idle": lines.append("No completion recorded.")
 	if live: lines.append("Now · "+current)
@@ -406,7 +457,7 @@ func _why(v: Dictionary, id: int, current: String) -> Dictionary:
 			var made:=event(update.facts.memory_created_event_id,"human.memory_created",v.id)
 			if made and _memory(v.id,made.facts.record.id):
 				links.follow=address("memory",v.id,made.facts.record.id)
-	return _page(name_of(v.id),tag,"\n".join(lines)+_choice(e),links)
+	return _page(name_of(v.id),tag,"\n".join(lines)+_choice(e.facts,offers),links)
 
 func _site(id: int, kind: String, anchor: int) -> Dictionary:
 	var focus: Dictionary=_view.world.spell.sacred
@@ -448,6 +499,12 @@ func _site(id: int, kind: String, anchor: int) -> Dictionary:
 
 func activity(v: Dictionary) -> String:
 	var line:=preload("res://presentation/read_models/inspection_view_builder.gd").activity(_view,v)
+	if line.begins_with("Table full"):
+		line="Off to set a place" if "off to" in line else "Assigned to set a place"
+	if line in ["Missed a table place","Missed a rest mat"]:
+		var intent: Variant=v.current_intent
+		if not intent is Dictionary or intent.action_key!="idle": return "At home"
+		return line+" · No recorded cause."
 	if v.current_intent!=null and v.current_intent.action_key=="socialize":
 		var target: Variant=v.current_intent.target_id
 		if valid(target) and line.ends_with(" "+str(target)):
@@ -470,12 +527,15 @@ func page(at: Array) -> Dictionary:
 			var lines:=[activity(v)]
 			if v.current_intent!=null:
 				var e:=event(v.current_intent.decision_event_id,"human.decision",person)
-				if e:
-					var reason:=_reason(e)
-					if e.facts.selected_action=="idle":
-						reason={"eat":"All meal places were taken.","rest":"All mats were taken."}.get(_view.world.spell.daily.denied.get(str(person)),"Free time at home.")
-					lines.append(reason)
-					links.why=address("why",person,e.event_id)
+				if valid(v.current_intent.decision_event_id):
+					links.why=address("why",person,v.current_intent.decision_event_id)
+				if not e:
+					lines.append("The original decision is unavailable.")
+				else:
+					var offers:=_offers(e.facts)
+					if offers and e.facts.selected_action=="idle" and lines[0].begins_with("Missed"):
+						lines.append("No task was offered." if not offers.jobs else "No task was accepted.")
+					else: lines.append(_reason(e,offers))
 			links.beliefs=address("beliefs",person)
 			lines.append("Health "+card.health.to_lower()+" · Hunger "+card.cues[0].cue.to_lower())
 			lines.append("Fatigue "+card.cues[1].cue.to_lower()+" · Company need "+card.cues[3].cue.to_lower())

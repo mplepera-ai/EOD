@@ -37,7 +37,7 @@ func village(at: int, rain:=0) -> RefCounted:
 	return s
 
 func unavailable(b: RefCounted,at: Array) -> void:
-	check(b.page(at)==b.missing(),"unavailable "+str(at))
+	check(b.page(at)==b.missing() or (at[0]=="why" and "Available tasks are unknown" in b.page(at).copy),"unavailable "+str(at))
 
 func household() -> void:
 	var s:=village(0)
@@ -46,7 +46,7 @@ func household() -> void:
 	b.bind(s,s.display_state())
 	var original: Dictionary=b.page(at)
 	check("Hungry" in original.copy and "Holly" not in original.copy,"original")
-	check(not original.links and "13 vs 5" in original.copy,"recorded alternative")
+	check(not original.links and "Only task offered" in original.copy and "vs" not in original.copy,"single offer")
 	unavailable(b,["why",13,46])
 	unavailable(b,["site",104,0])
 	for bad in [true,false,0,-2,6.0,"6",null]:
@@ -68,8 +68,9 @@ func household() -> void:
 	var f:=Fixture.new(s)
 	f.view.world.villagers[0].needs.hunger_bps=9999
 	check(f.book().page(at)==done,"no rescoring")
-	f.events[46].facts.candidates.pop_front()
-	check("No recorded alternative" in f.book().page(at).copy,"no fabricated rival")
+	var idle: Dictionary=f.events[46].facts.candidates.pop_front()
+	check("incomplete" in f.book().page(at).copy,"no fabricated rival")
+	f.events[46].facts.candidates.push_front(idle)
 	f.events[184].actors=[13.0]
 	check("Later use unknown" in f.book().page(at).copy,"float actor")
 	f.events[86].parent_event_ids=[86]
