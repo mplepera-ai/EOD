@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ALLOC plain id=55 next=56 continued=c6b5e0578e21ac83dd1126a62e8c36358eee5effc1fdfc9966bc137886edb4a6
+ALLOC rain id=0 next=56 continued=ef24bb1527966f4f83a9fefe480fb003bce9914f7b778197bde9108f839c4dd2
+ALLOC powers id=0 next=56 continued=430abce6f68e9cfa599d4f8462a93d3002dd49abeb50059ca9ff70b7bb00685a
+ALLOC witnesses id=0 next=57 continued=235e4c78efbd8190f82ef30bdd5cbff7e10ed443c36d0ba4acac62d8760a0e8c
+ALLOC stories id=0 next=57 continued=23707439cb8412e65a56b4ad285484148cc6f6a04e114af351e7373b2bfd78f2
+ALLOC settlement id=0 next=65 continued=ab29f015ff03613f55a877ee5f0364eb5f59a776bf4458824abd9deea8bd4770
+ALLOC drought id=0 next=70 continued=313584d73e791a60fcb7c06a47eb35590863be2d695368a4584d06e352cd21dd
+ALLOC focus id=0 next=70 continued=b5d66adf129dccb13cc93402941607259e9cf53cf489884250b832c7e624b5e0
+ALLOCATOR_OK profiles=8
