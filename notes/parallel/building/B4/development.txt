@@ -1,0 +1,118 @@
+Development traces from intermediate worktrees
+
+First timber test, unresolved local type
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "off" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_build/test_building.gd:105)
+ERROR: Failed to load script "res://prototypes/eod_build/test_building.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+
+Second timber test, harness requested a fourth step after arrival
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B4 74 footprint cells + 3 entrance cells, 308 conflict checks
+ERROR: move at 501 failed { "ok": false, "reason": "expected_deliver" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _act (res://prototypes/eod_build/test_building.gd:29)
+       [2] _adversarial (res://prototypes/eod_build/test_building.gd:141)
+       [3] _test (res://prototypes/eod_build/test_building.gd:225)
+six tick=28 installed=6 stored=0 yard=0 lost=0 labor=4 shelter=1 storage=0 sha256=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+late tick=39 installed=3 stored=3 yard=0 lost=0 labor=3 shelter=0 storage=3 sha256=778d4f5fc94d6165bc034942b7871077bc13227d95467ed5af5550b137936d4f
+partial tick=12 installed=2 stored=0 yard=4 lost=0 labor=1 shelter=0 storage=0 sha256=44de1a1cc6995dde8cf513e726cc7e68c9d6eecfb14edec563be5715e97eba3f
+cancel tick=43 installed=3 stored=2 yard=0 lost=1 labor=5 shelter=0 storage=3 sha256=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+repair tick=42 installed=3 stored=2 yard=0 lost=1 labor=4 shelter=0 storage=3 sha256=a19b115640b1a24bc4a025bd81b51d3678271675d360f8a88b0cfdac2784053b
+B4 checks=3908 failures=1
+
+Expanded geometry test against e237795 before drawing the narrower stacks inside the shed parcel
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B4 74 footprint cells + 3 entrance cells, 308 conflict checks
+six tick=28 installed=6 stored=0 yard=0 lost=0 labor=4 shelter=1 storage=0 sha256=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+late tick=39 installed=3 stored=3 yard=0 lost=0 labor=3 shelter=0 storage=3 sha256=778d4f5fc94d6165bc034942b7871077bc13227d95467ed5af5550b137936d4f
+partial tick=12 installed=2 stored=0 yard=4 lost=0 labor=1 shelter=0 storage=0 sha256=44de1a1cc6995dde8cf513e726cc7e68c9d6eecfb14edec563be5715e97eba3f
+cancel tick=43 installed=3 stored=2 yard=0 lost=1 labor=5 shelter=0 storage=3 sha256=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+repair tick=42 installed=3 stored=2 yard=0 lost=1 labor=4 shelter=0 storage=3 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+Stone fixture only, installed once on shed posts, missing pad blocks the claim
+ERROR: 301-1 within plot 502 at receipt 11
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-2 within plot 502 at receipt 11
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-3 within plot 502 at receipt 20
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-1 within plot 502 at receipt 23
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-3 within plot 502 at receipt 23
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 302-1 within plot 502 at receipt 32
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-1 within plot 502 at receipt 11
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-2 within plot 502 at receipt 11
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 301-3 within plot 502 at receipt 20
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+ERROR: 302-1 within plot 502 at receipt 32
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://prototypes/eod_build/test_building.gd:16)
+       [1] _parcels (res://prototypes/eod_build/test_building.gd:280)
+       [2] _playback (res://prototypes/eod_build/test_building.gd:305)
+       [3] _test (res://prototypes/eod_build/test_building.gd:326)
+B4 playback commits=164 parcel pairs checked=169 schedules=2
+B4 checks=5596 failures=10
+
+First draft of supplemental cancellation driver, missing parentheses in assert, exit=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Expected "(" after "assert".
+          at: GDScript::reload (sweep.gd:55)
+ERROR: Failed to load script "sweep.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

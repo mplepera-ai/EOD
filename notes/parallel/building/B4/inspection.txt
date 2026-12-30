@@ -1,0 +1,23 @@
+name of display:    127.0.0.1:85
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101016
+Warning: getifaddrs returns Operation not permitted
+Warning: getifaddrs returns Operation not permitted
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+award (1280, 720) tick=5 { "incoming": 0, "yard": 6, "held": 6, "cargo": 0, "staged": 0, "installed": 0, "stored": 0, "lost": 0, "labor": 0, "storage": 0, "shelter": 0, "shortfall": 1 }
+cottage (1280, 720) tick=28 { "incoming": 0, "yard": 0, "held": 0, "cargo": 0, "staged": 0, "installed": 6, "stored": 0, "lost": 0, "labor": 4, "storage": 0, "shelter": 1, "shortfall": 0 }
+shortage (1280, 720) tick=5 { "incoming": 1, "yard": 5, "held": 3, "cargo": 0, "staged": 0, "installed": 0, "stored": 0, "lost": 0, "labor": 0, "storage": 0, "shelter": 0, "shortfall": 1 }
+staged (1280, 720) tick=11 { "incoming": 0, "yard": 4, "held": 1, "cargo": 0, "staged": 2, "installed": 0, "stored": 0, "lost": 0, "labor": 0, "storage": 0, "shelter": 0, "shortfall": 1 }
+shed (1280, 720) tick=39 { "incoming": 0, "yard": 0, "held": 0, "cargo": 0, "staged": 0, "installed": 3, "stored": 3, "lost": 0, "labor": 3, "storage": 3, "shelter": 0, "shortfall": 1 }
+ledger (1280, 720) tick=39 { "incoming": 0, "yard": 0, "held": 0, "cargo": 0, "staged": 0, "installed": 3, "stored": 3, "lost": 0, "labor": 3, "storage": 3, "shelter": 0, "shortfall": 1 }
+Ledger toggles=32 unchanged=778d4f5fc94d6165bc034942b7871077bc13227d95467ed5af5550b137936d4f
+partial (1280, 720) tick=12 { "incoming": 0, "yard": 4, "held": 4, "cargo": 0, "staged": 0, "installed": 2, "stored": 0, "lost": 0, "labor": 1, "storage": 0, "shelter": 0, "shortfall": 1 }
+salvage (1280, 720) tick=12 { "incoming": 0, "yard": 4, "held": 1, "cargo": 0, "staged": 1, "installed": 0, "stored": 0, "lost": 1, "labor": 2, "storage": 0, "shelter": 0, "shortfall": 1 }
+cancel (1280, 720) tick=43 { "incoming": 0, "yard": 0, "held": 0, "cargo": 0, "staged": 0, "installed": 3, "stored": 2, "lost": 1, "labor": 5, "storage": 3, "shelter": 0, "shortfall": 1 }
+damage (1280, 720) tick=23 { "incoming": 0, "yard": 3, "held": 0, "cargo": 0, "staged": 0, "installed": 2, "stored": 0, "lost": 1, "labor": 3, "storage": 0, "shelter": 0, "shortfall": 1 }
+repair (1280, 720) tick=42 { "incoming": 0, "yard": 0, "held": 0, "cargo": 0, "staged": 0, "installed": 3, "stored": 2, "lost": 1, "labor": 4, "storage": 3, "shelter": 0, "shortfall": 1 }
+VIEWPORT_OK
+Godot exit=0

@@ -1,0 +1,66 @@
+B4 b040932f254cc71837b5727a2545d2b0f24652a3 • direct worksite launches, 1.5x, fixed 16 fps
+
+six
+name of display:    127.0.0.1:85
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101016
+Warning: getifaddrs returns Operation not permitted
+Warning: getifaddrs returns Operation not permitted
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 16 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: frame.png
+224 frames at 16 FPS (movie length: 00:00:14:00), recorded in 00:08:08 (2% of real-time speed).
+CPU render time: 1.60 seconds (average: 7.12 ms/frame)
+GPU render time: 333.88 seconds (average: 1490.54 ms/frame)
+Encoding time: 83.02 seconds (average: 370.63 ms/frame)
+--------------------------------------------------------------------------------
+Godot exit=0
+
+late
+name of display:    127.0.0.1:85
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101016
+Warning: getifaddrs returns Operation not permitted
+Warning: getifaddrs returns Operation not permitted
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 16 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: frame.png
+288 frames at 16 FPS (movie length: 00:00:18:00), recorded in 00:05:28 (5% of real-time speed).
+CPU render time: 1.26 seconds (average: 4.36 ms/frame)
+GPU render time: 225.47 seconds (average: 782.87 ms/frame)
+Encoding time: 58.69 seconds (average: 203.79 ms/frame)
+--------------------------------------------------------------------------------
+Godot exit=0
+
+FFmpeg 7.1.6, H.264 CRF 18, six then late, silent, encode exit=0
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "16/1",
+            "duration": "32.000000",
+            "nb_frames": "512",
+            "nb_read_frames": "512"
+        }
+    ]
+}
+ffprobe exit=0
+1275524 B4/shared-timber.mp4
+Full decode with ffmpeg -v error -xerror exit=0

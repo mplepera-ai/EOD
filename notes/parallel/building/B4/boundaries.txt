@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+six build boundaries=23 accepted=7
+late build boundaries=17 accepted=6
+Cancel boundaries=40 accepted=13 busy carrying=20 away from plot=7
+Across independent cases recovered=26 lost=8 salvage ticks=92
+CANCEL_OK

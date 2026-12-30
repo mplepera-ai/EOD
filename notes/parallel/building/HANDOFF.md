@@ -1,246 +1,104 @@
 # Session 4 · Resources and construction
 
-**B3 · Build and occupy the first home · Ready for Matthew’s review**
+**B4 · A cottage and a stockpile shed share six logs · Ready for Matthew’s review**
 
-[Watch the 50-second run](B3/first-home.mp4) · [Review the stages and controls](B3/README.md) · [Trace each log](B3/materials.csv) · [Draft PR 18](https://github.com/mplepera-ai/EOD/pull/18) · [Previous B2 handoff](https://github.com/mplepera-ai/EOD/blob/34ef94982f449b53dccd06015328d0449b51a3fc/notes/parallel/building/HANDOFF.md)
+[Watch the comparison](B4/shared-timber.mp4) · [See the five outcomes](B4/README.md) · [Track a log](B4/materials.csv) · [Reproduce the checks](B4/reproduce.md) · [Draft PR 18](https://github.com/mplepera-ai/EOD/pull/18) · [B3 handoff](https://github.com/mplepera-ai/EOD/blob/42f10321bfab0f797fe86a74de6ec9eeebcd22f0/notes/parallel/building/HANDOFF.md)
 
-Household 101 needs one more shelter place. That shortage starts the project. Plot 501 passes the access check, the workers deliver six logs, and builder 202 spends four work units. The household gains its one place at tick 141. The same scene with no timber stays at the pegged footprint. Neither example requires player orders.
+One log changes which building goes up first. With six logs in the yard, household 101 gets one shelter place. With five ready and one still in the carrier’s hands, the crew commits three to the shed. The last arrival brings the total to six in both runs. The shed stores the other three and the household still lacks shelter.
 
-Matthew dispatched B3 only, with B2 verification, required tests and evidence on the existing draft. The inherited launcher assertion still fails on both revisions. Owner acceptance, integration and merge remain pending.
+Matthew dispatched B4 only. The existing launcher assertion fails on both game trees. No outstanding B4 implementation decision. Matthew’s acceptance and integration remain pending. Keep PR 18 unmerged.
 
-## Run the example
+## Run the comparison
 
-Use the official Godot `4.7.2.stable.official.ed1daf0bf` build with assertions and Mobile rendering. From the repository root on the handoff commit, use a disposable home throughout.
+From the B4 evidence revision, launch the worksite directly using Godot `4.7.2.stable.official.ed1daf0bf` with assertions.
 
 ```sh
-set -eu
-scratch="$(mktemp -d)"
-test_home() {
-    export XDG_DATA_HOME="$scratch/$1/data" XDG_CONFIG_HOME="$scratch/$1/config" XDG_CACHE_HOME="$scratch/$1/cache"
-    mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
-}
-test_home worksite
-godot --path game --rendering-method mobile res://prototypes/eod_build/worksite.tscn
+home="$(mktemp -d)"
+export XDG_DATA_HOME="$home/data" XDG_CONFIG_HOME="$home/config" XDG_CACHE_HOME="$home/cache"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+godot --path game --rendering-method mobile res://prototypes/eod_build/worksite.tscn -- --b4
 ```
 
-Use **I** or select **Inspect** to check remaining deliveries, installed IDs, work, shelter and the reason for a delay. **Space** pauses playback and **R** replays. Append `-- --five` to see why a fifth log cannot finish the roof. The [test launches](B3/startup.txt) cover all options.
+Press **2** to replay the choice while 201 holds the last piece. **1** returns to six ready. **3**, **4** and **5** show a paused frame, cancellation and repair. **I** inspects individual timber IDs, **Space** pauses playback and **R** replays. The crew works without player commands. Launching the worksite without an option still runs B3.
 
-| Option after `--` | Expected and observed outcome |
-| --- | --- |
-| No option | All three chapters run continuously. The door opens only after the final work. |
-| `--b1` or `--b2` | Original review runs ending at the first delivery or at six delivered. The B2 view starts at the shortage. |
-| `--zero-need` | No proposal or harvesting. |
-| `--occupied-cell`, `--service-route`, `--reserved-cell` | Footprint rejected with no partial reservation. |
-| `--closed-door` or `--no-access` | The site is ineligible before felling. The doorway is obstructed or no route reaches it. |
-| `--no-timber` | Pegs only, zero labor and zero new shelter. |
-| `--five` | Walls, four installed, 302-2 on site, 302-3 loose at the stump. |
-| `--paused` | Labor stops after the frame with four logs on site. |
-| `--blocked` | Entrance closes after the roof. Six installed, three work, one unmet need. |
-
-The last two examples stay interrupted for inspection. The automated tests also restore and resume both. Clearing an interruption spends nothing. Each still needs the remaining work.
-
-## Source and evidence
+## Source record
 
 | Item | Revision |
 | --- | --- |
-| Documentation | `docs/1b-gameplay-prompts` at `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21` · [Map](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/README.md) · [Agreement](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/contracts.md) · [Roadmap](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/04-building.md) |
-| Worktree | `../building` on `prototype/resources-construction` tracking `origin/prototype/resources-construction`. Clean on entry. No local changes needed to continue. |
-| Base | `develop` at `7156d5c8ac0216bc169156a94a5b321b247c61db`, game tree `ece162075f7c2b0af82dd29674770b2ef3a06f54` |
-| [B2 code](https://github.com/mplepera-ai/EOD/commit/a8b792d4c672ca25414fa512692a0a36cacdbbb3) | `a8b792d4c672ca25414fa512692a0a36cacdbbb3` · game tree `12fc995adfd32ede2b6f146e4cae4d594e5c5123` · prototype tree `b11e2e47144ae6d8ff06a96cb5a29fc7fc6d2d1a` |
-| [B3 starting parent](https://github.com/mplepera-ai/EOD/commit/34ef94982f449b53dccd06015328d0449b51a3fc) | `34ef94982f449b53dccd06015328d0449b51a3fc`, the B2 notes commit. Identical game tree to tested B2. |
-| [Tested B3 code](https://github.com/mplepera-ai/EOD/commit/466ecf999197423dbd54e8a7111ee2ef491be6a9) | `466ecf999197423dbd54e8a7111ee2ef491be6a9` · game tree `13ce7648562a8d8e536520eb5af213e9b7e43150` |
-| [Tested directory](https://github.com/mplepera-ai/EOD/tree/466ecf999197423dbd54e8a7111ee2ef491be6a9/game/prototypes/eod_build) | `game/prototypes/eod_build/` · tree `2d37a95019739cad8076c87dd0be845432557997` |
-| [Shared first-home input](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/first-home.json) | Byte-identical copy in the prototype. Git blob `c6b5fac2f6244de9f786d2651a8c64f264b23a4f`. Seed 104. |
-| Handoff | Separate notes-only child of the code checkpoint. [Checksums](B3/checksums.sha256) cover this handoff, the prototype and B3 evidence. Use `git log -1 --format=%H -- notes/parallel/building/B3/checksums.sha256` here for the evidence SHA. |
+| Instructions | `docs/1b-gameplay-prompts` at `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21` · [Map](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/README.md) · [Agreement](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/contracts.md) · [Roadmap](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/04-building.md) · [Handoff requirements](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/handoff.md) |
+| Worktree | `../building` on `prototype/resources-construction` tracking `origin/prototype/resources-construction`. Clean on entry. No uncommitted files needed to continue. |
+| Base | `develop` at `7156d5c8ac0216bc169156a94a5b321b247c61db` · game tree `ece162075f7c2b0af82dd29674770b2ef3a06f54` |
+| B3 verification | [Tested code](https://github.com/mplepera-ai/EOD/commit/466ecf999197423dbd54e8a7111ee2ef491be6a9) `466ecf999197423dbd54e8a7111ee2ef491be6a9` and [starting parent](https://github.com/mplepera-ai/EOD/commit/42f10321bfab0f797fe86a74de6ec9eeebcd22f0) `42f10321bfab0f797fe86a74de6ec9eeebcd22f0` both have game `13ce7648562a8d8e536520eb5af213e9b7e43150` and prototype `2d37a95019739cad8076c87dd0be845432557997`. |
+| Timber checkpoint | [`f511f6a78e1aa09eceebcda57e685e866685598c`](https://github.com/mplepera-ai/EOD/commit/f511f6a78e1aa09eceebcda57e685e866685598c) · game `8b4a478b099b2c604f053f470668aed2270be20a` · [3,908 checks](B4/test-timber-only.txt) before the optional stone fixture |
+| First rendered version | [`e23779598a0bb0a23fa0b3857359df048aab0024`](https://github.com/mplepera-ai/EOD/commit/e23779598a0bb0a23fa0b3857359df048aab0024) · followed by the presentation correction and stronger tests below |
+| Tested B4 code | [`b040932f254cc71837b5727a2545d2b0f24652a3`](https://github.com/mplepera-ai/EOD/commit/b040932f254cc71837b5727a2545d2b0f24652a3) · game `41407df64422dfa91e1969985013f86997db2180` · [prototype](https://github.com/mplepera-ai/EOD/tree/b040932f254cc71837b5727a2545d2b0f24652a3/game/prototypes/eod_build) `7e74ee336460193df7dd84461250bb95e972b1e1` |
+| Inputs | [First home](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/first-home.json) · identical Git blob `c6b5fac2f6244de9f786d2651a8c64f264b23a4f` · seed 104. [Optional stone pad](https://github.com/mplepera-ai/EOD/blob/b040932f254cc71837b5727a2545d2b0f24652a3/game/prototypes/eod_build/stone-pad.json) · separate blob `0c1e541179491cd89c39514efbc5165d2c853a9a` |
+| Handoff | Notes-only child of the tested code. [Checksums](B4/checksums.sha256) cover the prototype, this handoff and all other B4 evidence. Resolve the evidence SHA with `git log -1 --format=%H -- notes/parallel/building/B4/checksums.sha256`. |
 
-## Construction and accounting
+## What is shared
 
-- `cottage_plot.gd` tests the single fixture parcel. Its 25 half-meter cells must be free. A four-direction search on the 13 × 13 grid finds a nine-cell approach from the protected service lane to the door. Reservation happens only after every check succeeds. The builder rechecks ownership and access at work boundaries.
-- `cottage_workers.gd` uses the scripted B2 supplier. At tick 133 all six logs have arrived. The crew steps clear of the walls over four ticks. Worker 202 reaches the work position at (378, 388) cm. None of those steps costs construction labor.
-- `cottage_run.gd` computes available stock from the uninstalled IDs in the delivery history. Frame, walls and roof each consume two distinct logs and one work unit. Occupancy costs the fourth work unit and zero logs. The grant names household 101 and site 501. Retrying the same command returns the existing receipt. A conflicting retry, a stage skip and a second proposal cannot change the balance.
-- The [14 cottage events](B3/construction.jsonl) reference the [39 supplier events](B2/receipts.jsonl) by delivery ID. The streams have separate numbering. Each installment reports the builder, log IDs, delivery sources, work, balances and causal parent. [Independent reconciliation](B3/review.md) follows each log from harvest to installation.
-- `worksite.gd`, `clearing.gd`, `cottage.gd` and `receipt_strip.gd` show committed stages. The original banded logs move from delivery stock into the cottage. A closed door and dark windows distinguish a finished roof from an occupied home. The camera and inspection card cannot grant work or shelter.
+- **Plans.** `building_plans.gd` holds the recipes and service each project provides. B3 reads the same cottage rows and installment calculation. The cottage costs two logs each for the frame, walls and roof. The shed costs two for the posts and one for the canopy. Opening either building costs one final work unit and no logs.
+- **Supply.** `building_supply.gd` runs the B2 supplier and checks its fingerprint. Tree 303 remains standing. B4 uses a local staging yard for plot 501, with the supplier just before or after the final unload at ticks 132 and 133. B4’s numbered events start separately. Each use of timber refers to [B2 delivery IDs](B2/receipts.jsonl).
+- **Land.** `building_land.gd` reserves a 7 × 7 cottage and 5 × 5 shed on a half-meter grid with separate entrances. It protects the service lane, both work positions and the loading area. Releasing one plot leaves the other intact.
+- **Choice.** `building_tasks.gd` considers only projects the yard can fully fund. It orders eligible work by repair, plan priority and site ID. Shelter outranks storage when both are affordable. A claim protects IDs still in stock. Worker 202 carries at most two at a time. Movement uses the B2 distance limits.
+- **Transactions.** Both plans use `building_run.gd` for proposals, reservation, claims, deliveries, work, commissioning, suspension, repair, stock transfers and cancellation. A failed command leaves the prior state intact. Retrying a committed command returns its receipt. Capacity depends on completed, undamaged work. Inspection returns copies.
+- **Scope.** `building_workers.gd` issues scripted fixture commands. `yard_playback.gd`, `yard_art.gd`, `stockpile.gd` and `yard_strip.gd` present the results. Storage request 102, plot 502, priorities, shed costs, salvage and damage are local test assumptions. The optional stone experiment starts with one pad at the site, outside the five timber examples. There is no stone supply chain.
 
-## Reproduce the focused checks
+## Evidence and limits
 
-Run the shell blocks in order. Fetch the branch and inspect any newer handoff and diff before resuming. The recorded environment was Debian 13 x86-64 with Godot executable SHA-256 `8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e`. The B2 manifest includes its old handoff and scene files, so verify that manifest inside its original archive.
+[Commands, fresh homes, inputs, tool settings and expected checks](B4/reproduce.md) · [Control driver and independent audit](B4/review.md)
 
-```sh
-b2=34ef94982f449b53dccd06015328d0449b51a3fc
-b3=466ecf999197423dbd54e8a7111ee2ef491be6a9
-notes=notes/parallel/building
-git merge-base --is-ancestor a8b792d4c672ca25414fa512692a0a36cacdbbb3 "$b2"
-git merge-base --is-ancestor "$b2" "$b3"
-git merge-base --is-ancestor "$b3" HEAD
-git rev-parse HEAD HEAD:game HEAD:game/prototypes/eod_build
-git diff --exit-code a8b792d4c672ca25414fa512692a0a36cacdbbb3 "$b2" -- game
-git diff --exit-code "$b3" HEAD -- game
-git diff --exit-code "$b2" HEAD -- "$notes/B1" "$notes/B2"
-git diff --exit-code 7156d5c8ac0216bc169156a94a5b321b247c61db HEAD -- . ':!game/prototypes/eod_build/' ':!notes/parallel/building/'
-sha256sum -c "$notes/B3/checksums.sha256"
-old="$scratch/before"
-mkdir "$old"
-git archive "$b2" game "$notes" | tar -xf - -C "$old"
-(cd "$old" && sha256sum -c "$notes/B2/checksums.sha256")
-```
-
-Run two clean repetitions on each revision. The next block also extracts the [B2 sweep](B2/boundaries.md). All probe folders must be new. Each writer and reader uses a separate Godot process.
-
-```sh
-awk '/^```gdscript$/{copy=1;next} /^```$/{copy=0} copy' "$notes/B2/boundaries.md" > "$scratch/boundaries.gd"
-for rev in before after; do
-    project=game
-    if [ "$rev" = before ]; then project="$old/game"; fi
-    for pass in 1 2; do
-        key="$rev-$pass"
-        out="$scratch/results-$key"
-        mkdir "$out"
-        for test in timber supply; do
-            test_home "$key-$test"
-            godot --headless --path "$project" --script "res://prototypes/eod_build/test_$test.gd" > "$out/test-$test.txt" 2>&1
-        done
-        for mode in write read; do
-            test_home "$key-$mode"
-            godot --headless --path "$project" --script res://prototypes/eod_build/supply_probe.gd -- "$mode" "$out" > "$out/$mode.txt" 2>&1
-        done
-        cmp "$out/test-timber.txt" "$notes/B1/test-timber.txt"
-        cmp "$out/continuous.jsonl" "$out/restarted.jsonl"
-        for name in test-supply.txt tasks.jsonl receipts.jsonl restart.json continuous.jsonl restarted.jsonl; do
-            cmp "$out/$name" "$notes/B2/$name"
-        done
-    done
-    diff -r "$scratch/results-$rev-1" "$scratch/results-$rev-2"
-    test_home "$rev-sweep"
-    godot --headless --path "$project" --script "$scratch/boundaries.gd" > "$scratch/$rev-sweep.txt" 2>&1
-done
-diff -r "$scratch/results-before-1" "$scratch/results-after-1"
-cmp "$scratch/before-sweep.txt" "$scratch/after-sweep.txt"
-for pass in 1 2; do
-    out="$scratch/cottage-$pass"
-    mkdir "$out"
-    test_home "home-$pass-test"
-    godot --headless --path game --script res://prototypes/eod_build/test_cottage.gd > "$out/test-cottage.txt" 2>&1
-    for mode in write read; do
-        test_home "home-$pass-$mode"
-        godot --headless --path game --script res://prototypes/eod_build/cottage_probe.gd -- "$mode" "$out" > "$out/$mode.txt" 2>&1
-    done
-    for name in test-cottage.txt construction.jsonl move-in.json; do
-        cmp "$out/$name" "$notes/B3/$name"
-    done
-done
-diff -r "$scratch/cottage-1" "$scratch/cottage-2"
-```
-
-The [construction checkpoints](B3/move-in.json) are trusted, same-engine experiments after supply closes. They carry the original supplier state, project history, footprint, command results and grant. The writer produces temporary `roof.bin` and `occupied.bin` files. The reader finishes the roof and separately reloads the occupied cottage. The B2 probe covers the earlier mid-haul restart. No live slots or production saves are used.
-
-## Compatibility and rendered review
-
-The startup and settlement runs used clean archives of each game tree. The commands below reuse `old` and `test_home` from above. Record the suite exit even on failure. Check [the startup log](B3/startup.txt), [village results](B3/village.txt) and both full transcripts.
-
-```sh
-for rev in before after; do
-    project=game
-    if [ "$rev" = before ]; then project="$old/game"; fi
-    test_home "$rev-default"
-    godot --headless --path "$project" --verbose --fixed-fps 30 --quit-after 5
-    test_home "$rev-village"
-    godot --headless --path "$project" --verbose --fixed-fps 30 --quit-after 5 res://preview/village_life.tscn
-    test_home "$rev-suite"
-    status=0
-    godot --headless --path "$project" --script res://tests/run.gd || status=$?
-    echo "suite exit=$status"
-done
-for logic in 1e-1b 1e-2; do
-    test_home "logic-$logic"
-    godot --headless --path game -s "$PWD/notes/$logic/logic.gd"
-done
-for tick in 12 24 96; do
-    test_home "offers-$tick"
-    for mode in write read; do
-        godot --headless --path game -s "$PWD/notes/1e-2/offers.gd" -- "$tick" "$mode"
-    done
-done
-scene=res://prototypes/eod_build/worksite.tscn
-test_home direct-default
-godot --headless --path game --fixed-fps 20 --quit-after 2040 "$scene"
-for option in b1 b2 no-timber five paused blocked zero-need occupied-cell reserved-cell service-route closed-door no-access; do
-    case "$option" in
-        b1) frames=440 ;;
-        b2) frames=1400 ;;
-        five|paused|blocked) frames=2040 ;;
-        *) frames=120 ;;
-    esac
-    test_home "direct-$option"
-    godot --headless --path game --fixed-fps 20 --quit-after "$frames" "$scene" -- "--$option"
-done
-```
-
-The [movie](B3/first-home.mp4) uses the unmodified scene at twice playback speed without input. The [inspection and control images](B3/README.md) are separate viewport captures at 1280 × 720. [Review instructions](B3/review.md) include the inspection driver and independent material check. The recorded X11 display used private Xvfb, Mesa llvmpipe, Vulkan Mobile and FFmpeg 7.1.6. Godot recorded the project viewport at 1152 × 648.
-
-```sh
-test_home movie
-out="$(mktemp -d)"
-godot --path game --display-driver x11 --rendering-method mobile --rendering-driver vulkan \
-  --audio-driver Dummy --resolution 1280x720 --fixed-fps 16 --time-scale 2 --disable-vsync \
-  --quit-after 800 --write-movie "$out/frame.png" res://prototypes/eod_build/worksite.tscn
-ffmpeg -v error -framerate 16 -i "$out/frame%08d.png" -frames:v 800 -c:v libx264 -crf 19 \
-  -preset slow -pix_fmt yuv420p -movflags +faststart -an "$out/first-home.mp4"
-ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,nb_read_frames,nb_frames,duration -of json "$out/first-home.mp4"
-ffmpeg -v error -xerror -i "$out/first-home.mp4" -f null -
-```
-
-The display reported two interface enumeration warnings. Rendering continued over loopback. The baseline shared the host with development. Functional checks, rendering and regression tests overlapped in separate disposable homes. None of their timings establishes device performance or a benchmark comparison.
-
-## Results and first divergences
+The recorded environment was Debian 13 x86-64. Godot executable SHA-256 `8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e`. Clean game archives and disposable test homes were used. Functional runs and software rendering overlapped on a shared host. No comparison of timings, benchmark or device performance is claimed.
 
 | Check | Expected and observed |
 | --- | --- |
-| [Verify B2](B3/verify-b2.txt) | Correct ancestry, matching game and prototype hashes, all 32 original checksums and the pinned input passed. Two clean passes on B2 and two on B3 each passed B1’s 427 checks and B2’s 1,992 checks. All focused runs exited 0. |
-| [Two-log restart](B2/restart.json) | Every writer and reader exited 0. Continuous and restored traces matched for all 39 rows from tick 95 to 133. The B2 task, receipt and restart samples matched byte for byte. Both [sweeps](B2/boundaries.md) passed 100 restores, 4,950 later ticks and 140 interruption cases. |
-| [B3 tests](B3/test-cottage.txt) | Exit 0 twice, 1,213 checks each. Covered 75 footprint conflicts, access, duplicate proposals, premature and stale work, ten scenario controls, material conservation, damaged checkpoints, retry, pause, replay and read-only inspection. Both runs gave the same ordered results. |
-| [Move-in](B3/reload.txt) | Two independent writer and reader pairs exited 0. All outputs matched between runs. The roof and occupied paths each repeated 32 reads and retries. Both ended with one grant, zero shortage and the same fingerprint as uninterrupted play. |
-| [Additional construction sweep](B3/boundaries.md) | Exit 0 twice. Each pass restored all 36 post-supply boundaries across five scenarios and matched 152 later ticks. This includes each approach step and resumption after both interruptions. |
-| [Startup](B3/startup.txt) | Both standard and Village Life launches exited 0 before and after. Their verbose logs were byte-identical. No prototype loaded on either path. All 13 direct worksite launches exited 0. |
-| [Village checks](B3/village.txt) | All eight processes exited 0. Passed 258 Village Life and 127 Village Book checks, plus separate write and read runs at ticks 12, 24 and 96. The combined transcript matched B2 exactly. |
-| [Full B2 suite](B3/b2-suite.txt) and [full B3 suite](B3/b3-suite.txt) | Both exited 1. Each passed 5,178 of 5,179 checks across 56 groups. Only the existing launcher assertion failed. The transcripts matched after masking microsecond measurements. |
-| [Movie](B3/capture.txt) and [inspection](B3/inspection.txt) | Exit 0. Encoded and decoded 800 frames at 16 fps. The inspection driver recorded nine states. After 32 viewport clicks the fingerprint and single grant were unchanged. |
+| [Verify B3](B4/verify-b3.txt) | Ancestry, tree hashes, shared input and all 40 checksums passed. Two clean passes before and after each passed B1’s 427, B2’s 1,992 and B3’s 1,213 checks. Exit 0 throughout. The complete runs, including packets, matched byte for byte. |
+| [Earlier restarts](B4/verify-b3.txt) | Two-log haul matched all 39 rows from ticks 95–133. Each [B2 sweep](B2/boundaries.md) covered 100 restores, 4,950 later ticks and 140 interruptions. Roof and occupied probes each retried and inspected 32 times with one grant. Each [B3 sweep](B3/boundaries.md) covered 36 restores and 152 later ticks. |
+| [B4 checks](B4/test-building.txt) | Two passes of 5,654 checks, exit 0 each. Reversed proposal order, conflicts, movement bounds, rejection, replay, copied views, damaged packets, shortage, service, maintenance and stone covered. All 308 footprint and access conflicts refused atomically. Both parcels, including the visible timber, were checked at 164 transitions and five settled endpoints. Different frame schedules ended identically. |
+| [Restart](B4/reload.txt) | Two fresh writer/reader pairs, all exit 0. Each restored 169 checkpoints, matched 3,113 later ticks and ended at the expected stop. All packets, ordered histories, [fingerprints](B4/restart.json) and outputs matched between repetitions. Same-engine trusted test packets only. |
+| [Cancellation sweep](B4/boundaries.md) | Two identical runs, exit 0. Across 40 active build boundaries per run, 13 accepted and restored, 20 refused while carrying and seven refused away from the site. Recovery ran for 92 more ticks across those cases. |
+| [Independent audit](B4/audit.txt) | Exit 0. All 164 events reconciled to six IDs. The [material table](B4/materials.csv) covers the two alternatives, pause, salvage and repair. The published audit reproduced the table and [all 17 work steps](B4/labor.csv) byte for byte. It rejected [six altered inputs](B4/review.md#negative-controls). |
+| [Startup](B4/startup.txt) | Default and Village Life startup exited 0 before and after. Both verbose comparisons matched exactly without loading the prototype. All 18 worksite launches exited 0. |
+| [Village checks](B4/village.txt) | Eight processes exited 0. The 258 Village Life and 127 Village Book checks and write/read pairs at 12, 24 and 96 matched the previous transcript. |
+| [B3 suite](B4/b3-suite.txt) and [B4 suite](B4/b4-suite.txt) | Both exited 1. Each passed 5,178 of 5,179 checks across 56 groups. The inherited launcher assertion was the only failure. All output except timing values matched. |
+| [Rendered inspection](B4/inspection.txt) and [movie](B4/capture.txt) | Exit 0. Eleven 1280 × 720 stills on Vulkan Mobile, X11 with private Xvfb and Mesa llvmpipe. The driver checked pause, switch, replay and 32 ledger clicks without changing the inspected result. Two direct scene recordings joined into 512 frames, 16 fps, 1152 × 648, 32 seconds at 1.5× playback. Full decode passed. Xvfb reported interface enumeration warnings and used loopback. |
 
-The first inherited failure was `production gameplay shell runnable from project`. The assertion in `game/tests/phase1a3.gd` expects `res://app/gameplay/gameplay_shell.tscn`. The project selects `res://performance/android_launcher.tscn`. The same failure occurred before B3. Both files are outside the lane and unchanged. All groups ran. The raw logs retain timing values. The six logs below each normalize to SHA-256 `3d5af017dcb1e1498a81d61c7b7b03cc5d8ac7b7cfdf1b00676e8fd9f5eda7cf`.
+### First divergences
 
-```sh
-for log in B1/parent-suite.txt B1/prototype-suite.txt B2/b1-suite.txt B2/b2-suite.txt B3/b2-suite.txt B3/b3-suite.txt; do
-    sed -E 's/([a-zA-Z0-9_]*us)=[0-9]+/\1=<time>/g' "notes/parallel/building/$log" | sha256sum
-done
-```
+The original full suite already failed `production gameplay shell runnable from project`. `game/tests/phase1a3.gd` expects `res://app/gameplay/gameplay_shell.tscn`. The configured main scene is `res://performance/android_launcher.tscn`. Both files are unchanged and outside Session 4. The eight preserved suite logs from B1 through B4 normalize to SHA-256 `3d5af017dcb1e1498a81d61c7b7b03cc5d8ac7b7cfdf1b00676e8fd9f5eda7cf` when only microsecond fields are masked.
 
-The first development run exposed an ambiguous event type in GDScript. The command now binds the event name as a string. Early renders also put a worker under the eaves and the Inspect button over the tree label. The crew now walks to recorded positions before the first work unit, and the controls leave the label visible. All reported B3 results use the corrected code pin.
+[Development traces](B4/development.txt) preserve the first type inference failure, a test asking for a fourth step after the worker arrived, and a missing pair of parentheses in the supplemental driver. The corrected test expects the redundant movement to fail. Review of the timber-only history identified an incorrect reason on the maintenance claim. Repair receipt 24 now says `maintenance` even while shelter is short. Its history fingerprint changed while the material and work totals stayed fixed.
 
-## Dependencies and material offered for review
+An early view obscured the cottage roof and the stored logs. The camera and rack now show both. The first geometry test checked only the final structures. Extending it to waiting timber found ten instances on the shed edge. [The corrected stack](B4/staged.png) stays inside the parcel. [The cancellation card](B4/salvage.png) now distinguishes recovery from building. All five histories and the restart report matched the prior rendered checkpoint after these presentation fixes.
 
-The shared input supplies one household, plot, worker offers and stage costs. The parcel grid, work positions, interruptions and scripted supply limits are B3 test inputs. The [V3 handoff](https://github.com/mplepera-ai/EOD/blob/8181ccd179838ace8eb3191a9859ccf4a791ca7e/notes/parallel/villagers/HANDOFF.md) on `prototype/living-village-ai` and [G4 handoff](https://github.com/mplepera-ai/EOD/blob/ea118a7c109fda62554bcd23fefa8853e549fa7b/notes/parallel/graphics/HANDOFF.md) on `prototype/visual-upgrade` were reviewed for context. There is no agreed integration for these arrivals or assets. The demonstration uses local scripted workers and simple meshes. It does not establish autonomous villager selection or production housing behavior.
+## Coordination
 
-- **V** can compare the [task samples](B2/tasks.jsonl), [arrivals and deliveries](B2/receipts.jsonl) and [builder positions](B3/construction.jsonl). The approach ends at cottage receipt 10.
-- **G** can inspect [stage timing and images](B3/README.md) alongside installation receipts 11–13 and occupancy receipt 14.
-- **F** can use the [move-in checkpoints](B3/move-in.json), [construction sweep](B3/boundaries.md) and [original haul snapshot details](B2/restart.json) to compare restart requirements.
+The [V5 handoff](https://github.com/mplepera-ai/EOD/blob/5c7e46ba949e79049acea17599ab001ff9c2f716/notes/parallel/villagers/HANDOFF.md) on `prototype/living-village-ai` at `5c7e46ba949e79049acea17599ab001ff9c2f716` describes local worker responses. The [graphics handoff](https://github.com/mplepera-ai/EOD/blob/a6b572268b086b66fc91b65cf66ed0f44bd17e63/notes/parallel/graphics/HANDOFF.md) on `prototype/visual-upgrade` at `a6b572268b086b66fc91b65cf66ed0f44bd17e63` supplies visual context. There is no agreed exchange for B4 movement or assets. The prototype uses local scripted arrivals and simple meshes. No sibling code or assets were imported.
 
-All new samples belong to this handoff revision. B1 and B2 evidence is preserved at the starting parent. No shared files, save schema, startup behavior, existing tests, production code or sibling assets changed.
+- **V** can compare [the six-log claim](B4/six.jsonl) with [the shortage claim](B4/late.jsonl), both receipt 5, and the existing [B2 offers](B2/tasks.jsonl).
+- **G** can use the [film and stage images](B4/README.md) alongside [damage and replacement](B4/repair.jsonl) and [salvage and reuse](B4/cancel.jsonl).
+- **F** can compare [per-boundary fingerprints](B4/restart.json), [continuation counts](B4/reload.txt) and [teardown recovery](B4/boundaries.txt).
+
+These B4 samples belong to this handoff revision. Their generating code is `b040932f254cc71837b5727a2545d2b0f24652a3`. The B1–B3 evidence is preserved at the starting parent.
 
 ## Review gates
 
-| Gate | B3 disposition |
+| Gate | Disposition |
 | --- | --- |
-| Logic | Passed proposal, access, reservation, stage cost, shortage and exactly-once grant tests. |
-| Compatibility | Startup and village outputs matched. The inherited launcher assertion remains open. |
-| Endurance | The bounded construction and hauling sweeps passed. Long-running worlds and device tests are outside this prototype. |
-| Meaning | Six harvested and delivered, six installed, zero loose, carried, unspent or lost at completion. Four work units produce one place for household 101. Tree 303 remains standing. |
-| Experience | The continuous film and controls show stage, costs, shortage and delay. Human comprehension and Matthew’s acceptance remain pending. |
-| Scope | Only `game/prototypes/eod_build/` and `notes/parallel/building/` changed. Independent review is pending. |
-| Explainability | Two linked ledgers identify each log, builder, work step and shelter grant. Inspection reads copies. The named examples use scripted decisions. |
+| Logic | Both plans use the same checked transaction path. All focused, rejection and restart cases passed. |
+| Compatibility | Startup and village outputs matched. The inherited launcher failure stays open. |
+| Endurance | Bounded replay, interruption and restart checks passed. Long-running settlements and device testing remain outside this prototype. |
+| Meaning | Six harvested logs reconcile in each case. The cottage resolves one shelter need. The shed physically holds three spare logs. Damage suspends service and a replacement costs labor and timber. |
+| Experience | The comparison, five scenarios, reason labels and ledger are ready for human review. Comprehension and owner acceptance remain untested. |
+| Scope | Only `game/prototypes/eod_build/` and `notes/parallel/building/` changed. Production behavior, saves, shared inputs, old tests, other sessions and the temple are untouched. Independent review pending. |
+| Explainability | Each history identifies the choice, actor where applicable, balances, cause, parent and source deliveries. The [audit](B4/review.md) checks all five without running the game. |
 
 ## Next operation
 
-Review [the final nine seconds](B3/first-home.mp4) beside [the five-log control](B3/five.png) and [the blocked entrance](B3/blocked.png). No B3 implementation decision is outstanding. Only Matthew accepts this checkpoint. Keep PR 18 in draft. No later milestone has been dispatched.
+Compare [the choice with all six ready](B4/award.png) against [the same choice with one still carried](B4/shortage.png). Run the command at the top, press **2**, then **I** to check why only three logs are available for a future home. Only Matthew accepts the checkpoint. Keep PR 18 in draft.
 
-**Next eligible milestone · B4 · Turn the cottage into a reusable building system**
+**Next eligible milestone · B5 · Build a temple through the same work system**
 
-> Continue EOD Session 4 on `prototype/resources-construction` for B4 only. Read the latest building handoff, pinned roadmap and working agreement. Verify B3, repeat the timber, supply, cottage and restart checks, then separate building definitions from shared transactions. Demonstrate a cottage and stockpile shed competing for six timber. Cover partial work, repair, cancellation with explicit salvage, clean footprints and labor and material receipts. Follow the B4 fixture limits, run the compatibility checks and update the handoff and draft PR #18 with evidence. Do not merge.
+When dispatched, use a public shrine proposal from R or a labeled fixture. Preserve visitor access. Check deferral for food, shelter, missing materials and too few supporters. Rain alone cannot start work. Leave power and devotion unchanged. Publish the history and restart requirements.
+
+> Continue EOD Session 4 on `prototype/resources-construction` for B5 only. Follow the roadmap and latest handoff. Verify B4, then use the same building system for the temple. Preserve the cairn, require voluntary labor and real materials, and compare completion, skepticism and housing first. Run all required tests and update the handoff and draft PR #18 with evidence. Do not merge.
