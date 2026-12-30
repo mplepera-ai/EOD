@@ -4,19 +4,22 @@
 
 **Second goal — The first temple.** Villagers who remember a miracle can propose a shrine. If worship persists, the settlement can commit scarce timber and labor to a temple. A skeptical or struggling village may never do so. The player can see why.
 
-**Review status** · [Four-session completion review](review-G5-V5-B4-R5.md) · [Independent Claude assignment](Claude_G5_V5_B4_R5.md) · [Miracles](06-miracles.md) · [Power catalog](miracle-catalog.md)
+**30 December 2026** · [Next assignments and audit prompts](post-audit-actions.md) · [First-home contract and Matthew’s decisions](first-home-contract.md) · [Power catalog](miracle-catalog.md)
 
-The original briefs and test fixture remain pinned at 4b23e62. G5 with the graphics revision, V5, B4 and R5 are submitted for review. B5 remains future work. Follow the review findings before assigning more implementation. Session 6 is scheduled, with no implementation claimed.
-
-| Session | Latest reviewed delivery | Next action |
+| Session | Latest delivery | Next action |
 |---|---|---|
-| 2 · Graphics Upgrade | G5 and revised Willow Bend | Review the art at both scales and test crowded selection. |
-| 3 · Villager Intelligence | V5 | Audit decisions and reconcile partial work with Session 4. |
-| 4 · Resources and Construction | B4 | Verify B-CANCEL-01 and correct it before B5. |
-| 5 · Divine Economy | R5 design | Audit recovery, then decide whether to trial Mixed versus Flat. |
-| 6 · Miracles | Scheduled | Dispatch M1 in isolation. |
+| 1 · Foundation | 1E.2a review candidate | Separate review. Outside the four-session audit. |
+| 2 · Graphics Upgrade | G5 plus Willow Bend | G5a crowd selection at three resolutions. |
+| 3 · Villager Intelligence | V5 ready for prototype acceptance | Optional V5a projection label. |
+| 4 · Resources and Construction | B4 needs correction | B4a cancellation and independent verification before B5. |
+| 5 · Divine Economy | R5 ready for design acceptance | Preserve the proposed limits. No runtime approval. |
+| 6 · Miracles | M1 Divine Hand submitted separately | Independent M1 audit before deciding on M2. |
 
-## Original starting points and new Session 6
+Matthew permits a new home proposal with fresh evidence and consent. The old proposal stays closed. The shed may start immediately with three available logs even if a sixth log for the home is already being carried. The two decisions are recorded in [I0](first-home-contract.md). The rest of the contract is proposed for review. No integration or merge is authorized by this update.
+
+[Original chief review](review-G5-V5-B4-R5.md) · [Independent audit scope](Claude_G5_V5_B4_R5.md) · [Miracles](06-miracles.md)
+
+## Original starting points
 
 Matthew owns design and acceptance. These are proposed parallel paths, not a change to the approved phase plan. The letters below are local work IDs. Dispatching one session starts its next bounded task. Reading this folder starts nothing. The original 1E.2 recovery is finished. PRs #14–16 are integrated into `develop`. The active correction has priority over this roadmap.
 
@@ -29,7 +32,7 @@ Matthew owns design and acceptance. These are proposed parallel paths, not a cha
 | [5 · Worship and temple design](05-belief.md) | **R1** · Explain when power runs out and model recovery without a temple. | `design/divine-economy` |
 | [6 · Miracles](06-miracles.md) | **M1** · Move an unclaimed log without duplicating timber. | `prototype/divine-powers` |
 
-**Do not start another copy of Session 1.** Check the existing handoff for 1E.2a. Keep the existing chats for 2–5. Session 6 can start separately after dispatch. Session 5 owns paper balance analysis. Session 6 owns the experimental effect. Use separate checkouts or Git worktrees, even on one PC.
+**Do not start another copy of Session 1.** Check the existing handoff for 1E.2a. Keep the existing chats for 2–5. Session 6 has delivered M1. Keep its review separate. Session 5 owns paper balance analysis. Session 6 owns the experimental effect. Use separate checkouts or Git worktrees, even on one PC.
 
 ## What runs together
 
