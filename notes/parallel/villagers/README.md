@@ -1,6 +1,10 @@
-# Village walks · Session 3 / V1
+# Session 3 · Villager intelligence
 
-**Review the first minute** · [Rain comparison](v1/rain.mp4) · [Quiet frames](v1/quiet-strip.jpg) · [Rain frames](v1/rain-strip.jpg) · [Handoff](HANDOFF.md)
+**[V2 · Villager choices](v2/README.md)** is ready for review. In the direct scene, press **C** to compare three decisions or inspect possible visits in the latest meal and rest window. [Latest handoff](HANDOFF.md) · [V1 handoff at its original commit](https://github.com/mplepera-ai/EOD/blob/7b96eb8b3472c5b00e53ca0d7a4bf6a14c26632e/notes/parallel/villagers/HANDOFF.md)
+
+## Village walks · V1
+
+**Review the first minute** · [Rain comparison](v1/rain.mp4) · [Quiet frames](v1/quiet-strip.jpg) · [Rain frames](v1/rain-strip.jpg)
 
 Watch the northwest path as the clock reaches 58 seconds. In the original view on the left, Iris crosses 20.9 metres in one second. On the right, she has barely started the outbound journey. Follow Alder from the start on Quiet for a shorter comparison. Watch when he actually reaches the end of the table.
 

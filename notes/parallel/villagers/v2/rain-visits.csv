@@ -1,0 +1,2071 @@
+event,tick,worker,home,service,pre_drift_social,existing_visits,excluded,partner,preference,mutual
+48,0,8,4,rest,1800,2,,9,rest,false
+49,0,9,4,eat,1800,2,,8,eat,false
+50,0,10,4,eat,1800,2,No eligible match,0,,
+56,0,18,16,eat,1800,2,,19,eat,false
+57,0,19,16,eat,1800,2,,18,eat,false
+58,0,20,16,rest,1800,2,No eligible match,0,,
+73,0,37,28,rest,1800,2,,38,socialize,false
+74,0,38,28,eat,1800,2,,37,eat,false
+75,0,39,28,eat,1800,2,No eligible match,0,,
+81,0,47,40,eat,1800,2,,48,eat,false
+82,0,48,40,eat,1800,2,,47,eat,false
+83,0,49,40,rest,1800,2,No eligible match,0,,
+115,12,11,4,eat,1740,3,No eligible match,0,,
+116,12,12,4,eat,1740,3,Visit limit reached,0,,
+117,12,13,4,eat,1740,3,Visit limit reached,0,,
+125,12,24,16,eat,1740,2,,25,socialize,true
+126,12,25,16,eat,1740,2,,24,socialize,true
+127,12,26,16,eat,1740,2,No eligible match,0,,
+128,12,30,28,eat,1740,3,No eligible match,0,,
+129,12,31,28,eat,1740,3,Visit limit reached,0,,
+130,12,32,28,eat,1740,3,Visit limit reached,0,,
+140,12,44,40,eat,1740,2,No eligible match,0,,
+141,12,45,40,eat,1740,2,,46,socialize,true
+142,12,46,40,eat,1800,2,,45,socialize,true
+246,24,10,4,eat,1765,1,No eligible match,0,,
+251,24,15,4,eat,1765,1,No eligible match,0,,
+254,24,20,16,rest,1765,1,No eligible match,0,,
+255,24,21,16,eat,1765,1,No eligible match,0,,
+260,24,27,16,eat,1825,1,No eligible match,0,,
+264,24,33,28,eat,1705,2,No eligible match,0,,
+265,24,34,28,eat,1765,2,No eligible match,0,,
+268,24,37,28,rest,1765,2,No eligible match,0,,
+278,24,49,40,rest,1765,2,No eligible match,0,,
+279,24,50,40,eat,1765,2,,51,eat,false
+280,24,51,40,eat,1825,2,,50,socialize,false
+372,36,6,4,eat,1850,1,No eligible match,0,,
+373,36,7,4,eat,1790,1,No eligible match,0,,
+374,36,8,4,rest,1790,1,No eligible match,0,,
+382,36,20,16,eat,1790,1,No eligible match,0,,
+384,36,22,16,eat,1850,1,No eligible match,0,,
+385,36,23,16,eat,1790,1,No eligible match,0,,
+395,36,35,28,eat,1790,2,No eligible match,0,,
+396,36,36,28,eat,1790,2,,37,eat,false
+397,36,37,28,eat,1790,2,,36,socialize,false
+400,36,42,40,eat,1790,2,,43,eat,false
+401,36,43,40,eat,1730,2,,42,eat,false
+405,36,49,40,eat,1790,2,No eligible match,0,,
+451,48,8,4,eat,1815,0,,9,socialize,false
+452,48,9,4,eat,1815,0,,8,eat,false
+457,48,18,16,rest,1815,1,No eligible match,0,,
+473,48,38,28,eat,1755,1,No eligible match,0,,
+474,48,39,28,eat,1815,1,No eligible match,0,,
+521,60,9,4,rest,1840,2,,10,socialize,true
+522,60,10,4,rest,1840,2,,9,socialize,true
+526,60,14,4,eat,1780,2,No eligible match,0,,
+527,60,18,16,eat,1840,2,,19,eat,false
+528,60,19,16,eat,1840,2,,18,eat,false
+544,60,38,28,rest,1780,2,,39,socialize,true
+545,60,39,28,rest,1840,2,,38,socialize,true
+551,60,47,40,eat,1840,2,,48,eat,false
+552,60,48,40,eat,1840,2,,47,eat,false
+592,72,7,4,eat,1805,1,No eligible match,0,,
+598,72,13,4,eat,1745,1,No eligible match,0,,
+600,72,15,4,eat,1865,1,No eligible match,0,,
+602,72,19,16,rest,1865,1,No eligible match,0,,
+604,72,21,16,rest,1745,1,No eligible match,0,,
+606,72,24,16,eat,1745,1,No eligible match,0,,
+607,72,25,16,eat,1745,1,No eligible match,0,,
+610,72,30,28,eat,1805,2,,31,socialize,true
+611,72,31,28,eat,1685,2,,30,socialize,true
+614,72,34,28,rest,1865,2,No eligible match,0,,
+621,72,44,40,eat,1685,0,,45,socialize,true
+622,72,45,40,eat,1685,0,,44,socialize,true
+624,72,47,40,rest,1865,0,,48,socialize,true
+625,72,48,40,rest,1865,0,,47,socialize,true
+667,84,7,4,rest,1830,0,No eligible match,0,,
+670,84,10,4,eat,1890,0,No eligible match,0,,
+671,84,11,4,rest,1830,0,No eligible match,0,,
+672,84,12,4,eat,1710,0,No eligible match,0,,
+678,84,21,16,eat,1770,1,,22,eat,false
+679,84,22,16,rest,1890,1,,21,socialize,false
+680,84,23,16,rest,1890,1,No eligible match,0,,
+683,84,26,16,eat,1770,1,No eligible match,0,,
+684,84,27,16,eat,1830,1,No eligible match,0,,
+685,84,30,28,rest,1830,2,,31,socialize,true
+686,84,31,28,rest,1710,2,,30,socialize,true
+687,84,32,28,eat,1650,2,No eligible match,0,,
+688,84,33,28,eat,1710,2,No eligible match,0,,
+695,84,42,40,rest,1830,2,No eligible match,0,,
+696,84,43,40,rest,1710,2,No eligible match,0,,
+699,84,46,40,eat,1830,2,No eligible match,0,,
+702,84,50,40,eat,1770,2,,51,eat,false
+703,84,51,40,eat,1890,2,,50,socialize,false
+746,96,6,4,eat,1915,1,No eligible match,0,,
+749,96,9,4,eat,1855,1,No eligible match,0,,
+753,96,13,4,rest,1795,1,No eligible match,0,,
+754,96,14,4,eat,1855,1,,15,eat,false
+755,96,15,4,rest,1915,1,,14,socialize,false
+760,96,22,16,eat,1915,1,No eligible match,0,,
+761,96,23,16,eat,1915,1,No eligible match,0,,
+762,96,25,16,rest,1795,1,,26,socialize,true
+763,96,26,16,rest,1795,1,,25,socialize,true
+767,96,32,28,rest,1675,1,No eligible match,0,,
+768,96,33,28,rest,1735,1,,34,socialize,true
+769,96,34,28,eat,1915,1,,33,socialize,true
+770,96,35,28,eat,1795,1,No eligible match,0,,
+771,96,36,28,eat,1735,1,No eligible match,0,,
+774,96,42,40,eat,1855,2,,43,socialize,false
+775,96,43,40,eat,1735,2,,42,eat,false
+777,96,45,40,rest,1675,2,Visit limit reached,0,,
+778,96,46,40,rest,1855,2,Visit limit reached,0,,
+814,108,6,4,rest,1940,1,No eligible match,0,,
+816,108,8,4,eat,1820,1,No eligible match,0,,
+819,108,11,4,eat,1880,1,No eligible match,0,,
+820,108,12,4,rest,1760,1,No eligible match,0,,
+824,108,18,16,eat,1880,2,No eligible match,0,,
+825,108,19,16,eat,1880,2,,20,socialize,true
+826,108,20,16,eat,1820,2,,19,socialize,true
+830,108,24,16,rest,1820,2,No eligible match,0,,
+833,108,27,16,rest,1880,2,No eligible match,0,,
+839,108,35,28,rest,1820,2,No eligible match,0,,
+840,108,36,28,rest,1760,2,,37,socialize,true
+841,108,37,28,eat,1820,2,,36,socialize,true
+842,108,38,28,eat,1760,2,No eligible match,0,,
+848,108,47,40,eat,1880,2,No eligible match,0,,
+849,108,48,40,eat,1820,2,No eligible match,0,,
+850,108,49,40,eat,1820,2,,50,socialize,true
+851,108,50,40,rest,1760,2,,49,socialize,true
+852,108,51,40,rest,1880,2,No eligible match,0,,
+885,120,8,4,rest,1845,1,No eligible match,0,,
+890,120,14,4,rest,1905,1,No eligible match,0,,
+892,120,18,16,rest,1905,1,No eligible match,0,,
+894,120,20,16,rest,1845,1,No eligible match,0,,
+908,120,37,28,rest,1845,2,No eligible match,0,,
+909,120,38,28,rest,1785,2,,39,socialize,true
+910,120,39,28,eat,1905,2,,38,socialize,true
+913,120,44,40,rest,1725,1,No eligible match,0,,
+918,120,49,40,rest,1845,1,No eligible match,0,,
+943,132,7,4,eat,1870,0,No eligible match,0,,
+945,132,9,4,rest,1870,0,No eligible match,0,,
+946,132,10,4,rest,1930,0,No eligible match,0,,
+951,132,15,4,eat,1990,0,No eligible match,0,,
+953,132,19,16,rest,1930,0,No eligible match,0,,
+957,132,24,16,eat,1870,0,,25,socialize,true
+958,132,25,16,eat,1810,0,,24,socialize,true
+961,132,30,28,eat,1870,1,,31,socialize,true
+962,132,31,28,eat,1690,1,,30,socialize,true
+963,132,32,28,eat,1630,1,No eligible match,0,,
+969,132,39,28,rest,1930,1,No eligible match,0,,
+970,132,44,40,eat,1750,1,,45,socialize,true
+971,132,45,40,eat,1690,1,,44,socialize,true
+973,132,47,40,rest,1870,1,No eligible match,0,,
+974,132,48,40,rest,1810,1,No eligible match,0,,
+1012,144,12,4,eat,1775,2,,13,socialize,true
+1013,144,13,4,eat,1895,2,,12,socialize,true
+1014,144,14,4,eat,1955,2,No eligible match,0,,
+1019,144,21,16,rest,1775,1,,22,socialize,true
+1020,144,22,16,eat,1955,1,,21,socialize,true
+1025,144,27,16,eat,1895,1,No eligible match,0,,
+1029,144,33,28,eat,1715,2,,34,socialize,true
+1030,144,34,28,eat,1955,2,,33,socialize,true
+1038,144,46,40,eat,1895,2,No eligible match,0,,
+1042,144,50,40,eat,1775,2,,51,socialize,true
+1043,144,51,40,eat,1955,2,,50,socialize,true
+1074,156,6,4,eat,1980,2,No eligible match,0,,
+1075,156,7,4,rest,1860,2,No eligible match,0,,
+1078,156,10,4,eat,1980,2,No eligible match,0,,
+1079,156,11,4,rest,1920,2,No eligible match,0,,
+1087,156,21,16,eat,1800,1,,22,eat,false
+1088,156,22,16,rest,1980,1,,21,socialize,false
+1089,156,23,16,eat,2040,1,No eligible match,0,,
+1091,156,25,16,rest,1860,1,No eligible match,0,,
+1092,156,26,16,eat,1800,1,No eligible match,0,,
+1094,156,30,28,rest,1860,1,No eligible match,0,,
+1098,156,34,28,rest,1980,1,No eligible match,0,,
+1099,156,35,28,eat,1860,1,,36,socialize,true
+1100,156,36,28,eat,1800,1,,35,socialize,true
+1101,156,38,28,eat,1740,1,No eligible match,0,,
+1103,156,42,40,eat,1920,1,,43,socialize,false
+1104,156,43,40,eat,1740,1,,42,eat,false
+1106,156,46,40,rest,1920,1,No eligible match,0,,
+1138,168,8,4,eat,1885,0,No eligible match,0,,
+1139,168,9,4,eat,1885,0,No eligible match,0,,
+1141,168,11,4,eat,1945,0,No eligible match,0,,
+1143,168,13,4,rest,1885,0,No eligible match,0,,
+1145,168,15,4,rest,2005,0,No eligible match,0,,
+1146,168,18,16,eat,1945,2,No eligible match,0,,
+1147,168,19,16,eat,1885,2,No eligible match,0,,
+1151,168,23,16,rest,2065,2,No eligible match,0,,
+1154,168,26,16,rest,1825,2,No eligible match,0,,
+1156,168,31,28,rest,1705,2,,32,socialize,true
+1157,168,32,28,rest,1645,2,,31,socialize,true
+1162,168,37,28,eat,1885,2,No eligible match,0,,
+1164,168,39,28,eat,1945,2,No eligible match,0,,
+1165,168,42,40,rest,1945,1,,43,socialize,true
+1166,168,43,40,rest,1765,1,,42,socialize,true
+1169,168,47,40,eat,1945,1,,48,socialize,true
+1170,168,48,40,eat,1825,1,,47,socialize,true
+1171,168,49,40,eat,1825,1,No eligible match,0,,
+1201,180,6,4,rest,2030,3,No eligible match,0,,
+1207,180,12,4,rest,1790,3,No eligible match,0,,
+1213,180,20,16,eat,1910,2,No eligible match,0,,
+1217,180,24,16,rest,1910,2,No eligible match,0,,
+1220,180,27,16,rest,1970,2,No eligible match,0,,
+1224,180,33,28,rest,1670,2,No eligible match,0,,
+1226,180,35,28,rest,1850,2,No eligible match,0,,
+1233,180,45,40,rest,1730,2,No eligible match,0,,
+1238,180,50,40,rest,1790,2,No eligible match,0,,
+1259,192,7,4,eat,1875,0,No eligible match,0,,
+1260,192,8,4,rest,1875,0,No eligible match,0,,
+1266,192,14,4,rest,1935,0,,15,socialize,true
+1267,192,15,4,eat,2055,0,,14,socialize,true
+1268,192,18,16,rest,1935,1,No eligible match,0,,
+1270,192,20,16,rest,1935,1,No eligible match,0,,
+1271,192,22,16,eat,1995,1,No eligible match,0,,
+1272,192,24,16,eat,1935,1,No eligible match,0,,
+1273,192,25,16,eat,1815,1,No eligible match,0,,
+1276,192,30,28,eat,1875,1,No eligible match,0,,
+1277,192,31,28,eat,1695,1,No eligible match,0,,
+1281,192,36,28,rest,1815,1,,37,socialize,true
+1282,192,37,28,rest,1875,1,,36,socialize,true
+1287,192,44,40,rest,1815,1,,45,socialize,true
+1288,192,45,40,eat,1755,1,,44,socialize,true
+1292,192,50,40,eat,1815,1,,51,socialize,true
+1293,192,51,40,rest,1995,1,,50,socialize,true
+1323,204,9,4,rest,1900,1,No eligible match,0,,
+1324,204,10,4,rest,2020,1,No eligible match,0,,
+1326,204,12,4,eat,1840,1,,13,socialize,true
+1327,204,13,4,eat,1900,1,,12,socialize,true
+1328,204,14,4,eat,1960,1,No eligible match,0,,
+1331,204,19,16,rest,1900,1,No eligible match,0,,
+1335,204,23,16,eat,2140,1,No eligible match,0,,
+1339,204,27,16,eat,1960,1,No eligible match,0,,
+1342,204,32,28,eat,1720,1,,33,socialize,true
+1343,204,33,28,eat,1720,1,,32,socialize,true
+1344,204,34,28,eat,2020,1,No eligible match,0,,
+1348,204,38,28,rest,1720,1,No eligible match,0,,
+1349,204,39,28,rest,1960,1,No eligible match,0,,
+1351,204,44,40,eat,1840,0,No eligible match,0,,
+1353,204,46,40,eat,1960,0,No eligible match,0,,
+1354,204,47,40,rest,1960,0,No eligible match,0,,
+1356,204,49,40,rest,1840,0,No eligible match,0,,
+1358,204,51,40,eat,2020,0,No eligible match,0,,
+1386,216,10,4,eat,2045,3,No eligible match,0,,
+1387,216,11,4,eat,2045,3,No eligible match,0,,
+1392,216,18,16,eat,1985,1,,19,socialize,true
+1393,216,19,16,eat,1925,1,,18,socialize,true
+1394,216,21,16,rest,1865,1,No eligible match,0,,
+1398,216,26,16,eat,1805,1,No eligible match,0,,
+1405,216,35,28,eat,1865,2,No eligible match,0,,
+1406,216,36,28,eat,1805,2,No eligible match,0,,
+1409,216,42,40,eat,1985,2,,43,socialize,true
+1410,216,43,40,eat,1805,2,,42,socialize,true
+1415,216,48,40,rest,1805,2,No eligible match,0,,
+1444,228,6,4,eat,2070,1,No eligible match,0,,
+1445,228,7,4,rest,1830,1,No eligible match,0,,
+1447,228,9,4,eat,1950,1,No eligible match,0,,
+1449,228,11,4,rest,2070,1,No eligible match,0,,
+1457,228,21,16,eat,1890,2,,22,socialize,true
+1458,228,22,16,rest,2070,2,,21,socialize,true
+1463,228,30,28,rest,1890,2,No eligible match,0,,
+1467,228,34,28,rest,2070,2,No eligible match,0,,
+1471,228,38,28,eat,1770,2,,39,socialize,true
+1472,228,39,28,eat,2010,2,,38,socialize,true
+1473,228,42,40,rest,2010,2,No eligible match,0,,
+1477,228,47,40,eat,2010,2,,48,socialize,true
+1478,228,48,40,eat,1830,2,,47,socialize,true
+1505,240,8,4,eat,1915,2,No eligible match,0,,
+1509,240,13,4,rest,1855,2,No eligible match,0,,
+1511,240,15,4,rest,2095,2,No eligible match,0,,
+1514,240,20,16,eat,1975,2,No eligible match,0,,
+1517,240,23,16,rest,2155,2,No eligible match,0,,
+1518,240,25,16,rest,1855,2,No eligible match,0,,
+1522,240,31,28,rest,1675,3,No eligible match,0,,
+1523,240,32,28,rest,1675,3,No eligible match,0,,
+1528,240,37,28,eat,1915,3,No eligible match,0,,
+1532,240,43,40,rest,1795,1,No eligible match,0,,
+1534,240,46,40,rest,2035,1,No eligible match,0,,
+1537,240,49,40,eat,1855,1,No eligible match,0,,
+1562,252,6,4,rest,2060,2,No eligible match,0,,
+1568,252,12,4,rest,1880,2,No eligible match,0,,
+1578,252,24,16,rest,1940,1,No eligible match,0,,
+1580,252,26,16,rest,1820,1,No eligible match,0,,
+1584,252,33,28,rest,1700,2,No eligible match,0,,
+1586,252,35,28,rest,1880,2,No eligible match,0,,
+1593,252,45,40,rest,1820,2,No eligible match,0,,
+1598,252,50,40,rest,1820,2,No eligible match,0,,
+1616,264,7,4,eat,1785,0,No eligible match,0,,
+1617,264,8,4,rest,1905,0,No eligible match,0,,
+1618,264,12,4,eat,1905,0,No eligible match,0,,
+1619,264,14,4,rest,1905,0,No eligible match,0,,
+1620,264,15,4,eat,2085,0,No eligible match,0,,
+1621,264,20,16,rest,1965,0,No eligible match,0,,
+1623,264,22,16,eat,2085,0,No eligible match,0,,
+1624,264,24,16,eat,1965,0,No eligible match,0,,
+1627,264,27,16,rest,2025,0,No eligible match,0,,
+1628,264,30,28,eat,1905,0,No eligible match,0,,
+1629,264,31,28,eat,1665,0,,32,socialize,true
+1630,264,32,28,eat,1725,0,,31,socialize,true
+1633,264,36,28,rest,1785,0,,37,socialize,true
+1634,264,37,28,rest,1905,0,,36,socialize,true
+1638,264,44,40,rest,1845,0,No eligible match,0,,
+1639,264,45,40,eat,1845,0,,46,socialize,true
+1640,264,46,40,eat,2085,0,,45,socialize,true
+1643,264,50,40,eat,1845,0,,51,socialize,true
+1644,264,51,40,rest,2085,0,,50,socialize,true
+1671,276,9,4,rest,1990,1,,10,socialize,true
+1672,276,10,4,rest,2110,1,,9,socialize,true
+1675,276,13,4,eat,1930,1,,14,socialize,true
+1676,276,14,4,eat,1930,1,,13,socialize,true
+1678,276,18,16,rest,2050,1,No eligible match,0,,
+1682,276,23,16,eat,2230,1,No eligible match,0,,
+1684,276,25,16,eat,1930,1,No eligible match,0,,
+1685,276,27,16,eat,2050,1,No eligible match,0,,
+1689,276,33,28,eat,1750,2,,34,socialize,true
+1690,276,34,28,eat,2110,2,,33,socialize,true
+1694,276,38,28,rest,1750,2,Visit limit reached,0,,
+1695,276,39,28,rest,2050,2,Visit limit reached,0,,
+1697,276,44,40,eat,1870,1,No eligible match,0,,
+1700,276,49,40,rest,1870,1,No eligible match,0,,
+1702,276,51,40,eat,2110,1,No eligible match,0,,
+1727,288,6,4,eat,2135,2,No eligible match,0,,
+1730,288,9,4,eat,2015,2,,10,socialize,true
+1731,288,10,4,eat,2135,2,,9,socialize,true
+1736,288,18,16,eat,2075,1,,19,socialize,true
+1737,288,19,16,rest,1955,1,,18,socialize,true
+1738,288,21,16,rest,1835,1,No eligible match,0,,
+1743,288,26,16,eat,1895,1,No eligible match,0,,
+1750,288,35,28,eat,1955,2,,36,socialize,true
+1751,288,36,28,eat,1775,2,,35,socialize,true
+1753,288,38,28,eat,1775,2,No eligible match,0,,
+1755,288,42,40,eat,2075,2,,43,socialize,false
+1756,288,43,40,eat,1835,2,,42,eat,false
+1760,288,47,40,rest,2075,2,Visit limit reached,0,,
+1761,288,48,40,rest,1835,2,Visit limit reached,0,,
+1790,300,7,4,rest,1800,3,No eligible match,0,,
+1791,300,8,4,eat,1920,3,No eligible match,0,,
+1794,300,11,4,rest,2160,3,No eligible match,0,,
+1800,300,19,16,eat,1980,1,No eligible match,0,,
+1802,300,21,16,eat,1860,1,No eligible match,0,,
+1803,300,22,16,rest,2100,1,No eligible match,0,,
+1808,300,30,28,rest,1920,2,No eligible match,0,,
+1812,300,34,28,rest,2100,2,No eligible match,0,,
+1815,300,37,28,eat,1920,2,No eligible match,0,,
+1817,300,39,28,eat,2100,2,No eligible match,0,,
+1818,300,42,40,rest,2100,1,No eligible match,0,,
+1822,300,47,40,eat,2100,1,,48,socialize,true
+1823,300,48,40,eat,1860,1,,47,socialize,true
+1824,300,49,40,eat,1920,1,No eligible match,0,,
+1855,312,11,4,eat,2185,1,No eligible match,0,,
+1857,312,13,4,rest,1885,1,No eligible match,0,,
+1859,312,15,4,rest,2125,1,No eligible match,0,,
+1862,312,20,16,eat,2065,2,No eligible match,0,,
+1865,312,23,16,rest,2305,2,No eligible match,0,,
+1866,312,25,16,rest,1945,2,No eligible match,0,,
+1870,312,31,28,rest,1645,2,,32,socialize,true
+1871,312,32,28,rest,1705,2,,31,socialize,true
+1880,312,43,40,rest,1825,2,No eligible match,0,,
+1882,312,46,40,rest,2125,2,No eligible match,0,,
+1907,324,6,4,rest,2210,0,,7,socialize,true
+1908,324,7,4,eat,1850,0,,6,socialize,true
+1912,324,12,4,rest,1910,0,No eligible match,0,,
+1914,324,15,4,eat,2150,0,No eligible match,0,,
+1919,324,22,16,eat,2090,1,No eligible match,0,,
+1920,324,23,16,eat,2330,1,,24,socialize,true
+1921,324,24,16,eat,2030,1,,23,socialize,true
+1923,324,26,16,rest,1910,1,No eligible match,0,,
+1924,324,27,16,rest,2090,1,No eligible match,0,,
+1925,324,30,28,eat,1970,1,,31,socialize,true
+1926,324,31,28,eat,1670,1,,30,socialize,true
+1928,324,33,28,rest,1730,1,No eligible match,0,,
+1930,324,35,28,rest,1970,1,No eligible match,0,,
+1936,324,44,40,rest,1850,1,No eligible match,0,,
+1937,324,45,40,eat,1850,1,,46,socialize,true
+1938,324,46,40,eat,2150,1,,45,socialize,true
+1942,324,50,40,rest,1850,1,No eligible match,0,,
+1969,336,8,4,rest,1935,2,No eligible match,0,,
+1973,336,12,4,eat,1935,2,,13,socialize,true
+1974,336,13,4,eat,1935,2,,12,socialize,true
+1975,336,14,4,eat,1935,2,No eligible match,0,,
+1978,336,20,16,rest,2055,0,No eligible match,0,,
+1981,336,24,16,rest,2055,0,,25,socialize,true
+1982,336,25,16,eat,1995,0,,24,socialize,true
+1984,336,27,16,eat,2115,0,No eligible match,0,,
+1987,336,32,28,eat,1755,1,No eligible match,0,,
+1988,336,33,28,eat,1755,1,,34,socialize,true
+1989,336,34,28,eat,2175,1,,33,socialize,true
+1991,336,36,28,rest,1755,1,No eligible match,0,,
+1992,336,37,28,rest,1875,1,No eligible match,0,,
+1994,336,42,40,eat,2175,0,No eligible match,0,,
+1996,336,44,40,eat,1875,0,,45,socialize,true
+1997,336,45,40,rest,1875,0,,44,socialize,true
+2001,336,50,40,eat,1875,0,,51,socialize,true
+2002,336,51,40,rest,2175,0,,50,socialize,true
+2028,348,6,4,eat,2200,2,No eligible match,0,,
+2031,348,9,4,rest,1960,2,No eligible match,0,,
+2032,348,10,4,eat,2140,2,No eligible match,0,,
+2036,348,14,4,rest,1960,2,No eligible match,0,,
+2037,348,18,16,eat,2140,1,No eligible match,0,,
+2039,348,21,16,eat,1900,1,No eligible match,0,,
+2043,348,26,16,eat,1960,1,No eligible match,0,,
+2050,348,35,28,eat,2020,2,,36,socialize,true
+2051,348,36,28,eat,1780,2,,35,socialize,true
+2053,348,38,28,rest,1780,2,Visit limit reached,0,,
+2054,348,39,28,rest,2140,2,Visit limit reached,0,,
+2056,348,43,40,eat,1900,1,No eligible match,0,,
+2060,348,48,40,rest,1840,1,No eligible match,0,,
+2061,348,49,40,rest,1900,1,No eligible match,0,,
+2063,348,51,40,eat,2200,1,No eligible match,0,,
+2090,360,9,4,eat,1985,1,No eligible match,0,,
+2091,360,10,4,rest,2165,1,No eligible match,0,,
+2092,360,11,4,eat,2285,1,No eligible match,0,,
+2097,360,18,16,rest,2165,2,,19,socialize,true
+2098,360,19,16,rest,1985,2,,18,socialize,true
+2111,360,38,28,eat,1805,2,,39,socialize,true
+2112,360,39,28,eat,2165,2,,38,socialize,true
+2118,360,47,40,rest,2165,3,Visit limit reached,0,,
+2119,360,48,40,eat,1865,3,Visit limit reached,0,,
+2144,372,8,4,eat,1950,2,No eligible match,0,,
+2147,372,11,4,rest,2310,2,No eligible match,0,,
+2152,372,19,16,eat,2010,2,,20,socialize,true
+2153,372,20,16,eat,2130,2,,19,socialize,true
+2154,372,21,16,rest,1890,2,No eligible match,0,,
+2155,372,22,16,rest,2130,2,No eligible match,0,,
+2162,372,34,28,rest,2190,1,No eligible match,0,,
+2165,372,37,28,eat,1950,1,No eligible match,0,,
+2168,372,42,40,rest,2190,1,No eligible match,0,,
+2172,372,47,40,eat,2190,1,No eligible match,0,,
+2174,372,49,40,eat,1950,1,No eligible match,0,,
+2195,384,7,4,rest,1855,1,No eligible match,0,,
+2200,384,13,4,rest,1915,1,No eligible match,0,,
+2207,384,23,16,rest,2395,2,No eligible match,0,,
+2209,384,25,16,rest,1975,2,No eligible match,0,,
+2212,384,30,28,rest,2035,2,No eligible match,0,,
+2213,384,32,28,rest,1735,2,No eligible match,0,,
+2221,384,43,40,rest,1855,2,No eligible match,0,,
+2223,384,46,40,rest,2215,2,No eligible match,0,,
+2246,396,6,4,rest,2300,0,,7,socialize,true
+2247,396,7,4,eat,1880,0,,6,socialize,true
+2251,396,12,4,eat,2000,0,,13,socialize,true
+2252,396,13,4,eat,1940,0,,12,socialize,true
+2253,396,15,4,rest,2240,0,No eligible match,0,,
+2258,396,22,16,eat,2180,1,No eligible match,0,,
+2259,396,23,16,eat,2420,1,No eligible match,0,,
+2261,396,26,16,rest,1940,1,No eligible match,0,,
+2262,396,27,16,rest,2180,1,No eligible match,0,,
+2263,396,30,28,eat,2060,1,,31,socialize,true
+2264,396,31,28,rest,1700,1,,30,socialize,true
+2265,396,32,28,eat,1760,1,No eligible match,0,,
+2268,396,35,28,rest,2060,1,No eligible match,0,,
+2274,396,44,40,rest,1880,1,No eligible match,0,,
+2275,396,45,40,eat,1880,1,,46,socialize,true
+2276,396,46,40,eat,2240,1,,45,socialize,true
+2280,396,50,40,rest,1880,1,No eligible match,0,,
+2307,408,8,4,rest,1965,1,No eligible match,0,,
+2311,408,12,4,rest,2025,1,No eligible match,0,,
+2313,408,14,4,eat,1965,1,,15,socialize,true
+2314,408,15,4,eat,2265,1,,14,socialize,true
+2316,408,20,16,rest,2085,1,No eligible match,0,,
+2320,408,24,16,rest,2085,1,,25,socialize,true
+2321,408,25,16,eat,2025,1,,24,socialize,true
+2322,408,26,16,eat,1965,1,,27,socialize,true
+2323,408,27,16,eat,2205,1,,26,socialize,true
+2325,408,31,28,eat,1725,1,No eligible match,0,,
+2327,408,33,28,eat,1725,1,No eligible match,0,,
+2328,408,34,28,eat,2205,1,No eligible match,0,,
+2330,408,36,28,rest,1785,1,No eligible match,0,,
+2331,408,37,28,rest,1905,1,No eligible match,0,,
+2334,408,42,40,eat,2265,0,No eligible match,0,,
+2335,408,44,40,eat,1905,0,,45,socialize,true
+2336,408,45,40,rest,1905,0,,44,socialize,true
+2340,408,50,40,eat,1905,0,,51,socialize,true
+2341,408,51,40,rest,2265,0,,50,socialize,true
+2368,420,6,4,eat,2350,2,No eligible match,0,,
+2371,420,9,4,rest,1930,2,No eligible match,0,,
+2372,420,10,4,eat,2170,2,No eligible match,0,,
+2373,420,11,4,eat,2410,2,No eligible match,0,,
+2376,420,14,4,rest,1990,2,No eligible match,0,,
+2379,420,21,16,eat,1870,1,No eligible match,0,,
+2381,420,24,16,eat,2110,1,No eligible match,0,,
+2387,420,33,28,rest,1750,1,No eligible match,0,,
+2389,420,35,28,eat,2110,1,,36,socialize,false
+2390,420,36,28,eat,1810,1,,35,eat,false
+2392,420,38,28,rest,1750,1,No eligible match,0,,
+2395,420,43,40,eat,1930,1,No eligible match,0,,
+2399,420,49,40,rest,1930,1,No eligible match,0,,
+2401,420,51,40,eat,2290,1,No eligible match,0,,
+2425,432,8,4,eat,1955,2,,9,socialize,true
+2426,432,9,4,eat,1955,2,,8,socialize,true
+2427,432,10,4,rest,2195,2,No eligible match,0,,
+2433,432,18,16,rest,2255,2,,19,socialize,true
+2434,432,19,16,rest,2015,2,,18,socialize,true
+2435,432,20,16,eat,2135,2,No eligible match,0,,
+2449,432,37,28,eat,1955,2,,38,socialize,true
+2450,432,38,28,eat,1775,2,,37,socialize,true
+2451,432,39,28,eat,2195,2,No eligible match,0,,
+2457,432,47,40,rest,2255,3,Visit limit reached,0,,
+2458,432,48,40,rest,1895,3,Visit limit reached,0,,
+2459,432,49,40,eat,1955,3,No eligible match,0,,
+2492,444,11,4,rest,2460,2,No eligible match,0,,
+2496,444,18,16,eat,2280,1,,19,socialize,true
+2497,444,19,16,eat,2040,1,,18,socialize,true
+2499,444,21,16,rest,1920,1,No eligible match,0,,
+2512,444,39,28,rest,2220,2,No eligible match,0,,
+2513,444,42,40,rest,2280,2,No eligible match,0,,
+2517,444,47,40,eat,2280,2,,48,socialize,true
+2518,444,48,40,eat,1920,2,,47,socialize,true
+2539,456,7,4,rest,1885,1,No eligible match,0,,
+2545,456,12,4,eat,2065,1,,13,socialize,true
+2546,456,13,4,eat,1945,1,,12,socialize,true
+2552,456,22,16,rest,2245,2,No eligible match,0,,
+2554,456,23,16,eat,2485,2,No eligible match,0,,
+2556,456,25,16,rest,2005,2,,26,socialize,true
+2557,456,26,16,eat,1945,2,,25,socialize,true
+2559,456,30,28,eat,2125,2,,31,socialize,true
+2560,456,31,28,rest,1705,2,,30,socialize,true
+2561,456,32,28,eat,1765,2,No eligible match,0,,
+2562,456,34,28,rest,2305,2,No eligible match,0,,
+2568,456,43,40,rest,1885,1,No eligible match,0,,
+2570,456,45,40,eat,1885,1,No eligible match,0,,
+2574,456,50,40,eat,1885,1,No eligible match,0,,
+2601,468,6,4,eat,2390,1,,7,socialize,true
+2602,468,7,4,eat,1910,1,,6,socialize,true
+2607,468,13,4,rest,1970,1,No eligible match,0,,
+2608,468,14,4,eat,1970,1,,15,socialize,true
+2609,468,15,4,rest,2330,1,,14,socialize,true
+2614,468,22,16,eat,2270,1,No eligible match,0,,
+2615,468,23,16,rest,2510,1,No eligible match,0,,
+2616,468,25,16,eat,2030,1,No eligible match,0,,
+2617,468,26,16,rest,1970,1,,27,socialize,true
+2618,468,27,16,eat,2270,1,,26,socialize,true
+2619,468,30,28,rest,2150,1,No eligible match,0,,
+2621,468,32,28,rest,1790,1,No eligible match,0,,
+2622,468,33,28,eat,1790,1,,34,socialize,true
+2623,468,34,28,eat,2330,1,,33,socialize,true
+2629,468,42,40,eat,2330,1,No eligible match,0,,
+2631,468,44,40,eat,1910,1,No eligible match,0,,
+2633,468,46,40,eat,2330,1,No eligible match,0,,
+2637,468,50,40,rest,1910,1,,51,socialize,true
+2638,468,51,40,rest,2330,1,,50,socialize,true
+2665,480,6,4,rest,2415,2,No eligible match,0,,
+2669,480,10,4,eat,2235,2,No eligible match,0,,
+2672,480,12,4,rest,2055,2,No eligible match,0,,
+2675,480,15,4,eat,2355,2,No eligible match,0,,
+2676,480,18,16,eat,2295,1,No eligible match,0,,
+2679,480,21,16,eat,1935,1,No eligible match,0,,
+2682,480,24,16,rest,2115,1,No eligible match,0,,
+2685,480,27,16,rest,2295,1,No eligible match,0,,
+2687,480,31,28,eat,1755,0,No eligible match,0,,
+2689,480,33,28,rest,1815,0,No eligible match,0,,
+2691,480,35,28,eat,2115,0,No eligible match,0,,
+2692,480,36,28,eat,1755,0,No eligible match,0,,
+2693,480,37,28,rest,1935,0,No eligible match,0,,
+2695,480,43,40,eat,1935,1,,44,socialize,true
+2696,480,44,40,rest,1935,1,,43,socialize,true
+2697,480,46,40,rest,2355,1,No eligible match,0,,
+2701,480,51,40,eat,2355,1,No eligible match,0,,
+2731,492,8,4,rest,1960,2,,9,socialize,true
+2732,492,9,4,eat,1960,2,,8,socialize,true
+2734,492,11,4,eat,2500,2,No eligible match,0,,
+2737,492,14,4,rest,1960,2,No eligible match,0,,
+2739,492,18,16,rest,2320,2,,19,socialize,true
+2740,492,19,16,eat,2020,2,,18,socialize,true
+2741,492,20,16,eat,2140,2,No eligible match,0,,
+2744,492,24,16,eat,2140,2,No eligible match,0,,
+2752,492,35,28,rest,2140,2,No eligible match,0,,
+2753,492,36,28,rest,1780,2,No eligible match,0,,
+2755,492,38,28,eat,1780,2,,39,socialize,true
+2756,492,39,28,eat,2260,2,,38,socialize,true
+2760,492,45,40,rest,1960,2,No eligible match,0,,
+2762,492,47,40,eat,2320,2,,48,socialize,true
+2763,492,48,40,eat,1900,2,,47,socialize,true
+2764,492,49,40,eat,1900,2,No eligible match,0,,
+2795,504,8,4,eat,1985,2,No eligible match,0,,
+2796,504,9,4,rest,1985,2,,10,socialize,true
+2797,504,10,4,rest,2285,2,,9,socialize,true
+2804,504,19,16,rest,2045,1,,20,socialize,true
+2805,504,20,16,rest,2165,1,,19,socialize,true
+2819,504,37,28,eat,1985,2,,38,socialize,true
+2820,504,38,28,rest,1805,2,,37,socialize,true
+2821,504,39,28,rest,2285,2,No eligible match,0,,
+2827,504,47,40,rest,2345,2,No eligible match,0,,
+2829,504,49,40,rest,1925,2,No eligible match,0,,
+2859,516,11,4,rest,2490,3,No eligible match,0,,
+2884,516,48,40,rest,1950,2,No eligible match,0,,
+2899,528,7,4,rest,1855,1,No eligible match,0,,
+2904,528,12,4,eat,2035,1,,13,socialize,true
+2905,528,13,4,eat,1915,1,,12,socialize,true
+2906,528,14,4,eat,1915,1,No eligible match,0,,
+2910,528,21,16,rest,1975,1,No eligible match,0,,
+2911,528,23,16,eat,2575,1,No eligible match,0,,
+2914,528,26,16,eat,1915,1,No eligible match,0,,
+2915,528,30,28,eat,2215,2,No eligible match,0,,
+2916,528,32,28,eat,1795,2,No eligible match,0,,
+2917,528,33,28,eat,1795,2,,34,socialize,true
+2918,528,34,28,rest,2395,2,,33,socialize,true
+2923,528,42,40,rest,2395,1,No eligible match,0,,
+2925,528,45,40,eat,1915,1,No eligible match,0,,
+2929,528,50,40,eat,1855,1,No eligible match,0,,
+2956,540,6,4,eat,2480,0,,7,socialize,true
+2957,540,7,4,eat,1880,0,,6,socialize,true
+2962,540,13,4,rest,1940,0,No eligible match,0,,
+2964,540,15,4,rest,2420,0,No eligible match,0,,
+2968,540,22,16,eat,2360,1,No eligible match,0,,
+2969,540,23,16,rest,2600,1,No eligible match,0,,
+2971,540,25,16,eat,2060,1,No eligible match,0,,
+2972,540,26,16,rest,1940,1,,27,socialize,true
+2973,540,27,16,eat,2360,1,,26,socialize,true
+2975,540,31,28,rest,1760,0,,32,socialize,true
+2976,540,32,28,rest,1820,0,,31,socialize,true
+2978,540,34,28,eat,2420,0,No eligible match,0,,
+2979,540,35,28,eat,2180,0,No eligible match,0,,
+2984,540,42,40,eat,2420,1,,43,socialize,true
+2985,540,43,40,rest,1940,1,,42,socialize,true
+2986,540,44,40,eat,1940,1,No eligible match,0,,
+2988,540,46,40,eat,2420,1,No eligible match,0,,
+2992,540,50,40,rest,1880,1,No eligible match,0,,
+3020,552,10,4,eat,2325,1,No eligible match,0,,
+3021,552,11,4,eat,2565,1,,12,socialize,true
+3022,552,12,4,rest,2085,1,,11,socialize,true
+3024,552,14,4,rest,1965,1,,15,socialize,true
+3025,552,15,4,eat,2445,1,,14,socialize,true
+3026,552,18,16,eat,2385,2,No eligible match,0,,
+3029,552,21,16,eat,1965,2,,22,socialize,true
+3030,552,22,16,rest,2385,2,,21,socialize,true
+3033,552,25,16,rest,2085,2,No eligible match,0,,
+3036,552,30,28,rest,2265,0,,31,socialize,false
+3037,552,31,28,eat,1785,0,,30,eat,false
+3039,552,33,28,rest,1845,0,No eligible match,0,,
+3042,552,36,28,eat,1785,0,No eligible match,0,,
+3043,552,38,28,eat,1785,0,No eligible match,0,,
+3045,552,43,40,eat,1965,2,,44,eat,false
+3046,552,44,40,rest,1965,2,,43,socialize,false
+3049,552,47,40,eat,2385,2,No eligible match,0,,
+3053,552,51,40,rest,2445,2,No eligible match,0,,
+3082,564,6,4,rest,2530,2,No eligible match,0,,
+3084,564,8,4,rest,1930,2,,9,socialize,true
+3085,564,9,4,eat,1990,2,,8,socialize,true
+3091,564,18,16,rest,2410,2,,19,socialize,true
+3092,564,19,16,eat,2050,2,,18,socialize,true
+3093,564,20,16,eat,2170,2,No eligible match,0,,
+3097,564,24,16,eat,2170,2,No eligible match,0,,
+3100,564,27,16,rest,2350,2,No eligible match,0,,
+3105,564,35,28,rest,2230,2,No eligible match,0,,
+3107,564,37,28,rest,1990,2,No eligible match,0,,
+3109,564,39,28,eat,2350,2,No eligible match,0,,
+3113,564,45,40,rest,1930,1,No eligible match,0,,
+3114,564,46,40,rest,2410,1,No eligible match,0,,
+3116,564,48,40,eat,1930,1,No eligible match,0,,
+3117,564,49,40,eat,1870,1,No eligible match,0,,
+3119,564,51,40,eat,2470,1,No eligible match,0,,
+3146,576,8,4,eat,1955,2,,9,socialize,true
+3147,576,9,4,rest,2015,2,,8,socialize,true
+3155,576,20,16,rest,2195,1,No eligible match,0,,
+3158,576,24,16,rest,2195,1,No eligible match,0,,
+3168,576,36,28,rest,1835,1,,37,socialize,true
+3169,576,37,28,eat,2015,1,,36,socialize,true
+3170,576,38,28,rest,1835,1,No eligible match,0,,
+3178,576,49,40,rest,1895,2,No eligible match,0,,
+3204,588,10,4,rest,2400,1,No eligible match,0,,
+3205,588,11,4,rest,2580,1,No eligible match,0,,
+3207,588,13,4,eat,1980,1,,14,socialize,true
+3208,588,14,4,eat,1980,1,,13,socialize,true
+3211,588,19,16,rest,2040,1,No eligible match,0,,
+3214,588,23,16,eat,2640,1,No eligible match,0,,
+3217,588,26,16,eat,1920,1,No eligible match,0,,
+3218,588,30,28,eat,2280,2,No eligible match,0,,
+3221,588,33,28,eat,1860,2,No eligible match,0,,
+3226,588,39,28,rest,2400,2,No eligible match,0,,
+3229,588,45,40,eat,1920,1,No eligible match,0,,
+3231,588,47,40,rest,2460,1,,48,socialize,true
+3232,588,48,40,rest,1980,1,,47,socialize,true
+3234,588,50,40,eat,1860,1,No eligible match,0,,
+3261,600,7,4,eat,1885,1,No eligible match,0,,
+3265,600,11,4,eat,2605,1,,12,socialize,true
+3266,600,12,4,eat,2065,1,,11,socialize,true
+3267,600,13,4,rest,2005,1,No eligible match,0,,
+3270,600,15,4,rest,2485,1,No eligible match,0,,
+3273,600,21,16,rest,2005,1,,22,socialize,true
+3274,600,22,16,eat,2425,1,,21,socialize,true
+3275,600,23,16,rest,2665,1,No eligible match,0,,
+3277,600,25,16,eat,2065,1,No eligible match,0,,
+3279,600,27,16,eat,2425,1,No eligible match,0,,
+3280,600,30,28,rest,2305,2,,31,socialize,true
+3281,600,31,28,rest,1765,2,,30,socialize,true
+3282,600,32,28,eat,1885,2,No eligible match,0,,
+3285,600,34,28,eat,2485,2,No eligible match,0,,
+3286,600,35,28,eat,2245,2,No eligible match,0,,
+3292,600,43,40,rest,1945,2,No eligible match,0,,
+3293,600,44,40,eat,1945,2,No eligible match,0,,
+3296,600,46,40,eat,2485,2,No eligible match,0,,
+3303,600,51,40,eat,2485,2,No eligible match,0,,
+3333,612,6,4,eat,2570,1,,7,socialize,true
+3334,612,7,4,rest,1910,1,,6,socialize,true
+3338,612,12,4,rest,2090,1,No eligible match,0,,
+3341,612,15,4,eat,2510,1,No eligible match,0,,
+3342,612,18,16,eat,2450,1,No eligible match,0,,
+3345,612,21,16,eat,2030,1,,22,socialize,true
+3346,612,22,16,rest,2450,1,,21,socialize,true
+3350,612,26,16,rest,1970,1,No eligible match,0,,
+3353,612,31,28,eat,1790,0,,32,eat,false
+3354,612,32,28,rest,1910,0,,31,socialize,false
+3355,612,34,28,rest,2510,0,No eligible match,0,,
+3357,612,36,28,eat,1790,0,No eligible match,0,,
+3361,612,42,40,eat,2510,2,,43,socialize,true
+3362,612,43,40,eat,1970,2,,42,socialize,true
+3363,612,44,40,rest,1970,2,No eligible match,0,,
+3369,612,50,40,rest,1850,2,No eligible match,0,,
+3397,624,6,4,rest,2595,1,No eligible match,0,,
+3399,624,8,4,eat,1995,1,,9,socialize,true
+3400,624,9,4,eat,1995,1,,8,socialize,true
+3401,624,10,4,eat,2415,1,No eligible match,0,,
+3405,624,14,4,rest,1995,1,No eligible match,0,,
+3409,624,19,16,eat,2055,1,No eligible match,0,,
+3410,624,20,16,eat,2235,1,No eligible match,0,,
+3415,624,24,16,eat,2175,1,,25,socialize,true
+3416,624,25,16,rest,2115,1,,24,socialize,true
+3419,624,27,16,rest,2475,1,No eligible match,0,,
+3423,624,33,28,rest,1935,1,No eligible match,0,,
+3425,624,35,28,rest,2295,1,No eligible match,0,,
+3427,624,37,28,eat,1995,1,,38,socialize,true
+3428,624,38,28,eat,1815,1,,37,socialize,true
+3429,624,39,28,eat,2415,1,No eligible match,0,,
+3430,624,42,40,rest,2535,1,No eligible match,0,,
+3437,624,47,40,eat,2475,1,No eligible match,0,,
+3438,624,48,40,eat,1935,1,No eligible match,0,,
+3439,624,49,40,eat,1875,1,No eligible match,0,,
+3441,624,51,40,rest,2535,1,No eligible match,0,,
+3472,636,8,4,rest,2020,3,No eligible match,0,,
+3484,636,24,16,rest,2200,2,No eligible match,0,,
+3494,636,36,28,rest,1840,3,Visit limit reached,0,,
+3495,636,37,28,rest,2020,3,Visit limit reached,0,,
+3501,636,45,40,rest,1960,3,No eligible match,0,,
+3502,636,46,40,rest,2500,3,No eligible match,0,,
+3531,648,10,4,rest,2465,2,No eligible match,0,,
+3537,648,18,16,rest,2525,1,No eligible match,0,,
+3539,648,20,16,rest,2225,1,No eligible match,0,,
+3551,648,38,28,rest,1805,2,No eligible match,0,,
+3552,648,39,28,rest,2405,2,No eligible match,0,,
+3557,648,47,40,rest,2465,1,No eligible match,0,,
+3559,648,49,40,rest,1925,1,No eligible match,0,,
+3582,660,9,4,rest,2070,0,No eligible match,0,,
+3585,660,13,4,eat,1950,0,No eligible match,0,,
+3586,660,14,4,eat,1950,0,No eligible match,0,,
+3588,660,19,16,rest,2070,0,No eligible match,0,,
+3591,660,23,16,eat,2730,0,No eligible match,0,,
+3594,660,26,16,eat,2010,0,No eligible match,0,,
+3596,660,30,28,eat,2370,1,No eligible match,0,,
+3598,660,33,28,eat,1890,1,No eligible match,0,,
+3605,660,45,40,eat,1950,0,No eligible match,0,,
+3610,660,48,40,rest,1950,0,No eligible match,0,,
+3612,660,50,40,eat,1890,0,No eligible match,0,,
+3630,672,7,4,eat,1915,1,No eligible match,0,,
+3634,672,12,4,eat,2095,1,,13,socialize,true
+3635,672,13,4,rest,1975,1,,12,socialize,true
+3636,672,14,4,rest,1975,1,,15,socialize,true
+3637,672,15,4,eat,2575,1,,14,socialize,true
+3640,672,21,16,rest,2095,1,,22,socialize,true
+3641,672,22,16,eat,2515,1,,21,socialize,true
+3642,672,23,16,rest,2755,1,No eligible match,0,,
+3643,672,25,16,eat,2155,1,No eligible match,0,,
+3645,672,27,16,eat,2515,1,No eligible match,0,,
+3646,672,30,28,rest,2395,2,No eligible match,0,,
+3647,672,32,28,eat,1915,2,No eligible match,0,,
+3649,672,34,28,eat,2575,2,No eligible match,0,,
+3650,672,35,28,eat,2335,2,No eligible match,0,,
+3655,672,43,40,rest,1975,1,,44,socialize,true
+3656,672,44,40,eat,2035,1,,43,socialize,true
+3658,672,46,40,eat,2515,1,No eligible match,0,,
+3661,672,50,40,rest,1915,1,,51,socialize,true
+3662,672,51,40,eat,2575,1,,50,socialize,true
+3691,684,6,4,eat,2660,2,No eligible match,0,,
+3694,684,9,4,eat,2060,2,No eligible match,0,,
+3697,684,11,4,rest,2720,2,No eligible match,0,,
+3701,684,15,4,rest,2600,2,No eligible match,0,,
+3702,684,18,16,eat,2540,1,No eligible match,0,,
+3704,684,21,16,eat,2120,1,,22,socialize,true
+3705,684,22,16,rest,2540,1,,21,socialize,true
+3709,684,26,16,rest,2060,1,No eligible match,0,,
+3712,684,31,28,rest,1820,1,No eligible match,0,,
+3715,684,34,28,rest,2600,1,No eligible match,0,,
+3717,684,36,28,eat,1820,1,No eligible match,0,,
+3719,684,38,28,eat,1760,1,No eligible match,0,,
+3721,684,42,40,eat,2600,2,No eligible match,0,,
+3722,684,43,40,eat,2000,2,,44,socialize,true
+3723,684,44,40,rest,2060,2,,43,socialize,true
+3729,684,51,40,rest,2600,2,No eligible match,0,,
+3758,696,7,4,rest,1905,1,No eligible match,0,,
+3759,696,8,4,eat,2025,1,No eligible match,0,,
+3761,696,10,4,eat,2505,1,No eligible match,0,,
+3762,696,11,4,eat,2745,1,,12,socialize,true
+3763,696,12,4,rest,2085,1,,11,socialize,true
+3768,696,19,16,eat,2085,1,,20,socialize,true
+3769,696,20,16,eat,2325,1,,19,socialize,true
+3773,696,24,16,eat,2205,1,,25,socialize,true
+3774,696,25,16,rest,2205,1,,24,socialize,true
+3776,696,27,16,rest,2565,1,No eligible match,0,,
+3777,696,31,28,eat,1845,1,,32,eat,false
+3778,696,32,28,rest,1905,1,,31,socialize,false
+3779,696,33,28,rest,1905,1,No eligible match,0,,
+3783,696,37,28,eat,2025,1,No eligible match,0,,
+3785,696,39,28,eat,2445,1,No eligible match,0,,
+3786,696,42,40,rest,2625,2,No eligible match,0,,
+3789,696,45,40,rest,1965,2,No eligible match,0,,
+3791,696,47,40,eat,2565,2,,48,socialize,true
+3792,696,48,40,eat,1965,2,,47,socialize,true
+3793,696,49,40,eat,1905,2,No eligible match,0,,
+3824,708,6,4,rest,2710,3,No eligible match,0,,
+3826,708,8,4,rest,2050,3,No eligible match,0,,
+3836,708,20,16,rest,2350,2,No eligible match,0,,
+3839,708,24,16,rest,2230,2,No eligible match,0,,
+3848,708,35,28,rest,2350,3,No eligible match,0,,
+3849,708,36,28,rest,1810,3,No eligible match,0,,
+3857,708,46,40,rest,2530,3,No eligible match,0,,
+3860,708,49,40,rest,1930,3,No eligible match,0,,
+3887,720,9,4,rest,2075,1,No eligible match,0,,
+3889,720,10,4,rest,2495,1,No eligible match,0,,
+3892,720,13,4,eat,1955,1,No eligible match,0,,
+3893,720,14,4,eat,1955,1,No eligible match,0,,
+3894,720,18,16,rest,2555,1,No eligible match,0,,
+3895,720,19,16,rest,2075,1,No eligible match,0,,
+3898,720,23,16,eat,2795,1,No eligible match,0,,
+3901,720,26,16,eat,2075,1,No eligible match,0,,
+3903,720,30,28,eat,2435,1,No eligible match,0,,
+3906,720,33,28,eat,1895,1,No eligible match,0,,
+3910,720,37,28,rest,2015,1,No eligible match,0,,
+3911,720,38,28,rest,1775,1,No eligible match,0,,
+3916,720,45,40,eat,1955,0,No eligible match,0,,
+3918,720,47,40,rest,2555,0,No eligible match,0,,
+3919,720,48,40,rest,1955,0,No eligible match,0,,
+3921,720,50,40,eat,1895,0,No eligible match,0,,
+3949,732,7,4,eat,1920,1,No eligible match,0,,
+3954,732,12,4,eat,2100,1,No eligible match,0,,
+3957,732,15,4,eat,2640,1,No eligible match,0,,
+3962,732,22,16,eat,2580,2,No eligible match,0,,
+3965,732,25,16,eat,2220,2,No eligible match,0,,
+3967,732,27,16,eat,2580,2,No eligible match,0,,
+3970,732,32,28,eat,1920,1,No eligible match,0,,
+3972,732,34,28,eat,2640,1,No eligible match,0,,
+3973,732,35,28,eat,2400,1,No eligible match,0,,
+3977,732,39,28,rest,2520,1,No eligible match,0,,
+3979,732,44,40,eat,2040,1,No eligible match,0,,
+3981,732,46,40,eat,2580,1,No eligible match,0,,
+3986,732,51,40,eat,2640,1,No eligible match,0,,
+4009,744,9,4,eat,2065,1,No eligible match,0,,
+4011,744,11,4,eat,2785,1,No eligible match,0,,
+4014,744,18,16,eat,2605,1,No eligible match,0,,
+4017,744,21,16,rest,2125,1,No eligible match,0,,
+4019,744,23,16,rest,2785,1,No eligible match,0,,
+4020,744,24,16,eat,2185,1,No eligible match,0,,
+4028,744,34,28,rest,2665,1,No eligible match,0,,
+4030,744,36,28,eat,1825,1,No eligible match,0,,
+4032,744,38,28,eat,1825,1,No eligible match,0,,
+4034,744,42,40,eat,2665,1,No eligible match,0,,
+4038,744,47,40,eat,2605,1,No eligible match,0,,
+4041,744,50,40,rest,1885,1,No eligible match,0,,
+4066,756,6,4,eat,2750,1,No eligible match,0,,
+4068,756,8,4,eat,2030,1,No eligible match,0,,
+4070,756,10,4,eat,2570,1,No eligible match,0,,
+4073,756,13,4,rest,2030,1,,14,socialize,true
+4074,756,14,4,rest,2030,1,,13,socialize,true
+4076,756,19,16,eat,2150,1,,20,socialize,true
+4077,756,20,16,eat,2390,1,,19,socialize,true
+4078,756,21,16,eat,2150,1,,22,socialize,true
+4079,756,22,16,rest,2630,1,,21,socialize,true
+4083,756,26,16,rest,2090,1,No eligible match,0,,
+4085,756,30,28,rest,2510,2,,31,socialize,true
+4086,756,31,28,rest,1850,2,,30,socialize,true
+4092,756,37,28,eat,2030,2,No eligible match,0,,
+4094,756,39,28,eat,2570,2,No eligible match,0,,
+4096,756,43,40,eat,2030,0,No eligible match,0,,
+4100,756,48,40,eat,2030,0,,49,socialize,true
+4101,756,49,40,eat,1970,0,,48,socialize,true
+4103,756,51,40,rest,2690,0,No eligible match,0,,
+4133,768,12,4,rest,2115,3,No eligible match,0,,
+4136,768,15,4,rest,2715,3,No eligible match,0,,
+4144,768,25,16,rest,2235,3,No eligible match,0,,
+4146,768,27,16,rest,2595,3,No eligible match,0,,
+4148,768,31,28,eat,1875,2,,32,eat,false
+4149,768,32,28,rest,1935,2,,31,socialize,false
+4150,768,33,28,rest,1875,2,No eligible match,0,,
+4157,768,43,40,rest,2055,2,,44,socialize,true
+4158,768,44,40,rest,2115,2,,43,socialize,true
+4187,780,7,4,rest,1900,3,No eligible match,0,,
+4191,780,11,4,rest,2800,3,No eligible match,0,,
+4198,780,20,16,rest,2440,1,No eligible match,0,,
+4202,780,24,16,rest,2140,1,No eligible match,0,,
+4210,780,35,28,rest,2440,3,No eligible match,0,,
+4211,780,36,28,rest,1780,3,No eligible match,0,,
+4215,780,42,40,rest,2740,2,No eligible match,0,,
+4218,780,45,40,rest,2020,2,No eligible match,0,,
+4244,792,8,4,rest,2045,0,No eligible match,0,,
+4245,792,9,4,rest,2045,0,No eligible match,0,,
+4248,792,13,4,eat,1985,0,No eligible match,0,,
+4249,792,14,4,eat,1985,0,No eligible match,0,,
+4253,792,23,16,eat,2825,2,No eligible match,0,,
+4256,792,26,16,eat,2105,2,No eligible match,0,,
+4258,792,30,28,eat,2525,2,No eligible match,0,,
+4261,792,33,28,eat,1865,2,,34,socialize,true
+4262,792,34,28,eat,2705,2,,33,socialize,true
+4265,792,37,28,rest,1985,2,No eligible match,0,,
+4266,792,38,28,rest,1805,2,No eligible match,0,,
+4270,792,45,40,eat,2045,1,,46,socialize,true
+4271,792,46,40,rest,2645,1,,45,socialize,true
+4273,792,49,40,rest,1985,1,,50,socialize,true
+4274,792,50,40,eat,1925,1,,49,socialize,true
+4301,804,6,4,rest,2790,1,,7,socialize,true
+4302,804,7,4,eat,1950,1,,6,socialize,true
+4305,804,10,4,rest,2610,1,No eligible match,0,,
+4307,804,12,4,eat,2130,1,No eligible match,0,,
+4310,804,15,4,eat,2730,1,No eligible match,0,,
+4311,804,18,16,rest,2670,1,,19,socialize,true
+4312,804,19,16,rest,2190,1,,18,socialize,true
+4315,804,22,16,eat,2670,1,No eligible match,0,,
+4318,804,25,16,eat,2250,1,No eligible match,0,,
+4320,804,27,16,eat,2610,1,No eligible match,0,,
+4323,804,32,28,eat,1890,1,No eligible match,0,,
+4326,804,35,28,eat,2430,1,No eligible match,0,,
+4330,804,39,28,rest,2610,1,No eligible match,0,,
+4333,804,44,40,eat,2130,1,No eligible match,0,,
+4335,804,46,40,eat,2670,1,No eligible match,0,,
+4336,804,47,40,rest,2670,1,,48,socialize,true
+4337,804,48,40,rest,2010,1,,47,socialize,true
+4340,804,51,40,eat,2730,1,No eligible match,0,,
+4365,816,6,4,eat,2815,3,No eligible match,0,,
+4368,816,9,4,eat,2095,3,No eligible match,0,,
+4375,816,18,16,eat,2695,1,No eligible match,0,,
+4378,816,23,16,rest,2815,1,No eligible match,0,,
+4379,816,24,16,eat,2095,1,No eligible match,0,,
+4387,816,34,28,rest,2695,2,No eligible match,0,,
+4389,816,36,28,eat,1795,2,No eligible match,0,,
+4390,816,38,28,eat,1855,2,,39,socialize,true
+4391,816,39,28,eat,2635,2,,38,socialize,true
+4392,816,43,40,eat,2035,1,No eligible match,0,,
+4396,816,47,40,eat,2695,1,No eligible match,0,,
+4399,816,50,40,rest,1915,1,No eligible match,0,,
+4428,828,8,4,eat,2060,1,No eligible match,0,,
+4430,828,10,4,eat,2660,1,No eligible match,0,,
+4431,828,11,4,eat,2900,1,No eligible match,0,,
+4433,828,13,4,rest,1940,1,No eligible match,0,,
+4434,828,14,4,rest,1940,1,No eligible match,0,,
+4437,828,19,16,eat,2240,1,,20,socialize,true
+4439,828,20,16,eat,2480,1,,19,socialize,true
+4440,828,21,16,eat,2180,1,No eligible match,0,,
+4444,828,26,16,rest,2120,1,No eligible match,0,,
+4446,828,30,28,rest,2540,2,No eligible match,0,,
+4447,828,31,28,rest,1820,2,No eligible match,0,,
+4454,828,37,28,eat,2060,2,No eligible match,0,,
+4457,828,42,40,eat,2780,1,,43,socialize,true
+4458,828,43,40,rest,2060,1,,42,socialize,true
+4463,828,48,40,eat,2060,1,,49,socialize,true
+4464,828,49,40,eat,2000,1,,48,socialize,true
+4466,828,51,40,rest,2780,1,No eligible match,0,,
+4497,840,12,4,rest,2145,2,No eligible match,0,,
+4500,840,15,4,rest,2745,2,No eligible match,0,,
+4504,840,21,16,rest,2205,3,Visit limit reached,0,,
+4505,840,22,16,rest,2745,3,Visit limit reached,0,,
+4511,840,31,28,eat,1845,1,,32,eat,false
+4512,840,32,28,rest,1905,1,,31,socialize,false
+4513,840,33,28,rest,1845,1,No eligible match,0,,
+4519,840,42,40,rest,2805,2,No eligible match,0,,
+4521,840,44,40,rest,2145,2,No eligible match,0,,
+4549,852,7,4,rest,1930,1,No eligible match,0,,
+4553,852,11,4,rest,2950,1,No eligible match,0,,
+4555,852,13,4,eat,1930,1,No eligible match,0,,
+4556,852,14,4,eat,1930,1,No eligible match,0,,
+4563,852,23,16,eat,2830,1,No eligible match,0,,
+4565,852,25,16,rest,2230,1,No eligible match,0,,
+4566,852,26,16,eat,2110,1,,27,socialize,true
+4567,852,27,16,rest,2650,1,,26,socialize,true
+4568,852,30,28,eat,2590,1,No eligible match,0,,
+4571,852,33,28,eat,1870,1,No eligible match,0,,
+4572,852,35,28,rest,2470,1,No eligible match,0,,
+4573,852,36,28,rest,1750,1,No eligible match,0,,
+4579,852,45,40,eat,2050,1,,46,socialize,true
+4580,852,46,40,rest,2710,1,,45,socialize,true
+4583,852,49,40,rest,2050,1,,50,socialize,true
+4584,852,50,40,eat,1930,1,,49,socialize,true
+4613,864,7,4,eat,1955,0,,8,socialize,true
+4614,864,8,4,rest,2075,0,,7,socialize,true
+4615,864,9,4,rest,2075,0,No eligible match,0,,
+4617,864,12,4,eat,2195,0,No eligible match,0,,
+4620,864,15,4,eat,2795,0,No eligible match,0,,
+4622,864,20,16,rest,2495,0,No eligible match,0,,
+4624,864,22,16,eat,2795,0,No eligible match,0,,
+4626,864,24,16,rest,2075,0,,25,socialize,true
+4627,864,25,16,eat,2255,0,,24,socialize,true
+4629,864,27,16,eat,2675,0,No eligible match,0,,
+4632,864,32,28,eat,1955,1,No eligible match,0,,
+4634,864,34,28,eat,2795,1,No eligible match,0,,
+4636,864,35,28,eat,2495,1,No eligible match,0,,
+4638,864,37,28,rest,2015,1,No eligible match,0,,
+4639,864,38,28,rest,1835,1,No eligible match,0,,
+4642,864,44,40,eat,2195,1,No eligible match,0,,
+4643,864,45,40,rest,2075,1,,46,socialize,true
+4644,864,46,40,eat,2735,1,,45,socialize,true
+4648,864,51,40,eat,2795,1,No eligible match,0,,
+4673,876,6,4,rest,2880,3,No eligible match,0,,
+4676,876,9,4,eat,2100,3,No eligible match,0,,
+4677,876,11,4,eat,3000,3,No eligible match,0,,
+4682,876,18,16,eat,2760,1,,19,socialize,true
+4683,876,19,16,rest,2280,1,,18,socialize,true
+4687,876,24,16,eat,2100,1,No eligible match,0,,
+4697,876,36,28,eat,1800,1,No eligible match,0,,
+4699,876,38,28,eat,1860,1,,39,socialize,true
+4700,876,39,28,rest,2700,1,,38,socialize,true
+4702,876,43,40,eat,2100,2,No eligible match,0,,
+4706,876,47,40,eat,2760,2,,48,socialize,true
+4707,876,48,40,rest,2040,2,,47,socialize,true
+4736,888,8,4,eat,2065,1,No eligible match,0,,
+4738,888,10,4,eat,2725,1,No eligible match,0,,
+4739,888,11,4,rest,3025,1,No eligible match,0,,
+4744,888,18,16,rest,2785,1,,19,socialize,true
+4745,888,19,16,eat,2305,1,,18,socialize,true
+4746,888,20,16,eat,2545,1,,21,socialize,true
+4747,888,21,16,eat,2245,1,,20,socialize,true
+4752,888,31,28,eat,1885,2,No eligible match,0,,
+4755,888,34,28,rest,2785,2,No eligible match,0,,
+4758,888,37,28,eat,2065,2,No eligible match,0,,
+4760,888,39,28,eat,2725,2,No eligible match,0,,
+4761,888,42,40,eat,2845,1,No eligible match,0,,
+4766,888,47,40,rest,2785,1,,48,socialize,true
+4767,888,48,40,eat,2065,1,,47,socialize,true
+4768,888,49,40,eat,2065,1,,50,socialize,true
+4769,888,50,40,rest,1945,1,,49,socialize,true
+4795,900,6,4,eat,2930,2,No eligible match,0,,
+4798,900,10,4,rest,2750,2,No eligible match,0,,
+4801,900,13,4,rest,1910,2,No eligible match,0,,
+4808,900,23,16,rest,2930,2,No eligible match,0,,
+4811,900,31,28,rest,1910,2,No eligible match,0,,
+4821,900,43,40,rest,2090,3,No eligible match,0,,
+4828,900,51,40,rest,2810,3,No eligible match,0,,
+4852,912,12,4,rest,2175,2,,13,socialize,true
+4853,912,13,4,eat,1935,2,,12,socialize,true
+4854,912,14,4,eat,1935,2,Visit limit reached,0,,
+4855,912,15,4,rest,2835,2,Visit limit reached,0,,
+4859,912,21,16,rest,2235,1,No eligible match,0,,
+4860,912,22,16,eat,2835,1,No eligible match,0,,
+4861,912,23,16,eat,2955,1,No eligible match,0,,
+4863,912,26,16,rest,2175,1,No eligible match,0,,
+4864,912,30,28,eat,2655,1,No eligible match,0,,
+4866,912,32,28,rest,1995,1,No eligible match,0,,
+4867,912,33,28,eat,1875,1,No eligible match,0,,
+4869,912,35,28,rest,2535,1,No eligible match,0,,
+4874,912,42,40,rest,2895,1,No eligible match,0,,
+4876,912,44,40,rest,2175,1,No eligible match,0,,
+4877,912,45,40,eat,2055,1,No eligible match,0,,
+4882,912,50,40,eat,1935,1,No eligible match,0,,
+4912,924,7,4,rest,1960,0,No eligible match,0,,
+4916,924,12,4,eat,2200,0,No eligible match,0,,
+4918,924,14,4,rest,1960,0,,15,socialize,true
+4919,924,15,4,eat,2860,0,,14,socialize,true
+4923,924,22,16,rest,2860,1,No eligible match,0,,
+4925,924,24,16,rest,2140,1,,25,socialize,true
+4926,924,25,16,eat,2320,1,,24,socialize,true
+4927,924,26,16,eat,2200,1,,27,socialize,true
+4928,924,27,16,eat,2740,1,,26,socialize,true
+4929,924,30,28,rest,2680,0,No eligible match,0,,
+4930,924,32,28,eat,2020,0,No eligible match,0,,
+4931,924,33,28,rest,1900,0,,34,socialize,true
+4932,924,34,28,eat,2860,0,,33,socialize,true
+4933,924,35,28,eat,2560,0,No eligible match,0,,
+4938,924,44,40,eat,2200,1,No eligible match,0,,
+4939,924,45,40,rest,2080,1,,46,socialize,true
+4940,924,46,40,eat,2800,1,,45,socialize,true
+4942,924,49,40,rest,2020,1,No eligible match,0,,
+4944,924,51,40,eat,2860,1,No eligible match,0,,
+4969,936,7,4,eat,1985,2,,8,socialize,true
+4970,936,8,4,rest,2105,2,,7,socialize,true
+4971,936,9,4,eat,2105,2,No eligible match,0,,
+4972,936,11,4,eat,3065,2,No eligible match,0,,
+4977,936,18,16,eat,2825,1,No eligible match,0,,
+4982,936,24,16,eat,2165,1,,25,socialize,true
+4983,936,25,16,rest,2345,1,,24,socialize,true
+4985,936,27,16,rest,2765,1,No eligible match,0,,
+4992,936,36,28,eat,1805,2,,37,socialize,true
+4993,936,37,28,rest,2045,2,,36,socialize,true
+4994,936,38,28,eat,1865,2,No eligible match,0,,
+4997,936,43,40,eat,2105,2,No eligible match,0,,
+5000,936,46,40,rest,2825,2,No eligible match,0,,
+5001,936,47,40,eat,2825,2,No eligible match,0,,
+5033,948,6,4,rest,2970,3,No eligible match,0,,
+5036,948,9,4,rest,2130,3,Visit limit reached,0,,
+5037,948,10,4,eat,2790,3,Visit limit reached,0,,
+5043,948,18,16,rest,2850,2,,19,socialize,true
+5044,948,19,16,eat,2310,2,,18,socialize,true
+5045,948,20,16,rest,2550,2,No eligible match,0,,
+5046,948,21,16,eat,2190,2,No eligible match,0,,
+5054,948,31,28,eat,1950,1,No eligible match,0,,
+5058,948,36,28,rest,1830,1,No eligible match,0,,
+5060,948,38,28,rest,1890,1,,39,socialize,true
+5061,948,39,28,eat,2790,1,,38,socialize,true
+5062,948,42,40,eat,2910,3,No eligible match,0,,
+5067,948,47,40,rest,2850,3,Visit limit reached,0,,
+5068,948,48,40,eat,2070,3,Visit limit reached,0,,
+5096,960,6,4,eat,2995,0,No eligible match,0,,
+5098,960,8,4,eat,2095,0,No eligible match,0,,
+5100,960,10,4,rest,2815,0,No eligible match,0,,
+5106,960,19,16,rest,2335,1,,20,socialize,true
+5107,960,20,16,eat,2575,1,,19,socialize,true
+5108,960,21,16,rest,2215,1,No eligible match,0,,
+5119,960,37,28,eat,2095,2,No eligible match,0,,
+5121,960,39,28,rest,2815,2,No eligible match,0,,
+5128,960,48,40,rest,2095,1,,49,socialize,true
+5129,960,49,40,eat,2035,1,,48,socialize,true
+5130,960,50,40,rest,1915,1,No eligible match,0,,
+5154,972,11,4,rest,3080,3,No eligible match,0,,
+5155,972,13,4,rest,1940,3,No eligible match,0,,
+5164,972,31,28,rest,1940,2,No eligible match,0,,
+5166,972,34,28,rest,2900,2,No eligible match,0,,
+5173,972,43,40,rest,2060,2,No eligible match,0,,
+5201,984,12,4,rest,2205,1,,13,socialize,true
+5202,984,13,4,eat,1965,1,,12,socialize,true
+5203,984,14,4,eat,1905,1,No eligible match,0,,
+5204,984,15,4,rest,2865,1,No eligible match,0,,
+5209,984,22,16,eat,2925,1,No eligible match,0,,
+5210,984,23,16,rest,3045,1,No eligible match,0,,
+5211,984,25,16,eat,2385,1,No eligible match,0,,
+5212,984,26,16,rest,2265,1,,27,socialize,true
+5213,984,27,16,eat,2805,1,,26,socialize,true
+5214,984,30,28,eat,2745,0,No eligible match,0,,
+5216,984,32,28,eat,2025,0,,33,socialize,true
+5217,984,33,28,eat,1905,0,,32,socialize,true
+5219,984,35,28,rest,2625,0,No eligible match,0,,
+5221,984,37,28,rest,2085,0,No eligible match,0,,
+5224,984,42,40,rest,2925,1,No eligible match,0,,
+5226,984,44,40,eat,2145,1,No eligible match,0,,
+5227,984,45,40,eat,2025,1,No eligible match,0,,
+5231,984,50,40,eat,1965,1,,51,socialize,true
+5232,984,51,40,rest,2925,1,,50,socialize,true
+5260,996,7,4,rest,1930,1,No eligible match,0,,
+5263,996,11,4,eat,3130,1,,12,socialize,true
+5264,996,12,4,eat,2230,1,,11,socialize,true
+5266,996,14,4,rest,1930,1,No eligible match,0,,
+5267,996,15,4,eat,2890,1,No eligible match,0,,
+5271,996,22,16,rest,2950,0,No eligible match,0,,
+5272,996,23,16,eat,3070,0,,24,socialize,true
+5273,996,24,16,rest,2170,0,,23,socialize,true
+5275,996,26,16,eat,2290,0,No eligible match,0,,
+5277,996,30,28,rest,2770,1,No eligible match,0,,
+5278,996,32,28,rest,2050,1,No eligible match,0,,
+5280,996,34,28,eat,2950,1,No eligible match,0,,
+5281,996,35,28,eat,2650,1,No eligible match,0,,
+5287,996,44,40,rest,2170,1,No eligible match,0,,
+5288,996,45,40,rest,2050,1,,46,socialize,true
+5289,996,46,40,eat,2890,1,,45,socialize,true
+5293,996,51,40,eat,2950,1,No eligible match,0,,
+5318,1008,6,4,rest,3035,2,,7,socialize,true
+5319,1008,7,4,eat,1955,2,,6,socialize,true
+5320,1008,8,4,rest,2075,2,No eligible match,0,,
+5321,1008,9,4,eat,2135,2,No eligible match,0,,
+5328,1008,18,16,eat,2915,0,No eligible match,0,,
+5329,1008,21,16,eat,2255,0,No eligible match,0,,
+5332,1008,24,16,eat,2195,0,,25,socialize,true
+5333,1008,25,16,rest,2435,0,,24,socialize,true
+5335,1008,27,16,rest,2855,0,No eligible match,0,,
+5337,1008,31,28,eat,2015,0,No eligible match,0,,
+5339,1008,33,28,rest,1955,0,No eligible match,0,,
+5342,1008,36,28,eat,1835,0,No eligible match,0,,
+5344,1008,38,28,eat,1895,0,No eligible match,0,,
+5345,1008,42,40,eat,2975,2,,43,socialize,true
+5346,1008,43,40,eat,2135,2,,42,socialize,true
+5349,1008,46,40,rest,2915,2,No eligible match,0,,
+5350,1008,47,40,eat,2915,2,No eligible match,0,,
+5351,1008,49,40,rest,2015,2,No eligible match,0,,
+5380,1020,6,4,eat,3060,2,No eligible match,0,,
+5382,1020,8,4,eat,2100,2,No eligible match,0,,
+5383,1020,9,4,rest,2160,2,,10,socialize,true
+5384,1020,10,4,rest,2880,2,,9,socialize,true
+5390,1020,18,16,rest,2940,3,Visit limit reached,0,,
+5391,1020,19,16,eat,2340,3,Visit limit reached,0,,
+5392,1020,20,16,eat,2580,3,No eligible match,0,,
+5404,1020,36,28,rest,1860,2,,37,socialize,true
+5405,1020,37,28,eat,2100,2,,36,socialize,true
+5406,1020,38,28,rest,1920,2,Visit limit reached,0,,
+5407,1020,39,28,eat,2880,2,Visit limit reached,0,,
+5413,1020,47,40,rest,2940,2,,48,socialize,true
+5414,1020,48,40,eat,2100,2,,47,socialize,true
+5415,1020,49,40,eat,2040,2,No eligible match,0,,
+5446,1032,10,4,eat,2905,1,No eligible match,0,,
+5452,1032,19,16,rest,2365,1,,20,socialize,true
+5453,1032,20,16,rest,2605,1,,19,socialize,true
+5471,1032,39,28,rest,2905,3,No eligible match,0,,
+5478,1032,48,40,rest,2125,1,No eligible match,0,,
+5500,1044,11,4,rest,3170,2,No eligible match,0,,
+5501,1044,12,4,eat,2210,2,No eligible match,0,,
+5502,1044,14,4,eat,1910,2,,15,socialize,true
+5503,1044,15,4,eat,2930,2,,14,socialize,true
+5507,1044,21,16,rest,2270,1,No eligible match,0,,
+5508,1044,22,16,eat,2990,1,No eligible match,0,,
+5510,1044,25,16,eat,2450,1,No eligible match,0,,
+5512,1044,30,28,eat,2810,2,No eligible match,0,,
+5513,1044,31,28,rest,1970,2,No eligible match,0,,
+5514,1044,32,28,eat,2090,2,No eligible match,0,,
+5516,1044,34,28,rest,2990,2,No eligible match,0,,
+5522,1044,43,40,rest,2090,1,No eligible match,0,,
+5523,1044,44,40,eat,2150,1,,45,socialize,true
+5524,1044,45,40,eat,2030,1,,44,socialize,true
+5527,1044,50,40,rest,1970,1,No eligible match,0,,
+5555,1056,7,4,eat,1935,1,No eligible match,0,,
+5560,1056,12,4,rest,2235,1,,13,socialize,true
+5561,1056,13,4,eat,1995,1,,12,socialize,true
+5563,1056,15,4,rest,2955,1,No eligible match,0,,
+5567,1056,21,16,eat,2295,1,No eligible match,0,,
+5569,1056,23,16,rest,3135,1,,24,socialize,true
+5570,1056,24,16,eat,2175,1,,23,socialize,true
+5573,1056,26,16,rest,2355,1,,27,socialize,true
+5574,1056,27,16,eat,2895,1,,26,socialize,true
+5575,1056,30,28,rest,2835,0,No eligible match,0,,
+5578,1056,33,28,eat,1995,0,,34,socialize,true
+5579,1056,34,28,eat,3015,0,,33,socialize,true
+5580,1056,35,28,eat,2715,0,No eligible match,0,,
+5582,1056,37,28,rest,2055,0,No eligible match,0,,
+5585,1056,42,40,rest,3015,2,,43,socialize,true
+5586,1056,43,40,eat,2115,2,,42,socialize,true
+5589,1056,46,40,eat,2955,2,No eligible match,0,,
+5593,1056,50,40,eat,1995,2,Visit limit reached,0,,
+5594,1056,51,40,rest,3015,2,Visit limit reached,0,,
+5624,1068,9,4,eat,2140,1,No eligible match,0,,
+5625,1068,11,4,eat,3220,1,No eligible match,0,,
+5627,1068,13,4,rest,2020,1,,14,socialize,true
+5628,1068,14,4,rest,1960,1,,13,socialize,true
+5634,1068,22,16,rest,3040,1,No eligible match,0,,
+5635,1068,23,16,eat,3160,1,,24,socialize,true
+5636,1068,24,16,rest,2200,1,,23,socialize,true
+5637,1068,26,16,eat,2380,1,No eligible match,0,,
+5640,1068,31,28,eat,2020,1,,32,socialize,true
+5641,1068,32,28,rest,2140,1,,31,socialize,true
+5644,1068,35,28,rest,2740,1,,36,socialize,true
+5645,1068,36,28,eat,1840,1,,35,socialize,true
+5648,1068,42,40,eat,3040,1,No eligible match,0,,
+5650,1068,44,40,rest,2140,1,No eligible match,0,,
+5651,1068,45,40,rest,2020,1,No eligible match,0,,
+5657,1068,51,40,eat,3040,1,No eligible match,0,,
+5684,1080,7,4,rest,1925,2,No eligible match,0,,
+5685,1080,8,4,rest,2045,2,No eligible match,0,,
+5687,1080,10,4,eat,2945,2,No eligible match,0,,
+5693,1080,18,16,eat,3005,2,,19,socialize,true
+5694,1080,19,16,eat,2345,2,,18,socialize,true
+5700,1080,25,16,rest,2525,2,No eligible match,0,,
+5702,1080,27,16,rest,2945,2,No eligible match,0,,
+5706,1080,33,28,rest,1985,1,No eligible match,0,,
+5709,1080,36,28,rest,1865,1,No eligible match,0,,
+5710,1080,38,28,eat,1925,1,,39,socialize,true
+5711,1080,39,28,eat,2945,1,,38,socialize,true
+5716,1080,46,40,rest,3005,2,No eligible match,0,,
+5717,1080,47,40,eat,3005,2,,48,socialize,true
+5718,1080,48,40,eat,2105,2,,47,socialize,true
+5719,1080,49,40,rest,2045,2,No eligible match,0,,
+5747,1092,6,4,rest,3150,1,No eligible match,0,,
+5749,1092,8,4,eat,2070,1,,9,socialize,true
+5750,1092,9,4,rest,2190,1,,8,socialize,true
+5757,1092,18,16,rest,3030,2,,19,socialize,true
+5758,1092,19,16,rest,2370,2,,18,socialize,true
+5759,1092,20,16,eat,2610,2,No eligible match,0,,
+5773,1092,37,28,eat,2130,2,,38,socialize,true
+5774,1092,38,28,rest,1950,2,,37,socialize,true
+5775,1092,39,28,rest,2970,2,No eligible match,0,,
+5781,1092,47,40,rest,3030,2,,48,socialize,true
+5782,1092,48,40,rest,2130,2,,47,socialize,true
+5783,1092,49,40,eat,2070,2,No eligible match,0,,
+5806,1104,6,4,eat,3175,2,No eligible match,0,,
+5809,1104,10,4,rest,2995,2,No eligible match,0,,
+5816,1104,20,16,rest,2635,2,No eligible match,0,,
+5860,1116,11,4,rest,3260,2,,12,socialize,true
+5861,1116,12,4,eat,2240,2,,11,socialize,true
+5863,1116,14,4,eat,1940,2,Visit limit reached,0,,
+5864,1116,15,4,eat,3020,2,Visit limit reached,0,,
+5868,1116,21,16,eat,2300,1,,22,socialize,true
+5869,1116,22,16,eat,3080,1,,21,socialize,true
+5871,1116,25,16,eat,2480,1,No eligible match,0,,
+5873,1116,30,28,eat,2900,2,,31,socialize,true
+5874,1116,31,28,rest,2000,2,,30,socialize,true
+5875,1116,32,28,eat,2120,2,No eligible match,0,,
+5877,1116,34,28,rest,3020,2,No eligible match,0,,
+5878,1116,35,28,eat,2780,2,No eligible match,0,,
+5883,1116,44,40,eat,2120,1,No eligible match,0,,
+5884,1116,45,40,eat,2000,1,No eligible match,0,,
+5888,1116,50,40,eat,1940,1,No eligible match,0,,
+5912,1128,7,4,eat,1965,0,No eligible match,0,,
+5916,1128,12,4,rest,2265,0,,13,socialize,true
+5917,1128,13,4,eat,2025,0,,12,socialize,true
+5919,1128,15,4,rest,3045,0,No eligible match,0,,
+5922,1128,21,16,rest,2325,0,No eligible match,0,,
+5924,1128,23,16,rest,3225,0,,24,socialize,true
+5925,1128,24,16,eat,2205,0,,23,socialize,true
+5928,1128,27,16,eat,2985,0,No eligible match,0,,
+5929,1128,30,28,rest,2925,1,No eligible match,0,,
+5932,1128,33,28,eat,1965,1,No eligible match,0,,
+5933,1128,34,28,eat,3045,1,No eligible match,0,,
+5936,1128,37,28,rest,2085,1,No eligible match,0,,
+5940,1128,43,40,rest,2145,0,No eligible match,0,,
+5943,1128,46,40,eat,3045,0,No eligible match,0,,
+5946,1128,50,40,rest,1965,0,,51,socialize,true
+5947,1128,51,40,eat,3105,0,,50,socialize,true
+5975,1140,9,4,eat,2170,1,No eligible match,0,,
+5976,1140,10,4,eat,3010,1,No eligible match,0,,
+5977,1140,11,4,eat,3310,1,No eligible match,0,,
+5979,1140,13,4,rest,2050,1,,14,socialize,true
+5980,1140,14,4,rest,1990,1,,13,socialize,true
+5982,1140,18,16,eat,3070,1,No eligible match,0,,
+5985,1140,22,16,rest,3130,1,No eligible match,0,,
+5986,1140,23,16,eat,3250,1,,24,socialize,true
+5987,1140,24,16,rest,2230,1,,23,socialize,true
+5988,1140,26,16,eat,2410,1,No eligible match,0,,
+5991,1140,31,28,eat,2050,1,,32,socialize,true
+5992,1140,32,28,rest,2170,1,,31,socialize,true
+5995,1140,35,28,rest,2770,1,No eligible match,0,,
+5996,1140,36,28,eat,1810,1,No eligible match,0,,
+5998,1140,38,28,eat,1930,1,No eligible match,0,,
+5999,1140,42,40,eat,3130,2,,43,socialize,true
+6000,1140,43,40,eat,2170,2,,42,socialize,true
+6001,1140,44,40,rest,2170,2,No eligible match,0,,
+6004,1140,47,40,eat,3070,2,No eligible match,0,,
+6007,1140,51,40,rest,3130,2,No eligible match,0,,
+6034,1152,6,4,eat,3215,3,Visit limit reached,0,,
+6035,1152,7,4,rest,1955,3,Visit limit reached,0,,
+6036,1152,8,4,eat,2075,3,No eligible match,0,,
+6045,1152,19,16,eat,2375,2,,20,socialize,true
+6046,1152,20,16,eat,2615,2,,19,socialize,true
+6051,1152,25,16,rest,2555,2,Visit limit reached,0,,
+6052,1152,26,16,rest,2435,2,Visit limit reached,0,,
+6056,1152,33,28,rest,1955,1,No eligible match,0,,
+6059,1152,36,28,rest,1835,1,,37,socialize,true
+6060,1152,37,28,eat,2135,1,,36,socialize,true
+6062,1152,39,28,eat,3035,1,No eligible match,0,,
+6063,1152,42,40,rest,3155,2,No eligible match,0,,
+6066,1152,45,40,rest,2015,2,No eligible match,0,,
+6069,1152,48,40,eat,2135,2,,49,socialize,true
+6070,1152,49,40,eat,2015,2,,48,socialize,true
+6099,1164,6,4,rest,3240,2,No eligible match,0,,
+6101,1164,8,4,rest,2100,2,No eligible match,0,,
+6117,1164,27,16,rest,3060,2,No eligible match,0,,
+6124,1164,38,28,rest,1980,2,,39,socialize,true
+6125,1164,39,28,rest,3060,2,,38,socialize,true
+6130,1164,46,40,rest,3060,3,No eligible match,0,,
+6133,1164,49,40,rest,2040,3,No eligible match,0,,
+6156,1176,9,4,rest,2185,1,No eligible match,0,,
+6157,1176,10,4,rest,3025,1,No eligible match,0,,
+6159,1176,12,4,eat,2245,1,No eligible match,0,,
+6161,1176,14,4,eat,1945,1,No eligible match,0,,
+6162,1176,18,16,rest,3145,1,,19,socialize,true
+6163,1176,19,16,rest,2365,1,,18,socialize,true
+6165,1176,21,16,eat,2305,1,No eligible match,0,,
+6167,1176,25,16,eat,2545,1,No eligible match,0,,
+6170,1176,30,28,eat,2965,2,No eligible match,0,,
+6171,1176,32,28,eat,2185,2,No eligible match,0,,
+6182,1176,45,40,eat,2005,0,No eligible match,0,,
+6184,1176,47,40,rest,3085,0,No eligible match,0,,
+6185,1176,48,40,rest,2125,0,No eligible match,0,,
+6187,1176,50,40,eat,1945,0,No eligible match,0,,
+6214,1188,7,4,eat,1970,1,No eligible match,0,,
+6219,1188,13,4,eat,2030,1,No eligible match,0,,
+6221,1188,15,4,eat,3110,1,No eligible match,0,,
+6224,1188,20,16,rest,2630,1,No eligible match,0,,
+6225,1188,21,16,rest,2330,1,,22,socialize,true
+6226,1188,22,16,eat,3170,1,,21,socialize,true
+6228,1188,24,16,eat,2270,1,No eligible match,0,,
+6231,1188,27,16,eat,3050,1,No eligible match,0,,
+6234,1188,33,28,eat,1910,1,No eligible match,0,,
+6235,1188,34,28,rest,3050,1,No eligible match,0,,
+6236,1188,35,28,eat,2870,1,,36,socialize,true
+6237,1188,36,28,eat,1850,1,,35,socialize,true
+6241,1188,44,40,eat,2150,1,No eligible match,0,,
+6243,1188,46,40,eat,3110,1,No eligible match,0,,
+6247,1188,50,40,rest,1970,1,,51,socialize,true
+6248,1188,51,40,eat,3170,1,,50,socialize,true
+6272,1200,9,4,eat,2175,2,No eligible match,0,,
+6273,1200,10,4,eat,3015,2,No eligible match,0,,
+6275,1200,12,4,rest,2295,2,No eligible match,0,,
+6278,1200,15,4,rest,3135,2,No eligible match,0,,
+6279,1200,18,16,eat,3135,2,No eligible match,0,,
+6283,1200,22,16,rest,3195,2,No eligible match,0,,
+6284,1200,23,16,rest,3315,2,No eligible match,0,,
+6287,1200,26,16,eat,2415,2,No eligible match,0,,
+6289,1200,31,28,eat,2115,2,No eligible match,0,,
+6292,1200,34,28,eat,3075,2,No eligible match,0,,
+6295,1200,37,28,rest,2115,2,No eligible match,0,,
+6298,1200,42,40,eat,3195,2,,43,socialize,true
+6299,1200,43,40,rest,2175,2,,42,socialize,true
+6303,1200,47,40,eat,3135,2,No eligible match,0,,
+6307,1200,51,40,rest,3195,2,No eligible match,0,,
+6337,1212,6,4,eat,3280,1,No eligible match,0,,
+6339,1212,8,4,eat,2140,1,No eligible match,0,,
+6342,1212,11,4,rest,3400,1,No eligible match,0,,
+6344,1212,13,4,rest,2020,1,No eligible match,0,,
+6348,1212,19,16,eat,2380,2,,20,socialize,true
+6349,1212,20,16,eat,2620,2,,19,socialize,true
+6352,1212,23,16,eat,3340,2,Visit limit reached,0,,
+6353,1212,24,16,rest,2260,2,Visit limit reached,0,,
+6354,1212,25,16,rest,2560,2,No eligible match,0,,
+6357,1212,30,28,rest,3040,1,,31,socialize,true
+6358,1212,31,28,rest,2140,1,,30,socialize,true
+6364,1212,37,28,eat,2140,1,No eligible match,0,,
+6365,1212,38,28,eat,1960,1,,39,socialize,true
+6366,1212,39,28,eat,3100,1,,38,socialize,true
+6367,1212,42,40,rest,3220,1,,43,socialize,true
+6368,1212,43,40,eat,2200,1,,42,socialize,true
+6369,1212,44,40,rest,2200,1,No eligible match,0,,
+6373,1212,48,40,eat,2140,1,No eligible match,0,,
+6374,1212,49,40,eat,2020,1,No eligible match,0,,
+6403,1224,7,4,rest,1985,2,No eligible match,0,,
+6406,1224,11,4,eat,3425,2,No eligible match,0,,
+6409,1224,14,4,rest,1925,2,No eligible match,0,,
+6419,1224,26,16,rest,2405,2,No eligible match,0,,
+6420,1224,27,16,rest,3065,2,No eligible match,0,,
+6423,1224,32,28,rest,2225,3,No eligible match,0,,
+6426,1224,35,28,rest,2885,3,No eligible match,0,,
+6434,1224,45,40,rest,2045,2,No eligible match,0,,
+6435,1224,46,40,rest,3125,2,No eligible match,0,,
+6462,1236,6,4,rest,3330,3,No eligible match,0,,
+6464,1236,8,4,rest,2130,3,No eligible match,0,,
+6471,1236,18,16,rest,3150,1,No eligible match,0,,
+6473,1236,20,16,rest,2670,1,No eligible match,0,,
+6482,1236,33,28,rest,1890,2,No eligible match,0,,
+6484,1236,36,28,rest,1830,2,No eligible match,0,,
+6495,1236,49,40,rest,2070,1,No eligible match,0,,
+6514,1248,9,4,rest,2155,1,No eligible match,0,,
+6515,1248,10,4,rest,3055,1,No eligible match,0,,
+6517,1248,12,4,eat,2275,1,No eligible match,0,,
+6519,1248,14,4,eat,1915,1,No eligible match,0,,
+6523,1248,21,16,eat,2335,0,No eligible match,0,,
+6524,1248,25,16,eat,2575,0,No eligible match,0,,
+6527,1248,30,28,eat,3055,1,No eligible match,0,,
+6529,1248,32,28,eat,2215,1,No eligible match,0,,
+6535,1248,38,28,rest,1915,1,No eligible match,0,,
+6536,1248,39,28,rest,3115,1,No eligible match,0,,
+6539,1248,45,40,eat,2035,1,No eligible match,0,,
+6542,1248,50,40,eat,1975,1,No eligible match,0,,
+6566,1260,7,4,eat,2000,1,No eligible match,0,,
+6570,1260,11,4,rest,3440,1,No eligible match,0,,
+6572,1260,13,4,eat,2000,1,No eligible match,0,,
+6574,1260,15,4,eat,3200,1,No eligible match,0,,
+6575,1260,19,16,rest,2420,0,No eligible match,0,,
+6576,1260,21,16,rest,2360,0,,22,socialize,true
+6577,1260,22,16,eat,3260,0,,21,socialize,true
+6578,1260,24,16,eat,2300,0,No eligible match,0,,
+6580,1260,27,16,eat,3140,0,No eligible match,0,,
+6584,1260,33,28,eat,1940,2,,34,socialize,true
+6585,1260,34,28,rest,3140,2,,33,socialize,true
+6586,1260,35,28,eat,2900,2,No eligible match,0,,
+6587,1260,36,28,eat,1820,2,No eligible match,0,,
+6592,1260,44,40,eat,2180,2,No eligible match,0,,
+6594,1260,46,40,eat,3200,2,No eligible match,0,,
+6595,1260,47,40,rest,3200,2,,48,socialize,true
+6596,1260,48,40,rest,2180,2,,47,socialize,true
+6599,1260,51,40,eat,3260,2,No eligible match,0,,
+6627,1272,9,4,eat,2145,2,,10,socialize,true
+6628,1272,10,4,eat,3105,2,,9,socialize,true
+6632,1272,15,4,rest,3225,2,No eligible match,0,,
+6633,1272,18,16,eat,3225,2,No eligible match,0,,
+6637,1272,22,16,rest,3285,2,No eligible match,0,,
+6638,1272,23,16,rest,3405,2,No eligible match,0,,
+6641,1272,26,16,eat,2445,2,No eligible match,0,,
+6643,1272,30,28,rest,3045,1,No eligible match,0,,
+6644,1272,31,28,eat,2085,1,No eligible match,0,,
+6647,1272,34,28,eat,3165,1,No eligible match,0,,
+6652,1272,42,40,eat,3225,1,No eligible match,0,,
+6653,1272,43,40,rest,2145,1,No eligible match,0,,
+6657,1272,47,40,eat,3225,1,No eligible match,0,,
+6660,1272,50,40,rest,1965,1,No eligible match,0,,
+6689,1284,6,4,eat,3370,2,No eligible match,0,,
+6691,1284,8,4,eat,2110,2,No eligible match,0,,
+6694,1284,11,4,eat,3490,2,,12,socialize,true
+6695,1284,12,4,rest,2350,2,,11,socialize,true
+6696,1284,13,4,rest,1990,2,No eligible match,0,,
+6700,1284,19,16,eat,2470,2,,20,socialize,true
+6701,1284,20,16,eat,2710,2,,19,socialize,true
+6704,1284,23,16,eat,3430,2,Visit limit reached,0,,
+6705,1284,24,16,rest,2290,2,Visit limit reached,0,,
+6706,1284,25,16,rest,2590,2,No eligible match,0,,
+6710,1284,31,28,rest,2110,2,No eligible match,0,,
+6716,1284,37,28,rest,2170,2,,38,socialize,true
+6717,1284,38,28,eat,1930,2,,37,socialize,true
+6718,1284,39,28,eat,3130,2,No eligible match,0,,
+6719,1284,42,40,rest,3250,1,No eligible match,0,,
+6720,1284,43,40,eat,2170,1,No eligible match,0,,
+6725,1284,48,40,eat,2230,1,,49,socialize,true
+6726,1284,49,40,eat,2110,1,,48,socialize,true
+6728,1284,51,40,rest,3310,1,No eligible match,0,,
+6757,1296,7,4,rest,2015,2,No eligible match,0,,
+6764,1296,14,4,rest,1895,2,No eligible match,0,,
+6775,1296,26,16,rest,2435,2,No eligible match,0,,
+6776,1296,27,16,rest,3155,2,No eligible match,0,,
+6779,1296,32,28,rest,2255,2,No eligible match,0,,
+6782,1296,35,28,rest,2915,2,No eligible match,0,,
+6784,1296,37,28,eat,2195,2,No eligible match,0,,
+6789,1296,44,40,rest,2195,3,No eligible match,0,,
+6790,1296,45,40,rest,2015,3,No eligible match,0,,
+6818,1308,6,4,rest,3420,0,No eligible match,0,,
+6820,1308,8,4,rest,2100,0,No eligible match,0,,
+6823,1308,12,4,eat,2340,0,No eligible match,0,,
+6825,1308,14,4,eat,1920,0,No eligible match,0,,
+6826,1308,18,16,rest,3240,0,No eligible match,0,,
+6828,1308,20,16,rest,2760,0,,21,socialize,true
+6829,1308,21,16,eat,2340,0,,20,socialize,true
+6833,1308,25,16,eat,2640,0,No eligible match,0,,
+6836,1308,30,28,eat,3060,1,No eligible match,0,,
+6838,1308,32,28,eat,2280,1,,33,socialize,true
+6839,1308,33,28,rest,1920,1,,32,socialize,true
+6840,1308,35,28,eat,2940,1,No eligible match,0,,
+6841,1308,36,28,rest,1860,1,No eligible match,0,,
+6848,1308,45,40,eat,2040,0,,46,socialize,true
+6849,1308,46,40,rest,3240,0,,45,socialize,true
+6852,1308,49,40,rest,2160,0,,50,socialize,true
+6853,1308,50,40,eat,1980,0,,49,socialize,true
+6878,1320,7,4,eat,2065,1,No eligible match,0,,
+6880,1320,10,4,rest,3145,1,No eligible match,0,,
+6883,1320,13,4,eat,2005,1,No eligible match,0,,
+6885,1320,15,4,eat,3265,1,No eligible match,0,,
+6890,1320,22,16,eat,3325,2,No eligible match,0,,
+6891,1320,24,16,eat,2305,2,No eligible match,0,,
+6895,1320,27,16,eat,3205,2,No eligible match,0,,
+6899,1320,33,28,eat,1945,0,No eligible match,0,,
+6901,1320,36,28,eat,1885,0,No eligible match,0,,
+6903,1320,38,28,rest,1885,0,No eligible match,0,,
+6904,1320,39,28,rest,3145,0,No eligible match,0,,
+6906,1320,44,40,eat,2245,1,No eligible match,0,,
+6908,1320,46,40,eat,3265,1,No eligible match,0,,
+6911,1320,51,40,eat,3325,1,No eligible match,0,,
+6935,1332,6,4,eat,3470,3,No eligible match,0,,
+6938,1332,9,4,rest,2150,3,Visit limit reached,0,,
+6939,1332,10,4,eat,3170,3,Visit limit reached,0,,
+6940,1332,11,4,rest,3530,3,No eligible match,0,,
+6945,1332,18,16,eat,3290,1,,19,socialize,true
+6946,1332,19,16,rest,2510,1,,18,socialize,true
+6948,1332,21,16,rest,2330,1,No eligible match,0,,
+6953,1332,26,16,eat,2450,1,No eligible match,0,,
+6955,1332,31,28,eat,2150,2,No eligible match,0,,
+6960,1332,38,28,eat,1910,2,,39,socialize,true
+6961,1332,39,28,eat,3170,2,,38,socialize,true
+6962,1332,42,40,eat,3290,1,No eligible match,0,,
+6967,1332,47,40,eat,3290,1,,48,socialize,true
+6968,1332,48,40,rest,2270,1,,47,socialize,true
+6970,1332,50,40,rest,1970,1,No eligible match,0,,
+6999,1344,8,4,eat,2115,1,,9,socialize,true
+7000,1344,9,4,eat,2175,1,,8,socialize,true
+7004,1344,13,4,rest,1995,1,No eligible match,0,,
+7006,1344,15,4,rest,3255,1,No eligible match,0,,
+7008,1344,19,16,eat,2535,1,,20,socialize,true
+7009,1344,20,16,eat,2775,1,,19,socialize,true
+7011,1344,23,16,rest,3495,1,No eligible match,0,,
+7017,1344,31,28,rest,2175,1,No eligible match,0,,
+7020,1344,34,28,eat,3255,1,No eligible match,0,,
+7023,1344,37,28,eat,2235,1,No eligible match,0,,
+7027,1344,43,40,rest,2235,2,No eligible match,0,,
+7031,1344,47,40,rest,3315,2,,48,socialize,true
+7032,1344,48,40,eat,2295,2,,47,socialize,true
+7033,1344,49,40,eat,2175,2,No eligible match,0,,
+7064,1356,11,4,eat,3580,1,,12,socialize,true
+7065,1356,12,4,rest,2320,1,,11,socialize,true
+7067,1356,14,4,rest,1960,1,No eligible match,0,,
+7073,1356,22,16,rest,3400,3,No eligible match,0,,
+7074,1356,23,16,eat,3520,3,Visit limit reached,0,,
+7075,1356,24,16,rest,2320,3,Visit limit reached,0,,
+7079,1356,30,28,rest,3160,2,No eligible match,0,,
+7082,1356,34,28,rest,3280,2,No eligible match,0,,
+7087,1356,42,40,rest,3340,2,,43,socialize,false
+7088,1356,43,40,eat,2260,2,,42,eat,false
+7095,1356,51,40,rest,3340,2,No eligible match,0,,
+7117,1368,7,4,rest,2045,2,,8,socialize,true
+7118,1368,8,4,rest,2165,2,,7,socialize,true
+7132,1368,25,16,rest,2585,3,No eligible match,0,,
+7133,1368,26,16,rest,2405,3,No eligible match,0,,
+7136,1368,32,28,rest,2285,3,No eligible match,0,,
+7141,1368,37,28,rest,2225,3,No eligible match,0,,
+7144,1368,44,40,rest,2285,2,No eligible match,0,,
+7145,1368,45,40,rest,2045,2,No eligible match,0,,
+7173,1380,6,4,rest,3510,1,No eligible match,0,,
+7177,1380,12,4,eat,2310,1,No eligible match,0,,
+7179,1380,14,4,eat,1950,1,No eligible match,0,,
+7183,1380,20,16,rest,2730,0,No eligible match,0,,
+7184,1380,21,16,eat,2310,0,No eligible match,0,,
+7188,1380,25,16,eat,2610,0,No eligible match,0,,
+7190,1380,27,16,eat,3270,0,No eligible match,0,,
+7191,1380,30,28,eat,3150,1,No eligible match,0,,
+7193,1380,32,28,eat,2310,1,,33,socialize,true
+7194,1380,33,28,rest,1950,1,,32,socialize,true
+7196,1380,35,28,rest,2970,1,No eligible match,0,,
+7204,1380,45,40,eat,2070,1,,46,socialize,true
+7205,1380,46,40,eat,3330,1,,45,socialize,true
+7207,1380,49,40,rest,2130,1,No eligible match,0,,
+7208,1380,50,40,eat,1950,1,No eligible match,0,,
+7231,1392,7,4,eat,2035,0,No eligible match,0,,
+7235,1392,13,4,eat,2095,0,No eligible match,0,,
+7237,1392,15,4,eat,3295,0,No eligible match,0,,
+7238,1392,18,16,rest,3355,1,No eligible match,0,,
+7241,1392,22,16,eat,3415,1,No eligible match,0,,
+7242,1392,24,16,eat,2335,1,No eligible match,0,,
+7245,1392,27,16,rest,3295,1,No eligible match,0,,
+7249,1392,33,28,eat,1975,1,No eligible match,0,,
+7250,1392,35,28,eat,2995,1,No eligible match,0,,
+7251,1392,36,28,eat,1855,1,No eligible match,0,,
+7252,1392,38,28,rest,1915,1,No eligible match,0,,
+7253,1392,39,28,rest,3175,1,No eligible match,0,,
+7255,1392,44,40,eat,2275,1,No eligible match,0,,
+7257,1392,46,40,rest,3355,1,No eligible match,0,,
+7259,1392,48,40,rest,2275,1,No eligible match,0,,
+7262,1392,51,40,eat,3415,1,No eligible match,0,,
+7287,1404,6,4,eat,3560,2,No eligible match,0,,
+7289,1404,9,4,rest,2240,2,,10,socialize,true
+7290,1404,10,4,rest,3260,2,,9,socialize,true
+7291,1404,11,4,eat,3620,2,No eligible match,0,,
+7296,1404,18,16,eat,3380,1,,19,socialize,true
+7297,1404,19,16,eat,2540,1,,18,socialize,true
+7299,1404,21,16,rest,2300,1,No eligible match,0,,
+7304,1404,26,16,eat,2480,1,No eligible match,0,,
+7306,1404,31,28,eat,2120,1,No eligible match,0,,
+7311,1404,36,28,rest,1880,1,No eligible match,0,,
+7312,1404,38,28,eat,1940,1,No eligible match,0,,
+7314,1404,42,40,eat,3380,1,No eligible match,0,,
+7318,1404,47,40,eat,3380,1,,48,socialize,true
+7319,1404,48,40,eat,2300,1,,47,socialize,true
+7321,1404,50,40,rest,1940,1,No eligible match,0,,
+7347,1416,9,4,eat,2265,0,,10,socialize,true
+7348,1416,10,4,eat,3285,0,,9,socialize,true
+7349,1416,11,4,rest,3645,0,No eligible match,0,,
+7351,1416,13,4,rest,2085,0,No eligible match,0,,
+7355,1416,19,16,rest,2565,2,,20,socialize,true
+7356,1416,20,16,eat,2745,2,,19,socialize,true
+7359,1416,23,16,rest,3585,2,No eligible match,0,,
+7364,1416,31,28,rest,2145,2,No eligible match,0,,
+7367,1416,34,28,eat,3285,2,No eligible match,0,,
+7370,1416,37,28,eat,2325,2,No eligible match,0,,
+7372,1416,39,28,eat,3225,2,No eligible match,0,,
+7377,1416,47,40,rest,3405,2,No eligible match,0,,
+7379,1416,49,40,eat,2145,2,No eligible match,0,,
+7408,1428,8,4,eat,2230,3,No eligible match,0,,
+7414,1428,15,4,rest,3310,3,No eligible match,0,,
+7419,1428,22,16,rest,3430,3,No eligible match,0,,
+7420,1428,23,16,eat,3610,3,Visit limit reached,0,,
+7421,1428,24,16,rest,2350,3,Visit limit reached,0,,
+7425,1428,30,28,rest,3250,2,No eligible match,0,,
+7429,1428,34,28,rest,3310,2,No eligible match,0,,
+7435,1428,42,40,rest,3430,2,,43,socialize,true
+7436,1428,43,40,eat,2290,2,,42,socialize,true
+7443,1428,51,40,rest,3430,2,No eligible match,0,,
+7465,1440,6,4,rest,3575,0,No eligible match,0,,
+7466,1440,7,4,eat,2075,0,,8,socialize,true
+7467,1440,8,4,rest,2255,0,,7,socialize,true
+7471,1440,12,4,eat,2315,0,No eligible match,0,,
+7472,1440,14,4,eat,2015,0,No eligible match,0,,
+7477,1440,21,16,eat,2255,1,No eligible match,0,,
+7481,1440,25,16,rest,2615,1,No eligible match,0,,
+7482,1440,26,16,rest,2435,1,No eligible match,0,,
+7483,1440,27,16,eat,3335,1,No eligible match,0,,
+7484,1440,30,28,eat,3275,1,No eligible match,0,,
+7486,1440,32,28,eat,2255,1,No eligible match,0,,
+7487,1440,33,28,rest,1955,1,No eligible match,0,,
+7489,1440,37,28,rest,2315,1,No eligible match,0,,
+7493,1440,43,40,rest,2315,1,,44,socialize,true
+7494,1440,44,40,rest,2315,1,,43,socialize,true
+7495,1440,45,40,eat,2075,1,,46,socialize,true
+7496,1440,46,40,eat,3395,1,,45,socialize,true
+7532,1452,12,4,rest,2340,1,No eligible match,0,,
+7533,1452,13,4,eat,2160,1,,14,socialize,true
+7534,1452,14,4,rest,2040,1,,13,socialize,true
+7535,1452,15,4,eat,3360,1,No eligible match,0,,
+7537,1452,20,16,rest,2700,0,No eligible match,0,,
+7539,1452,22,16,eat,3480,0,No eligible match,0,,
+7540,1452,24,16,eat,2400,0,,25,socialize,true
+7541,1452,25,16,eat,2640,0,,24,socialize,true
+7543,1452,27,16,rest,3360,0,No eligible match,0,,
+7545,1452,31,28,eat,2160,0,No eligible match,0,,
+7546,1452,32,28,rest,2280,0,,33,socialize,true
+7547,1452,33,28,eat,1980,0,,32,socialize,true
+7549,1452,35,28,rest,3060,0,,36,socialize,true
+7550,1452,36,28,eat,1920,0,,35,socialize,true
+7556,1452,44,40,eat,2340,1,,45,socialize,true
+7557,1452,45,40,rest,2100,1,,44,socialize,true
+7560,1452,49,40,rest,2100,1,No eligible match,0,,
+7561,1452,50,40,eat,1920,1,,51,socialize,true
+7562,1452,51,40,eat,3480,1,,50,socialize,true
+7587,1464,7,4,rest,2065,1,No eligible match,0,,
+7589,1464,9,4,eat,2305,1,,10,socialize,true
+7590,1464,10,4,eat,3325,1,,9,socialize,true
+7591,1464,11,4,eat,3685,1,No eligible match,0,,
+7599,1464,23,16,eat,3685,2,No eligible match,0,,
+7603,1464,26,16,eat,2485,2,No eligible match,0,,
+7610,1464,35,28,eat,3085,2,,36,socialize,true
+7611,1464,36,28,rest,1945,2,,35,socialize,true
+7612,1464,38,28,eat,1945,2,No eligible match,0,,
+7613,1464,39,28,rest,3265,2,No eligible match,0,,
+7614,1464,42,40,eat,3445,2,No eligible match,0,,
+7618,1464,46,40,rest,3445,2,No eligible match,0,,
+7619,1464,47,40,eat,3445,2,No eligible match,0,,
+7648,1476,6,4,eat,3650,2,No eligible match,0,,
+7650,1476,8,4,eat,2270,2,No eligible match,0,,
+7651,1476,9,4,rest,2330,2,,10,socialize,true
+7652,1476,10,4,rest,3350,2,,9,socialize,true
+7658,1476,18,16,eat,3470,2,,19,socialize,true
+7659,1476,19,16,eat,2570,2,,18,socialize,true
+7661,1476,21,16,rest,2270,2,No eligible match,0,,
+7672,1476,34,28,eat,3410,2,No eligible match,0,,
+7675,1476,37,28,eat,2390,2,,38,socialize,true
+7676,1476,38,28,rest,1970,2,,37,socialize,true
+7677,1476,39,28,eat,3290,2,No eligible match,0,,
+7679,1476,43,40,eat,2330,1,No eligible match,0,,
+7683,1476,47,40,rest,3470,1,,48,socialize,true
+7684,1476,48,40,eat,2330,1,,47,socialize,true
+7685,1476,49,40,eat,2150,1,,50,socialize,true
+7686,1476,50,40,rest,1910,1,,49,socialize,true
+7723,1488,18,16,rest,3495,1,,19,socialize,true
+7724,1488,19,16,rest,2595,1,,18,socialize,true
+7725,1488,20,16,eat,2775,1,No eligible match,0,,
+7733,1488,31,28,rest,2115,1,No eligible match,0,,
+7735,1488,34,28,rest,3435,1,No eligible match,0,,
+7746,1488,48,40,rest,2355,2,No eligible match,0,,
+7770,1500,11,4,rest,3700,1,No eligible match,0,,
+7771,1500,13,4,rest,2200,1,No eligible match,0,,
+7776,1500,23,16,rest,3700,3,No eligible match,0,,
+7781,1500,33,28,rest,2020,2,No eligible match,0,,
+7787,1500,42,40,rest,3460,2,No eligible match,0,,
+7795,1500,51,40,rest,3520,2,No eligible match,0,,
+7812,1512,7,4,eat,2045,1,No eligible match,0,,
+7813,1512,8,4,rest,2285,1,No eligible match,0,,
+7817,1512,14,4,eat,2045,1,,15,socialize,true
+7818,1512,15,4,rest,3425,1,,14,socialize,true
+7822,1512,21,16,eat,2285,1,,22,socialize,true
+7823,1512,22,16,rest,3545,1,,21,socialize,true
+7825,1512,24,16,rest,2345,1,No eligible match,0,,
+7826,1512,25,16,eat,2585,1,No eligible match,0,,
+7827,1512,27,16,eat,3425,1,No eligible match,0,,
+7828,1512,30,28,eat,3365,0,No eligible match,0,,
+7829,1512,32,28,eat,2285,0,No eligible match,0,,
+7831,1512,35,28,rest,3125,0,No eligible match,0,,
+7833,1512,37,28,rest,2345,0,No eligible match,0,,
+7837,1512,43,40,rest,2345,1,,44,socialize,true
+7838,1512,44,40,rest,2345,1,,43,socialize,true
+7839,1512,45,40,eat,2045,1,,46,socialize,true
+7840,1512,46,40,eat,3485,1,,45,socialize,true
+7871,1524,6,4,rest,3690,1,No eligible match,0,,
+7877,1524,12,4,eat,2370,1,No eligible match,0,,
+7878,1524,13,4,eat,2190,1,No eligible match,0,,
+7879,1524,14,4,rest,2070,1,,15,socialize,true
+7880,1524,15,4,eat,3450,1,,14,socialize,true
+7885,1524,22,16,eat,3570,0,No eligible match,0,,
+7886,1524,24,16,eat,2370,0,No eligible match,0,,
+7887,1524,25,16,rest,2610,0,,26,socialize,true
+7889,1524,26,16,rest,2490,0,,25,socialize,true
+7891,1524,30,28,rest,3390,1,,31,socialize,true
+7892,1524,31,28,eat,2190,1,,30,socialize,true
+7893,1524,32,28,rest,2310,1,,33,socialize,true
+7894,1524,33,28,eat,2070,1,,32,socialize,true
+7896,1524,36,28,eat,1950,1,No eligible match,0,,
+7901,1524,44,40,eat,2370,1,No eligible match,0,,
+7902,1524,45,40,rest,2070,1,No eligible match,0,,
+7905,1524,49,40,rest,2130,1,No eligible match,0,,
+7906,1524,50,40,eat,1950,1,,51,socialize,true
+7907,1524,51,40,eat,3570,1,,50,socialize,true
+7933,1536,7,4,rest,2095,1,No eligible match,0,,
+7934,1536,9,4,eat,2335,1,No eligible match,0,,
+7935,1536,10,4,eat,3355,1,No eligible match,0,,
+7937,1536,12,4,rest,2395,1,No eligible match,0,,
+7941,1536,18,16,eat,3535,2,No eligible match,0,,
+7942,1536,20,16,rest,2755,2,No eligible match,0,,
+7945,1536,23,16,eat,3775,2,No eligible match,0,,
+7948,1536,26,16,eat,2515,2,,27,socialize,true
+7949,1536,27,16,rest,3475,2,,26,socialize,true
+7955,1536,35,28,eat,3175,2,,36,socialize,true
+7956,1536,36,28,rest,1975,2,,35,socialize,true
+7958,1536,38,28,eat,1915,2,No eligible match,0,,
+7959,1536,42,40,eat,3475,2,No eligible match,0,,
+7963,1536,46,40,rest,3535,2,No eligible match,0,,
+7964,1536,47,40,eat,3535,2,No eligible match,0,,
+7997,1548,6,4,eat,3740,1,No eligible match,0,,
+7999,1548,8,4,eat,2360,1,,9,socialize,true
+8000,1548,9,4,rest,2360,1,,8,socialize,true
+8001,1548,10,4,rest,3380,1,No eligible match,0,,
+8002,1548,11,4,eat,3800,1,No eligible match,0,,
+8007,1548,18,16,rest,3560,2,,19,socialize,true
+8008,1548,19,16,eat,2600,2,,18,socialize,true
+8009,1548,20,16,eat,2780,2,Visit limit reached,0,,
+8010,1548,21,16,rest,2300,2,Visit limit reached,0,,
+8021,1548,34,28,eat,3560,2,No eligible match,0,,
+8024,1548,37,28,eat,2360,2,No eligible match,0,,
+8025,1548,38,28,rest,1940,2,,39,socialize,true
+8026,1548,39,28,rest,3380,2,,38,socialize,true
+8028,1548,43,40,eat,2360,1,No eligible match,0,,
+8032,1548,47,40,rest,3560,1,,48,socialize,true
+8033,1548,48,40,eat,2360,1,,47,socialize,true
+8034,1548,49,40,eat,2180,1,,50,socialize,true
+8035,1548,50,40,rest,1940,1,,49,socialize,true
+8067,1560,11,4,rest,3825,3,No eligible match,0,,
+8072,1560,19,16,rest,2625,2,No eligible match,0,,
+8080,1560,31,28,rest,2145,1,No eligible match,0,,
+8082,1560,34,28,rest,3585,1,No eligible match,0,,
+8087,1560,39,28,eat,3405,1,No eligible match,0,,
+8093,1560,48,40,rest,2385,2,No eligible match,0,,
+8115,1572,7,4,eat,2110,1,No eligible match,0,,
+8121,1572,13,4,rest,2170,1,No eligible match,0,,
+8122,1572,14,4,eat,2050,1,No eligible match,0,,
+8127,1572,22,16,rest,3610,1,No eligible match,0,,
+8128,1572,25,16,eat,2590,1,No eligible match,0,,
+8130,1572,27,16,eat,3490,1,No eligible match,0,,
+8131,1572,30,28,eat,3430,2,,31,socialize,true
+8132,1572,31,28,eat,2170,2,,30,socialize,true
+8133,1572,32,28,eat,2290,2,No eligible match,0,,
+8139,1572,42,40,rest,3490,2,No eligible match,0,,
+8142,1572,45,40,eat,2050,2,No eligible match,0,,
+8143,1572,46,40,eat,3550,2,No eligible match,0,,
+8172,1584,8,4,rest,2315,1,No eligible match,0,,
+8175,1584,12,4,eat,2435,1,,13,socialize,true
+8176,1584,13,4,eat,2195,1,,12,socialize,true
+8177,1584,14,4,rest,2075,1,,15,socialize,true
+8178,1584,15,4,eat,3515,1,,14,socialize,true
+8182,1584,21,16,eat,2315,1,,22,socialize,true
+8183,1584,22,16,eat,3635,1,,21,socialize,true
+8184,1584,23,16,rest,3815,1,,24,socialize,true
+8185,1584,24,16,rest,2375,1,,23,socialize,true
+8188,1584,26,16,eat,2495,1,No eligible match,0,,
+8193,1584,33,28,eat,2135,1,No eligible match,0,,
+8195,1584,35,28,rest,3215,1,,36,socialize,true
+8196,1584,36,28,eat,1955,1,,35,socialize,true
+8197,1584,37,28,rest,2315,1,No eligible match,0,,
+8200,1584,42,40,eat,3515,2,No eligible match,0,,
+8201,1584,43,40,rest,2315,2,No eligible match,0,,
+8202,1584,44,40,eat,2375,2,No eligible match,0,,
+8208,1584,50,40,eat,1955,2,,51,socialize,true
+8209,1584,51,40,rest,3635,2,,50,socialize,true
+8238,1596,6,4,rest,3780,2,No eligible match,0,,
+8241,1596,9,4,eat,2340,2,,10,socialize,true
+8242,1596,10,4,eat,3420,2,,9,socialize,true
+8247,1596,15,4,rest,3540,2,No eligible match,0,,
+8252,1596,23,16,eat,3840,1,,24,socialize,true
+8253,1596,24,16,eat,2400,1,,23,socialize,true
+8254,1596,25,16,rest,2640,1,,26,socialize,true
+8255,1596,26,16,rest,2520,1,,25,socialize,true
+8256,1596,30,28,rest,3420,1,No eligible match,0,,
+8259,1596,33,28,rest,2160,1,,34,socialize,true
+8260,1596,34,28,eat,3660,1,,33,socialize,true
+8261,1596,35,28,eat,3240,1,No eligible match,0,,
+8264,1596,38,28,eat,1920,1,No eligible match,0,,
+8267,1596,44,40,rest,2400,1,,45,socialize,true
+8268,1596,45,40,rest,2040,1,,44,socialize,true
+8270,1596,47,40,eat,3600,1,No eligible match,0,,
+8274,1596,51,40,eat,3660,1,No eligible match,0,,
+8302,1608,7,4,rest,2065,2,No eligible match,0,,
+8303,1608,8,4,eat,2305,2,No eligible match,0,,
+8306,1608,11,4,eat,3925,2,,12,socialize,true
+8307,1608,12,4,rest,2425,2,,11,socialize,true
+8311,1608,18,16,eat,3625,2,,19,socialize,true
+8312,1608,19,16,eat,2605,2,,18,socialize,true
+8313,1608,20,16,rest,2785,2,No eligible match,0,,
+8320,1608,27,16,rest,3565,2,No eligible match,0,,
+8323,1608,32,28,rest,2305,1,No eligible match,0,,
+8327,1608,36,28,rest,2005,1,,37,socialize,true
+8328,1608,37,28,eat,2365,1,,36,socialize,true
+8330,1608,39,28,eat,3445,1,No eligible match,0,,
+8331,1608,43,40,eat,2365,2,No eligible match,0,,
+8334,1608,46,40,rest,3565,2,No eligible match,0,,
+8336,1608,48,40,eat,2365,2,No eligible match,0,,
+8337,1608,49,40,rest,2125,2,No eligible match,0,,
+8366,1620,6,4,eat,3830,2,No eligible match,0,,
+8369,1620,9,4,rest,2330,2,No eligible match,0,,
+8370,1620,10,4,rest,3410,2,No eligible match,0,,
+8376,1620,18,16,rest,3650,2,No eligible match,0,,
+8378,1620,20,16,eat,2810,2,No eligible match,0,,
+8392,1620,39,28,rest,3470,3,No eligible match,0,,
+8399,1620,49,40,eat,2150,2,No eligible match,0,,
+8400,1620,50,40,rest,1910,2,No eligible match,0,,
+8422,1632,7,4,eat,2115,2,No eligible match,0,,
+8429,1632,14,4,eat,2055,2,No eligible match,0,,
+8430,1632,15,4,eat,3555,2,No eligible match,0,,
+8432,1632,19,16,rest,2655,0,No eligible match,0,,
+8434,1632,21,16,rest,2355,0,,22,socialize,true
+8435,1632,22,16,eat,3675,0,,21,socialize,true
+8437,1632,25,16,eat,2595,0,No eligible match,0,,
+8440,1632,27,16,eat,3555,0,No eligible match,0,,
+8441,1632,30,28,eat,3435,1,No eligible match,0,,
+8442,1632,31,28,eat,2115,1,No eligible match,0,,
+8448,1632,38,28,rest,1995,1,No eligible match,0,,
+8453,1632,45,40,eat,1995,1,No eligible match,0,,
+8454,1632,46,40,eat,3555,1,No eligible match,0,,
+8455,1632,47,40,rest,3675,1,,48,socialize,true
+8456,1632,48,40,rest,2415,1,,47,socialize,true
+8458,1632,50,40,eat,1935,1,No eligible match,0,,
+8483,1644,6,4,eat,3880,3,No eligible match,0,,
+8488,1644,11,4,rest,3940,3,No eligible match,0,,
+8489,1644,12,4,eat,2380,3,No eligible match,0,,
+8490,1644,13,4,rest,2140,3,No eligible match,0,,
+8495,1644,21,16,eat,2380,1,,22,socialize,true
+8496,1644,22,16,rest,3700,1,,21,socialize,true
+8499,1644,26,16,eat,2500,1,No eligible match,0,,
+8502,1644,31,28,rest,2140,1,,32,socialize,true
+8503,1644,32,28,eat,2320,1,,31,socialize,true
+8504,1644,33,28,eat,2140,1,,34,socialize,true
+8505,1644,34,28,rest,3700,1,,33,socialize,true
+8506,1644,36,28,eat,1960,1,No eligible match,0,,
+8510,1644,42,40,eat,3580,2,No eligible match,0,,
+8511,1644,43,40,rest,2320,2,No eligible match,0,,
+8512,1644,44,40,eat,2380,2,No eligible match,0,,
+8547,1656,8,4,rest,2285,1,No eligible match,0,,
+8549,1656,10,4,eat,3425,1,No eligible match,0,,
+8552,1656,13,4,eat,2165,1,,14,socialize,true
+8553,1656,14,4,rest,2045,1,,13,socialize,true
+8555,1656,18,16,eat,3665,2,No eligible match,0,,
+8556,1656,19,16,eat,2645,2,No eligible match,0,,
+8560,1656,23,16,rest,3905,2,,24,socialize,true
+8561,1656,24,16,rest,2405,2,,23,socialize,true
+8564,1656,30,28,rest,3485,1,No eligible match,0,,
+8568,1656,34,28,eat,3725,1,No eligible match,0,,
+8569,1656,35,28,eat,3305,1,No eligible match,0,,
+8573,1656,42,40,rest,3605,1,,43,socialize,true
+8574,1656,43,40,eat,2345,1,,42,socialize,true
+8578,1656,47,40,eat,3665,1,No eligible match,0,,
+8579,1656,48,40,eat,2405,1,No eligible match,0,,
+8582,1656,51,40,rest,3725,1,No eligible match,0,,
+8610,1668,6,4,rest,3930,1,No eligible match,0,,
+8612,1668,9,4,eat,2310,1,No eligible match,0,,
+8614,1668,11,4,eat,3930,1,No eligible match,0,,
+8618,1668,15,4,rest,3570,1,No eligible match,0,,
+8624,1668,23,16,eat,3930,2,,24,socialize,true
+8625,1668,24,16,eat,2430,2,,23,socialize,true
+8626,1668,25,16,rest,2610,2,No eligible match,0,,
+8628,1668,26,16,rest,2490,2,No eligible match,0,,
+8634,1668,35,28,rest,3330,2,No eligible match,0,,
+8635,1668,37,28,rest,2430,2,,38,socialize,true
+8636,1668,38,28,eat,2010,2,,37,socialize,true
+8637,1668,39,28,eat,3510,2,No eligible match,0,,
+8640,1668,44,40,rest,2430,2,,45,socialize,true
+8641,1668,45,40,rest,2010,2,,44,socialize,true
+8646,1668,51,40,eat,3750,2,No eligible match,0,,
+8671,1680,7,4,rest,2155,2,,8,socialize,true
+8672,1680,8,4,eat,2335,2,,7,socialize,true
+8676,1680,12,4,rest,2395,2,No eligible match,0,,
+8682,1680,20,16,rest,2815,2,No eligible match,0,,
+8689,1680,27,16,rest,3655,2,No eligible match,0,,
+8692,1680,33,28,rest,2155,1,No eligible match,0,,
+8695,1680,36,28,rest,2035,1,,37,socialize,true
+8696,1680,37,28,eat,2455,1,,36,socialize,true
+8703,1680,46,40,rest,3595,3,No eligible match,0,,
+8706,1680,49,40,rest,2155,3,No eligible match,0,,
+8733,1692,9,4,rest,2300,2,No eligible match,0,,
+8734,1692,10,4,rest,3440,2,No eligible match,0,,
+8739,1692,18,16,rest,3680,2,No eligible match,0,,
+8740,1692,19,16,rest,2600,2,No eligible match,0,,
+8741,1692,20,16,eat,2840,2,No eligible match,0,,
+8747,1692,32,28,rest,2360,2,No eligible match,0,,
+8754,1692,39,28,rest,3500,2,No eligible match,0,,
+8759,1692,47,40,rest,3680,2,No eligible match,0,,
+8761,1692,49,40,eat,2180,2,,50,socialize,true
+8762,1692,50,40,rest,1940,2,,49,socialize,true
+8785,1704,7,4,eat,2145,2,No eligible match,0,,
+8789,1704,11,4,rest,3945,2,No eligible match,0,,
+8792,1704,14,4,eat,2025,2,No eligible match,0,,
+8793,1704,15,4,eat,3585,2,No eligible match,0,,
+8797,1704,21,16,rest,2385,1,,22,socialize,true
+8798,1704,22,16,eat,3765,1,,21,socialize,true
+8800,1704,25,16,eat,2625,1,No eligible match,0,,
+8802,1704,27,16,eat,3645,1,No eligible match,0,,
+8803,1704,30,28,eat,3525,2,No eligible match,0,,
+8804,1704,31,28,eat,2145,2,,32,socialize,true
+8805,1704,32,28,eat,2385,2,,31,socialize,true
+8811,1704,38,28,rest,1965,2,No eligible match,0,,
+8816,1704,45,40,eat,1965,0,No eligible match,0,,
+8819,1704,48,40,rest,2385,0,No eligible match,0,,
+8821,1704,50,40,eat,1965,0,No eligible match,0,,
+8846,1716,6,4,eat,3970,2,No eligible match,0,,
+8852,1716,12,4,eat,2350,2,No eligible match,0,,
+8853,1716,13,4,rest,2170,2,No eligible match,0,,
+8855,1716,15,4,rest,3610,2,No eligible match,0,,
+8859,1716,21,16,eat,2410,1,,22,socialize,true
+8860,1716,22,16,rest,3790,1,,21,socialize,true
+8863,1716,26,16,eat,2530,1,No eligible match,0,,
+8866,1716,31,28,rest,2170,1,No eligible match,0,,
+8868,1716,33,28,eat,2170,1,No eligible match,0,,
+8869,1716,34,28,rest,3730,1,No eligible match,0,,
+8871,1716,36,28,eat,1990,1,No eligible match,0,,
+8875,1716,42,40,eat,3670,2,No eligible match,0,,
+8876,1716,44,40,eat,2410,2,No eligible match,0,,
+8878,1716,46,40,eat,3610,2,No eligible match,0,,
+8909,1728,8,4,rest,2315,1,No eligible match,0,,
+8910,1728,9,4,eat,2255,1,No eligible match,0,,
+8911,1728,10,4,eat,3455,1,No eligible match,0,,
+8914,1728,13,4,eat,2195,1,,14,socialize,true
+8915,1728,14,4,rest,2075,1,,13,socialize,true
+8917,1728,18,16,eat,3695,2,No eligible match,0,,
+8918,1728,19,16,eat,2555,2,No eligible match,0,,
+8921,1728,23,16,rest,3995,2,,24,socialize,true
+8922,1728,24,16,rest,2435,2,,23,socialize,true
+8928,1728,34,28,eat,3755,1,No eligible match,0,,
+8929,1728,35,28,eat,3395,1,No eligible match,0,,
+8931,1728,38,28,eat,1955,1,No eligible match,0,,
+8933,1728,42,40,rest,3695,2,,43,socialize,true
+8934,1728,43,40,rest,2375,2,,42,socialize,true
+8938,1728,47,40,eat,3755,2,Visit limit reached,0,,
+8939,1728,48,40,eat,2375,2,Visit limit reached,0,,
+8969,1740,6,4,rest,3960,1,No eligible match,0,,
+8971,1740,8,4,eat,2340,1,No eligible match,0,,
+8974,1740,11,4,eat,4020,1,,12,socialize,true
+8975,1740,12,4,rest,2400,1,,11,socialize,true
+8981,1740,20,16,eat,2880,0,No eligible match,0,,
+8984,1740,23,16,eat,4020,0,,24,socialize,true
+8985,1740,24,16,eat,2460,0,,23,socialize,true
+8986,1740,25,16,rest,2640,0,No eligible match,0,,
+8987,1740,26,16,rest,2520,0,No eligible match,0,,
+8988,1740,30,28,rest,3600,1,No eligible match,0,,
+8993,1740,35,28,rest,3420,1,No eligible match,0,,
+8994,1740,37,28,eat,2460,1,No eligible match,0,,
+8996,1740,39,28,eat,3540,1,No eligible match,0,,
+8998,1740,43,40,eat,2400,1,,44,socialize,true
+8999,1740,44,40,rest,2400,1,,43,socialize,true
+9000,1740,45,40,rest,1980,1,No eligible match,0,,
+9003,1740,49,40,eat,2160,1,No eligible match,0,,
+9005,1740,51,40,eat,3780,1,No eligible match,0,,
+9029,1752,7,4,rest,2125,3,No eligible match,0,,
+9039,1752,20,16,rest,2905,2,No eligible match,0,,
+9045,1752,27,16,rest,3745,2,No eligible match,0,,
+9052,1752,36,28,rest,2065,3,Visit limit reached,0,,
+9054,1752,37,28,rest,2485,3,Visit limit reached,0,,
+9061,1752,46,40,rest,3685,2,No eligible match,0,,
+9065,1752,51,40,rest,3805,2,No eligible match,0,,
+9088,1764,7,4,eat,2150,1,No eligible match,0,,
+9090,1764,9,4,rest,2270,1,No eligible match,0,,
+9094,1764,14,4,eat,2030,1,No eligible match,0,,
+9096,1764,18,16,rest,3710,1,No eligible match,0,,
+9097,1764,19,16,rest,2570,1,No eligible match,0,,
+9100,1764,22,16,eat,3830,1,No eligible match,0,,
+9103,1764,25,16,eat,2690,1,No eligible match,0,,
+9105,1764,30,28,eat,3590,1,No eligible match,0,,
+9106,1764,31,28,eat,2150,1,,32,socialize,true
+9107,1764,32,28,rest,2390,1,,31,socialize,true
+9108,1764,33,28,rest,2150,1,No eligible match,0,,
+9116,1764,45,40,eat,2030,0,No eligible match,0,,
+9119,1764,49,40,rest,2150,0,,50,socialize,true
+9120,1764,50,40,eat,1970,0,,49,socialize,true
+9145,1776,6,4,eat,4035,1,No eligible match,0,,
+9149,1776,10,4,rest,3555,1,No eligible match,0,,
+9151,1776,12,4,eat,2355,1,No eligible match,0,,
+9154,1776,15,4,eat,3675,1,No eligible match,0,,
+9158,1776,21,16,rest,2415,2,No eligible match,0,,
+9160,1776,23,16,eat,4035,2,No eligible match,0,,
+9164,1776,26,16,eat,2595,2,,27,socialize,true
+9165,1776,27,16,eat,3795,2,,26,socialize,true
+9168,1776,32,28,eat,2415,0,No eligible match,0,,
+9169,1776,33,28,eat,2175,0,No eligible match,0,,
+9170,1776,36,28,eat,2115,0,No eligible match,0,,
+9173,1776,38,28,rest,1935,0,No eligible match,0,,
+9174,1776,39,28,rest,3555,0,No eligible match,0,,
+9175,1776,42,40,eat,3735,0,No eligible match,0,,
+9177,1776,44,40,eat,2475,0,No eligible match,0,,
+9179,1776,46,40,eat,3735,0,No eligible match,0,,
+9180,1776,47,40,rest,3795,0,No eligible match,0,,
+9182,1776,50,40,rest,1995,0,No eligible match,0,,
+9211,1788,9,4,eat,2320,2,,10,socialize,true
+9212,1788,10,4,eat,3580,2,,9,socialize,true
+9213,1788,11,4,rest,4060,2,No eligible match,0,,
+9217,1788,18,16,eat,3760,1,No eligible match,0,,
+9220,1788,21,16,eat,2440,1,No eligible match,0,,
+9221,1788,23,16,rest,4060,1,No eligible match,0,,
+9228,1788,34,28,rest,3820,2,No eligible match,0,,
+9229,1788,35,28,eat,3520,2,No eligible match,0,,
+9232,1788,38,28,eat,1960,2,No eligible match,0,,
+9239,1788,47,40,eat,3820,2,,48,socialize,true
+9240,1788,48,40,eat,2380,2,,47,socialize,true
+9270,1800,11,4,eat,4085,1,No eligible match,0,,
+9271,1800,13,4,eat,2225,1,,14,socialize,true
+9272,1800,14,4,rest,2045,1,,13,socialize,true
+9273,1800,15,4,rest,3665,1,No eligible match,0,,
+9275,1800,19,16,eat,2585,2,No eligible match,0,,
+9278,1800,22,16,rest,3905,2,No eligible match,0,,
+9280,1800,24,16,rest,2465,2,No eligible match,0,,
+9284,1800,30,28,rest,3665,2,,31,socialize,true
+9285,1800,31,28,rest,2225,2,,30,socialize,true
+9288,1800,34,28,eat,3845,2,No eligible match,0,,
+9293,1800,39,28,eat,3605,2,No eligible match,0,,
+9294,1800,43,40,eat,2465,2,No eligible match,0,,
+9299,1800,48,40,rest,2405,2,No eligible match,0,,
+9302,1800,51,40,eat,3845,2,No eligible match,0,,

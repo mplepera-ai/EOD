@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REFERENCE quiet [1404, 4060, 0] 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+REFERENCE rain [1396, 4113, 1] 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+LEGACY_OK

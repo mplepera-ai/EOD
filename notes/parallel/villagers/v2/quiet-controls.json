@@ -1,0 +1,307 @@
+[
+  {
+    "actors": [
+      6
+    ],
+    "event_id": 46,
+    "event_type": "human.decision",
+    "facts": {
+      "candidates": [
+        {
+          "action_key": "idle",
+          "base_desire": 5,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 5,
+          "modifiers": [
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "trait",
+              "output": 5
+            },
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "context",
+              "output": 5
+            }
+          ],
+          "need_bps": 0,
+          "pressure_key": "",
+          "target_id": 0,
+          "trait_contributions": []
+        },
+        {
+          "action_key": "set_table",
+          "base_desire": 13,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 13,
+          "modifiers": [
+            {
+              "bps": 10000,
+              "input": 13,
+              "key": "trait",
+              "output": 13
+            },
+            {
+              "bps": 10000,
+              "input": 13,
+              "key": "context",
+              "output": 13
+            }
+          ],
+          "need_bps": 1300,
+          "pressure_key": "hunger_bps",
+          "target_id": 52,
+          "trait_contributions": []
+        }
+      ],
+      "input": {
+        "context": {
+          "care_available": false,
+          "field": {
+            "action": "set_table",
+            "evidence": 2,
+            "site": 52
+          },
+          "food_available": false,
+          "rest_available": false,
+          "safety_destination_available": false,
+          "social_partner_id": 0
+        },
+        "needs": {
+          "energy_bps": 0,
+          "health_bps": 0,
+          "hunger_bps": 1300,
+          "safety_bps": 0,
+          "social_bps": 1800
+        },
+        "previous_intent": null,
+        "traits": {
+          "ambition": 5000,
+          "boldness": 5000,
+          "caution": 2400,
+          "compassion": 5000,
+          "curiosity": 5000,
+          "skepticism": 5000,
+          "sociability": 2000
+        }
+      },
+      "selected_action": "set_table",
+      "selected_target": 52,
+      "tie_break": {}
+    },
+    "importance": "notable",
+    "initiating_command": "human_update",
+    "location": {},
+    "parent_event_ids": [
+      2
+    ],
+    "retention_policy": "full",
+    "source_system": "human.utility",
+    "state_deltas": {
+      "action_key": "set_table",
+      "previous_intent": null,
+      "target_id": 52
+    },
+    "tags": [
+      "human"
+    ],
+    "targets": [
+      52
+    ],
+    "tick": 0
+  },
+  {
+    "actors": [
+      6
+    ],
+    "event_id": 110,
+    "event_type": "human.decision",
+    "facts": {
+      "candidates": [
+        {
+          "action_key": "idle",
+          "base_desire": 5,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 5,
+          "modifiers": [
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "trait",
+              "output": 5
+            },
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "context",
+              "output": 5
+            }
+          ],
+          "need_bps": 0,
+          "pressure_key": "",
+          "target_id": 0,
+          "trait_contributions": []
+        }
+      ],
+      "input": {
+        "context": {
+          "care_available": false,
+          "food_available": false,
+          "rest_available": false,
+          "safety_destination_available": false,
+          "social_partner_id": 0
+        },
+        "needs": {
+          "energy_bps": 160,
+          "health_bps": 0,
+          "hunger_bps": 1520,
+          "safety_bps": 0,
+          "social_bps": 1825
+        },
+        "previous_intent": {
+          "action_key": "set_table",
+          "decision_event_id": 46,
+          "planned_end_tick": 12,
+          "start_tick": 0,
+          "status": "active",
+          "target_id": 52
+        },
+        "traits": {
+          "ambition": 5000,
+          "boldness": 5000,
+          "caution": 2400,
+          "compassion": 5000,
+          "curiosity": 5000,
+          "skepticism": 5000,
+          "sociability": 2000
+        }
+      },
+      "selected_action": "idle",
+      "selected_target": 0,
+      "tie_break": {}
+    },
+    "importance": "notable",
+    "initiating_command": "human_update",
+    "location": {},
+    "parent_event_ids": [],
+    "retention_policy": "full",
+    "source_system": "human.utility",
+    "state_deltas": {
+      "action_key": "idle",
+      "previous_intent": {
+        "action_key": "set_table",
+        "decision_event_id": 46,
+        "planned_end_tick": 12,
+        "start_tick": 0,
+        "status": "active",
+        "target_id": 52
+      },
+      "target_id": 0
+    },
+    "tags": [
+      "human"
+    ],
+    "targets": [],
+    "tick": 12
+  },
+  {
+    "actors": [
+      26
+    ],
+    "event_id": 219,
+    "event_type": "human.decision",
+    "facts": {
+      "candidates": [
+        {
+          "action_key": "idle",
+          "base_desire": 5,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 5,
+          "modifiers": [
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "trait",
+              "output": 5
+            },
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "context",
+              "output": 5
+            }
+          ],
+          "need_bps": 0,
+          "pressure_key": "",
+          "target_id": 0,
+          "trait_contributions": []
+        }
+      ],
+      "input": {
+        "context": {
+          "care_available": false,
+          "food_available": false,
+          "rest_available": false,
+          "safety_destination_available": false,
+          "social_partner_id": 0
+        },
+        "needs": {
+          "energy_bps": 320,
+          "health_bps": 0,
+          "hunger_bps": 540,
+          "safety_bps": 0,
+          "social_bps": 1790
+        },
+        "previous_intent": {
+          "action_key": "eat",
+          "decision_event_id": 127,
+          "planned_end_tick": 24,
+          "start_tick": 12,
+          "status": "active",
+          "target_id": 0
+        },
+        "traits": {
+          "ambition": 5000,
+          "boldness": 5000,
+          "caution": 4798,
+          "compassion": 5000,
+          "curiosity": 5000,
+          "skepticism": 5000,
+          "sociability": 2671
+        }
+      },
+      "selected_action": "idle",
+      "selected_target": 0,
+      "tie_break": {}
+    },
+    "importance": "notable",
+    "initiating_command": "human_update",
+    "location": {},
+    "parent_event_ids": [],
+    "retention_policy": "full",
+    "source_system": "human.utility",
+    "state_deltas": {
+      "action_key": "idle",
+      "previous_intent": {
+        "action_key": "eat",
+        "decision_event_id": 127,
+        "planned_end_tick": 24,
+        "start_tick": 12,
+        "status": "active",
+        "target_id": 0
+      },
+      "target_id": 0
+    },
+    "tags": [
+      "human"
+    ],
+    "targets": [],
+    "tick": 24
+  }
+]

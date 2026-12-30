@@ -1,0 +1,12 @@
+scenario,from_bps,through_bps,non_idle_offers,preference,tied
+forester,0,999,1,fell,false
+forester,1000,4299,2,fell,false
+forester,4300,4399,2,fell,true
+forester,4400,10000,2,eat,false
+carrier,0,799,1,haul,false
+carrier,800,2399,2,haul,false
+carrier,2400,2499,2,haul,true
+carrier,2500,10000,2,rest,false
+fern,0,4075,2,pray,false
+fern,4076,5924,2,socialize,true
+fern,5925,10000,2,socialize,false

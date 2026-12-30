@@ -1,0 +1,23 @@
+First differences observed in development, before the tested commit
+
+1. Initial control launch
+SCRIPT ERROR: Parse Error: Cannot infer the type of "copy" variable because the value doesn't have a set type.
+Location: choice_panel.gd, in the scenario text lookup.
+The V1 controls still printed their success marker despite the script error. The UI now declares
+the local Array explicitly. Both run scripts require exit 0 and reject engine errors in addition
+to checking success markers.
+
+2. First Vulkan Mobile review
+SCRIPT ERROR: Invalid access to property or key 'loose' on a base object of type 'Dictionary'.
+Location: choice_panel.gd, _paint, when switching to Fern.
+The carrier description was being constructed for all tabs. Use the optional field only for the
+carrier text. The custom slider also had no visible rail. Set explicit style margins and rerun.
+Fresh captures at 1280 by 720 and 832 by 468 and pointer controls passed.
+
+3. Existing suite
+FAIL: production gameplay shell runnable from project
+The benchmark remains the main scene on the starting parent, V1 and V2. See v1/suite-parent.txt,
+v1/suite-prototype.txt and v2/suite.txt. This was the only inherited failure. It is outside this lane.
+
+No replay divergence or early project change was required. The motion and scoring observations
+are separate from any proposal to rebalance daily life.

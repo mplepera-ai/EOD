@@ -1,0 +1,5 @@
+route,service,paired,social_base_higher,equal_base,social_base_lower,prefer_visit_after_modifiers_and_ties
+quiet,eat,460,436,12,12,439
+quiet,rest,306,304,0,2,305
+rain,eat,425,401,7,17,395
+rain,rest,283,281,0,2,282
