@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willow Bend · G4</title>
+<style>
+:root{color-scheme:dark;--ink:#112524;--ivory:#fff4df;--gold:#ffc371;--mint:#99e1c2;--rule:#39574d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--ivory);font:15px/1.5 system-ui,sans-serif}
+main{width:min(94vw,1240px,max(820px,calc((100svh - 244px)*16/9)));margin:24px auto}
+header,nav,footer,.controls,.tabs,.title{display:flex;align-items:center;gap:14px}
+header,footer,nav{justify-content:space-between}
+svg{width:56px;height:60px;color:var(--gold)}
+h1{font:normal 39px/1.18 Georgia,serif;margin:1px 0}
+small,.tag{font-size:11px;letter-spacing:.15em;color:var(--gold);font-weight:700}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:8px 16px;border-radius:5px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tabs{padding:4px;border:1px solid var(--rule);border-radius:8px;gap:2px}
+button:hover{background:var(--rule)}
+.tabs [aria-pressed=true]{background:var(--ivory);color:var(--ink)}
+nav{margin:14px 0;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.controls{gap:22px}
+nav button{padding:10px 0 12px;border-radius:0;border-bottom:2px solid transparent}
+nav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+nav button:hover{color:var(--mint);background:none}
+#viewer,video{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:#0d1d1c;border-radius:6px}
+#viewer{--x:46%;isolation:isolate}
+img,.range{position:absolute;width:100%;height:100%;inset:0;display:block;user-select:none;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#divider{position:absolute;top:0;left:var(--x);height:100%;width:2px;background:var(--ivory);box-shadow:0 0 6px #112524}
+#divider::after{content:'‹   ›';font:bold 21px/38px system-ui;white-space:pre;text-align:center;background:var(--ivory);color:var(--ink);position:absolute;top:50%;transform:translate(-49%,-50%);width:38px;border-radius:50%;box-shadow:0 2px 8px #11252480}
+.range{opacity:0;margin:0;pointer-events:auto;cursor:ew-resize}
+#viewer:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.tag{background:#0f2423ed;color:var(--ivory);padding:6px 11px;border-radius:3px;position:absolute;bottom:13px;left:13px}
+#to{left:auto;right:13px;color:var(--mint)}
+footer{padding:13px 0;color:#c4dacf;font-size:14px}#stat{color:var(--mint);font-weight:600;text-align:right}
+[hidden]{display:none!important}
+@media(max-width:720px){header,footer{align-items:flex-start;flex-direction:column;gap:8px}main{margin:12px auto}
+nav{font-size:14px;gap:8px;margin:6px 0 12px}.controls{gap:14px}.tabs button{padding:6px 12px}
+h1{font-size:30px}svg{width:43px}.tag{font-size:9px;padding:4px 6px}#stat{text-align:left}}
+</style>
+<main>
+<header>
+<div class="title">
+<svg viewBox="0 0 60 64" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+<path d="M8 57h44M17 57l6-34 7-10 7 10 6 34M25 57V46a5 5 0 0 1 10 0v11"/>
+<g transform="translate(30 25) rotate(30)" fill="currentColor">
+<path id="blade" d="M0 0V-23h5L3-7H0Z"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+</g><circle cx="30" cy="25" r="4" fill="#112524"/></svg>
+<div><small>ECHOES OF DIVINITY　/　G4</small><h1>Willow Bend</h1></div>
+</div>
+<div class="tabs" aria-label="View">
+<button data-zoom="wide" aria-pressed="true">Village</button>
+<button data-zoom="close" aria-pressed="false">Close</button>
+<button data-zoom="film" aria-pressed="false">Play film</button>
+</div>
+</header>
+<nav aria-label="Lighting">
+<div class="controls">
+<button data-mode="day" aria-pressed="true">Valley to daylight</button>
+<button data-mode="dusk" aria-pressed="false">Daylight to dusk</button>
+</div>
+<div class="controls"><button id="single">Show full view</button></div>
+</nav>
+<div id="viewer">
+<img id="right" alt="G4 village" src="day-wide.png">
+<img id="left" alt="Reference village" src="before-wide.png">
+<div id="divider"></div>
+<span class="tag" id="from">VALLEY</span><span class="tag" id="to">DAYLIGHT</span>
+<input class="range" aria-label="Left image width" type="range" min="0" max="100" value="46">
+</div>
+<video hidden controls playsinline preload="none" src="village.mp4" aria-label="Six silent shots of Willow Bend"></video>
+<footer><span id="hint">Drag the divider or use the arrow keys. Both views show the same 40 villagers at tick 31.5.</span>
+<span id="stat">G4　/　27 draws · 6 materials</span></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const slider = $('.range'), viewer = $('#viewer'), movie = $('video');
+let zoom = 'wide', mode = 'day', single = false;
+const sources = {
+  wide: {before:'before-wide.png', day:'day-wide.png', dusk:'dusk-wide.png'},
+  close:{before:'before-close.png',day:'day-close.png',dusk:'dusk-close.png'}
+};
+function position() {
+  const v = +slider.value;
+  viewer.style.setProperty('--x',v+'%');
+  $('#from').hidden = single || v<24;
+  $('#to').hidden = !single && v>76;
+  slider.setAttribute('aria-valuetext', v+'% '+$('#from').textContent.toLowerCase());
+}
+function render() {
+  const film = zoom === 'film';
+  for (const b of document.querySelectorAll('[data-zoom]')) b.setAttribute('aria-pressed',b.dataset.zoom===zoom);
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  movie.hidden = !film;
+  viewer.hidden = $('nav').hidden = film;
+  if (film) {
+    $('#hint').textContent = 'The cottages, water run, West Ridge shower and evening lights.';
+    $('#stat').textContent = '22 s · Silent · Godot Mobile';
+    movie.play().catch(()=>{});
+    return;
+  }
+  movie.pause();
+  $('#left').src = sources[zoom][mode==='day'?'before':'day'];
+  $('#right').src = sources[zoom][mode];
+  $('#from').textContent = mode==='day'?'VALLEY':'DAYLIGHT';
+  $('#to').textContent = mode==='day'?'DAYLIGHT':'DUSK';
+  $('#left').hidden = $('#divider').hidden = slider.hidden = single;
+  $('#single').textContent = single?'Compare views':'Show full view';
+  $('#hint').textContent = single?'Painted shadows · Godot Mobile · 2× MSAA':'Drag the divider or use the arrow keys. Both views show the same 40 villagers at tick 31.5.';
+  $('#stat').textContent = 'G4　/　'+(zoom==='wide'?27:19)+' draws · 6 materials';
+  position();
+}
+for(const b of document.querySelectorAll('[data-zoom]')) b.onclick = () => {zoom=b.dataset.zoom; render()};
+for(const b of document.querySelectorAll('[data-mode]')) b.onclick = () => {mode=b.dataset.mode; render()};
+$('#single').onclick = () => {single=!single;render()};
+slider.oninput = position;
+render();
+</script>
+</html>
