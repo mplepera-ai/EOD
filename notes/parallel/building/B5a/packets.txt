@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Home 13 continued to 14, corrected holds=["shelter", "timber", "labor"]
+PACKETS identical=219 corrected=22 errors=0

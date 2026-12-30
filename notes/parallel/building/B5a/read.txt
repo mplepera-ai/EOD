@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ hall restores=82 later=3321
+READ skeptical restores=2 later=1
+READ home restores=36 later=630
+READ divided restores=2 later=1
+READ shortage restores=3 later=3
+READ declined restores=4 later=6
+READ blocked restores=3 later=3
+READ interrupted restores=9 later=36
+READ withdrawn restores=16 later=120
+READ inspection restores=82 later=3321
+READ quiet restores=2 later=1
+MATCH restores=241 later ticks=7443
