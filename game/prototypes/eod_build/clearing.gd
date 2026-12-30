@@ -2,6 +2,9 @@ extends Node3D
 ## Worksite graybox assembled with the existing Valley primitive helpers.
 ## All transforms are cosmetic. Only the detached view decides who has a log.
 const Valley = preload("res://preview/valley.gd")
+const Cottage = preload("res://prototypes/eod_build/cottage.gd")
+var cottage := Cottage.new()
+var pegs: Node3D
 var parts := Valley.new()
 var crown: Node3D
 var stump: Node3D
@@ -33,6 +36,8 @@ func build(s: Dictionary) -> void:
 	stump = trees[301].stump
 	for id: int in [201, 202]:
 		people[id] = _worker(id == 201)
+	add_child(cottage)
+	cottage.build(parts, plot, people[202].arms[1])
 	for id: int in [301, 302]:
 		for i: int in s.trees[id].yield:
 			logs["%d-%d" % [id, i + 1]] = _log(logs.size())
@@ -81,6 +86,7 @@ func _rock(p: Vector3, radius: float) -> void:
 
 func _footprint() -> void:
 	var base := _group(self, plot)
+	pegs = base
 	parts.box(base, Vector3(2.76, 0.05, 2.35), Vector3.UP * 0.02, "ba996b")
 	for side: int in [-1, 1]:
 		parts.box(base, Vector3(2.7, 0.018, 0.054), Vector3(0, 0.055, side * 1.1), "fff0bf")
@@ -158,6 +164,9 @@ func _pose(r: Dictionary, s: Dictionary, id: int, cmd: Dictionary, fraction: flo
 	var start := metres(s.workers[id].pos)
 	var moving: bool = cmd.get("kind") == "move" and cmd.worker == id
 	var goal := metres(cmd.pos) if moving else start
+	if s.has("next_positions") and s.next_positions.has(id):
+		goal = metres(s.next_positions[id])
+		moving = goal != start
 	var carrying: bool = s.carrier == id
 	var cutting: bool = id == 201 and s.phase == "cut"
 	root.position = start.lerp(goal, fraction)
@@ -165,11 +174,12 @@ func _pose(r: Dictionary, s: Dictionary, id: int, cmd: Dictionary, fraction: flo
 	var stand := metres(s.trees[task.get("source", 301)].pos)
 	var felling: bool = id == 201 and task.get("kind", "fell") == "fell"
 	var focus := stand if felling else stand + Vector3(0.54, 0, 1.45)
+	if s.phase == "open" and id == 201: focus = start + Vector3.BACK
 	if id == 201: r.tool.visible = felling
-	var transfer: bool = not s.receipt.is_empty() and s.receipt.tick == s.tick and id in s.receipt.actors
+	var transfer: bool = not s.receipt.is_empty() and _current(s) and id in s.receipt.actors
 	var unloading: bool = carrying and s.phase == "unload"
 	var delivered: bool = transfer and s.receipt.event_type == "timber.deliver"
-	if (carrying and not moving) or delivered or s.phase in ["done", "supplied"]: focus = plot
+	if (carrying and not moving) or delivered or s.phase in ["done", "supplied"] or (s.has("home") and not s.home.supplying and id == 202): focus = plot
 	var heading := goal - start if moving else focus - start
 	root.rotation.y = atan2(heading.x, heading.z)
 	if carrying and s.receipt.event_type == "timber.pickup" and s.tick == s.receipt.tick:
@@ -199,8 +209,13 @@ func _pose(r: Dictionary, s: Dictionary, id: int, cmd: Dictionary, fraction: flo
 func _hand(worker: int, offset: int) -> Transform3D:
 	return people[worker].body.global_transform.translated_local(Vector3(0, 1.04 + 0.37 * offset, 0.53))
 
-func present(s: Dictionary, cmd: Dictionary, fraction: float) -> void:
-	var current: bool = not s.receipt.is_empty() and s.receipt.tick == s.tick
+static func _current(s: Dictionary) -> bool:
+	return not s.receipt.is_empty() and s.receipt.tick == s.get("home", {}).get("tick", s.tick)
+
+func present(s: Dictionary, cmd: Dictionary, fraction: float, labor_fraction: float) -> void:
+	var current := _current(s)
+	var h: Dictionary = s.get("home", {})
+	pegs.visible = h.is_empty() or h.stage not in ["idle", "proposed"]
 	var felled: int = s.receipt.facts.source if current and s.receipt.event_type == "timber.harvest" else 0
 	for id: int in trees:
 		var top: Node3D = trees[id].crown
@@ -213,11 +228,23 @@ func present(s: Dictionary, cmd: Dictionary, fraction: float) -> void:
 		top.scale = Vector3.ONE * (1.0 - smoothstep(0.75, 1, fraction) if just_cut else 1.0)
 	for id: int in [201, 202]:
 		_pose(people[id], s, id, cmd, fraction)
+	cottage.present(h, people[202], fraction, labor_fraction, cmd.get("kind") == "build")
 	for piece: String in logs:
 		var body: Node3D = logs[piece]
 		var id := int(piece.left(3))
 		body.visible = not s.trees[id].standing
-		if piece in s.cargo:
+		body.scale = Vector3.ONE
+		if not h.is_empty() and piece in h.used:
+			# Reuse these exact banded meshes in the cottage's front sill.
+			var index: int = h.used.find(piece)
+			var x := 0.67 if index % 2 else -0.67
+			body.transform = Transform3D(Basis.IDENTITY, plot + Vector3(x, 0.13 + floori(index / 2.0) * 0.135, 0.76))
+			body.scale = Vector3(0.41, 0.37, 0.46)
+		elif not h.is_empty() and h.labor > 0 and piece in h.stock:
+			var slot: int = h.stock.find(piece)
+			body.transform = Transform3D(Basis(Vector3.UP, PI / 2),
+				plot + Vector3(-1.53 - (slot % 2) * 0.39, 0.22 + floori(slot / 2.0) * 0.37, 0))
+		elif piece in s.cargo:
 			body.global_transform = _hand(s.carrier, s.cargo.find(piece))
 		elif piece in s.delivered:
 			var slot: int = s.delivered.find(piece)

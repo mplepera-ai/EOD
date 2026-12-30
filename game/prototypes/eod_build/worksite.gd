@@ -3,9 +3,13 @@ extends Node3D
 ## runs. Only the pose between integer positions uses frame time.
 const Run = preload("res://prototypes/eod_build/supply_run.gd")
 const Workers = preload("res://prototypes/eod_build/supply_workers.gd")
+const Cottage = preload("res://prototypes/eod_build/cottage_run.gd")
 const SECONDS_PER_TICK := 0.5
 
 var _run: Run
+var _home: Cottage
+var _inspect := false
+var _building_time := 0.0
 var _view: Dictionary
 var _order: Dictionary
 var _elapsed := 0.0
@@ -16,21 +20,38 @@ var _chapter := OS.get_cmdline_user_args()
 func _ready() -> void:
 	_reset()
 	$Clearing.build(_view)
-	var target := Vector3(5.1, 0, 1.45)
-	camera.position = target + Vector3(-7, 15, 20)
-	camera.look_at(target)
 	get_viewport().size_changed.connect(_fit)
 	_fit()
 
 func _fit() -> void:
 	var viewport := get_viewport().get_visible_rect().size
 	if viewport.x <= 0: return
-	camera.size = maxf(11.1, 17.3 * viewport.y / viewport.x)
 	_present()
 
+func _camera() -> void:
+	var viewport := get_viewport().get_visible_rect().size
+	if viewport.x <= 0: return
+	var blend := smoothstep(0.0, 2.0, _building_time)
+	var target := Vector3(5.1, 0, 1.45).lerp(Vector3(2.55, 0.78, 4.0), blend)
+	camera.position = target + Vector3(-7, 15, 20).lerp(Vector3(11, 12, 20), blend)
+	camera.look_at(target)
+	camera.size = maxf(lerpf(11.1, 6.9, blend), lerpf(17.3, 11.0, blend) * viewport.y / viewport.x)
+
 func _reset() -> void:
-	_run = Run.new()
+	_home = null
+	_inspect = false
+	_building_time = 0.0
+	if "--b1" in _chapter or "--b2" in _chapter:
+		_run = Run.new()
+	else:
+		var profile := "normal"
+		for option: String in ["no_timber", "five", "zero_need", "paused", "blocked", "no_access",
+				"occupied_cell", "reserved_cell", "service_route", "closed_door"]:
+			if "--" + option.replace("_", "-") in _chapter: profile = option
+		_home = Cottage.new(profile)
+		_run = _home.timber
 	_refresh()
+	if _home and not _view.home.supplying: _building_time = 2.0
 	# Optional review start. Play the first chapter through the same tick
 	# boundary, keeping its transactions, clocks and actors intact.
 	if "--b2" in _chapter:
@@ -40,13 +61,17 @@ func _reset() -> void:
 	_paused = false
 
 func _refresh() -> void:
-	_view = _run.view()
-	_order = {} if _view.phase == "done" and "--b1" in _chapter else Workers.order(_view)
+	if _home:
+		_view = _home.view()
+		_order = Cottage.Crew.order(_view)
+	else:
+		_view = _run.view()
+		_order = {} if _view.phase == "done" and "--b1" in _chapter else Workers.order(_view)
 
 func _advance() -> bool:
-	var result := _run.step(_order)
+	var result := _home.step(_order) if _home else _run.step(_order)
 	if not result.ok:
-		push_error("Timber stopped at tick %d: %s" % [_view.tick, result.reason])
+		push_error("Worksite stopped at tick %d: %s" % [_view.tick, result.reason])
 		_paused = true
 		return false
 	_refresh()
@@ -54,6 +79,8 @@ func _advance() -> bool:
 
 # Give short-lived receipts reading time. These are presentation holds only.
 func _duration() -> float:
+	if _home and not _view.home.supplying:
+		return SECONDS_PER_TICK if _view.home.reason == "approach" else 3.0
 	if _view.phase == "done": return 2.5
 	if _view.has("task") and _view.receipt.tick == _view.tick:
 		if _view.receipt.facts.cause in ["missing_timber", "earliest_arrival", "deadline",
@@ -61,10 +88,21 @@ func _duration() -> float:
 			return 2.0
 	return SECONDS_PER_TICK
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not _home: return
+	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) or event is InputEventScreenTouch:
+		if event.pressed and $HUD/Strip.inspect_area.has_point(event.position):
+			_inspect = not _inspect
+			get_viewport().set_input_as_handled()
+			_present()
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.is_pressed() or event.is_echo(): return
 	match event.keycode:
 		KEY_R: _reset()
+		KEY_I:
+			if not _home: return
+			_inspect = not _inspect
 		KEY_SPACE: _paused = not _paused
 		_: return
 	get_viewport().set_input_as_handled()
@@ -72,6 +110,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if _paused or (_order.is_empty() and _elapsed >= _duration()): return
+	if _home and not _view.home.supplying: _building_time += delta
 	_elapsed += delta
 	for i: int in 8:
 		var seconds := _duration()
@@ -81,6 +120,7 @@ func _process(delta: float) -> void:
 	_present()
 
 func _present() -> void:
+	_camera()
 	var fraction := minf(1.0, _elapsed / SECONDS_PER_TICK)
-	$Clearing.present(_view, _order, fraction)
-	$HUD/Strip.present(_view, $Clearing, camera, _paused, _order.is_empty())
+	$Clearing.present(_view, _order, fraction, minf(1.0, _elapsed / _duration()))
+	$HUD/Strip.present(_view, $Clearing, camera, _paused, _order.is_empty(), _inspect)
