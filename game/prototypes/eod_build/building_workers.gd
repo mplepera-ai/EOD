@@ -20,8 +20,11 @@ static func order(s: Dictionary, profile: String) -> Dictionary:
 		var id: int = s.job.site
 		if not s.incoming.is_empty(): return Run.command(s, "unload", Plans.HOME)
 		var p: Dictionary = s.projects[id]
-		if s.job.kind == "build" and p.index == 1 and p.stock.is_empty() and s.pos == p.plan.work:
-			if profile == "partial" and s.receipt.facts.cause == "install": return Run.command(s, "pause", id)
+		# Trigger the example once at installation. Returning with the next load
+		# can have the same stage, position and empty site stock.
+		if (s.job.kind == "build" and p.index == 1 and p.stock.is_empty()
+				and s.pos == p.plan.work and s.receipt.facts.cause == "install"):
+			if profile == "partial": return Run.command(s, "pause", id)
 			if profile == "cancel" and id == Plans.HOME: return Run.command(s, "cancel", id)
 		return Run.command(s, Tasks.next_action(s).kind, id)
 	var shed: Dictionary = s.projects[Plans.SHED]
