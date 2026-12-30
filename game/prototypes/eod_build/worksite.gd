@@ -18,6 +18,19 @@ var _chapter := OS.get_cmdline_user_args()
 @onready var camera: Camera3D = $Camera3D
 
 func _ready() -> void:
+	for arg: String in _chapter:
+		if arg == "--b4" or arg.begins_with("--b4-"):
+			var demo := preload("res://prototypes/eod_build/yard_playback.gd").new()
+			demo.profile = "six" if arg == "--b4" else arg.trim_prefix("--b4-")
+			if demo.profile not in demo.Crew.SCENARIOS:
+				push_error("Unknown B4 scenario")
+				demo.profile = "six"
+			set_process(false)
+			set_process_unhandled_input(false)
+			set_process_unhandled_key_input(false)
+			demo.name = "Yard"
+			add_child(demo)
+			return
 	_reset()
 	$Clearing.build(_view)
 	get_viewport().size_changed.connect(_fit)

@@ -15,7 +15,7 @@ var _s: Dictionary
 var _commands := {}
 var _ledger := Ledger.new()
 
-func _init(source: Source, late := false) -> void:
+func _init(source: Source, late := false, pad := "") -> void:
 	_source = source
 	var input := source.before if late else source.after
 	var plans := {Plans.HOME: Plans.cottage(source.fixture), Plans.SHED: Plans.stockpile()}
@@ -24,6 +24,14 @@ func _init(source: Source, late := false) -> void:
 		"limit": int(source.fixture.carry_limit), "projects": {}, "pos": Land.RACK, "job": {},
 		"yard": input.delivered.duplicate(), "incoming": input.cargo.duplicate(), "stored": [],
 		"cargo": [], "lost": [], "paused": false, "labor": 0}
+	# This optional experiment is absent from the shared first-home input.
+	if not pad.is_empty():
+		assert(pad in ["present", "missing"])
+		var f: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://prototypes/eod_build/stone-pad.json"))
+		assert(f.fixture == "eod.b4.stone-pad.v1" and f.scope == "isolated_example")
+		plans[int(f.site)].fitting = f
+		_s.pad = pad
+		_s.fitting = "on_site" if pad == "present" else "missing"
 
 func view() -> Dictionary:
 	var result := _s.duplicate(true)
@@ -132,7 +140,7 @@ func _apply(s: Dictionary, cmd: Dictionary, facts: Dictionary) -> String:
 		facts.available = s.yard.size()
 		facts.cause = "maintenance" if p.damaged else "need_priority"
 		for other: Dictionary in s.projects.values():
-			if other.site != site and other.plan.priority < plan.priority and Tasks.eligible(_s, other.site) == "shortage":
+			if not p.damaged and other.site != site and other.plan.priority < plan.priority and Tasks.eligible(_s, other.site) == "shortage":
 				facts.cause = "shortage"
 				facts.deferred = other.site
 				facts.missing = Tasks.remaining(other) - s.yard.size()
@@ -159,6 +167,11 @@ func _apply(s: Dictionary, cmd: Dictionary, facts: Dictionary) -> String:
 		s.job = {"kind": cmd.kind, "site": site, "held": held}
 		facts.logs = held.duplicate()
 		facts.job = cmd.kind
+		return ""
+	if cmd.kind == "cancel" and job.is_empty() and p.index <= 0 and not p.cancelled:
+		Land.release(s.land, site)
+		p.cancelled = true
+		facts.cause = "proposal_withdrawn"
 		return ""
 	if job.get("site") != site: return "wrong_job"
 	if cmd.kind == "cancel": return _cancel(s, p, facts)
@@ -230,6 +243,10 @@ static func _work(s: Dictionary, p: Dictionary, facts: Dictionary) -> String:
 		facts.cause = "repair"
 	else:
 		p.index += 1
+		if p.plan.has("fitting") and p.plan.stages[p.index].name == p.plan.fitting.stage:
+			if s.fitting != "on_site": return "missing_" + p.plan.fitting.material
+			s.fitting = "installed"
+			facts.fitting = p.plan.fitting.unit
 		facts.cause = "install" if not Tasks.complete(p) else "commission"
 	if Tasks.complete(p):
 		facts.units = Tasks.capacity(p)
@@ -260,6 +277,9 @@ static func _cancel(s: Dictionary, p: Dictionary, facts: Dictionary) -> String:
 		if p.stock.is_empty():
 			Land.release(s.land, p.site)
 			s.job = {}
+	if p.plan.has("fitting") and s.fitting == "installed":
+		facts.recovered_fitting = p.plan.fitting.unit
+		s.fitting = "on_site"
 	p.cancelled = true
 	s.paused = false
 	facts.cause = "project_withdrawn"
@@ -324,7 +344,7 @@ func restore(packet: PackedByteArray, expected: String) -> bool:
 	if not Shape.exact(data, ["format", "supplier", "state", "commands", "history"]): return false
 	if data.format != FORMAT or data.supplier != _source.digest or not data.commands is Dictionary: return false
 	# Keep the two input cases separate, even after both have all six logs.
-	var check: RefCounted = get_script().new(_source, _s.initial == 132)
+	var check: RefCounted = get_script().new(_source, _s.initial == 132, _s.get("pad", ""))
 	for i: int in data.commands.size():
 		if not data.commands.get(i) is Dictionary: return false
 		var result: Dictionary = check.step(data.commands[i])

@@ -30,6 +30,7 @@ static func order(s: Dictionary, profile: String) -> Dictionary:
 		return Run.command(s, "withdraw", Plans.SHED)
 	var next := Tasks.choice(s)
 	if next: return Run.command(s, "claim", next)
+	if not s.incoming.is_empty(): return Run.command(s, "unload", Plans.HOME)
 	if Tasks.capacity(shed) > s.stored.size() and not s.yard.is_empty():
 		return Run.command(s, "store", Plans.SHED)
 	return {}

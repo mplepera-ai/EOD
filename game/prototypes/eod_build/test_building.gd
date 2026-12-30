@@ -110,6 +110,14 @@ func _ground() -> void:
 	print("B4 74 footprint cells + 3 entrance cells, 308 conflict checks")
 
 func _adversarial() -> void:
+	var unused := Run.new(source)
+	for site: int in [HOME, SHED]:
+		_act(unused, "propose", site)
+		if site == SHED: _act(unused, "reserve", site)
+		_act(unused, "cancel", site)
+		_deny(unused, Run.command(unused.view(), "cancel", site), "wrong_job")
+		_check(unused.view().land.plots.is_empty() and unused.view().balance.yard == 6
+			and unused.view().labor == 0 and unused.view().lost.is_empty(), "cancel unused parcel")
 	var run := Run.new(source)
 	_deny(run, Run.command(run.view(), "reserve", HOME), "no_proposal")
 	_deny(run, Run.command(run.view(), "propose", 503), "unknown_site")
@@ -184,6 +192,7 @@ func _scenario(profile: String) -> void:
 			_check(s.projects[HOME].used == source.after.delivered and b.labor == 4 and b.shelter == 1
 				and b.storage == 0 and b.shortfall == 0 and s.cards[SHED].missing == 3, "cottage first")
 			_deny(run, Run.command(s, "claim", HOME), "in_service")
+			_deny(run, Run.command(s, "cancel", HOME), "wrong_job")
 			_act(run, "damage", HOME)
 			_deny(run, Run.command(run.view(), "claim", HOME), "shortage")
 			_check(run.view().balance.shortfall == 1 and run.view().lost == ["302-3"], "no free repair")
@@ -193,6 +202,7 @@ func _scenario(profile: String) -> void:
 			_check(s.stored == ["302-1", "302-2", "302-3"] and b.storage == 3 and b.labor == 3
 				and b.shortfall == 1 and s.cards[HOME].missing == 3, "full rack holds real logs")
 			_deny(run, Run.command(s, "store", SHED), "no_transfer")
+			_deny(run, Run.command(s, "cancel", SHED), "wrong_job")
 			_act(run, "damage", SHED)
 			_deny(run, Run.command(run.view(), "store", SHED), "storage_closed")
 			_check(run.view().balance.storage == 0 and run.view().stored == s.stored, "contents survive damage")
@@ -210,11 +220,88 @@ func _scenario(profile: String) -> void:
 				and b.labor == 5 and b.installed == 3 and s.land.plots.size() == 25
 				and not s.cards[HOME].reserved and b.shelter == 0, "salvage, loss, clear site and reuse")
 		"repair":
+			_check(run.history().events[23].facts.cause == "maintenance", "repair has its own cause")
 			_check(s.lost == ["301-3"] and s.projects[SHED].used == ["301-1", "301-2", "302-1"]
 				and b.stored == 2 and b.labor == 4 and b.storage == 3 and b.shelter == 0, "repair once")
 	print(profile, " tick=", s.tick, " installed=", b.installed, " stored=", b.stored,
 		" yard=", b.yard, " lost=", b.lost, " labor=", b.labor, " shelter=", b.shelter,
 		" storage=", b.storage, " sha256=", digest)
+
+func _pad() -> void:
+	var stone := Run.new(source, true, "present")
+	var missing := Run.new(source, true, "missing")
+	for run: Run in [stone, missing]:
+		for site: int in [HOME, SHED]:
+			_act(run, "propose", site)
+			_act(run, "reserve", site)
+	_deny(missing, Run.command(missing.view(), "claim", SHED), "missing_stone")
+	_check(missing.view().balance.installed == 0 and missing.view().balance.labor == 0
+		and missing.view().balance.stone == "missing", "no timber substitutes for a stone pad")
+	_play(stone, "late")
+	_check(stone.view().balance.stone == "installed" and stone.view().balance.installed == 3
+		and stone.view().balance.storage == 3, "stone is separate from all six timber")
+	var uses := 0
+	for event: Dictionary in stone.history().events:
+		if event.facts.has("fitting"):
+			uses += 1
+			_check(event.facts.fitting == "stone-1" and event.facts.stage == "posts"
+				and event.state_deltas.before.stone == "on_site" and event.state_deltas.after.stone == "installed",
+				"one stone installation")
+	var copy := Run.new(source, true, "present")
+	_check(uses == 1 and copy.restore(stone.snapshot(), stone.fingerprint()), "pad checkpoint")
+	_check(not missing.restore(stone.snapshot(), stone.fingerprint()), "reject cross-fixture restore")
+	print("Stone fixture only, installed once on shed posts, missing pad blocks the claim")
+
+func _within(node: Node3D, center: Vector3, extent: Vector3) -> bool:
+	if not node.is_visible_in_tree(): return true
+	if node is MeshInstance3D:
+		var box: AABB = node.global_transform * node.get_aabb()
+		if box.position.x < center.x - extent.x or box.end.x > center.x + extent.x: return false
+		if box.position.z < center.z - extent.z or box.end.z > center.z + extent.z: return false
+	for child: Node in node.get_children():
+		if child is Node3D and not _within(child, center, extent): return false
+	return true
+
+func _playback() -> void:
+	var scene := preload("res://prototypes/eod_build/worksite.tscn").instantiate()
+	scene._chapter = PackedStringArray(["--b4"])
+	root.add_child(scene)
+	var yard: Node = scene.get_node("Yard")
+	yard.set_process(false)
+	var art: RefCounted = yard.art
+	var count := 0
+	for profile: String in Crew.SCENARIOS:
+		yard._reset(profile)
+		yard._present()
+		var expected := Crew.start(source, profile)
+		for i: int in 90:
+			var cmd := Crew.order(expected.view(), profile)
+			if cmd.is_empty(): break
+			var result := expected.step(cmd)
+			yard._process(yard._duration() - yard.elapsed)
+			_check(result.ok and yard.state == expected.view(), "playback agrees with simulation " + profile)
+			var b: Dictionary = yard.state.balance
+			var visible := 0
+			for log: Node3D in art.clearing.logs.values(): visible += int(log.is_visible_in_tree())
+			_check(visible == 6 - b.lost, "every remaining log has a mesh")
+			count += 1
+		yard._process(2.0)
+		var before: String = yard.run.fingerprint()
+		for id: int in [HOME, SHED]:
+			var pad: Node3D = art.sites[id]
+			var building: Node3D = art.shed if id == SHED else art.clearing.cottage
+			var plan: Dictionary = yard.state.plans[id]
+			var size := Vector3(plan.radius.x + 0.5, 0, plan.radius.y + 0.5) * 0.5
+			_check(_within(pad, pad.position, size) and _within(building, pad.position, size),
+				"visible geometry including roof fits the reserved parcel " + str(id))
+			_check(pad.visible == yard.state.cards[id].reserved, "pegs follow the parcel")
+		_check(art.shed.signboard.is_visible_in_tree() == (yard.state.balance.storage > 0), "shed in service")
+		_check(art.clearing.cottage.occupied.is_visible_in_tree() == (yard.state.balance.shelter == 1), "home in service")
+		yard._reset(profile)
+		for i: int in 36: yard._process(1.0)
+		_check(yard.run.fingerprint() == before, "same receipts with a different frame schedule")
+	print("B4 playback commits=", count, " parcels checked=10 schedules=2")
+	scene.free()
 
 func _test() -> void:
 	seed(104)
@@ -223,5 +310,7 @@ func _test() -> void:
 	_ground()
 	_adversarial()
 	for profile: String in Crew.SCENARIOS: _scenario(profile)
+	_pad()
+	_playback()
 	print("B4 checks=", checks, " failures=", failures)
 	quit(1 if failures else 0)

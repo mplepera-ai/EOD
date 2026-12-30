@@ -18,6 +18,7 @@ static func eligible(s: Dictionary, site: int) -> String:
 	var reason := Land.survey(s.land, p.plan, site)
 	if not reason.is_empty(): return reason
 	if not s.job.is_empty(): return "crew_busy"
+	if p.plan.has("fitting") and s.fitting == "missing": return "missing_" + p.plan.fitting.material
 	if s.yard.size() < remaining(p): return "shortage"
 	return ""
 
@@ -69,8 +70,11 @@ static func card(s: Dictionary, p: Dictionary) -> Dictionary:
 	elif reason.is_empty(): reason = "ready"
 	var held: int = s.job.get("held", []).size()
 	var accessible: int = s.yard.size() + s.stored.size()
-	if not active: accessible -= held
-	if active: accessible += s.cargo.size()
+	# Transfers between the yard and the rack never consume free stock.
+	if s.job.get("kind") in ["store", "withdraw", "salvage"]:
+		accessible += s.cargo.size()
+	elif active: accessible += s.cargo.size()
+	else: accessible -= held
 	return {"site": p.site, "name": p.plan.name, "owner": p.plan.owner, "stage": stage,
 		"reason": reason, "units": capacity(p), "need": p.plan.need, "damaged": p.damaged,
 		"labor": p.labor, "required_labor": p.plan.stages.back().labor,
@@ -88,7 +92,9 @@ static func balance(s: Dictionary) -> Dictionary:
 		staged += p.stock.size()
 		if p.plan.need == "shelter": shelter += capacity(p)
 		if p.plan.need == "storage": storage += capacity(p)
-	return {"incoming": s.incoming.size(), "yard": s.yard.size(), "held": s.job.get("held", []).size(),
+	var result := {"incoming": s.incoming.size(), "yard": s.yard.size(), "held": s.job.get("held", []).size(),
 		"cargo": s.cargo.size(), "staged": staged, "installed": installed,
 		"stored": s.stored.size(), "lost": s.lost.size(), "labor": s.labor,
 		"storage": storage, "shelter": shelter, "shortfall": s.needs.shelter - shelter}
+	if s.has("pad"): result.stone = s.fitting
+	return result
