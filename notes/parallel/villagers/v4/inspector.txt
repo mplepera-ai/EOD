@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DAYS_UI_OK both routes, all 40 people, map, roster, visits, ribbon, days, replay, original village intact

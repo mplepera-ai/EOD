@@ -1,0 +1,36 @@
+Development observations before tested code 0ae343683c7714970513978964ae76199c0e2d93
+
+1. The first household run gave workers few chances to use a preferred trade.
+   On Quiet, Gale completed just 8% of jobs in the preferred trade. The first
+   service queue also held seats during the entire approach. One villager
+   spent 48 consecutive ticks waiting. Gave leads and specialists seven ticks
+   of first call on ordinary work. Made a seat available when the previous
+   guest will be finished before the next guest arrives. The independent audit
+   checks all intervals, all roles, and matched skill and duty controls.
+
+2. A short, nearly simultaneous sleep period could leave someone without a
+   proper sleep segment on a full day. Extending the night without rotating
+   schedules then left an evening water request waiting 105 ticks through
+   delivery. With three people taking an earlier rest for the late watch,
+   one request still took 59 ticks. On Quiet, at tick 778 in South Meadow,
+   workers chose older ordinary duties as water waited. Gave water precedence
+   within work bidding, after personal needs. The longest completed water
+   request now takes 33 ticks. Everyone has sleep on every complete day.
+
+3. The first draft had missing explicit GDScript types for a loaded leg,
+   the drawing order and the active marker, plus a formatting expression
+   that failed to parse in the ribbon. Added the types and corrected the
+   expression. The first Python audit compared a new start to the previous
+   start and omitted the initial due flags. Checked the raw intervals, then
+   corrected the audit to compare against the previous end and seed the
+   initial pressures. Both fresh executions passed all independent checks.
+
+4. During inspector review, the live walking positions could have been used
+   as a new starting point after the scene had been playing. The inspector
+   now uses the original spatial snapshot. The controls test opens it after
+   eleven seconds and checks both the origin and the home completion tick.
+
+Inherited failure
+   P1A3 still expects the production gameplay shell as the main scene.
+   The benchmark launcher remains configured. The suite exits 1 with exactly
+   the same PASS, FAIL, SUMMARY and EXIT lines as V3.

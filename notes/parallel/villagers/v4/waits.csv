@@ -1,0 +1,56 @@
+route,ward,id,name,start,end,ticks,causes
+quiet,0,6,Alder,896,924,28,Lead or specialist has first call 7 / Another worker got the site 2 / No open task or mutual visit 19
+quiet,0,7,Briar,1056,1080,24,No open task or mutual visit 17 / Lead or specialist has first call 5 / Keeping time for food or rest 2
+quiet,0,7,Briar,1152,1176,24,No open task or mutual visit 16 / Lead or specialist has first call 7 / Another worker got the site 1
+quiet,0,9,Dara,1295,1320,25,No open task or mutual visit 11 / Lead or specialist has first call 14
+quiet,0,9,Dara,1486,1512,26,Lead or specialist has first call 14 / No open task or mutual visit 12
+quiet,0,12,Gale,155,180,25,Keeping time for food or rest 8 / Lead or specialist has first call 9 / Off shift before meal or wake 8
+quiet,0,13,Holly,348,372,24,Lead or specialist has first call 6 / No open task or mutual visit 15 / Keeping time for food or rest 1 / Off shift before meal or wake 2
+quiet,0,13,Holly,1162,1188,26,Another worker got the site 1 / No open task or mutual visit 19 / Lead or specialist has first call 5 / Keeping time for food or rest 1
+quiet,0,13,Holly,1453,1488,35,Lead or specialist has first call 9 / No open task or mutual visit 21 / Another worker got the site 3 / Keeping time for food or rest 2
+quiet,0,13,Holly,1752,1777,25,No open task or mutual visit 15 / Another worker got the site 1 / Lead or specialist has first call 9
+quiet,1,18,Kit,930,960,30,Lead or specialist has first call 9 / No open task or mutual visit 10 / Keeping time for food or rest 3 / Off shift before meal or wake 8
+quiet,1,18,Kit,1476,1500,24,Another worker got the site 1 / No open task or mutual visit 10 / Lead or specialist has first call 13
+quiet,1,24,Quinn,156,189,33,Lead or specialist has first call 6 / Another worker got the site 1 / No open task or mutual visit 1 / Keeping time for food or rest 16 / Table full 9
+quiet,1,24,Quinn,1736,1768,32,No open task or mutual visit 19 / Lead or specialist has first call 6 / Keeping time for food or rest 3 / Mats full 4
+quiet,1,25,Reed,1018,1044,26,Keeping time for food or rest 4 / No open task or mutual visit 1 / Lead or specialist has first call 12 / Off shift before meal or wake 9
+quiet,2,31,Vale,0,24,24,Table full 24
+quiet,2,31,Vale,576,600,24,Lead or specialist has first call 6 / No open task or mutual visit 14 / Another worker got the site 2 / Keeping time for food or rest 2
+quiet,2,31,Vale,1763,1790,27,No open task or mutual visit 3 / Another worker got the site 3 / Lead or specialist has first call 21
+quiet,2,37,Corin,356,384,28,No open task or mutual visit 2 / Lead or specialist has first call 21 / Keeping time for food or rest 4 / Another worker got the site 1
+quiet,2,37,Corin,1714,1740,26,Lead or specialist has first call 12 / No open task or mutual visit 9 / Another worker got the site 1 / Keeping time for food or rest 4
+quiet,3,43,Hazel,876,907,31,No open task or mutual visit 13 / Lead or specialist has first call 16 / Another worker got the site 2
+quiet,3,44,Ivy,335,360,25,Lead or specialist has first call 10 / No open task or mutual visit 14 / Another worker got the site 1
+quiet,3,46,Lark,360,384,24,No open task or mutual visit 8 / Keeping time for food or rest 1 / Lead or specialist has first call 7 / Off shift before meal or wake 8
+quiet,3,47,Maple,367,396,29,Lead or specialist has first call 9 / No open task or mutual visit 7 / Off shift before meal or wake 13
+quiet,3,47,Maple,612,640,28,No open task or mutual visit 11 / Lead or specialist has first call 16 / Another worker got the site 1
+quiet,3,47,Maple,1015,1044,29,Lead or specialist has first call 13 / Another worker got the site 1 / No open task or mutual visit 10 / Keeping time for food or rest 1 / Off shift before meal or wake 4
+quiet,3,48,Olive,1020,1044,24,Keeping time for food or rest 1 / No open task or mutual visit 8 / Lead or specialist has first call 1 / Off shift before meal or wake 14
+quiet,3,48,Olive,1595,1620,25,Keeping time for food or rest 10 / Lead or specialist has first call 1 / Off shift before meal or wake 14
+quiet,3,51,Willow,522,550,28,Off shift before meal or wake 16 / No open task or mutual visit 7 / Lead or specialist has first call 5
+rain,0,9,Dara,887,912,25,No open task or mutual visit 21 / Lead or specialist has first call 3 / Keeping time for food or rest 1
+rain,0,9,Dara,1056,1085,29,No open task or mutual visit 21 / Lead or specialist has first call 8
+rain,0,11,Fern,915,945,30,No open task or mutual visit 6 / Lead or specialist has first call 19 / Another worker got the site 2 / Keeping time for food or rest 3
+rain,0,11,Fern,1517,1548,31,Keeping time for food or rest 6 / Lead or specialist has first call 8 / Off shift before meal or wake 17
+rain,0,12,Gale,570,600,30,No open task or mutual visit 17 / Lead or specialist has first call 12 / Another worker got the site 1
+rain,0,12,Gale,819,844,25,No open task or mutual visit 12 / Lead or specialist has first call 12 / Another worker got the site 1
+rain,0,12,Gale,1146,1176,30,No open task or mutual visit 22 / Lead or specialist has first call 8
+rain,0,14,Iris,333,357,24,Lead or specialist has first call 10 / No open task or mutual visit 13 / Another worker got the site 1
+rain,0,15,Juniper,1366,1392,26,No open task or mutual visit 23 / Another worker got the site 1 / Lead or specialist has first call 2
+rain,1,23,Pip,264,288,24,Off shift before meal or wake 8 / No open task or mutual visit 6 / Lead or specialist has first call 8 / Another worker got the site 1 / Keeping time for food or rest 1
+rain,1,25,Reed,346,372,26,No open task or mutual visit 10 / Another worker got the site 1 / Lead or specialist has first call 15
+rain,1,25,Reed,1222,1248,26,Another worker got the site 1 / No open task or mutual visit 17 / Lead or specialist has first call 2 / Keeping time for food or rest 1 / Off shift before meal or wake 5
+rain,1,27,Thyme,1133,1164,31,No open task or mutual visit 11 / Lead or specialist has first call 11 / Another worker got the site 2 / Keeping time for food or rest 7
+rain,1,27,Thyme,1496,1520,24,No open task or mutual visit 12 / Lead or specialist has first call 12
+rain,2,30,Una,27,52,25,Lead or specialist has first call 12 / Another worker got the site 1 / No open task or mutual visit 12
+rain,2,31,Vale,0,24,24,Table full 24
+rain,2,33,Yarrow,34,60,26,No open task or mutual visit 17 / Lead or specialist has first call 9
+rain,2,33,Yarrow,1518,1548,30,No open task or mutual visit 7 / Lead or specialist has first call 9 / Keeping time for food or rest 1 / Off shift before meal or wake 13
+rain,2,34,Zinnia,314,341,27,No open task or mutual visit 18 / Lead or specialist has first call 9
+rain,2,35,Ash,1497,1524,27,Lead or specialist has first call 7 / No open task or mutual visit 19 / Another worker got the site 1
+rain,2,37,Corin,356,384,28,No open task or mutual visit 2 / Lead or specialist has first call 21 / Keeping time for food or rest 5
+rain,3,43,Hazel,30,60,30,Lead or specialist has first call 10 / No open task or mutual visit 20
+rain,3,46,Lark,1520,1548,28,No open task or mutual visit 8 / Off shift before meal or wake 20
+rain,3,47,Maple,359,384,25,No open task or mutual visit 10 / Keeping time for food or rest 4 / Lead or specialist has first call 10 / Off shift before meal or wake 1
+rain,3,47,Maple,732,768,36,Lead or specialist has first call 4 / Keeping time for food or rest 16 / Off shift before meal or wake 16
+rain,3,50,Robin,635,670,35,No open task or mutual visit 17 / Lead or specialist has first call 13 / Another worker got the site 1 / Keeping time for food or rest 4

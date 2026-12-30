@@ -1,0 +1,9 @@
+quiet trade_matches 757 vs 337
+quiet lead_matches 422 vs 287
+quiet {'route': 'quiet', 'role': 'All', 'people': 40, 'meals': 1168, 'rests': 705, 'visits': 332, 'partners': 234, 'jobs': 1318, 'trade_jobs': 757, 'own_duty': 422, 'covers': 896, 'water': 152, 'home_jobs': 40, 'lost_bids': 350, 'walk': 24692, 'carry': 2120, 'productive': 11470, 'meal': 4674, 'rest': 4230, 'sleep': 11139, 'visit': 2382, 'wait': 11293}
+rain trade_matches 755 vs 343
+rain lead_matches 432 vs 309
+rain {'route': 'rain', 'role': 'All', 'people': 40, 'meals': 1165, 'rests': 704, 'visits': 336, 'partners': 252, 'jobs': 1278, 'trade_jobs': 755, 'own_duty': 432, 'covers': 846, 'water': 110, 'home_jobs': 40, 'lost_bids': 337, 'walk': 24301, 'carry': 1874, 'productive': 11257, 'meal': 4663, 'rest': 4228, 'sleep': 11293, 'visit': 2418, 'wait': 11966}
+Ordered visits changed in 5 of 8 households when earned rapport was omitted.
+Contiguous waits at least 24 ticks 55
+DAY_AUDIT_OK 144000 person-ticks, no visit crossed a need threshold, no double booking.

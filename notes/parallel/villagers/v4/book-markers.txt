@@ -1,0 +1,7 @@
+WHY_OK 127
+OFFERS_OK 12 write
+OFFERS_OK 12 read
+OFFERS_OK 24 write
+OFFERS_OK 24 read
+OFFERS_OK 96 write
+OFFERS_OK 96 read
