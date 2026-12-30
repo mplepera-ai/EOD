@@ -10,13 +10,19 @@ const Storage = Source.Supply.Storage
 const BUILDER := 202
 const FORMAT := "eod.b4.detached.v1"
 
-var _source: Source
+var _source: RefCounted
 var _s: Dictionary
 var _commands := {}
 var _ledger := Ledger.new()
 
-func _init(source: Source, late := false, pad := "") -> void:
+func _init(source: RefCounted, late := false, pad := "") -> void:
 	_source = source
+	if source is Source:
+		_start_yard(source, late, pad)
+	else:
+		_s = source.initial_state()
+
+func _start_yard(source: Source, late: bool, pad: String) -> void:
 	var input := source.before if late else source.after
 	var plans := {Plans.HOME: Plans.cottage(source.fixture), Plans.SHED: Plans.stockpile()}
 	_s = {"tick": 0, "initial": input.tick, "supplier_tick": input.tick, "plans": plans, "land": Land.parcel(),
@@ -51,6 +57,9 @@ static func command(s: Dictionary, kind: String, site: int) -> Dictionary:
 	if kind == "unload": worker = 201
 	return {"revision": s.tick, "kind": kind, "site": site, "worker": worker}
 
+func actor(kind: String, site: int) -> int:
+	return command(_s, kind, site).worker
+
 static func _deny(reason: String) -> Dictionary:
 	return {"ok": false, "reason": reason}
 
@@ -63,7 +72,7 @@ func step(cmd: Dictionary) -> Dictionary:
 		if _commands[cmd.revision] != cmd: return _deny("stale_revision")
 		return {"ok": true, "replay": true, "receipt": cmd.revision + 1}
 	if cmd.revision != _s.tick: return _deny("stale_revision")
-	if cmd.worker != command(_s, cmd.kind, cmd.site).worker: return _deny("wrong_worker")
+	if cmd.worker != actor(cmd.kind, cmd.site): return _deny("wrong_worker")
 	if not _s.plans.has(cmd.site): return _deny("unknown_site")
 	var next := _s.duplicate(true)
 	var facts := {"cause": cmd.kind, "site": cmd.site, "logs": [], "labor_delta": 0,
@@ -76,20 +85,20 @@ func step(cmd: Dictionary) -> Dictionary:
 	var plan: Dictionary = next.plans[cmd.site]
 	facts.owner = plan.owner
 	facts.service = plan.need
-	facts.stage = Tasks.card(next, next.projects[cmd.site]).stage
+	facts.stage = Tasks.card(next, next.projects[cmd.site]).stage if next.projects.has(cmd.site) else "discussion"
 	facts.delivery_receipts = []
 	for id: String in facts.logs:
 		var origin: int = _source.origins[id]
 		if origin not in facts.delivery_receipts: facts.delivery_receipts.append(origin)
-	var pos: Vector2i = next.pos if cmd.worker == BUILDER else plan.center
+	var pos: Vector2i = next.pos if cmd.worker else plan.center
 	if cmd.kind == "unload": pos = _source.after.workers[201].pos
 	if cmd.kind == "claim": facts.held = next.job.held.duplicate()
 	var event := {"tick": next.tick, "actors": [cmd.worker] if cmd.worker else [],
 		"targets": [cmd.site, plan.owner], "event_type": "building." + cmd.kind,
-		"initiating_command": "scripted_yard", "source_system": "eod_build.fixture",
+		"initiating_command": next.get("initiator", "scripted_yard"), "source_system": "eod_build.fixture",
 		"location": {"x_cm": pos.x, "z_cm": pos.y}, "facts": facts,
 		"state_deltas": {"before": Tasks.balance(_s), "after": Tasks.balance(next)},
-		"parent_event_ids": [_s.tick] if _s.tick else [], "tags": ["fixture", "b4"],
+		"parent_event_ids": [_s.tick] if _s.tick else [], "tags": ["fixture", next.get("chapter", "b4")],
 		"importance": "notable", "retention_policy": "full"}
 	if not Shape.event_shape(event): return _deny("invalid_receipt")
 	var receipt := _ledger.record_event(event)
@@ -326,7 +335,7 @@ func _valid(s: Dictionary) -> bool:
 	return physical == _source.after.delivered and s.stored.size() <= capacity and s.labor == spent
 
 func _bytes() -> PackedByteArray:
-	return var_to_bytes({"format": FORMAT, "supplier": _source.digest, "state": _s,
+	return var_to_bytes({"format": _s.get("format", FORMAT), "supplier": _source.digest, "state": _s,
 		"commands": _commands, "history": history()})
 
 func fingerprint() -> String:
@@ -342,7 +351,7 @@ func restore(packet: PackedByteArray, expected: String) -> bool:
 	if raw.is_empty() or Storage.digest(raw).hex_encode() != expected: return false
 	var data: Variant = bytes_to_var(raw)
 	if not Shape.exact(data, ["format", "supplier", "state", "commands", "history"]): return false
-	if data.format != FORMAT or data.supplier != _source.digest or not data.commands is Dictionary: return false
+	if data.format != _s.get("format", FORMAT) or data.supplier != _source.digest or not data.commands is Dictionary: return false
 	# Keep the two input cases separate, even after both have all six logs.
 	var check: RefCounted = get_script().new(_source, _s.initial == 132, _s.get("pad", ""))
 	for i: int in data.commands.size():

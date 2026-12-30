@@ -46,8 +46,9 @@ static func next_action(s: Dictionary) -> Dictionary:
 	var job: Dictionary = s.job
 	var p: Dictionary = s.projects[job.site]
 	var outward: bool = job.kind in ["build", "repair", "store"]
-	var source: Vector2i = Land.RACK if outward else p.plan.work
-	var destination: Vector2i = p.plan.work if outward else Land.RACK
+	var rack: Vector2i = s.get("rack", Land.RACK)
+	var source: Vector2i = rack if outward else p.plan.work
+	var destination: Vector2i = p.plan.work if outward else rack
 	var action := "deliver"
 	if s.cargo.is_empty():
 		if job.kind in ["build", "repair"] and p.stock.size() >= next_cost(p):
@@ -87,14 +88,17 @@ static func balance(s: Dictionary) -> Dictionary:
 	var staged := 0
 	var shelter := 0
 	var storage := 0
+	var gathering := 0
 	for p: Dictionary in s.projects.values():
 		installed += p.used.size()
 		staged += p.stock.size()
 		if p.plan.need == "shelter": shelter += capacity(p)
 		if p.plan.need == "storage": storage += capacity(p)
+		if p.plan.need == "gathering": gathering += capacity(p)
 	var result := {"incoming": s.incoming.size(), "yard": s.yard.size(), "held": s.job.get("held", []).size(),
 		"cargo": s.cargo.size(), "staged": staged, "installed": installed,
 		"stored": s.stored.size(), "lost": s.lost.size(), "labor": s.labor,
 		"storage": storage, "shelter": shelter, "shortfall": s.needs.shelter - shelter}
+	if s.needs.has("gathering"): result.gathering = gathering
 	if s.has("pad"): result.stone = s.fitting
 	return result

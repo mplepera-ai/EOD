@@ -16,6 +16,7 @@ static func parcel() -> Dictionary:
 	return {"service": service, "occupied": [Vector2i(20, 4)], "plots": {}, "paths": {}}
 
 static func shape(plan: Dictionary) -> Dictionary:
+	if plan.has("area"): return plan.area
 	var center: Vector2i = plan.center / CELL
 	var r: Vector2i = plan.radius
 	var cells := []
@@ -29,12 +30,16 @@ static func shape(plan: Dictionary) -> Dictionary:
 
 static func survey(land: Dictionary, plan: Dictionary, owner := 0) -> String:
 	var area := shape(plan)
-	if plan.center % CELL != Vector2i.ZERO or area.paths.is_empty(): return "inaccessible"
-	var entrance := Vector2i(area.paths.front().x, LANE)
-	if entrance not in land.service or entrance in land.occupied: return "lane_blocked"
+	if area.paths.is_empty() or (not plan.has("area") and plan.center % CELL != Vector2i.ZERO):
+		return "inaccessible"
+	var entrances: Array = plan.get("entrances", [Vector2i(area.paths.front().x, LANE)])
+	if entrances.is_empty(): return "inaccessible"
+	for entrance: Vector2i in entrances:
+		if entrance not in land.service or entrance in land.occupied: return "lane_blocked"
+	var bounds: Rect2i = land.get("bounds", BOUNDS)
 	for key: String in ["plots", "paths"]:
 		for cell: Vector2i in area[key]:
-			if not BOUNDS.has_point(cell): return "out_of_bounds"
+			if not bounds.has_point(cell): return "out_of_bounds"
 			if cell in land.service: return "service_route"
 			if cell in land.occupied: return "occupied_cell" if key == "plots" else "door_blocked"
 			if owner:

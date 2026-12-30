@@ -19,6 +19,18 @@ var _chapter := OS.get_cmdline_user_args()
 
 func _ready() -> void:
 	for arg: String in _chapter:
+		if arg == "--b5" or arg.begins_with("--b5-"):
+			var study := preload("res://prototypes/eod_build/temple_playback.gd").new()
+			study.profile = "hall" if arg == "--b5" else arg.trim_prefix("--b5-")
+			if study.profile not in study.Crew.Fixtures.EXAMPLES:
+				push_error("Unknown B5 scenario")
+				study.profile = "hall"
+			set_process(false)
+			set_process_unhandled_input(false)
+			set_process_unhandled_key_input(false)
+			study.name = "Temple"
+			add_child(study)
+			return
 		if arg == "--b4" or arg.begins_with("--b4-"):
 			var demo := preload("res://prototypes/eod_build/yard_playback.gd").new()
 			demo.profile = "six" if arg == "--b4" else arg.trim_prefix("--b4-")
