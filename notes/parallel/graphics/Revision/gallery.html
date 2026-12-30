@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willow Bend · Life by the river</title>
+<style>
+:root{color-scheme:dark;--paper:#fff1d0;--brass:#ffca7a;--hint:#a0c7bc;--ink:#0d2223;--edge:#33504d}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#173737,#0e2325) fixed;color:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1420px;padding:22px clamp(14px,4vw,58px) 36px;margin:auto}
+header,.bar,nav,.modes,footer,.name{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding-bottom:16px}
+.name{font:26px Georgia,serif}.name svg{color:var(--brass)}nav{gap:5px}
+button,select{font:600 14px/1.35 system-ui,sans-serif;cursor:pointer;color:var(--paper);padding:10px 15px;background:none;border:1px solid var(--edge);border-radius:7px}
+nav button{border-color:transparent}button[aria-pressed=true]{color:var(--ink);background:var(--brass);border-color:var(--brass)}
+button:hover,select:hover{border-color:var(--brass)}:focus-visible{outline:3px solid #9debd0;outline-offset:3px}
+select{min-width:185px;background:#133133}h1{font:normal clamp(30px,4vw,47px)/1.1 Georgia,serif;margin:6px 0 0}
+.bar{margin:18px 0 16px}.modes{gap:5px}.modes button{padding:9px 13px}
+small{font:bold 11px/1 system-ui,sans-serif;letter-spacing:2px;color:var(--hint)}
+#picture{position:relative;overflow:hidden;background:var(--ink);border-radius:10px;aspect-ratio:16/9;width:100%;margin:auto;box-shadow:0 18px 30px #0714154a}
+img{width:100%;height:100%;display:block;object-fit:contain}
+#mask{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+#rule{position:absolute;width:2px;top:0;bottom:0;left:50%;background:var(--paper);pointer-events:none}
+#rule:after{content:"↔";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid var(--paper);border-radius:50%;background:var(--ink);font-size:24px;padding:1px 8px 3px}
+#slide{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#picture:focus-within{outline:3px solid var(--brass);outline-offset:3px}
+#picture b{position:absolute;bottom:10px;left:12px;border-radius:5px;padding:4px 9px;background:#102829dc;font-size:13px}
+#picture b:last-of-type{left:auto;right:12px}footer{margin:15px 0 0;position:relative}
+p{margin:0;color:#d3e0d6;flex:1;min-width:210px;max-width:755px}#prev,#next{font-size:20px;padding:6px 16px}
+[hidden]{display:none!important}
+@media(min-width:950px){main{max-width:min(1430px,calc(177.8vh - 322px));min-width:935px}}
+@media(max-width:760px){nav{flex-wrap:nowrap;overflow:auto;width:100%}nav button{padding:10px 12px;white-space:nowrap}header{gap:13px}.modes{margin-top:10px}.modes button{font-size:13px;padding:9px}footer p{flex-basis:100%}footer select{flex:1;min-width:115px;max-width:72vw}main{padding-top:15px}}
+</style>
+<main>
+<header>
+<div class="name"><svg aria-hidden="true" width="39" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 22 20 9 37 22M8 18v8m24-8v8M6 8l14 13L34 8M3 28q4-2 8 0t8 0 8 0 10 0M7 33q4-2 8 0t8 0 10 0"/></svg> Willow Bend</div>
+<nav aria-label="Collections"></nav>
+</header>
+<div class="bar">
+<div aria-live="polite"><small id="number"></small><h1></h1></div>
+<div class="modes" role="group" aria-label="View"></div>
+</div>
+<div id="picture">
+<img id="art" alt="">
+<div id="pair" hidden>
+<div id="mask"><img id="old" alt="Previous study"></div><div id="rule"></div>
+<b>Previous</b><b>Revised</b>
+<input type="range" id="slide" min="0" max="100" value="50" aria-label="Previous image coverage">
+</div>
+</div>
+<footer>
+<p id="note"></p>
+<button id="prev" aria-label="Previous scene">←</button>
+<select id="scene" aria-label="Scene"></select>
+<button id="next" aria-label="Next scene">→</button>
+</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const images={} // OFFLINE
+const path=id=>images[id]||'views/'+id+'.webp'
+const light=['Daylight','Twilight','Night']
+const view=(title,id,caption)=>({title,caption,states:light,files:[id+'0',id+'1',id+'2']})
+const people=['Porter','Forester','Joiner','Cook'].map((name,j)=>{
+ const item=view(name,'portrait'+j,[
+ 'A red headband, stitched hem and cross-body strap identify the porter even when the timber hides the tunic.',
+ 'The rings of woven straw echo the cut face of the chopping block. The blue band matches the forester’s cuffs.',
+ 'A flower sits above the joiner’s copper plaits. Look for the two apron straps and the peg on the bench.',
+ 'Silver curls frame a folded plum scarf. The cook lifts a painted bowl with both hands.'
+ ][j])
+ item.states=[...light,'Full length','At work']
+ item.files.push('standing'+j,'tools'+j)
+ return item
+})
+const village=[
+ view('Willow Bend','wide','The wide play camera shows forty villagers, two crossings and a windmill. Distant trees and villagers use simpler shapes.'),
+ view('Mill lane','lane','Turn the light down and follow the pools of amber from the cottage windows to the shared table.'),
+ view('A cottage door','homes','Staggered roof tiles, plank joints, a brass handle and painted shutters bring the cottage into focus.'),
+ view('The watercourse','water','A shallow jade edge meets deeper blue water. The channel widens around the lily pads.'),
+ view('Lily pond','bank','Cream and pink petals rise above the water. Broken strokes on the water pick up the changing light.'),
+ view('West bridge','bridge','Four capped lanterns mark the bridge. The painted shadows beneath the planks stay in place as the light changes.')
+]
+const hall=[
+ view('The separate temple','temple','The temple stands beside the original cairn. Four lanterns hang above the open floor, and two mark the approach.'),
+ view('Quiet temple','hall','The timber ridge forks at both ends. The original stones remain outside under open sky.'),
+ view('Open sides','roof','Six figures illustrate the available space. The high lamps leave the entry and central aisle open.'),
+ view('Under the eaves','gather','Carved diamonds repeat along the valance. The sample gathering illustrates a possible layout only.')
+]
+const making=[
+ view('Miniature grove','grove0','The original warm miniature treatment with painted shadows. Switch to the next scene for the same view in watercolour.'),
+ view('Watercolour grove','grove1','Same village, instant and camera. The foliage has softer edges and the thatch is built up in courses.'),
+ view('Timber delivery','porter','A pair of bound logs travels towards the half-built home. The shadow follows the load.'),
+ view('Six cut timbers','logs','Three pairs of timbers rest beside the path. Each log has growth rings and a broken bark surface.'),
+ {title:'From frame to home',states:['Plot','Frame','Walls','Roof','Occupied'],files:['course0','course1','course2','course3','finish0'],caption:'The five construction stages share a fixed footprint and camera. The fitted doors, flowers and lights arrive last.'},
+ view('First home','finish','The fitted windows cast light onto the ground. The stream runs just beyond the fence.')
+]
+const compare=[
+ ['face','The worker'],['work','Chopping block'],['carry','Carrying wood'],['grove','Watercolour'],['timber','The pile'],['cottage','First home'],
+ ['wide','Wide village'],['lane','Lane'],['water','Water'],['homes','Cottage row'],['temple','Quiet temple'],['gathering','Gathering']
+].map(([id,title])=>({title,states:['Previous','Compare','Revised'],files:['before-'+id,'after-'+id,'after-'+id],caption:'Drag the divider across the two Godot renders. Both use the same camera, lighting preset and instant.'}))
+const sets=[people,village,hall,making,compare]
+const groups=['People','Village','Temple','Construction','Before & after']
+let group=0,index=0,mode=0
+function fill(where,values,active,change){
+ where.replaceChildren()
+ values.forEach((label,i)=>{
+  const button=document.createElement('button')
+  button.textContent=label
+  button.setAttribute('aria-pressed',String(active===i))
+  button.onclick=()=>{change(i);where.children[i].focus({preventScroll:true})}
+  where.append(button)
+ })
+}
+function divide(){
+ const x=$('#slide').value
+ $('#mask').style.clipPath='inset(0 '+(100-x)+'% 0 0)'
+ $('#rule').style.left=x+'%'
+}
+function draw(){
+ const set=sets[group],item=set[index]
+ fill($('nav'),groups,group,i=>{group=i;index=0;mode=i===4?1:0;draw()})
+ fill($('.modes'),item.states,mode,i=>{mode=i;draw()})
+ $('h1').textContent=item.title
+ $('#number').textContent=groups[group].toUpperCase()+'    /    '+String(index+1).padStart(2,'0')+'   OF   '+String(set.length).padStart(2,'0')
+ $('#art').src=path(item.files[mode])
+ $('#art').alt=item.title+' · '+item.states[mode]
+ $('#note').textContent=item.caption
+ $('#pair').hidden=group!==4||mode!==1
+ if(!$('#pair').hidden){$('#old').src=path(item.files[0]);$('#slide').value=50;divide()}
+ const menu=$('#scene')
+ menu.replaceChildren()
+ set.forEach((entry,i)=>menu.append(new Option(entry.title,i)))
+ menu.value=index
+}
+function change(i){
+ const set=sets[group],old=set[index]
+ index=(i+set.length)%set.length
+ if(old.states[0]!==set[index].states[0])mode=0
+ draw()
+}
+$('#slide').oninput=divide
+$('#scene').onchange=e=>change(Number(e.target.value))
+$('#prev').onclick=()=>change(index-1)
+$('#next').onclick=()=>change(index+1)
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();change(index+(e.key==='ArrowLeft'?-1:1))}
+ if(e.key.toLowerCase()==='k'){mode=(mode+1)%sets[group][index].states.length;draw()}
+})
+draw()
+</script>
+</html>
