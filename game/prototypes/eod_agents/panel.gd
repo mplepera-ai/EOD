@@ -1,0 +1,147 @@
+extends CanvasLayer
+## The scene owns all time. The panel only switches how to inspect it.
+const Playback = preload("playback.gd")
+const Book = preload("res://presentation/read_models/village_book.gd")
+var scene: Node3D
+var pause: Button
+var speed: Button
+var compare: Button
+var weather: Button
+var follow: Button
+var timer: Label
+var nameplate: Label
+var details: Label
+var moving: Label
+var previous := 1
+var top: HBoxContainer
+var bottom: HBoxContainer
+var timeline: ProgressBar
+
+func style(tint: String, pad: int) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(tint)
+	box.set_corner_radius_all(8)
+	box.content_margin_left = pad
+	box.content_margin_right = pad
+	box.content_margin_top = 7
+	box.content_margin_bottom = 7
+	return box
+
+func bar() -> HBoxContainer:
+	var panel := PanelContainer.new()
+	add_child(panel)
+	panel.add_theme_stylebox_override("panel", style("142b2aef", 10))
+	var row := HBoxContainer.new()
+	panel.add_child(row)
+	row.add_theme_constant_override("separation", 7)
+	return row
+
+func label(parent: Control, width: int, size: int, color := "fff6dc") -> Label:
+	var l := Label.new()
+	parent.add_child(l)
+	l.custom_minimum_size.x = width
+	l.add_theme_color_override("font_color", Color(color))
+	l.add_theme_font_size_override("font_size", size)
+	return l
+
+func button(parent: Control, caption: String, width: int, call: Callable) -> Button:
+	var b := Button.new()
+	parent.add_child(b)
+	b.text = caption
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(width, 39)
+	b.add_theme_stylebox_override("normal", style("31504a", 10))
+	b.add_theme_stylebox_override("hover", style("46716a", 10))
+	b.add_theme_stylebox_override("pressed", style("855738", 10))
+	b.add_theme_font_size_override("font_size", 16)
+	b.pressed.connect(call)
+	return b
+
+func mount(host: Node3D) -> void:
+	scene = host
+	top = bar()
+	label(top, 126, 17, "ffda88").text = "  Village walks"
+	timer = label(top, 57, 18)
+	pause = button(top, "Pause", 76, toggle_pause)
+	speed = button(top, "1×", 50, cycle_speed)
+	compare = button(top, "", 133, swap_view)
+	compare.tooltip_text = "Switch paths at the same time (Tab)"
+	weather = button(top, "", 116, func(): scene.reset(not scene.rain))
+	weather.tooltip_text = "Restart on the other route. Rain falls at 20 seconds."
+	button(top, "Restart", 78, func(): scene.reset(scene.rain))
+	moving = label(top, 115, 15, "bcdfc9")
+	bottom = bar()
+	button(bottom, "‹", 40, next_person.bind(-1))
+	var card := VBoxContainer.new()
+	bottom.add_child(card)
+	nameplate = label(card, 338, 19, "ffda88")
+	details = label(card, 338, 15)
+	button(bottom, "›", 40, next_person.bind(1))
+	follow = button(bottom, "", 103, func(): scene.follow = not scene.follow)
+	timeline = ProgressBar.new()
+	add_child(timeline)
+	timeline.max_value = Playback.Journeys.WINDOW
+	timeline.show_percentage = false
+	timeline.add_theme_stylebox_override("fill", style("ffda88", 0))
+	timeline.add_theme_stylebox_override("background", style("29413799", 0))
+	timeline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func toggle_pause() -> void:
+	if scene.play.current.tick == Playback.Journeys.WINDOW:
+		scene.reset(scene.rain)
+	elif scene.play.rate > 0:
+		previous = scene.play.rate
+		scene.play.rate = 0
+	else:
+		scene.play.rate = previous
+
+func cycle_speed() -> void:
+	var rate: int = scene.play.rate
+	if rate == 0:
+		previous = 1 if previous == 4 else 4
+	else:
+		scene.play.rate = 1 if rate == 4 else 4
+
+func swap_view() -> void:
+	scene.mode = "walking" if scene.mode == "original" else "original"
+
+func next_person(step: int) -> void:
+	var ids: Array = scene.actors.keys()
+	scene.selected = ids[posmod(ids.find(scene.selected) + step, ids.size())]
+
+func refresh() -> void:
+	var play: RefCounted = scene.play
+	var done: bool = play.current.tick == Playback.Journeys.WINDOW
+	var samples: Dictionary = play.upcoming[scene.mode]
+	var s: Dictionary = samples[scene.selected]
+	var meters := Playback.distance(s.path) / 100.0
+	var count := 0
+	for item in samples.values():
+		if item.path.size() > 1:
+			count += 1
+	moving.text = "  %d walking" % (0 if done else count)
+	timer.text = "%03d s" % play.current.tick
+	pause.text = "Replay" if done else ("Pause" if play.rate else "Play")
+	speed.text = "%d×" % (play.rate if play.rate else previous)
+	compare.text = "Original  ⇄" if scene.mode == "original" else "Walking  ⇄"
+	weather.text = "Rain • 20 s" if scene.rain else "Quiet"
+	timeline.value = play.seconds()
+	follow.text = "Overview" if scene.follow else "Follow"
+	nameplate.text = "%s   /   %s" % [play.source.names[scene.selected], Book.TASK.get(s.action, s.action)]
+	var state: String = s.phase.capitalize()
+	if scene.mode == "original" and meters > 0.0:
+		state = "In transit"
+	if s.loaded:
+		state = "Carrying water"
+	elif s.reason:
+		state = s.reason
+	if s.end >= 0 and play.current.tick >= s.end and scene.mode == "walking":
+		state += "   ·   Lease expired"
+	details.text = "End of sample" if done else "%.2f m/s    ·    %s" % [meters, state]
+	var size := get_viewport().get_visible_rect().size
+	var k := minf(1.0, minf((size.x-20) / 855.0, size.y / 630.0))
+	transform = Transform2D().scaled(Vector2(k,k))
+	top.get_parent().position = Vector2(14,14)
+	bottom.get_parent().position = Vector2(14,size.y/k-92)
+	timeline.position = Vector2(0,size.y/k-6)
+	timeline.size = Vector2(size.x/k,6)
