@@ -1,10 +1,11 @@
 extends Node3D
-## Original B1 graybox assembled with the existing Valley primitive helpers.
+## Worksite graybox assembled with the existing Valley primitive helpers.
 ## All transforms are cosmetic. Only the detached view decides who has a log.
 const Valley = preload("res://preview/valley.gd")
 var parts := Valley.new()
 var crown: Node3D
 var stump: Node3D
+var trees := {}
 var people := {}
 var logs := {}
 var source: Vector3
@@ -27,11 +28,14 @@ func build(s: Dictionary) -> void:
 	_meadow()
 	_footprint()
 	for id: int in [301, 302, 303]:
-		_tree(metres(s.trees[id].pos), id == 301)
+		_tree(metres(s.trees[id].pos), id)
+	crown = trees[301].crown
+	stump = trees[301].stump
 	for id: int in [201, 202]:
 		people[id] = _worker(id == 201)
-	for i: int in s.trees[301].yield:
-		logs["301-%d" % (i + 1)] = _log(i)
+	for id: int in [301, 302]:
+		for i: int in s.trees[id].yield:
+			logs["%d-%d" % [id, i + 1]] = _log(logs.size())
 
 func _meadow() -> void:
 	parts.box(self, Vector3(94, 0.2, 80), Vector3(4, -0.1, 1), "87b16a")
@@ -86,7 +90,7 @@ func _footprint() -> void:
 			parts.box(base, Vector3(0.12, 0.4, 0.12), peg, "815539")
 			parts.box(base, Vector3(0.13, 0.12, 0.13), peg + Vector3.UP * 0.14, "ffde87")
 
-func _tree(p: Vector3, marked: bool) -> void:
+func _tree(p: Vector3, id: int) -> void:
 	var root := _group(self, p)
 	var top := _group(root, Vector3.UP * 0.42)
 	parts.round_part(root, Vector3.UP * 0.21, 0.44, 0.31, 0.42, "795036")
@@ -96,12 +100,12 @@ func _tree(p: Vector3, marked: bool) -> void:
 		var radius := 1.01 - 0.18 * i
 		var layer := parts.round_part(top, Vector3.UP * (1.92 + 0.45 * i), radius, 0.04, 1.26, tint, 8)
 		layer.rotation.y = 0.44 * i
-	if marked:
-		crown = top
+	if id != 303:
 		parts.round_part(top, Vector3.UP * 0.27, 0.31, 0.30, 0.11, "ffd576")
-		stump = _group(root, Vector3.UP * 0.42)
-		parts.round_part(stump, Vector3.ZERO, 0.28, 0.28, 0.025, "ffd28a")
-		parts.round_part(stump, Vector3.UP * 0.015, 0.15, 0.15, 0.02, "d79855")
+		var cut := _group(root, Vector3.UP * 0.42)
+		trees[id] = {"crown": top, "stump": cut}
+		parts.round_part(cut, Vector3.ZERO, 0.28, 0.28, 0.025, "ffd28a")
+		parts.round_part(cut, Vector3.UP * 0.015, 0.15, 0.15, 0.02, "d79855")
 
 func _log(i: int) -> Node3D:
 	var body := _group(self, Vector3.ZERO)
@@ -110,7 +114,7 @@ func _log(i: int) -> Node3D:
 		var cap := Vector3.RIGHT * 0.76 * side
 		parts.round_part(body, cap, 0.15, 0.15, 0.024, "ffdb92", 9).rotation.z = PI / 2
 		parts.round_part(body, cap * 1.02, 0.07, 0.07, 0.018, "cf803e", 9).rotation.z = PI / 2
-		var band: String = ["ffcd57", "fff0c8", "65c9bc"][i]
+		var band: String = ["ffcd57", "fff0c8", "65c9bc", "df7256", "9cd17f", "9bbff8"][i]
 		parts.round_part(body, cap * 0.64, 0.187, 0.187, 0.075, band, 9).rotation.z = PI / 2
 	return body
 
@@ -140,13 +144,14 @@ func _worker(forester: bool) -> Dictionary:
 		parts.round_part(arm, Vector3.DOWN * 0.19, 0.10, 0.13, 0.40, cloth)
 		parts.round_part(arm, Vector3.DOWN * 0.46, 0.093, 0.10, 0.19, skin)
 		arms.append(arm)
+	var tool: Node3D
 	if forester:
-		var tool := _group(arms[0], Vector3.DOWN * 0.47)
+		tool = _group(arms[0], Vector3.DOWN * 0.47)
 		tool.rotation.x = 0.68
 		parts.box(tool, Vector3(0.07, 0.075, 0.97), Vector3(0, 0, 0.29), "855229")
 		parts.box(tool, Vector3(0.12, 0.33, 0.22), Vector3(0, -0.06, 0.69), "63777e")
 		parts.box(tool, Vector3(0.13, 0.07, 0.27), Vector3(0, -0.22, 0.69), "e4eddd")
-	return {"root": root, "body": body, "legs": legs, "arms": arms}
+	return {"root": root, "body": body, "legs": legs, "arms": arms, "tool": tool}
 
 func _pose(r: Dictionary, s: Dictionary, id: int, cmd: Dictionary, fraction: float) -> void:
 	var root: Node3D = r.root
@@ -156,8 +161,15 @@ func _pose(r: Dictionary, s: Dictionary, id: int, cmd: Dictionary, fraction: flo
 	var carrying: bool = s.carrier == id
 	var cutting: bool = id == 201 and s.phase == "cut"
 	root.position = start.lerp(goal, fraction)
-	var focus := source if id == 201 else source + Vector3(0.54, 0, 1.45)
-	if id == 202 and s.phase in ["unload", "done"]: focus = plot
+	var task: Dictionary = s.get("task", {})
+	var stand := metres(s.trees[task.get("source", 301)].pos)
+	var felling: bool = id == 201 and task.get("kind", "fell") == "fell"
+	var focus := stand if felling else stand + Vector3(0.54, 0, 1.45)
+	if id == 201: r.tool.visible = felling
+	var transfer: bool = not s.receipt.is_empty() and s.receipt.tick == s.tick and id in s.receipt.actors
+	var unloading: bool = carrying and s.phase == "unload"
+	var delivered: bool = transfer and s.receipt.event_type == "timber.deliver"
+	if (carrying and not moving) or delivered or s.phase in ["done", "supplied"]: focus = plot
 	var heading := goal - start if moving else focus - start
 	root.rotation.y = atan2(heading.x, heading.z)
 	if carrying and s.receipt.event_type == "timber.pickup" and s.tick == s.receipt.tick:
@@ -165,51 +177,59 @@ func _pose(r: Dictionary, s: Dictionary, id: int, cmd: Dictionary, fraction: flo
 		root.rotation.y = lerp_angle(atan2(facing.x, facing.z), root.rotation.y, smoothstep(0, 0.92, fraction))
 	var stride := sin((s.tick + fraction) * PI) if moving else 0.0
 	var bend := 0.0
-	if id == 202:
-		if s.phase in ["load", "unload"]:
-			bend = smoothstep(0.1, 1.0, fraction)
-		elif s.phase in ["to_plot", "done"] and s.receipt.tick == s.tick:
-			bend = 1.0 - smoothstep(0.0, 0.75, fraction)
+	if unloading or (s.phase == "load" and s.claim.worker == id):
+		bend = smoothstep(0.1, 1.0, fraction)
+	elif transfer and (delivered or s.receipt.event_type == "timber.pickup"):
+		bend = 1.0 - smoothstep(0.0, 0.75, fraction)
 	r.body.rotation.x = 0.38 * bend
 	r.body.position.y = absf(stride) * 0.072 - 0.09 * bend
 	for i: int in 2:
 		var swing := stride * (0.58 if i == 0 else -0.58)
 		r.legs[i].rotation.x = swing
-		r.arms[i].rotation.x = -1.2 if carrying else -swing * 0.7 - 1.2 * bend
+		r.arms[i].rotation = Vector3(-1.2 if carrying else -swing * 0.7 - 1.2 * bend, 0, 0)
 	if cutting:
 		var arc := sin(minf(1.0, fraction / 0.91) * PI)
 		r.arms[0].rotation = Vector3(-0.58 - 1.65 * arc, -0.22, 0)
 		r.arms[1].rotation.x = -0.58 - 0.75 * arc
-	elif id == 201:
+	elif felling:
 		r.arms[0].rotation = Vector3(-0.47 - stride * 0.16, 0, 0)
-		if not s.trees[301].standing:
+		if not s.trees[task.get("source", 301)].standing:
 			r.arms[0].rotation = Vector3(0, -1.35, 0)
 
+func _hand(worker: int, offset: int) -> Transform3D:
+	return people[worker].body.global_transform.translated_local(Vector3(0, 1.04 + 0.37 * offset, 0.53))
+
 func present(s: Dictionary, cmd: Dictionary, fraction: float) -> void:
-	var just_cut: bool = s.phase == "ready"
-	crown.visible = s.trees[301].standing or just_cut
-	stump.visible = not s.trees[301].standing
-	# The committed harvest starts a short fall away from both workers.
-	crown.rotation.z = -0.025 * s.work - (1.68 * fraction * fraction if just_cut else 0.0)
-	crown.scale = Vector3.ONE * (1.0 - smoothstep(0.75, 1, fraction) if just_cut else 1.0)
+	var current: bool = not s.receipt.is_empty() and s.receipt.tick == s.tick
+	var felled: int = s.receipt.facts.source if current and s.receipt.event_type == "timber.harvest" else 0
+	for id: int in trees:
+		var top: Node3D = trees[id].crown
+		var just_cut := id == felled
+		top.visible = s.trees[id].standing or just_cut
+		trees[id].stump.visible = not s.trees[id].standing
+		# The committed harvest starts a short fall away from both workers.
+		var strokes := clampi(s.work - (3 if id == 302 else 0), 0, 3)
+		top.rotation.z = -0.025 * strokes - (1.68 * fraction * fraction if just_cut else 0.0)
+		top.scale = Vector3.ONE * (1.0 - smoothstep(0.75, 1, fraction) if just_cut else 1.0)
 	for id: int in [201, 202]:
 		_pose(people[id], s, id, cmd, fraction)
 	for piece: String in logs:
 		var body: Node3D = logs[piece]
-		body.visible = not s.trees[301].standing
-		body.rotation.y = 0.0
+		var id := int(piece.left(3))
+		body.visible = not s.trees[id].standing
 		if piece in s.cargo:
-			var carrier: Node3D = people[s.carrier].body
-			body.global_transform = carrier.global_transform.translated_local(
-				Vector3(0, 1.04 + 0.37 * s.cargo.find(piece), 0.53))
+			body.global_transform = _hand(s.carrier, s.cargo.find(piece))
 		elif piece in s.delivered:
 			var slot: int = s.delivered.find(piece)
-			var from_hand: Transform3D = people[202].body.global_transform.translated_local(
-				Vector3(0, 1.04 + 0.37 * slot, 0.53))
-			var resting := Transform3D(Basis.IDENTITY, plot + Vector3(0, 0.24, -0.22 + slot * 0.44))
-			body.global_transform = from_hand.interpolate_with(resting, smoothstep(0, 0.6, fraction))
+			var layer := floori(slot / 2.0)
+			var stack := plot + Vector3(0, 0.24 + 0.37 * layer, -0.22 + (slot % 2) * 0.44)
+			body.global_transform = Transform3D(Basis.IDENTITY, stack)
+			if current and s.receipt.event_type == "timber.deliver" and piece in s.receipt.facts.logs:
+				var hand := _hand(s.receipt.actors[0], s.receipt.facts.logs.find(piece))
+				body.global_transform = hand.interpolate_with(body.global_transform, smoothstep(0, 0.6, fraction))
 		elif piece in s.loose:
 			var slot := int(piece.right(1)) - 1
-			body.position = source + Vector3(0.54, 0.23, 1.66 - 0.41 * slot)
-			if just_cut:
+			body.rotation = Vector3.ZERO
+			body.position = metres(s.trees[id].pos) + Vector3(0.54, 0.23, 1.66 - 0.41 * slot)
+			if id == felled:
 				body.position.y += 0.15 * absf(sin(2 * PI * fraction)) * (1 - fraction)

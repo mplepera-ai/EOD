@@ -1,5 +1,5 @@
 extends RefCounted
-## B1 only. Fixture identities and receipts live in this run, never in WorldSession.
+## First delivery and shared timber transactions. Fixture identities and receipts live in this run, never in WorldSession.
 const Clock = preload("res://core/time/simulation_clock.gd")
 const Ledger = preload("res://events/event_ledger.gd")
 const Shape = preload("res://persistence/snapshots/schema1_snapshot.gd")
@@ -58,8 +58,18 @@ func view() -> Dictionary:
 func history() -> Dictionary:
 	return _ledger.snapshot()
 
+static func _harvested(s: Dictionary) -> Array:
+	var expected := []
+	var sources: Array = s.trees.keys()
+	sources.sort()
+	for source: int in sources:
+		if s.trees[source].standing: continue
+		for i: int in s.trees[source].yield:
+			expected.append("%d-%d" % [source, i + 1])
+	return expected
+
 static func _balance(s: Dictionary) -> Dictionary:
-	return {"harvested": 0 if s.trees[SOURCE].standing else s.trees[SOURCE].yield,
+	return {"harvested": _harvested(s).size(),
 		"loose": s.loose.size(), "reserved": s.reserved.size(), "cargo": s.cargo.size(),
 		"delivered": s.delivered.size(), "installed": 0, "losses": 0, "cut_work": s.work}
 
@@ -68,12 +78,33 @@ static func _balanced(s: Dictionary) -> bool:
 	# must form an exact partition of the identifiers minted by felling.
 	var physical: Array = s.loose + s.cargo + s.delivered
 	physical.sort()
-	var expected := []
-	for i: int in _balance(s).harvested:
-		expected.append("%d-%d" % [SOURCE, i + 1])
-	return physical == expected and s.reserved == s.loose.slice(0, s.reserved.size()) \
+	var reserved := {}
+	for log_id: String in s.reserved:
+		if log_id not in s.loose or reserved.has(log_id): return false
+		reserved[log_id] = true
+	return physical == _harvested(s) and s.delivered.size() <= s.needed \
 		and s.cargo.size() <= s.limit and (s.carrier == 0) == s.cargo.is_empty() \
-		and (s.reserved.is_empty() or not s.claim.is_empty())
+		and (s.reserved.is_empty() or (not s.claim.is_empty() and s.cargo.is_empty() \
+			and s.reserved.size() <= s.limit and s.claim.units == s.reserved.size()))
+
+static func _stroke(s: Dictionary, source: int) -> void:
+	s.work += 1
+	if s.work % CUT_WORK == 0:
+		s.trees[source].standing = false
+		for i: int in s.trees[source].yield:
+			s.loose.append("%d-%d" % [source, i + 1])
+
+static func _take(s: Dictionary, worker: int) -> void:
+	s.cargo = s.reserved
+	for piece: String in s.cargo: s.loose.erase(piece)
+	s.reserved = []
+	s.carrier = worker
+
+static func _unload(s: Dictionary) -> void:
+	s.delivered.append_array(s.cargo)
+	s.cargo = []
+	s.carrier = 0
+	s.claim = {}
 
 static func _denied(reason: String) -> Dictionary:
 	return {"ok": false, "reason": reason}
@@ -152,27 +183,18 @@ func _stage(s: Dictionary, cmd: Dictionary) -> String:
 		"work":
 			if not s.trees[SOURCE].standing: return "stump"
 			if s.phase != "cut" or worker.pos != s.access.to_tree: return "not_at_tree"
-			s.work += 1
-			if s.work == CUT_WORK:
-				s.trees[SOURCE].standing = false
-				for i: int in s.trees[SOURCE].yield:
-					s.loose.append("%d-%d" % [SOURCE, i + 1])
+			_stroke(s, SOURCE)
+			if not s.trees[SOURCE].standing:
 				s.claim = {}
 				s.phase = "ready"
 		"pickup":
 			if s.phase != "load" or worker.pos != s.access.to_logs: return "not_at_source"
-			s.cargo = s.reserved
-			s.loose = s.loose.slice(s.cargo.size())
-			s.reserved = []
-			s.carrier = cmd.worker
+			_take(s, cmd.worker)
 			s.phase = "to_plot"
 		"deliver":
 			if s.phase != "unload" or worker.pos != s.access.to_plot: return "not_at_plot"
 			if s.carrier != cmd.worker or s.cargo.is_empty(): return "no_cargo"
-			s.delivered.append_array(s.cargo)
-			s.cargo = []
-			s.carrier = 0
-			s.claim = {}
+			_unload(s)
 			s.phase = "done"
 		"cancel":
 			# Release the right to collect. Cargo stays with its actual holder.
