@@ -14,6 +14,10 @@ var rng := RandomNumberGenerator.new()
 var trees: Array[Vector3] = []
 var stands := [[],[],[],[],[]]
 var batches: Array[MultiMesh] = []
+var summer: Array[ArrayMesh] = []
+var distant: Array[ArrayMesh] = []
+var grass: MultiMesh
+var clusters: Array[Transform3D] = []
 var previous := Transform3D.IDENTITY
 var extent := Vector2.ZERO
 var sizes: Array[float] = []
@@ -123,6 +127,10 @@ func _trails() -> void:
 	for x in [-34,34]:
 		var crossing := bridge_x(x)
 		stamp(Vector3(crossing-0.53,0,stream(crossing)),4.91,7.8,0.88)
+		for side: int in [-1,1]:
+			for end: float in [2.85,12.604]:
+				var q := Vector3(crossing+1.877*side,0,end+(3.38 if crossing< -40 else 0.0))
+				stamp(q,3.14,3.64,0.58,0.0,0.95)
 
 func bridge_x(x: float) -> float:
 	return signf(x)*34
@@ -193,7 +201,15 @@ func _bank() -> void:
 		var q := Commons.POND+X.rotated(Y,j*2.4)*rng.randf_range(2.24,4.53)
 		g.pole(q+Y*0.061,q+Y*0.077,0.31,0.342,Color("79ae61"),8)
 		if j%4==0:
-			g.ball(q+Y*0.194,Vector3(0.144,0.154,0.166),Color("ffeacc"),6,3)
+			for k in 8:
+				var d := X.rotated(Y,k*TAU/8+j)
+				var p := q+Y*0.114
+				g.quad(p,p+d*0.096+d.cross(Y)*0.078,p+d*0.213+Y*0.112,p+d*0.096-d.cross(Y)*0.078,Color("fff2da") if k%2 else Color("eda3a2"))
+			g.ball(q+Y*0.177,Vector3(0.075,0.091,0.082),Color("ffb03c"),6,3)
+		stamp(q,0.58,0.49,0.77)
+		if j%3:
+			var edge := X.rotated(Y,j*2.43)
+			g.tri(q+Y*0.081,q+edge*0.322+Y*0.081,q+edge*0.21+edge.cross(Y)*0.055+Y*0.081,Color("cbe181"),Y)
 	# Painted curls, with moving glints supplied by the water shader.
 	for k in 226:
 		var x := rng.randf_range(17.3,59.3)*(2*(k%2)-1)
@@ -201,10 +217,10 @@ func _bank() -> void:
 		var len := rng.randf_range(0.127,0.96)
 		g.tri(p-X*len,p+X*len,p+Z*0.086,Color("a6dfce"),Y)
 
-func _tree(kind: int) -> void:
+func _tree(kind: int, far := false) -> void:
 	var leaf: Color = FOLIAGE[kind]
 	g.pole(Vector3.ZERO,Y*5.31,0.419,0.161,ROOT,6)
-	for j in 4:
+	for j in (0 if far else 4):
 		g.pole(Y*0.735,X.rotated(Y,j*1.571)*1.155,0.268,0.098,ROOT,4)
 	g.mark(0)
 	if kind in [1,3]:
@@ -212,7 +228,7 @@ func _tree(kind: int) -> void:
 			var p := Y*(1.336+1.928*k)
 			var r := 2.616-k*0.467
 			var end := p+Y*(4.93-0.469*k)
-			g.pole(p,end,r*0.86,0,leaf.lightened(0.084*k),9)
+			g.pole(p,end,r*0.86,0,leaf.lightened(0.084*k),5 if far else 9)
 			for j in 11:
 				var d := X.rotated(Y,j*TAU/11+k*0.324)
 				var b := p+d*r-Y*(0.42+0.36*sin(j*2.13))
@@ -223,9 +239,9 @@ func _tree(kind: int) -> void:
 			var p := Y*(4.76+sin(j*6.05))+X.rotated(Y,j*1.57)*1.36
 			if j==4:
 				p = Y*6.55
-			g.ball(p,Vector3(1.98,1.78,2.05),leaf.lightened(0.057*j),6,4,0.182)
+			g.ball(p,Vector3(1.98,1.78,2.05),leaf.lightened(0.057*j),5 if far else 6,3 if far else 4,0.182)
 			var sprig := X.rotated(Y,j*1.69)*1.23+Y*1.06
-			g.ball(p+sprig,Vector3(1.14,1.023,1.246),leaf.lightened(0.125+0.052*j),6,3,0.193)
+			g.ball(p+sprig,Vector3(1.14,1.023,1.246),leaf.lightened(0.125+0.052*j),5 if far else 6,2 if far else 3,0.193)
 	g.mark(1.0)
 
 func _woods() -> void:
@@ -269,6 +285,9 @@ func _woods() -> void:
 			bounds = bounds.merge(xf*box)
 		mm.custom_aabb = bounds.grow(0.32)
 		batches.append(mm)
+		summer.append(mm.mesh)
+		_tree(k,true)
+		distant.append(g.bake())
 
 # The default MultiMesh bounds span the entire wood. Compact the five
 # instance lists only on a view change. Leave extra room for wind and
@@ -284,6 +303,7 @@ func trim(camera: Camera3D, full := false) -> int:
 	var total := 0
 	for k in batches.size():
 		var mm := batches[k]
+		mm.mesh = distant[k] if camera.size>=40 else summer[k]
 		var n := 0
 		for xf: Transform3D in stands[k]:
 			var center := to_view*(xf*Vector3(0,4.5,0))
@@ -293,10 +313,19 @@ func trim(camera: Camera3D, full := false) -> int:
 				n += 1
 		mm.visible_instance_count = n
 		total += n
+	# The wide camera sees the grassy pigment. Only nearby views submit
+	# individual blades. Cache the result when playback is stationary.
+	var count := 0
+	if camera.size<40:
+		for xf in clusters:
+			var p := to_view*xf.origin
+			if absf(p.x)<=half.x+1.7 and absf(p.y)<=half.y+1.7:
+				grass.set_instance_transform(count,xf)
+				count += 1
+	grass.visible_instance_count = count
 	return total
 
 func _verge() -> void:
-	var clusters: Array[Transform3D] = []
 	for i in 3400:
 		var p := Vector3(rng.randf_range(-56,56),0,rng.randf_range(-47,47))
 		if layout.pick(p)!=-1 or absf(p.x)>12 and absf(p.z-stream(p.x))<radius(p.x)+0.86:
@@ -305,17 +334,44 @@ func _verge() -> void:
 			continue
 		var s := rng.randf_range(0.48,1.42)
 		clusters.append(Transform3D(Basis(Y,rng.randf()*TAU).scaled(Vector3.ONE*s),p))
+		stamp(p,0.72*s,0.632*s,0.268)
 		if i%13==0:
 			g.ball(p+Y*0.248,Vector3(0.647,0.606,0.636)*s,Color("528743").lightened(0.054*(i%4)),6,3,0.129)
-			g.ball(p+Y*0.736*s,Vector3.ONE*0.164*s,[Color("ffdf76"),Color("e76237"),Color("fff9cc")][i%3],5,2)
+			for j in 3:
+				var d := X.rotated(Y,j*2.39+i)
+				var bud := p+Y*(0.246+0.464*s)+d*0.277*s
+				g.ball(bud,Vector3.ONE*0.121*s,[Color("ffdf76"),Color("e76237"),Color("fff9cc")][i%3],5,2)
 			stamp(p,1.42,1.51,0.61)
 	g.mark(0.268)
 	g.seal(self,"Bramble")
-	for j in 5:
-		var d := X.rotated(Y,j*2.407)*0.24
-		g.tri(d-d.cross(Y)*0.38,d+d.cross(Y)*0.38,d*1.7+Y*(0.307+0.175*(j%2)),Color("60914a").lightened(0.031*j),Y)
-	g.mark(0.478)
-	g.repeat(self,"Tufts",clusters)
+	# Tufts follow the waterline, including the shallow edge of the pond.
+	for j in 265:
+		var d := X.rotated(Y,j*2.4)
+		var p := Commons.POND+d*(5.57+0.091*(j%7))
+		if j>66:
+			var x := (-1 if j%2 else 1)*(16.3+0.38*(j-66)/2)
+			if absf(x-bridge_x(x))<2.6 or x<0 and x>-22.5:
+				continue
+			p = Vector3(x,0,stream(x)+(1 if j%4<2 else -1)*(radius(x)+0.613+0.084*(j%5)))
+		var scale_factor := 0.74+0.104*(j%6)
+		clusters.append(Transform3D(Basis(Y,2.42*j).scaled(Vector3.ONE*scale_factor),p))
+		stamp(p,0.71,0.66,0.442)
+	for j in 9:
+		var d := X.rotated(Y,j*2.407)*(0.15+0.046*(j%4))
+		var side := d.cross(Y)*0.313
+		var top := d*1.67+Y*(0.28+0.093*(j%5))
+		var bend := d.lerp(top,0.62)-d*0.163
+		var hue := Color("457934").lightened(0.039*(j%4))
+		g.quad(d-side,d+side,bend+side*0.46,bend-side*0.46,hue,Y)
+		g.mark(0.0)
+		g.tri(bend-side*0.46,bend+side*0.46,top,Color("a5c64e").darkened(j%3*0.124),Y)
+		# Weight by height so the tips wave without splitting the blades.
+		g.mark(0)
+		for k in range(g.vertices.size()-9,g.vertices.size()):
+			g.flags[k].x = g.vertices[k].y*0.86
+			g.normals[k] = g.normals[k].lerp(Y,0.72).normalized()
+	grass = g.repeat(self,"Tufts",clusters).multimesh
+	grass.custom_aabb = AABB(Vector3(-80,-1,-80),Vector3(160,4,160))
 	for j in 168:
 		var x := rng.randf_range(16,56)*(2*(j%2)-1)
 		if absf(x-bridge_x(x))<3.4 or (x<0 and absf(x+16)<4.55):

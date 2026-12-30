@@ -38,6 +38,38 @@ var water: Forms
 var rng := RandomNumberGenerator.new()
 var trails: Array[Curve2D] = []
 
+# Keep the original stand arrays for reversible camera-dependent compaction.
+var plots: Dictionary = {}
+var last_eye := Transform3D.IDENTITY
+var last_size := Vector2.ZERO
+
+func catalog(mm: MultiMesh, stand: Array) -> void:
+	plots[mm] = stand
+	var box := mm.mesh.get_aabb()
+	var bounds: AABB = stand[0]*box
+	for xf: Transform3D in stand:
+		bounds = bounds.merge(xf*box)
+	mm.custom_aabb = bounds
+
+func trim(camera: Camera3D) -> void:
+	var size := get_viewport().get_visible_rect().size
+	var half := 0.5*camera.size*Vector2(size.x/maxf(size.y,1),1)
+	if last_size==half and last_eye==camera.global_transform:
+		return
+	last_eye = camera.global_transform
+	last_size = half
+	var local := last_eye.affine_inverse()*global_transform
+	for mm: MultiMesh in plots:
+		var n := 0
+		var box := mm.mesh.get_aabb()
+		for xf: Transform3D in plots[mm]:
+			var center := local*(xf*box.get_center())
+			var r := xf.basis.y.length()*box.size.length()*0.5
+			if absf(center.x)<half.x+r and absf(center.y)<half.y+r:
+				mm.set_instance_transform(n,xf)
+				n += 1
+		mm.visible_instance_count = n
+
 func build(surface: Material, river: Material, soft: bool) -> void:
 	painted = soft
 	ground = Forms.new(surface, soft)
@@ -63,6 +95,9 @@ func build(surface: Material, river: Material, soft: bool) -> void:
 		ground.frame = Transform3D(Basis(Vector3.UP, plan.y), Vector3(plan.x, 0, plan.z))
 		House.cottage(ground, i == 0)
 		pool(ground.frame.origin,8.7,7.2,0.85)
+		for x in range(-4,4):
+			for z in range(-3,3):
+				pool(ground.frame*Vector3(x,0,z),3.1,2.44,0.96)
 	ground.frame = Transform3D.IDENTITY
 	House.cairn(ground, Vector3(5.3, 0, -3.0))
 	House.logs(ground)
@@ -230,6 +265,9 @@ func _plant() -> void:
 		var p := bank(u, 1 if rng.randf() < 0.5 else -1, rng.randf_range(-0.88, 1.6))
 		woods.shore(p, i)
 		pool(p,1.87,1.59,0.43)
+	ground.finish(self,"Shore")
+	var turf := ground
+	var far := Forms.new(ground.material,painted)
 	for i in 4250:
 		var spread := 17.0 if i < 480 else 68.0
 		var p := Vector3(rng.randf_range(-spread, spread), 0, rng.randf_range(-spread, spread))
@@ -243,4 +281,13 @@ func _plant() -> void:
 				on_path = true
 				break
 		if not on_path:
-			woods.tuft(p, i)
+			if absf(p.x)<23 and absf(p.z)<18:
+				woods.g = turf
+				woods.tuft(p, i)
+			else:
+				# The camera is anchored on this clearing. Keep distant
+				# cover as a single spray with no individual blossoms.
+				for j in 3:
+					var d := Vector3.RIGHT.rotated(Vector3.UP,j*2.4+i)*0.38
+					far.tri(p-d*0.35,p+d*0.35,p+d+Vector3.UP*0.49,Color("779742") if j else Color("bed166"),Vector3.UP)
+	far.finish(self,"FarGrass")

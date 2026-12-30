@@ -250,7 +250,7 @@ func _roof(worn: bool) -> void:
 				var p := X*j*1.115+Y*0.046
 				g.beam(p+a,p+lip-side*0.017,0.063,0.062,SLATE if worn else BARK)
 				if not worn:
-					g.beam(p+a+Y*0.032,p+lip-side*0.017+Y*0.032,0.034,0.032,HONEY)
+					g.beam(p+a+Y*0.051,p+lip-side*0.017+Y*0.051,0.034,0.034,HONEY)
 			for end: int in BOTH:
 				var p := X*end*3.69
 				g.beam(p+a,p+lip,0.196,0.233,BARK)
@@ -292,6 +292,20 @@ func _finish() -> void:
 		_diamond(Y*6.526+Z*s*0.088,0.173,-Z*s,0.89,BARK)
 		if s==1:
 			g.box(Y*6.607,Vector3(0.156,1.206,0.125),BARK)
+		# Two amber lanterns hang from each long eave. All hardware
+		# stays above the three-metre clearance and inside the roof.
+		for end: int in BOTH:
+			var hook := X*end*2.283+Z*s*1.978+Y*3.055
+			g.pole(hook+Y*0.531,hook+Y*1.171,0.034,0.038,BARK,5)
+			g.pole(hook,hook+Y*0.115,0.128,0.241,HONEY,6)
+			g.pole(hook+Y*0.592,hook+Y*0.703,0.287,0.055,TIE,6)
+			g.mark(0)
+			g.pole(hook+Y*0.106,hook+Y*0.594,0.19,0.211,Color("ffbb3a"),6)
+			g.mark(1)
+			if not sketch:
+				for k in 4:
+					var d := X.rotated(Y,k*PI/2)*0.202
+					g.pole(hook+d+Y*0.086,hook+d+Y*0.627,0.021,0.028,BARK,4)
 		var base := X*s*3.677+Y*4.136
 		for k in BOTH:
 			var d: Vector3 = Z*k

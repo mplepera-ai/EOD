@@ -9,6 +9,9 @@ const Strip = preload("strip.gd")
 const FOCUS := Vector3(0,2.684,0.48)
 const EYE := Vector3(0.508,0.725,1)
 var camera := Camera3D.new()
+const Light = preload("../atelier/light.gd")
+var paints: Array[ShaderMaterial] = []
+var hour := 0
 var sun := DirectionalLight3D.new()
 var bend := Bend.new()
 var home := Cottage.new()
@@ -21,6 +24,10 @@ var overhead := false
 var decorate := true
 var extra := false
 var state: Dictionary
+
+func set_hour(index: int) -> void:
+	hour = posmod(index,3)
+	Light.apply(sun,paints,hour)
 
 func _ready() -> void:
 	add_child(camera)
@@ -51,6 +58,7 @@ func _ready() -> void:
 	var fabric: ShaderMaterial = wood.duplicate()
 	fabric.set_shader_parameter("costume",true)
 	yard.build(wood,fabric)
+	paints = [terrain,wood,canopy,fabric]
 	add_child(ui)
 	ui.bind(self)
 	quality(false)
@@ -60,7 +68,7 @@ func quality(rich: bool) -> void:
 	extra = rich
 	sun.shadow_enabled = rich
 	get_viewport().msaa_3d = Viewport.MSAA_4X if rich else Viewport.MSAA_2X
-	get_window().title = "Willow Bend   /   First home     ·     %s     |     1–5  Stage     R  Film     Space  Pause     A  Access     F  Shadows     V  Decor     H  Labels     Tab  Back" % ("Live shadows" if rich else "Painted shade")
+	get_window().title = "Willow Bend   /   First home     ·     %s     |     1–5  Stage     R  Film     Space  Pause     A  Access     F  Shadows     V  Decor     H  Labels     K  Light    Tab  Back" % ("Live shadows" if rich else "Painted shade")
 	ui.queue_redraw()
 
 func _look(aim: Vector3, bearing: Vector3, size: float) -> void:
@@ -91,6 +99,8 @@ func present(snapshot: Dictionary) -> void:
 	var stage := Sequence.stage(state)
 	home.show_stage(stage,decorate,int(state.get("course",3)))
 	yard.apply(state,bend)
+	terrain.set_shader_parameter("seconds",clock)
+	terrain.set_shader_parameter("occupied",float(stage==4))
 	terrain.set_shader_parameter("house",0.38 if stage==0 else 0.96)
 	var p := yard.actor.position if yard.actor else Vector3(-100,0,-100)
 	terrain.set_shader_parameter("worker",Vector2(p.x,p.z))
@@ -122,6 +132,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		jump(Sequence.PORTRAITS[event.keycode-KEY_1])
 	match event.keycode:
 		KEY_R: jump(0,false)
+		KEY_K: set_hour(hour+1)
 		KEY_SPACE:
 			overhead = false
 			frozen = not frozen

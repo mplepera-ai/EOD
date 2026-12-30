@@ -26,16 +26,15 @@ func build(material: Material, painted: bool, carrying: bool) -> void:
 	g.box(Vector3(0,1.14,0.579), Vector3(0.22,0.17,0.08), Color("f8c54c"))
 	g.ball(UP*1.58, Vector3(0.55,0.41,0.44), fabric)
 	g.pole(UP*1.71,UP*1.94,0.55,0.34,LINEN,10)
-	g.ball(UP*2.26, Vector3(0.53,0.54,0.53), SKIN,10,7)
-	g.ball(UP*2.43-Z*0.13, Vector3(0.555,0.5,0.54), HAIR,10,6)
-	g.ball(UP*2.195+Z*0.514,Vector3(0.1,0.11,0.115), SKIN.lightened(0.14))
-	for side in [-1,1]:
-		g.ball(Vector3(0.51*side,2.24,0.034),Vector3(0.108,0.15,0.13), SKIN)
-		g.ball(Vector3(0.186*side,2.317,0.475),Vector3(0.057,0.087,0.049), HAIR)
+	var Faces = preload("atelier/faces.gd")
+	g.frame = Transform3D(Basis.IDENTITY,UP*2.232)
+	var face = Faces.new(g,0 if laden else 1)
+	face.head()
+	g.frame.origin.y += 0.021
+	face.origin = g.frame
+	face.eyes()
+	g.frame = Transform3D.IDENTITY
 	if laden:
-		g.pole(UP*2.46-Z*0.06, UP*2.67-Z*0.07,0.584,0.53,fabric,12)
-		g.ball(UP*2.91-Z*0.26,Vector3(0.33,0.34,0.33),HAIR)
-		g.pole(UP*2.75-Z*0.26,UP*2.84-Z*0.26,0.32,0.32,trim,10)
 		# Two bound timbers along the left shoulder, with cut faces at both ends.
 		for i in 2:
 			var p := Vector3(-0.73-0.24*i,2.055+0.48*i,0)
@@ -43,13 +42,6 @@ func build(material: Material, painted: bool, carrying: bool) -> void:
 		for sign_z in [-1,1]:
 			var p := Vector3(-0.85,2.295,1.31*sign_z)
 			g.pole(p-Z*0.08,p+Z*0.08,0.553,0.553, Color("dfad60"),12)
-	else:
-		g.frame = Transform3D(Basis(X,-0.24),UP*2.61-Z*0.09) * Transform3D(Basis.IDENTITY,-UP*2.61)
-		g.pole(UP*2.54,UP*2.64,0.95,1.01,Color("bf7124"),14)
-		g.pole(UP*2.64,UP*3.06,1.02,0.22,Color("ffcd58"),14)
-		g.pole(UP*2.825,UP*2.926,0.712,0.51,fabric,14)
-		g.pole(UP*3.06,UP*3.18,0.23,0.13,LINEN,10)
-	g.frame = Transform3D.IDENTITY
 	body = g.finish(self, "Porter" if laden else "Forester")
 	for side in [-1,1]:
 		g.pole(Vector3.ZERO, -UP*0.54,0.195,0.155, Color("584150"),7)

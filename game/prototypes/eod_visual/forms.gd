@@ -62,8 +62,16 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color, out := Ve
 	tri(a, b, c, tint, out)
 	tri(a, c, d, tint, out)
 
+# Vertex alpha is unused by opaque pigments. Encode the long grain axis
+# only on brown beams or poles, leaving glass (0.5) and clothing alone.
+static func _grain(tint: Color, span: Vector3) -> Color:
+	if tint.a<0.99 or tint.r<0.34 or tint.r>0.87 or tint.r<tint.g*1.31 or tint.b>tint.g*1.11:
+		return tint
+	return Color(tint,0.65+span.abs().max_axis_index()*0.10)
+
 func beam(a: Vector3, b: Vector3, width: float, depth: float, tint: Color) -> void:
 	var axis := (b - a).normalized()
+	tint = _grain(tint,(b-a) if a.distance_to(b)>=maxf(width,depth) else Vector3(width,depth,0))
 	var right := Vector3.UP.cross(axis)
 	if right.length_squared() < 0.0001:
 		right = Vector3.RIGHT
@@ -83,6 +91,8 @@ func box(p: Vector3, size: Vector3, tint: Color) -> void:
 
 func pole(a: Vector3, b: Vector3, r: float, end: float, tint: Color, sides := 8) -> void:
 	var axis := (b - a).normalized()
+	if a.distance_to(b)>r*1.4:
+		tint = _grain(tint,b-a)
 	var u := axis.cross(Vector3.RIGHT if absf(axis.y) > 0.98 else Vector3.UP).normalized()
 	var v := u.cross(axis)
 	var prev := u

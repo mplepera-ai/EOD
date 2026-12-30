@@ -7,7 +7,8 @@ const Y := Vector3.UP
 const Z := Vector3.BACK
 const O := Vector3.ZERO
 const BOOT := Color("65372d")
-const SKIN := Color("d7814c")
+const Faces = preload("../atelier/faces.gd")
+var skin: Color
 const HAIR := Color("432431")
 const GOLD := Color("ffbf4e")
 const LINEN := Color("ffe6b0")
@@ -20,24 +21,55 @@ var g: Forms
 var fabric: Color
 var trim: Color
 
-func dress(rig: Node3D, material: Material, straw: bool) -> void:
+func dress(rig: Node3D, material: Material, style: int) -> void:
 	g = Forms.new(material, false)
-	fabric = Color("195ba1") if straw else Color("d62c23")
-	trim = Color("4cd8c3") if straw else GOLD
+	var portrait := Faces.new(g,style)
+	skin = portrait.skin
+	fabric = portrait.coat
+	trim = portrait.trim
 	# Flared hem, woven sash, diagonal strap and buckle. Pivot at the hips.
 	g.pole(-Y*0.16,Y*0.63,0.455,0.388,fabric,12)
 	g.pole(-Y*0.17,-Y*0.09,0.46,0.45,trim,12)
 	g.ball(Y*0.59,Vector3(0.466,0.304,0.36),fabric,12,6)
 	g.pole(Y*0.104,Y*0.26,0.465,0.451,BOOT,12)
 	g.box(Vector3(0,0.18,0.452),Vector3(0.185,0.119,0.06),GOLD)
-	g.beam(Vector3(-0.32,0.74,0.236),Vector3(0.18,0.215,0.399),0.081,0.061,BOOT)
+	if style==0:
+		g.beam(Vector3(-0.35,0.74,0.266),Vector3(-0.126,0.424,0.446),0.094,0.04,BOOT)
+		g.beam(Vector3(-0.126,0.424,0.446),Vector3(0.043,0.238,0.463),0.094,0.04,BOOT)
 	g.ball(Vector3(0.446,0.118,-0.07),Vector3(0.114,0.142,0.185),WOOD)
 	g.pole(Y*0.696,Y*0.88,0.475,0.281,LINEN,12)
 	g.pole(Y*0.675,Y*0.73,0.48,0.462,trim,12)
-	g.pole(Y*0.785,Y*0.991,0.19,0.192,SKIN)
+	g.pole(Y*0.785,Y*0.991,0.19,0.192,skin)
+	# Folded kerchief, stitching and a brass brooch. All part of one tunic.
+	var kerchief := trim if style!=1 else Color("af4329")
+	if style==1:
+		g.tri(Vector3(-0.27,0.671,0.405),Vector3(0,0.283,0.471),Vector3(0.27,0.671,0.405),kerchief,Z)
+	for side: int in [-1,1]:
+		g.beam(Vector3(side*0.32,0.796,0.253),Vector3(0,0.546,0.42),0.118,0.074,kerchief)
+		for j in (3 if style==3 else 0):
+			g.ball(Vector3(side*0.051,0.535-j*0.095,0.433),Vector3(0.025,0.022,0.022),GOLD,6,3)
+		g.box(Vector3(side*0.108,0.18,0.451),Vector3(0.032,0.141,0.069),GOLD)
+	g.box(Vector3(0,0.18,0.491),Vector3(0.136,0.063,0.009),BOOT)
+	for i in 16:
+		var a := -PI/2+i*PI/16
+		var p := Z.rotated(Y,a)*0.459-Y*0.047
+		g.pole(p-X.rotated(Y,a)*0.026,p+X.rotated(Y,a)*0.026,0.009,0.009,LINEN,4)
+	g.pole(Vector3(0,0.597,0.406),Vector3(0,0.597,0.494),0.091,0.071,GOLD,10)
+	g.pole(Vector3(0,0.597,0.493),Vector3(0,0.597,0.501),0.052,0.05,Color("166966"),10)
+	if style==2:
+		for side: int in [-1,1]:
+			g.beam(Vector3(side*0.289,0.669,0.321),Vector3(side*0.184,0.236,0.447),0.084,0.037,LINEN)
+	if style>=2:
+		for j in range(-3,3):
+			var a := Z.rotated(Y,j*0.21)
+			var b := Z.rotated(Y,(j+1)*0.21)
+			g.quad(a*0.506-Y*0.245,b*0.506-Y*0.245,b*0.465+Y*0.119,a*0.465+Y*0.119,LINEN.darkened(0.075*(j&1)),a+b)
 	rig.torso = g.finish(rig,"Tunic")
-	_head(straw)
+	portrait.head()
 	rig.head = g.finish(rig,"Head")
+	portrait.eyes()
+	rig.eyes = g.finish(rig.head,"Eyes")
+	rig.eyes.position.y = 0.021
 	for i in 2:
 		g.pole(O,Y*0.495,0.187,0.151,TROUSERS)
 		g.ball(Y*0.49,Vector3.ONE*0.155,TROUSERS)
@@ -47,44 +79,25 @@ func dress(rig: Node3D, material: Material, straw: bool) -> void:
 		rig.shins.append(g.finish(rig,"Shin"))
 		g.ball(Vector3(0,0.147,0.074),Vector3(0.177,0.146,0.284),BOOT,10,5)
 		g.pole(Vector3(0,0,0.08),Vector3(0,0.057,0.08),0.17,0.17,HAIR,10)
+		for j in 2:
+			g.beam(Vector3(-0.099,0.256,0.105+j*0.072),Vector3(0.099,0.256,0.105+j*0.072),0.026,0.027,Color("dfa85c"))
 		rig.boots.append(g.finish(rig,"Sole"))
+		g.painted = true
 		g.ball(O,Vector3.ONE*0.19,fabric)
 		g.pole(O,Y*0.516,0.19,0.146,fabric)
 		g.pole(Y*0.39,Y*0.497,0.17,0.16,trim)
-		g.ball(Y*0.54,Vector3.ONE*0.144,SKIN)
+		g.ball(Y*0.54,Vector3.ONE*0.144,skin)
 		rig.sleeves.append(g.finish(rig,"Sleeve"))
-		g.pole(O,Y*0.57,0.14,0.105,SKIN)
+		g.pole(O,Y*0.57,0.14,0.105,skin)
 		g.pole(Y*0.305,Y*0.427,0.14,0.135,BOOT)
 		rig.forearms.append(g.finish(rig,"Forearm"))
-		g.ball(O,Vector3(0.154,0.159,0.169),SKIN)
-		g.ball(Vector3((1-2*i)*0.122,0.058,0.052),Vector3.ONE*0.075,SKIN.lightened(0.1))
+		g.ball(O,Vector3(0.152,0.145,0.151),skin)
+		for j in 3:
+			g.ball(Vector3((2*i-1)*0.039,-0.078+j*0.075,0.104),Vector3(0.119,0.047,0.071),skin.lightened(j*0.025),7,4)
+		g.ball(Vector3((1-2*i)*0.122,0.058,0.052),Vector3.ONE*0.075,skin.lightened(0.1))
 		rig.hands.append(g.finish(rig,"Hand"))
+		g.painted = false
 	_tools(rig)
-
-func _head(straw: bool) -> void:
-	g.ball(O,Vector3(0.48,0.485,0.48),SKIN,14,9)
-	g.ball(Y*0.117-Z*0.11,Vector3(0.516,0.46,0.48),HAIR,12,8)
-	for i: int in [-1,1]:
-		g.ball(Vector3(i*0.47,-0.012,0.025),Vector3(0.101,0.14,0.095),SKIN)
-		g.ball(Vector3(i*0.174,0.023,0.448),Vector3(0.05,0.085,0.033),HAIR)
-		g.ball(Vector3(i*0.174,0.053,0.48),Vector3.ONE*0.017,Color.WHITE)
-		g.ball(Vector3(i*0.28,-0.082,0.383),Vector3(0.076,0.039,0.036),Color("bc5e40"))
-		g.ball(Vector3(i*0.402,0.147,0.228),Vector3(0.085,0.184,0.109),HAIR)
-	g.ball(Z*0.48-Y*0.059,Vector3(0.084,0.09,0.096),SKIN.lightened(0.14))
-	g.pole(Vector3(-0.082,-0.186,0.431),Vector3(0.082,-0.186,0.431),0.02,0.02,BOOT)
-	if straw:
-		g.frame = Transform3D(Basis(X,-0.23),Y*0.282-Z*0.114)
-		g.pole(O,Y*0.078,0.872,0.93,Color("bd6f23"),16)
-		g.pole(Y*0.078,Y*0.49,0.93,0.19,GOLD,16)
-		g.pole(Y*0.24,Y*0.35,0.676,0.486,fabric,16)
-		g.pole(Y*0.49,Y*0.56,0.191,0.15,LINEN,10)
-		g.frame = Transform3D.IDENTITY
-	else:
-		g.pole(Y*0.153-Z*0.046,Y*0.361-Z*0.074,0.539,0.493,fabric,14)
-		g.ball(Y*0.565-Z*0.325,Vector3(0.334,0.354,0.31),HAIR,12,7)
-		g.pole(Y*0.428-Z*0.298,Y*0.498-Z*0.298,0.317,0.343,trim,12)
-		g.ball(Vector3(-0.434,0.19,-0.32),Vector3.ONE*0.146,fabric)
-		g.beam(Vector3(-0.434,0.19,-0.32),Vector3(-0.56,-0.22,-0.512),0.162,0.059,fabric)
 
 func _tools(rig: Node3D) -> void:
 	for i in 2:

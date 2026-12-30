@@ -4,7 +4,7 @@ const DARK := Color("102729f5")
 const PAPER := Color("fff6df")
 const GOLD := Color("ffce80")
 const MINT := Color("89e8cf")
-const KEYS := [KEY_C,KEY_X,KEY_I,KEY_P,KEY_D]
+const KEYS := [KEY_C,KEY_X,KEY_I,KEY_P,KEY_K]
 var scene: Node3D
 var font := ThemeDB.fallback_font
 var strokes := {}
@@ -106,7 +106,7 @@ func _draw() -> void:
 	var tag := "CAIRN" if index==0 else "SHRINE" if index<4 else "TEMPLE"
 	draw_rect(Rect2(14*k,14*k,251*k,39*k),DARK)
 	label(30*k,33*k,"STONE CLEARING    /    "+tag,14,GOLD)
-	var actions := ["View","Cut roof","Stones","Plan","Dusk"]
+	var actions := ["View","Cut roof","Stones","Plan",["Dusk","Night","Day"][scene.hour]]
 	var active := [scene.lens!=0,scene.cut,scene.history,scene.lens==3,scene.evening]
 	for i in 5:
 		var rect := button(i)

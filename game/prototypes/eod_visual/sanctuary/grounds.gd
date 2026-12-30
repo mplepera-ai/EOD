@@ -10,6 +10,14 @@ func stream(x: float) -> float:
 
 func _trails() -> void:
 	super._trails()
+	# Ordinary path lights beyond the hall footprint and the turning path.
+	for p: Vector3 in [Vector3(-39.15,0,0.06),Vector3(-29.30,0,3.29)]:
+		g.pole(p,p+Y*0.42,0.358,0.269,Color("8e7b77"),8)
+		g.pole(p+Y*0.35,p+Y*1.73,0.153,0.119,ROOT,8)
+		g.pole(p+Y*1.63,p+Y*1.75,0.18,0.19,Color("c77b40"),8)
+		Hamlet.lantern(g,p+Y*1.747)
+		stamp(p,1.14,0.86,0.87)
+		stamp(p,4.39,4.63,0,0,1)
 	var center := Exhibit.pos(Exhibit.DATA.data.origin.center)
 	stamp(center,5.5,5.4,0,1.13)
 	stamp(center-X*0.42-Z*0.57,3.56,3.11,1.32)

@@ -22,6 +22,7 @@ var paints: Array[ShaderMaterial] = []
 var clock := START
 var frozen := false
 var evening := false
+var hour := 0
 var wet := false
 var inspect := false
 var field := 0
@@ -50,22 +51,29 @@ func _ready() -> void:
 	village.build(layout,paints)
 	add_child(people)
 	people.build(paints[4])
+	people.camera = camera
 	add_child(ui)
 	ui.bind(self)
-	get_window().title = "Willow Bend   ·   Replay      C  Zoom    D  Dusk    R  Rain    P  Paths    1–3  Plot    N  Next    Space  Pause    H  HUD    Tab  Back"
+	get_window().title = "Willow Bend   ·   Replay      C  Zoom    K  Light    R  Rain    P  Paths    1–3  Plot    N  Next    Space  Pause    H  HUD    Tab  Back"
 	get_viewport().size_changed.connect(_sync_view)
 	view(Vector3.ZERO,WIDE)
 	weather(false,false)
 	sample(START)
 
+func set_hour(index: int) -> void:
+	hour = posmod(index,3)
+	weather(hour>0,wet)
+
 func weather(late: bool, raining: bool) -> void:
 	evening = late
+	hour = maxi(hour,1) if late else 0
 	wet = raining
 	var p: Vector3 = layout.plots[field]
 	village.drops.visible = wet
 	village.drops.position = p
 	for mat in paints:
 		mat.set_shader_parameter("dusk",float(late))
+		mat.set_shader_parameter("night",float(hour==2))
 		mat.set_shader_parameter("rain",float(wet))
 		mat.set_shader_parameter("target",Vector2(p.x,p.z))
 	ui.queue_redraw()
@@ -83,7 +91,7 @@ func _sync_view() -> void:
 	controller._focus.z = clampf(controller._focus.z,-limit,limit)
 	controller.sync_camera()
 	land.trim(camera)
-	if people.multimesh and people.precise!=(camera.size<40):
+	if people.multimesh and (camera.size<40 or people.precise):
 		people.sample(clock,camera.size<40)
 	ui.queue_redraw()
 
@@ -179,6 +187,7 @@ func command(key: Key) -> void:
 			place = -1
 		KEY_P: inspect = not inspect
 		KEY_R: weather(evening,not wet)
+		KEY_K: set_hour(hour+1)
 		KEY_D: weather(not evening,wet)
 		KEY_H: ui.visible = not ui.visible
 		KEY_TAB: get_tree().change_scene_to_file("res://prototypes/eod_visual/showcase.tscn")

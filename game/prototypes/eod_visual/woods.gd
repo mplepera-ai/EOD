@@ -42,7 +42,8 @@ func populate(grove: Node3D) -> void:
 			if not _open(p, points, grove, scale):
 				continue
 		points.append(p)
-		grove.pool(p,5.7*scale,5.1*scale,0.69)
+		grove.pool(p,3.1*scale,3.1*scale,0.89)
+		grove.pool(p-Vector3(1.9,0,2.2)*scale,5.5*scale,5.1*scale,1.14)
 		var basis := Basis(UP, layout.randf()*TAU).scaled(Vector3.ONE*scale)
 		var tile := Vector2i(roundi(p.x/28),roundi(p.z/28))
 		if not entries[index].has(tile):
@@ -64,6 +65,7 @@ func populate(grove: Node3D) -> void:
 			group.multimesh = instances
 			group.name = "Copse%d" % kind
 			grove.add_child(group,true)
+			grove.catalog(instances,stand)
 		source.free()
 	detail.seed = 9803
 
@@ -158,7 +160,9 @@ func tuft(p: Vector3, i: int) -> void:
 		var base := p+offset*0.6
 		var side := offset.cross(UP)*0.24
 		var top := p+offset+UP*detail.randf_range(0.18,0.55)
-		g.tri(base-side,base+side,top,grass,UP)
+		var bend := base.lerp(top,0.62)-offset*0.132
+		g.quad(base-side,base+side,bend+side*0.46,bend-side*0.46,grass.darkened(0.11),UP)
+		g.tri(bend-side*0.46,bend+side*0.46,top,grass.lightened(0.14),UP)
 		if i%9 == 0 and j<3:
 			g.ball(top,Vector3(0.14,0.11,0.144),flower,5,2)
 	if i%18==0:

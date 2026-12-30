@@ -25,6 +25,7 @@ var clock := 31.5
 var stage := Exhibit.QUIET
 var frozen := false
 var evening := false
+var hour := 0
 var cut := false
 var history := false
 var orbit := false
@@ -68,7 +69,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.bind(self)
 	get_viewport().size_changed.connect(sync)
-	get_window().title = "Stone clearing   ·   Left / Right   Stages     C  Camera     I  Stones     P  Plan     X  Roof     O  Orbit     D  Dusk     H  Hide     Tab  Back"
+	get_window().title = "Stone clearing   ·   Left / Right   Stages     C  Camera     I  Stones     P  Plan     X  Roof     O  Orbit     K  Light     H  Hide     Tab  Back"
 	preset(0)
 	present(stage)
 	light(false)
@@ -112,12 +113,21 @@ func preset(i: int) -> void:
 func present(i: int) -> void:
 	stage = clampi(i,0,Exhibit.STAGES.size()-1)
 	site.display(stage,cut or history or lens==3)
+	for mat in paints:
+		mat.set_shader_parameter("eaves",float(site.sections.Joinery.visible))
+		mat.set_shader_parameter("hall",Vector2(site.hall.x,site.hall.z))
 	hud.queue_redraw()
+
+func set_hour(index: int) -> void:
+	hour = posmod(index,3)
+	light(hour>0)
 
 func light(late: bool) -> void:
 	evening = late
+	hour = maxi(hour,1) if late else 0
 	for mat in paints:
 		mat.set_shader_parameter("dusk",float(late))
+		mat.set_shader_parameter("night",float(hour==2))
 	hud.queue_redraw()
 
 func pose(time: float) -> void:
@@ -162,6 +172,7 @@ func command(code: Key) -> void:
 				preset(0)
 				pitch = 0.89
 			orbit = not orbit
+		KEY_K: set_hour(hour+1)
 		KEY_D: light(not evening)
 		KEY_H: hud.visible = not hud.visible
 		KEY_SPACE: frozen = not frozen

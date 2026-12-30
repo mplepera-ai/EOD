@@ -5,7 +5,7 @@ const INK := Color("112b2bec")
 const GOLD := Color("ffd17d")
 const MINT := Color("81efca")
 const LINEN := Color("fff7de")
-const KEYS := [KEY_SPACE,KEY_C,KEY_D,KEY_R,KEY_P]
+const KEYS := [KEY_SPACE,KEY_C,KEY_K,KEY_R,KEY_P]
 var scene: Node3D
 var font := ThemeDB.fallback_font
 
@@ -108,7 +108,7 @@ func _draw() -> void:
 		var w := font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,pts).x+36*k
 		draw_rect(Rect2((size.x-w)/2,size.y-54*k,w,39*k),INK)
 		label(Vector2(size.x/2,size.y-35*k),title,LINEN,pts)
-	var strings := ["Play" if scene.frozen else "Pause","Wide" if scene.camera.size<40 else "Close","Dusk","Rain","Paths"]
+	var strings := ["Play" if scene.frozen else "Pause","Wide" if scene.camera.size<40 else "Close",["Dusk","Night","Day"][scene.hour],"Rain","Paths"]
 	var toggles := [scene.frozen,false,scene.evening,scene.wet,scene.inspect]
 	for i in 5:
 		var rect := button(i)

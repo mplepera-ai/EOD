@@ -137,7 +137,7 @@ func _infill() -> void:
 
 func _pane(lit: bool) -> void:
 	if lit:
-		g.box(Z*0.105,Vector3(1.115,1.12,0.052),HONEY)
+		g.box(Z*0.105,Vector3(1.115,1.12,0.052),Color(HONEY,0.5))
 		return
 	g.box(O,Vector3(1.32,1.23,0.18),SHADE)
 	g.box(Y*0.644,Vector3(1.45,0.145,0.36),DARK)

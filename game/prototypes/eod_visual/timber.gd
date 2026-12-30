@@ -65,13 +65,20 @@ static func cottage(g: Forms, unfinished: bool) -> void:
 						g.pole(q+run*(row/6.0), q+run*((row+1.28+0.1*sin(i+straw))/6.0), 0.14,0.095,tint.lightened(0.06*(straw%4)), 5)
 		if not unfinished:
 			var window := Vector3(2.39*side,2.2,3.17)
-			g.box(window, Vector3(1.26,1.38,0.21), Color("49343a"))
+			g.box(window, Vector3(1.26,1.38,0.21), Color("49343a80"))
 			for j in [-1,1]:
 				g.box(window+X*j*0.83,Vector3(0.46,1.34,0.18),trim)
 			g.box(window+UP*0.1, Vector3(1.29,0.12,0.27), CUT)
 			g.box(window, Vector3(0.1,1.39,0.27), CUT)
 	g.pole(Vector3(0,peak,-4.5),Vector3(0,peak,4.47),0.27,0.26,dark,8)
 	g.box(Vector3(0,0.18,3.72),Vector3(2.45,0.35,0.88),wood)
+	# Brass-capped work light under the right rafter.
+	var bracket := Vector3(1.279,3.428,3.218)
+	g.beam(bracket,bracket+Z*0.734,0.109,0.117,dark)
+	var lamp := bracket+Z*0.612
+	g.pole(lamp-UP*0.209,lamp,0.282,0.057,trim,6)
+	g.pole(lamp-UP*0.643,lamp-UP*0.207,0.214,0.227,Color("ffb64d80"),6)
+	g.pole(lamp-UP*0.714,lamp-UP*0.643,0.133,0.279,CUT,6)
 	if unfinished:
 		for side: int in [-1,1]:
 			g.beam(Vector3(-2.55+side*0.55,0,4.94), Vector3(-2.55+side*0.55,4.4,3.1), 0.14,0.16,dark)
@@ -100,6 +107,14 @@ static func cairn(g: Forms, p: Vector3) -> void:
 
 static func log_piece(g: Forms, a: Vector3, b: Vector3, r: float) -> void:
 	g.pole(a,b,r,r*0.94,BARK,10)
+	# Split bark into alternating ridges so the catches of light survive motion.
+	var along := (b-a).normalized()
+	var radial := along.cross(X if absf(along.y)>0.98 else UP).normalized()
+	for j in 7:
+		var d := radial.rotated(along,TAU*j/7)
+		var start := a.lerp(b,0.05+0.05*(j%3))+d*r*0.96
+		var finish := a.lerp(b,0.98-0.055*(j%4))+d*r*0.94
+		g.pole(start,finish,r*0.082,r*0.038,BARK.lightened(0.048*(1+j%3)),4)
 	var axis := (b-a).normalized()
 	for side: int in [-1,1]:
 		var p := a if side < 0 else b

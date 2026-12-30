@@ -78,7 +78,9 @@ func _house(tile: Color, index: int) -> void:
 		for i in 6:
 			var p := ridge+slope*(i/6.0)
 			var q := ridge+slope*((i+1.16)/6.0)+Y*0.052
+			g.mark(0)
 			g.beam(p,q,5.58,0.247,tile.lightened((i+index)%3*0.048))
+			g.mark(2,i%2)
 			g.beam(q-Z*2.783,q+Z*2.783,0.09,0.086,tile.darkened(0.21))
 		for end: int in SIDES:
 			var p := ridge+Z*end*2.822
@@ -92,6 +94,18 @@ func _house(tile: Color, index: int) -> void:
 	g.box(stack+Y*0.163,Vector3(0.98,0.144,0.96),OAK)
 	g.box(Vector3(0,1.292,2.23),Vector3(1.295,2.147,0.205),DARK)
 	g.box(Vector3(0,1.29,2.346),Vector3(1.05,1.926,0.074),TEAL)
+	for j in range(-2,3):
+		g.box(Vector3(0.207*j,1.29,2.394),Vector3(0.191,1.901,0.033),TEAL.lightened(0.054*(j%3)))
+	for h: float in [0.584,1.981]:
+		g.box(Vector3(-0.282,h,2.432),Vector3(0.488,0.091,0.061),DARK)
+		g.box(Vector3(-0.194,h,2.467),Vector3(0.054,0.054,0.016),CUT)
+	g.pole(Vector3(0.311,1.202,2.399),Vector3(0.311,1.202,2.55),0.074,0.082,CUT,7)
+	for s: int in SIDES:
+		g.beam(Vector3(s*0.619,1.902,2.288),Vector3(s*0.619,2.432,2.951),0.123,0.142,DARK)
+		g.beam(Vector3(s*1.84,3.243,2.224),Vector3(s*0.547,4.432,2.224),0.116,0.119,WOOD)
+		g.box(Vector3(s*0.988,3.643,2.236),Vector3(0.105,0.928,0.136),WOOD)
+	for row in 4:
+		g.box(Vector3(1.53,4.685+0.219*row,-0.541),Vector3(0.716,0.034,0.055),DARK)
 	g.box(Vector3(0,0.138,2.53),Vector3(1.78,0.276,0.84),OAK)
 	g.box(Vector3(0,2.445,2.56),Vector3(1.797,0.169,0.991),WOOD)
 	g.pole(Vector3(0,3.982,2.146),Vector3(0,3.982,2.302),0.443,0.443,TEAL,10)
@@ -154,6 +168,18 @@ func _service(table: bool) -> void:
 			g.box(X*s*0.95+Y*0.177,Vector3(1.621,0.193,2.86),TEAL)
 			g.box(Vector3(s*0.95,0.338,-1.02),Vector3(1.42,0.191,0.512),LINEN)
 
+static func lantern(batch: Batch, p: Vector3) -> void:
+	batch.pole(p,p+Y*0.093,0.288,0.243,DARK,6)
+	batch.mark(0)
+	batch.pole(p+Y*0.093,p+Y*0.567,0.213,0.238,Color("ffb43c"),6)
+	batch.mark(1)
+	for i in 3:
+		var d := X.rotated(Y,i*TAU/3)
+		batch.beam(p+d*0.223+Y*0.072,p+d*0.24+Y*0.58,0.044,0.052,DARK)
+	batch.pole(p+Y*0.562,p+Y*0.745,0.361,0.066,TEAL,6)
+	batch.pole(p+Y*0.722,p+Y*0.824,0.084,0.046,CUT,5)
+	batch.mark(0)
+
 func _bridge(x: float) -> void:
 	for i in 22:
 		var t := (i+0.5)/22.0
@@ -166,6 +192,8 @@ func _bridge(x: float) -> void:
 			var p := Vector3(x+1.877*side,0.06+0.49*sin(t*PI),2.85+t*9.754)
 			g.pole(p-Y,p+Y*1.296,0.156,0.156,DARK)
 			g.pole(p+Y*1.174,p+Y*1.341,0.189,0.197,CUT)
+			if j in [0,6]:
+				lantern(g,p+Y*1.337)
 			if j>0:
 				g.beam(prev+Y*1.04,p+Y*1.04,0.173,0.161,WOOD)
 				g.beam(prev,p,0.228,0.327,DARK)

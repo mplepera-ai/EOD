@@ -11,6 +11,9 @@ const FOCUS := Vector3(-10,0,-7)
 const DURATION := [2.4,4.0,10.0,1.6,2.2,2.4,2.2,1.2,2.4,3.2]
 var camera := Camera3D.new()
 var controller := Controller.new(camera)
+const Light = preload("../atelier/light.gd")
+var paints: Array[ShaderMaterial] = []
+var hour := 0
 var sun := DirectionalLight3D.new()
 var site := Site.new()
 var delivery := Delivery.new()
@@ -18,12 +21,18 @@ var studio := Node3D.new()
 var model := Worker.new()
 var block := Block.new()
 var bench := Block.new()
+var model_floor: ShaderMaterial
+var path: ShaderMaterial
 var stream: ShaderMaterial
 var texture: ImageTexture
 var selected := -1
 var view := 0
 var clock := 0.0
 var frozen := false
+
+func set_hour(index: int) -> void:
+	hour = posmod(index,3)
+	Light.apply(sun,paints,hour)
 
 func _ready() -> void:
 	add_child(camera)
@@ -34,12 +43,12 @@ func _ready() -> void:
 	sun.rotation_degrees = Vector3(-53,-28,0)
 	sun.light_color = Color(1,0.93,0.8)
 	sun.light_energy = 1.18
-	sun.shadow_enabled = true
+	sun.shadow_enabled = false
 	sun.shadow_opacity = 0.88
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.shadow_bias = 0.035
 	sun.shadow_normal_bias = 0.55
-	get_viewport().msaa_3d = Viewport.MSAA_4X
+	get_viewport().msaa_3d = Viewport.MSAA_2X
 	var noise := FastNoiseLite.new()
 	noise.seed = 306
 	noise.frequency = 0.036
@@ -54,7 +63,8 @@ func _ready() -> void:
 	stream.set_shader_parameter("stream",true)
 	add_child(site)
 	site.position = FOCUS
-	site.hybrid(_paint(true),stream,wood)
+	path = _paint(true)
+	site.hybrid(path,stream,wood)
 	site.add_child(delivery)
 	delivery.build(fabric,wood)
 	add_child(studio)
@@ -72,10 +82,12 @@ func _paint(soft := false) -> ShaderMaterial:
 	material.shader = Pigment
 	material.set_shader_parameter("painted",soft)
 	material.set_shader_parameter("pigment",texture)
+	paints.append(material)
 	return material
 
 func _studio_floor() -> void:
-	var g := Forms.new(_paint(),false)
+	model_floor = _paint()
+	var g := Forms.new(model_floor,false)
 	g.box(Vector3(0,-0.11,0),Vector3(55,0.212,55),Color("729c8b"))
 	for side: int in [-1,1]:
 		for j in range(-7,22):
@@ -93,7 +105,7 @@ func select(index: int) -> void:
 
 func _title() -> void:
 	var title: String = "Delivery" if selected<0 else Worker.ACTIONS[selected].capitalize()
-	get_window().title = "Willow Bend    /    %s      ·      D  Delivery     1–0  Actions     C  Camera     Space  Pause     ← →  Step     R  Replay     Tab  Looks" % title
+	get_window().title = "Willow Bend    /    %s      ·      D  Delivery     1–0  Actions     C  Camera     Space  Pause     ← →  Step     R  Replay     K  Light    Tab  Looks" % title
 
 func _lens(focus: Vector3, offset: Vector3, height: float) -> void:
 	camera.near = 2.0
@@ -109,6 +121,8 @@ func sample(t: float) -> void:
 		return
 	clock = clampf(t,0,Delivery.END)
 	delivery.sample(clock)
+	Light.contacts(path,delivery.forester,delivery.porter)
+	Light.props(path,delivery.porter,delivery.block,null)
 	stream.set_shader_parameter("seconds",clock)
 	if view==0:
 		# Keep the chopping block and the approaching worker together, then
@@ -126,6 +140,7 @@ func sample(t: float) -> void:
 		controller._yaw = 0.12
 		controller._zoom = 25.6 if view==1 else 66.0
 		controller.sync_camera()
+	site.trim(camera)
 
 func _sample_action(t: float) -> void:
 	clock = clampf(t,0,DURATION[selected])
@@ -135,8 +150,10 @@ func _sample_action(t: float) -> void:
 	var distance: float = track.at(clock) if selected in [1,2] else 0.0
 	model.position = Vector3.BACK*distance
 	model.pose(action,phase,distance,track.length)
+	Light.contacts(model_floor,model)
 	block.visible = action==&"chop"
 	bench.visible = action==&"hammer"
+	Light.props(model_floor,model,block,bench)
 	if block.visible:
 		block.strike(phase)
 	var aim := model.position + Vector3(0,1.46,0.49 if selected in [3,4,5,6,7] else 0.14)
@@ -172,6 +189,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_C:
 			view = (view+1)%3
 			sample(clock)
+		KEY_K: set_hour(hour+1)
 		KEY_SPACE: frozen = not frozen
 		KEY_LEFT, KEY_RIGHT:
 			frozen = true

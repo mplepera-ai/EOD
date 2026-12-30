@@ -16,6 +16,8 @@ const LOADED_STEP := 0.41
 
 var torso: MeshInstance3D
 var head: MeshInstance3D
+var eyes: MeshInstance3D
+var style: int
 var thighs: Array[MeshInstance3D] = []
 var shins: Array[MeshInstance3D] = []
 var boots: Array[MeshInstance3D] = []
@@ -30,8 +32,9 @@ var action: StringName
 var gripping := false
 var reach_error := 0.0
 
-func build(material: Material, straw := false) -> void:
-	Wardrobe.new().dress(self,material,straw)
+func build(material: Material, straw := false, variant := -1) -> void:
+	style = variant if variant>=0 else int(straw)
+	Wardrobe.new().dress(self,material,style)
 
 # Two rigid links and a pole vector. Clamp the cosine at full extension.
 static func _hinge(a: Vector3, b: Vector3, pole: Vector3, l1: float, l2: float) -> Vector3:
@@ -132,6 +135,10 @@ func pose(request: StringName, phase: float, distance := 0.0, length := 0.0, has
 	torso.rotation = Vector3(incline,0.088*sway,-0.038*sway-0.068*relax)
 	head.position = torso.transform*Vector3(0,1.139,0)
 	head.rotation = Vector3(incline*0.74+0.29*bend+0.16*relax+breath*0.045,-0.05*sway,0.046*breath)
+	var blink := absf(fposmod(p+style*0.153,1.0)-0.63)
+	eyes.scale.y = 0.071+0.929*smoothstep(0.008,0.068,blink)
+	if action==&"rest":
+		eyes.scale.y = 0.081
 	if walking:
 		_stride(station,steps,length,loaded)
 	else:
