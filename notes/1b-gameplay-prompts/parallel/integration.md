@@ -34,3 +34,7 @@ Run matched quiet, skeptical, shortage and supportive histories. Prove that a sh
 - Run a clean 30-minute desktop session, Fast endpoint comparison and approved long-session save tests. Record attempted tests, ignored or failed checks, timing, screenshots, exact source and fixture hashes. Never count an interrupted run as a pass. Keep phone testing deferred.
 - Stop on the first unexplained authority divergence, data loss, false explanation or acceptance failure. Preserve the failing reproduction. Isolate it on the smallest relevant lane diff. Do not overwrite another branch to roll back.
 - Return a draft PR, minimal reproduction steps, independent audit assignment, owner play sheet and seven-gate status. Acceptance, merge and release each remain separate decisions.
+
+## Optional M1 comparison after the quiet home works
+
+Keep the unassisted acceptance path. In an isolated comparison, use M1 to request one loose timber move through B's authorized transfer path. V must abandon a now-ineligible pickup without changing a completed receipt. G renders only committed positions. F reloads the same inventory and reserve. Do a stale-quote run where a worker collects first. Require exactly one material owner and no charge for the losing request. R observes the outcome without paying automatic devotion. Later powers each require new scope. An M demonstration is not a dependency for the first quiet home.

@@ -1,8 +1,10 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**[Five-session roadmap and restart prompts](parallel/README.md)** · [Shared example and file ownership](parallel/contracts.md) · [Integration checklist](parallel/integration.md)
+**[Six-session roadmap and restart prompts](parallel/README.md)** · [Shared example and file ownership](parallel/contracts.md) · [Integration checklist](parallel/integration.md)
 
 The recovered 1E.2 work is integrated on `develop` at `7156d5c8ac0216bc169156a94a5b321b247c61db`. The next correction is [1E.2a](post-audit/Codex_1E_2a_Villager_Explanations.md). If it is already running, keep it in the same session. The parallel briefs are plans for separate dispatches.
+
+[Session 6 · Miracles](parallel/06-miracles.md) · [Milestone review](parallel/review-G5-V5-B4-R5.md) · [Claude audit prompt](parallel/Claude_G5_V5_B4_R5.md)
 
 ## Historical recovery instructions
 

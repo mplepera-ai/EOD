@@ -19,10 +19,13 @@
 | V | `game/prototypes/eod_agents/` and `notes/parallel/villagers/` | Task offers, needs, paths and reservation results | Proposed selection, reasons, movement and arrival |
 | B | `game/prototypes/eod_build/` and `notes/parallel/building/` | Worker intent and arrival, project proposal | Resources, task offers, reservations, work receipts and sites |
 | R | `notes/parallel/belief/` only | Recorded events, belief and available resources | Proposed balance tables and worship triggers |
+| M | `game/prototypes/eod_miracles/` and `notes/parallel/miracles/` | Target eligibility, reserve quote, B transfer reply | Effect proposal, receipt reference and observable feedback |
+
+M may request a change. Only the owning system commits the result. Use fixture replies before integration. One accepted transfer, one charge and one committed event chain per command. No reward or belief writes. The old first-home JSON is unchanged.
 
 No shared edits to `project.godot`, autoloads, startup, benchmark, core IDs, RNG, world schema, validation, production scenes, old tests or golden evidence. Do not commit generated .godot caches. Production exceptions are limited to the separately assigned F1 correction. Use unique script names or local preloads. Test that adding a prototype does not change normal startup.
 
-## One example used by all five sessions
+## One example used by all six sessions
 
 Use [first-home.json](first-home.json) as an experiment, never as a shipping balance table. Read the exact file from the recorded docs commit. Use copied test inputs inside your own scope only. The example uses test-only integer IDs, integer centimetres, whole ticks and discrete resource counts. IDs occupy a separate fixture namespace. They must never be inserted directly into live saves. Use the production allocator and mappings for any later integrated experiment.
 
