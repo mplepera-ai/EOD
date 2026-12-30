@@ -1,0 +1,19 @@
+{
+  "course": 3,
+  "cut": 11,
+  "installed": 4,
+  "pairs": [
+    "installed",
+    "installed",
+    "site"
+  ],
+  "progress": 0.3437500000000927,
+  "shot": "site",
+  "title": "Fit the ridge tiles",
+  "trees": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "work": 2
+}
