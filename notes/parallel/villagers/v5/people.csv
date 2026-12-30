@@ -1,0 +1,321 @@
+case,ward,id,name,duty,jobs,covered,emergency,home,shrine,meals,rests,sleeps,longest_meal,longest_rest,visits,pending_at_end,oldest_pending
+quiet,West Ridge,6,Alder,tools,30,17,0,2,0,30,17,10,33,32,9,rest since 1800,0
+quiet,West Ridge,7,Briar,table,40,26,0,0,0,30,17,12,29,22,9,,0
+quiet,West Ridge,8,Clover,tend,37,21,0,1,0,28,18,10,23,36,7,,0
+quiet,West Ridge,9,Dara,water,29,18,0,0,0,30,18,11,21,31,6,rest since 1800,0
+quiet,West Ridge,10,Elio,path,37,25,0,2,0,29,19,10,24,27,6,,0
+quiet,West Ridge,11,Fern,linen,26,24,0,0,0,28,16,10,25,28,10,eat since 1800,0
+quiet,West Ridge,12,Gale,mats,27,23,0,3,0,29,18,9,27,31,7,,0
+quiet,West Ridge,13,Holly,mill,31,21,0,2,0,29,18,9,25,24,9,rest since 1800,0
+quiet,West Ridge,14,Iris,reap,40,22,0,0,0,29,18,9,24,31,7,,0
+quiet,West Ridge,15,Juniper,thatch,28,19,0,0,0,28,18,7,28,33,8,eat since 1800,0
+quiet,East Orchard,18,Kit,linen,25,21,0,1,0,30,18,10,23,23,11,,0
+quiet,East Orchard,19,Linden,reap,37,24,0,0,0,30,17,12,23,25,7,,0
+quiet,East Orchard,20,Moss,thatch,38,22,0,3,0,29,20,10,21,23,11,eat since 1800,0
+quiet,East Orchard,21,Nell,mill,37,30,0,0,0,29,17,8,24,30,6,eat since 1800 / rest since 1800,0
+quiet,East Orchard,22,Oren,mats,31,17,0,0,0,29,18,11,21,29,10,,0
+quiet,East Orchard,23,Pip,path,37,22,0,0,0,29,18,9,24,28,9,,0
+quiet,East Orchard,24,Quinn,tend,27,18,0,1,0,29,18,7,26,36,8,,0
+quiet,East Orchard,25,Reed,table,34,25,0,2,0,29,19,7,35,23,8,,0
+quiet,East Orchard,26,Sage,water,29,22,0,1,0,29,18,8,24,28,6,rest since 1800,0
+quiet,East Orchard,27,Thyme,tools,34,25,0,2,0,29,16,12,24,24,8,,0
+quiet,South Meadow,30,Una,tend,34,20,0,2,0,30,18,8,27,26,8,,0
+quiet,South Meadow,31,Vale,path,32,23,0,0,0,29,17,11,31,28,9,eat since 1800,0
+quiet,South Meadow,32,Wren,table,37,23,0,1,0,30,17,12,29,23,10,,0
+quiet,South Meadow,33,Yarrow,thatch,31,22,0,3,0,29,16,10,28,31,9,,0
+quiet,South Meadow,34,Zinnia,water,28,20,0,1,0,29,18,9,23,32,8,,0
+quiet,South Meadow,35,Ash,reap,42,27,0,1,0,29,18,8,23,30,10,,0
+quiet,South Meadow,36,Bay,tools,34,26,0,0,0,30,17,11,25,24,11,,0
+quiet,South Meadow,37,Corin,linen,25,20,0,1,0,28,20,9,22,32,9,,0
+quiet,South Meadow,38,Dawn,mats,31,20,0,0,0,30,18,7,23,25,7,,0
+quiet,South Meadow,39,Elm,mill,38,29,0,1,0,30,17,10,26,24,9,,0
+quiet,River Bend,42,Flint,thatch,35,24,0,3,0,30,17,11,26,32,9,,0
+quiet,River Bend,43,Hazel,linen,27,24,0,3,0,29,16,10,30,33,8,eat since 1800,0
+quiet,River Bend,44,Ivy,table,32,24,0,0,0,30,17,11,26,33,10,,0
+quiet,River Bend,45,Jade,mats,38,22,0,0,0,30,15,11,33,31,8,,0
+quiet,River Bend,46,Lark,reap,29,16,0,0,0,29,18,7,25,34,7,,0
+quiet,River Bend,47,Maple,water,29,20,0,1,0,29,18,9,24,34,8,rest since 1800,0
+quiet,River Bend,48,Olive,path,39,26,0,2,0,29,17,9,24,36,7,eat since 1800 / rest since 1800,0
+quiet,River Bend,49,Poppy,tools,38,31,0,0,0,28,19,11,22,26,6,eat since 1788,12
+quiet,River Bend,50,Robin,mill,32,19,0,1,0,29,18,9,27,27,8,,0
+quiet,River Bend,51,Willow,tend,33,18,0,0,0,29,18,9,23,23,9,rest since 1800,0
+shortage,West Ridge,6,Alder,tools,35,24,0,0,0,30,17,11,33,29,9,,0
+shortage,West Ridge,7,Briar,table,42,28,0,0,0,29,17,12,29,32,9,eat since 1800,0
+shortage,West Ridge,8,Clover,tend,33,18,0,0,0,29,20,7,23,36,9,,0
+shortage,West Ridge,9,Dara,water,24,16,0,0,0,30,18,10,24,25,8,rest since 1800,0
+shortage,West Ridge,10,Elio,path,34,24,0,2,0,29,19,10,24,34,7,eat since 1800,0
+shortage,West Ridge,11,Fern,linen,27,26,0,0,0,28,17,9,24,26,11,eat since 1788,12
+shortage,West Ridge,12,Gale,mats,26,20,0,2,0,28,18,9,23,33,8,,0
+shortage,West Ridge,13,Holly,mill,33,21,0,0,0,29,17,11,25,21,8,rest since 1800,0
+shortage,West Ridge,14,Iris,reap,37,21,0,0,0,29,17,11,23,24,8,,0
+shortage,West Ridge,15,Juniper,thatch,29,17,0,0,0,29,18,8,28,24,5,,0
+shortage,East Orchard,18,Kit,linen,21,14,0,0,0,30,18,11,23,25,11,,0
+shortage,East Orchard,19,Linden,reap,38,26,0,0,0,30,17,12,20,27,7,eat since 1800,0
+shortage,East Orchard,20,Moss,thatch,37,24,0,1,0,29,20,11,20,23,9,,0
+shortage,East Orchard,21,Nell,mill,34,29,0,0,0,29,18,8,22,28,7,,0
+shortage,East Orchard,22,Oren,mats,33,16,0,0,0,29,18,11,21,23,9,eat since 1788,12
+shortage,East Orchard,23,Pip,path,33,20,0,0,0,29,18,8,24,31,9,eat since 1800,0
+shortage,East Orchard,24,Quinn,tend,31,20,0,0,0,28,17,8,24,26,7,rest since 1800,0
+shortage,East Orchard,25,Reed,table,35,22,0,2,0,30,19,7,35,22,7,rest since 1800,0
+shortage,East Orchard,26,Sage,water,28,23,0,0,0,29,18,9,24,28,7,,0
+shortage,East Orchard,27,Thyme,tools,33,20,0,1,0,29,17,10,24,24,9,,0
+shortage,South Meadow,30,Una,tend,36,19,0,0,0,29,17,9,27,28,9,eat since 1788,12
+shortage,South Meadow,31,Vale,path,29,23,0,0,0,30,17,11,31,23,10,,0
+shortage,South Meadow,32,Wren,table,37,24,0,1,0,29,17,12,29,23,9,eat since 1788,12
+shortage,South Meadow,33,Yarrow,thatch,32,23,0,0,0,28,17,9,28,32,9,eat since 1800,0
+shortage,South Meadow,34,Zinnia,water,31,23,0,1,0,29,17,9,20,32,8,rest since 1776,24
+shortage,South Meadow,35,Ash,reap,37,25,0,1,0,29,18,10,23,30,10,rest since 1800,0
+shortage,South Meadow,36,Bay,tools,34,25,0,0,0,30,17,10,25,24,8,,0
+shortage,South Meadow,37,Corin,linen,23,18,0,0,0,28,20,10,22,29,13,eat since 1800,0
+shortage,South Meadow,38,Dawn,mats,31,19,0,0,0,30,18,8,25,25,8,,0
+shortage,South Meadow,39,Elm,mill,38,31,0,1,0,30,18,9,26,24,8,,0
+shortage,River Bend,42,Flint,thatch,34,24,0,1,0,30,17,11,26,23,10,,0
+shortage,River Bend,43,Hazel,linen,23,18,0,1,0,29,16,10,30,33,10,eat since 1800,0
+shortage,River Bend,44,Ivy,table,34,26,0,0,0,30,17,11,26,33,10,,0
+shortage,River Bend,45,Jade,mats,39,24,0,0,0,30,15,11,33,30,9,rest since 1800,0
+shortage,River Bend,46,Lark,reap,27,14,0,0,0,29,18,7,25,32,7,,0
+shortage,River Bend,47,Maple,water,27,20,0,0,0,29,18,9,24,34,9,,0
+shortage,River Bend,48,Olive,path,39,27,0,1,0,29,17,9,24,28,9,eat since 1800 / rest since 1800,0
+shortage,River Bend,49,Poppy,tools,40,34,0,0,0,29,19,11,22,26,5,,0
+shortage,River Bend,50,Robin,mill,31,18,0,1,0,29,18,9,27,27,10,rest since 1800,0
+shortage,River Bend,51,Willow,tend,32,17,0,0,0,29,18,9,24,27,9,rest since 1800,0
+bridge,West Ridge,6,Alder,tools,35,24,0,1,0,30,17,11,33,32,10,,0
+bridge,West Ridge,7,Briar,table,38,24,0,2,0,30,17,11,29,28,7,,0
+bridge,West Ridge,8,Clover,tend,33,19,0,1,0,29,20,9,24,33,9,,0
+bridge,West Ridge,9,Dara,water,27,21,0,1,0,30,18,10,25,31,8,,0
+bridge,West Ridge,10,Elio,path,38,26,0,1,0,30,19,10,24,26,7,,0
+bridge,West Ridge,11,Fern,linen,27,23,0,0,0,29,17,9,25,29,10,,0
+bridge,West Ridge,12,Gale,mats,26,19,0,2,0,29,18,9,24,27,11,,0
+bridge,West Ridge,13,Holly,mill,33,20,0,1,0,29,17,11,25,33,9,eat since 1800 / rest since 1800,0
+bridge,West Ridge,14,Iris,reap,40,23,0,0,0,28,17,10,22,24,7,eat since 1800,0
+bridge,West Ridge,15,Juniper,thatch,28,15,0,1,0,29,18,7,28,24,10,,0
+bridge,East Orchard,18,Kit,linen,25,18,0,1,0,30,17,11,23,24,8,eat since 1800,0
+bridge,East Orchard,19,Linden,reap,36,28,0,0,0,30,17,12,20,26,8,,0
+bridge,East Orchard,20,Moss,thatch,37,22,0,3,0,29,19,11,22,30,10,,0
+bridge,East Orchard,21,Nell,mill,40,31,0,0,0,29,18,7,25,35,6,,0
+bridge,East Orchard,22,Oren,mats,35,18,0,0,0,30,18,10,22,28,9,,0
+bridge,East Orchard,23,Pip,path,36,24,0,0,0,29,17,9,24,23,8,,0
+bridge,East Orchard,24,Quinn,tend,28,19,0,1,0,29,18,7,24,36,8,,0
+bridge,East Orchard,25,Reed,table,30,19,0,2,0,29,18,10,35,39,11,,0
+bridge,East Orchard,26,Sage,water,28,24,0,1,0,29,18,8,26,33,9,,0
+bridge,East Orchard,27,Thyme,tools,34,23,0,2,0,29,18,11,30,23,7,,0
+bridge,South Meadow,30,Una,tend,31,16,0,2,0,30,18,9,27,26,11,,0
+bridge,South Meadow,31,Vale,path,32,23,0,0,0,30,17,11,31,34,10,,0
+bridge,South Meadow,32,Wren,table,38,23,0,1,0,30,17,12,29,23,9,,0
+bridge,South Meadow,33,Yarrow,thatch,33,24,0,1,0,29,17,9,28,31,8,,0
+bridge,South Meadow,34,Zinnia,water,29,21,0,1,0,29,18,8,20,32,7,,0
+bridge,South Meadow,35,Ash,reap,40,24,0,2,0,29,18,9,23,31,11,,0
+bridge,South Meadow,36,Bay,tools,39,31,0,0,0,29,17,9,25,31,9,eat since 1800,0
+bridge,South Meadow,37,Corin,linen,23,19,0,1,0,28,20,10,22,27,11,,0
+bridge,South Meadow,38,Dawn,mats,32,20,0,0,0,30,18,7,23,28,8,,0
+bridge,South Meadow,39,Elm,mill,35,27,0,2,0,30,18,10,26,27,8,,0
+bridge,River Bend,42,Flint,thatch,35,21,0,5,0,30,17,11,26,23,10,rest since 1776,24
+bridge,River Bend,43,Hazel,linen,26,23,0,2,0,29,16,10,30,35,8,,0
+bridge,River Bend,44,Ivy,table,36,27,0,0,0,30,18,11,26,32,9,,0
+bridge,River Bend,45,Jade,mats,40,26,0,0,0,30,15,11,33,30,8,rest since 1788,12
+bridge,River Bend,46,Lark,reap,28,15,0,0,0,28,18,7,23,36,7,eat since 1788,12
+bridge,River Bend,47,Maple,water,27,19,0,0,0,29,18,10,24,34,8,eat since 1800,0
+bridge,River Bend,48,Olive,path,38,25,0,0,0,29,18,9,24,22,9,eat since 1788,12
+bridge,River Bend,49,Poppy,tools,38,31,0,1,0,28,19,11,27,27,6,eat since 1788,12
+bridge,River Bend,50,Robin,mill,32,19,0,2,0,29,18,9,27,34,8,,0
+bridge,River Bend,51,Willow,tend,32,19,0,0,0,29,18,9,23,32,7,,0
+relief,West Ridge,6,Alder,tools,38,26,0,2,0,29,18,8,33,30,7,eat since 1788 / rest since 1800,12
+relief,West Ridge,7,Briar,table,42,25,0,0,0,29,17,12,29,26,9,eat since 1800,0
+relief,West Ridge,8,Clover,tend,37,21,0,1,0,29,20,8,21,33,6,,0
+relief,West Ridge,9,Dara,water,25,17,0,1,0,30,18,11,26,26,11,rest since 1800,0
+relief,West Ridge,10,Elio,path,33,25,0,3,0,30,20,10,24,30,9,,0
+relief,West Ridge,11,Fern,linen,28,28,0,0,0,29,17,9,24,38,13,rest since 1800,0
+relief,West Ridge,12,Gale,mats,29,24,0,1,0,29,17,10,27,32,5,,0
+relief,West Ridge,13,Holly,mill,34,22,0,0,0,28,17,9,26,28,12,eat since 1800 / rest since 1800,0
+relief,West Ridge,14,Iris,reap,36,24,0,0,0,29,18,9,23,23,7,eat since 1800,0
+relief,West Ridge,15,Juniper,thatch,23,14,0,2,0,28,18,8,28,34,11,,0
+relief,East Orchard,18,Kit,linen,28,22,0,0,0,30,17,10,24,35,9,,0
+relief,East Orchard,19,Linden,reap,36,27,0,0,0,30,17,12,24,25,6,eat since 1800,0
+relief,East Orchard,20,Moss,thatch,36,24,0,1,0,29,19,11,19,23,9,rest since 1800,0
+relief,East Orchard,21,Nell,mill,35,29,0,0,0,29,18,7,22,28,6,,0
+relief,East Orchard,22,Oren,mats,35,23,0,0,0,29,18,10,21,31,10,,0
+relief,East Orchard,23,Pip,path,34,23,0,0,0,29,17,10,24,31,8,,0
+relief,East Orchard,24,Quinn,tend,31,21,0,1,0,28,17,9,24,28,8,,0
+relief,East Orchard,25,Reed,table,30,19,0,1,0,29,19,7,35,24,10,,0
+relief,East Orchard,26,Sage,water,29,26,0,4,0,29,18,8,24,28,8,,0
+relief,East Orchard,27,Thyme,tools,34,25,0,3,0,28,17,12,26,25,10,eat since 1800,0
+relief,South Meadow,30,Una,tend,36,21,0,1,0,29,17,9,27,26,5,eat since 1800,0
+relief,South Meadow,31,Vale,path,31,23,0,0,0,30,16,11,31,24,10,,0
+relief,South Meadow,32,Wren,table,36,23,0,0,0,29,17,11,29,23,7,eat since 1800,0
+relief,South Meadow,33,Yarrow,thatch,30,21,0,2,0,29,17,10,28,28,9,,0
+relief,South Meadow,34,Zinnia,water,30,22,0,4,0,29,17,9,23,36,8,rest since 1776,24
+relief,South Meadow,35,Ash,reap,39,27,0,0,0,30,18,8,23,24,9,rest since 1800,0
+relief,South Meadow,36,Bay,tools,38,28,0,0,0,29,18,10,25,27,8,eat since 1788,12
+relief,South Meadow,37,Corin,linen,24,16,0,0,0,28,20,8,22,28,8,,0
+relief,South Meadow,38,Dawn,mats,32,21,0,2,0,30,18,9,23,27,6,,0
+relief,South Meadow,39,Elm,mill,37,32,0,1,0,30,18,9,26,24,8,,0
+relief,River Bend,42,Flint,thatch,35,29,0,1,0,30,17,10,26,28,10,,0
+relief,River Bend,43,Hazel,linen,25,22,0,1,0,29,16,10,30,30,9,,0
+relief,River Bend,44,Ivy,table,36,27,0,0,0,30,18,10,26,31,10,,0
+relief,River Bend,45,Jade,mats,38,24,0,1,0,30,16,11,33,31,9,,0
+relief,River Bend,46,Lark,reap,30,19,0,1,0,28,18,7,25,37,5,eat since 1788,12
+relief,River Bend,47,Maple,water,28,19,0,2,0,29,18,9,24,34,8,,0
+relief,River Bend,48,Olive,path,38,25,0,0,0,29,18,9,24,24,8,rest since 1800,0
+relief,River Bend,49,Poppy,tools,41,34,0,2,0,29,19,10,23,26,5,,0
+relief,River Bend,50,Robin,mill,30,17,0,1,0,29,18,10,27,27,8,,0
+relief,River Bend,51,Willow,tend,32,18,0,1,0,29,18,9,23,23,8,,0
+crops,West Ridge,6,Alder,tools,36,24,1,0,0,30,17,10,27,31,8,rest since 1800,0
+crops,West Ridge,7,Briar,table,42,27,0,1,0,30,17,11,29,25,10,,0
+crops,West Ridge,8,Clover,tend,33,14,1,2,0,29,19,9,26,30,7,,0
+crops,West Ridge,9,Dara,water,23,13,1,0,0,30,18,11,20,25,9,,0
+crops,West Ridge,10,Elio,path,43,25,0,1,0,29,19,9,22,32,4,,0
+crops,West Ridge,11,Fern,linen,28,27,0,2,0,29,17,9,29,29,10,rest since 1800,0
+crops,West Ridge,12,Gale,mats,26,17,0,0,0,28,17,10,23,30,8,eat since 1800,0
+crops,West Ridge,13,Holly,mill,37,26,1,1,0,29,17,9,33,24,9,rest since 1800,0
+crops,West Ridge,14,Iris,reap,38,24,0,0,0,29,17,11,33,30,6,eat since 1800,0
+crops,West Ridge,15,Juniper,thatch,24,11,0,3,0,29,18,8,25,36,7,,0
+crops,East Orchard,18,Kit,linen,27,19,1,2,0,30,18,10,23,36,7,,0
+crops,East Orchard,19,Linden,reap,37,28,0,0,0,30,17,12,21,33,8,,0
+crops,East Orchard,20,Moss,thatch,36,20,1,0,0,29,20,9,23,22,10,,0
+crops,East Orchard,21,Nell,mill,34,22,1,0,0,29,18,7,23,36,7,,0
+crops,East Orchard,22,Oren,mats,36,23,0,2,0,29,18,10,23,35,7,rest since 1800,0
+crops,East Orchard,23,Pip,path,34,22,0,0,0,29,17,9,30,30,11,,0
+crops,East Orchard,24,Quinn,tend,31,17,1,1,0,28,17,9,23,34,8,rest since 1800,0
+crops,East Orchard,25,Reed,table,34,24,0,1,0,29,18,9,24,33,4,,0
+crops,East Orchard,26,Sage,water,31,22,0,2,0,29,17,9,24,34,8,,0
+crops,East Orchard,27,Thyme,tools,33,20,0,2,0,29,17,11,23,25,10,,0
+crops,South Meadow,30,Una,tend,32,16,0,0,0,30,16,10,28,35,9,,0
+crops,South Meadow,31,Vale,path,36,30,0,0,0,30,15,12,31,30,6,,0
+crops,South Meadow,32,Wren,table,38,23,1,0,0,30,17,12,29,30,6,,0
+crops,South Meadow,33,Yarrow,thatch,29,20,0,1,0,29,16,10,21,32,6,,0
+crops,South Meadow,34,Zinnia,water,27,19,0,1,0,29,18,10,20,30,6,,0
+crops,South Meadow,35,Ash,reap,37,24,0,1,0,29,18,9,31,32,8,rest since 1800,0
+crops,South Meadow,36,Bay,tools,36,24,1,4,0,30,16,10,25,30,9,,0
+crops,South Meadow,37,Corin,linen,27,20,1,2,0,28,20,8,24,31,2,rest since 1800,0
+crops,South Meadow,38,Dawn,mats,39,23,1,0,0,30,20,7,22,26,7,,0
+crops,South Meadow,39,Elm,mill,35,23,0,1,0,29,18,10,23,31,7,eat since 1800,0
+crops,River Bend,42,Flint,thatch,36,25,1,0,0,30,17,11,32,31,11,,0
+crops,River Bend,43,Hazel,linen,21,15,0,0,0,30,16,12,30,35,7,,0
+crops,River Bend,44,Ivy,table,36,28,1,1,0,29,18,9,26,33,10,eat since 1800,0
+crops,River Bend,45,Jade,mats,34,20,0,1,0,29,17,12,25,24,9,,0
+crops,River Bend,46,Lark,reap,31,17,0,0,0,29,17,8,23,30,6,rest since 1800,0
+crops,River Bend,47,Maple,water,25,15,1,1,0,29,16,10,23,33,10,,0
+crops,River Bend,48,Olive,path,43,32,0,3,0,29,18,9,22,29,7,eat since 1800 / rest since 1800,0
+crops,River Bend,49,Poppy,tools,42,36,0,2,0,29,20,9,23,29,6,,0
+crops,River Bend,50,Robin,mill,31,17,0,1,0,28,18,9,29,29,7,,0
+crops,River Bend,51,Willow,tend,38,22,1,1,0,29,18,9,22,33,7,,0
+shrine,West Ridge,6,Alder,tools,30,17,0,2,0,30,17,10,33,32,9,rest since 1800,0
+shrine,West Ridge,7,Briar,table,40,26,0,0,0,30,17,12,29,22,9,,0
+shrine,West Ridge,8,Clover,tend,37,21,0,1,0,28,18,10,23,36,7,,0
+shrine,West Ridge,9,Dara,water,29,18,0,0,0,30,18,11,21,31,6,rest since 1800,0
+shrine,West Ridge,10,Elio,path,37,25,0,2,0,29,19,10,24,27,6,,0
+shrine,West Ridge,11,Fern,linen,26,24,0,0,0,28,16,10,25,28,10,eat since 1800,0
+shrine,West Ridge,12,Gale,mats,27,23,0,3,0,29,18,9,27,31,7,,0
+shrine,West Ridge,13,Holly,mill,31,21,0,2,0,29,18,9,25,24,9,rest since 1800,0
+shrine,West Ridge,14,Iris,reap,40,22,0,0,0,29,18,9,24,31,7,,0
+shrine,West Ridge,15,Juniper,thatch,28,19,0,0,0,28,18,7,28,33,8,eat since 1800,0
+shrine,East Orchard,18,Kit,linen,25,21,0,1,0,30,18,10,23,23,11,,0
+shrine,East Orchard,19,Linden,reap,37,24,0,0,0,30,17,12,23,25,7,,0
+shrine,East Orchard,20,Moss,thatch,38,22,0,3,0,29,20,10,21,23,11,eat since 1800,0
+shrine,East Orchard,21,Nell,mill,37,30,0,0,0,29,17,8,24,30,6,eat since 1800 / rest since 1800,0
+shrine,East Orchard,22,Oren,mats,31,17,0,0,0,29,18,11,21,29,10,,0
+shrine,East Orchard,23,Pip,path,37,22,0,0,0,29,18,9,24,28,9,,0
+shrine,East Orchard,24,Quinn,tend,27,18,0,1,0,29,18,7,26,36,8,,0
+shrine,East Orchard,25,Reed,table,34,25,0,2,0,29,19,7,35,23,8,,0
+shrine,East Orchard,26,Sage,water,29,22,0,1,0,29,18,8,24,28,6,rest since 1800,0
+shrine,East Orchard,27,Thyme,tools,34,25,0,2,0,29,16,12,24,24,8,,0
+shrine,South Meadow,30,Una,tend,34,20,0,2,0,30,18,8,27,26,8,,0
+shrine,South Meadow,31,Vale,path,32,23,0,0,0,29,17,11,31,28,9,eat since 1800,0
+shrine,South Meadow,32,Wren,table,37,23,0,1,0,30,17,12,29,23,10,,0
+shrine,South Meadow,33,Yarrow,thatch,31,22,0,3,0,29,16,10,28,31,9,,0
+shrine,South Meadow,34,Zinnia,water,28,20,0,1,0,29,18,9,23,32,8,,0
+shrine,South Meadow,35,Ash,reap,42,27,0,1,0,29,18,8,23,30,10,,0
+shrine,South Meadow,36,Bay,tools,34,26,0,0,0,30,17,11,25,24,11,,0
+shrine,South Meadow,37,Corin,linen,25,20,0,1,0,28,20,9,22,32,9,,0
+shrine,South Meadow,38,Dawn,mats,31,20,0,0,0,30,18,7,23,25,7,,0
+shrine,South Meadow,39,Elm,mill,38,29,0,1,0,30,17,10,26,24,9,,0
+shrine,River Bend,42,Flint,thatch,35,24,0,3,0,30,17,11,26,32,9,,0
+shrine,River Bend,43,Hazel,linen,27,24,0,3,0,29,16,10,30,33,8,eat since 1800,0
+shrine,River Bend,44,Ivy,table,32,24,0,0,0,30,17,11,26,33,10,,0
+shrine,River Bend,45,Jade,mats,38,22,0,0,0,30,15,11,33,31,8,,0
+shrine,River Bend,46,Lark,reap,29,16,0,0,0,29,18,7,25,34,7,,0
+shrine,River Bend,47,Maple,water,29,20,0,1,0,29,18,9,24,34,8,rest since 1800,0
+shrine,River Bend,48,Olive,path,39,26,0,2,0,29,17,9,24,36,7,eat since 1800 / rest since 1800,0
+shrine,River Bend,49,Poppy,tools,38,31,0,0,0,28,19,11,22,26,6,eat since 1788,12
+shrine,River Bend,50,Robin,mill,32,19,0,1,0,29,18,9,27,27,8,,0
+shrine,River Bend,51,Willow,tend,33,18,0,0,0,29,18,9,23,23,9,rest since 1800,0
+surplus,West Ridge,6,Alder,tools,34,19,0,2,0,30,17,10,33,37,8,rest since 1800,0
+surplus,West Ridge,7,Briar,table,40,23,0,0,1,30,17,12,29,23,11,,0
+surplus,West Ridge,8,Clover,tend,35,17,0,1,1,29,18,11,23,36,8,,0
+surplus,West Ridge,9,Dara,water,26,18,0,0,1,30,18,12,21,28,8,rest since 1800,0
+surplus,West Ridge,10,Elio,path,35,26,0,2,0,29,20,11,24,28,9,eat since 1800,0
+surplus,West Ridge,11,Fern,linen,31,28,0,0,0,28,16,10,24,31,8,,0
+surplus,West Ridge,12,Gale,mats,29,24,0,3,1,29,18,9,25,29,6,,0
+surplus,West Ridge,13,Holly,mill,37,24,0,2,0,29,18,11,25,30,7,rest since 1800,0
+surplus,West Ridge,14,Iris,reap,39,25,0,0,0,29,18,9,25,31,8,eat since 1800,0
+surplus,West Ridge,15,Juniper,thatch,24,14,0,0,0,29,18,8,28,27,7,,0
+surplus,East Orchard,18,Kit,linen,27,24,0,1,0,30,17,10,23,24,10,,0
+surplus,East Orchard,19,Linden,reap,38,26,0,0,1,30,17,12,23,33,6,eat since 1800,0
+surplus,East Orchard,20,Moss,thatch,37,20,0,3,0,30,20,10,21,31,11,,0
+surplus,East Orchard,21,Nell,mill,35,23,0,0,0,29,17,8,26,32,8,eat since 1788,12
+surplus,East Orchard,22,Oren,mats,36,24,0,0,0,29,18,10,23,23,8,eat since 1800,0
+surplus,East Orchard,23,Pip,path,36,25,0,0,2,29,19,8,24,30,7,,0
+surplus,East Orchard,24,Quinn,tend,28,16,0,1,0,28,17,8,26,26,9,rest since 1788,12
+surplus,East Orchard,25,Reed,table,35,21,0,2,0,29,19,8,35,22,9,,0
+surplus,East Orchard,26,Sage,water,27,18,0,1,1,29,18,10,24,28,8,eat since 1800,0
+surplus,East Orchard,27,Thyme,tools,34,23,0,2,0,28,17,9,24,25,10,,0
+surplus,South Meadow,30,Una,tend,34,19,0,2,0,30,18,8,27,33,8,,0
+surplus,South Meadow,31,Vale,path,31,24,0,0,0,29,17,11,31,27,10,eat since 1800,0
+surplus,South Meadow,32,Wren,table,37,24,0,1,0,30,16,12,29,23,8,rest since 1776,24
+surplus,South Meadow,33,Yarrow,thatch,32,21,0,3,1,29,17,9,28,32,9,,0
+surplus,South Meadow,34,Zinnia,water,28,21,0,1,0,29,17,9,20,32,7,rest since 1788,12
+surplus,South Meadow,35,Ash,reap,40,25,0,1,0,30,18,8,23,30,10,rest since 1788,12
+surplus,South Meadow,36,Bay,tools,39,29,0,0,0,30,17,10,27,29,7,,0
+surplus,South Meadow,37,Corin,linen,26,20,0,1,1,28,20,9,23,35,10,,0
+surplus,South Meadow,38,Dawn,mats,34,19,0,0,1,30,18,8,23,31,5,,0
+surplus,South Meadow,39,Elm,mill,36,28,0,1,1,29,18,9,26,30,8,eat since 1788,12
+surplus,River Bend,42,Flint,thatch,34,24,0,3,0,30,17,11,26,32,10,,0
+surplus,River Bend,43,Hazel,linen,27,24,0,3,0,29,17,10,30,33,8,,0
+surplus,River Bend,44,Ivy,table,32,26,0,0,1,30,17,11,26,33,10,,0
+surplus,River Bend,45,Jade,mats,38,24,0,0,0,30,15,11,33,31,9,rest since 1800,0
+surplus,River Bend,46,Lark,reap,31,17,0,0,0,28,18,7,25,32,7,eat since 1788,12
+surplus,River Bend,47,Maple,water,31,22,0,1,0,29,18,9,24,34,6,,0
+surplus,River Bend,48,Olive,path,40,27,0,2,0,29,17,9,24,30,7,eat since 1800 / rest since 1800,0
+surplus,River Bend,49,Poppy,tools,41,36,0,0,3,29,19,11,22,26,4,,0
+surplus,River Bend,50,Robin,mill,32,20,0,1,0,29,18,10,27,27,8,,0
+surplus,River Bend,51,Willow,tend,31,18,0,0,0,29,18,9,23,23,9,rest since 1800,0
+combined,West Ridge,6,Alder,tools,38,33,3,1,0,29,16,12,27,31,7,,0
+combined,West Ridge,7,Briar,table,41,24,0,1,0,30,17,12,29,28,9,,0
+combined,West Ridge,8,Clover,tend,29,14,1,1,0,29,17,11,23,36,6,,0
+combined,West Ridge,9,Dara,water,26,17,1,3,2,30,18,11,23,34,6,,0
+combined,West Ridge,10,Elio,path,38,28,1,1,0,29,19,10,22,33,7,eat since 1800,0
+combined,West Ridge,11,Fern,linen,34,34,0,2,0,28,17,8,25,28,6,eat since 1800 / rest since 1800,0
+combined,West Ridge,12,Gale,mats,27,21,1,1,0,29,18,9,23,29,5,,0
+combined,West Ridge,13,Holly,mill,39,28,1,0,0,29,17,9,33,33,10,rest since 1800,0
+combined,West Ridge,14,Iris,reap,35,22,0,0,1,29,16,11,23,25,9,eat since 1800,0
+combined,West Ridge,15,Juniper,thatch,31,15,0,0,1,29,19,8,26,32,7,,0
+combined,East Orchard,18,Kit,linen,28,24,1,2,0,30,18,10,23,25,8,,0
+combined,East Orchard,19,Linden,reap,41,30,0,0,0,30,16,12,26,31,7,,0
+combined,East Orchard,20,Moss,thatch,33,21,1,2,0,29,20,10,20,30,12,eat since 1800,0
+combined,East Orchard,21,Nell,mill,39,27,2,0,1,29,18,7,21,34,6,,0
+combined,East Orchard,22,Oren,mats,38,26,0,0,1,28,18,10,22,33,7,eat since 1788,12
+combined,East Orchard,23,Pip,path,37,27,0,1,2,29,17,9,24,31,11,,0
+combined,East Orchard,24,Quinn,tend,31,15,1,2,0,29,18,7,25,31,7,rest since 1800,0
+combined,East Orchard,25,Reed,table,31,20,2,1,0,29,18,8,24,36,6,,0
+combined,East Orchard,26,Sage,water,29,23,1,0,0,29,17,9,24,28,8,,0
+combined,East Orchard,27,Thyme,tools,34,19,0,2,0,29,18,8,23,24,8,rest since 1800,0
+combined,South Meadow,30,Una,tend,34,21,0,0,1,30,16,8,28,33,6,rest since 1764,36
+combined,South Meadow,31,Vale,path,36,31,0,1,1,30,15,12,31,33,6,,0
+combined,South Meadow,32,Wren,table,40,26,1,2,0,30,16,12,29,26,5,,0
+combined,South Meadow,33,Yarrow,thatch,28,21,0,0,0,29,16,10,23,32,6,,0
+combined,South Meadow,34,Zinnia,water,30,19,1,1,1,28,17,10,23,32,5,eat since 1788,12
+combined,South Meadow,35,Ash,reap,36,26,1,1,0,29,19,8,23,32,8,,0
+combined,South Meadow,36,Bay,tools,43,31,1,2,0,30,17,10,25,26,8,,0
+combined,South Meadow,37,Corin,linen,26,21,1,0,0,28,20,9,22,31,8,,0
+combined,South Meadow,38,Dawn,mats,39,21,1,1,0,30,18,9,22,26,5,,0
+combined,South Meadow,39,Elm,mill,32,25,2,2,1,29,17,10,23,32,7,,0
+combined,River Bend,42,Flint,thatch,38,26,2,0,2,29,17,11,32,31,10,eat since 1788,12
+combined,River Bend,43,Hazel,linen,23,16,0,1,0,30,16,12,30,26,6,,0
+combined,River Bend,44,Ivy,table,36,30,1,2,0,29,18,10,26,33,9,,0
+combined,River Bend,45,Jade,mats,37,22,1,0,0,30,17,11,25,24,8,rest since 1800,0
+combined,River Bend,46,Lark,reap,28,14,0,0,0,29,17,8,23,30,8,,0
+combined,River Bend,47,Maple,water,26,15,1,1,0,29,16,10,22,33,7,,0
+combined,River Bend,48,Olive,path,39,27,1,2,1,29,18,10,22,27,8,,0
+combined,River Bend,49,Poppy,tools,46,38,0,2,1,29,19,9,23,28,5,,0
+combined,River Bend,50,Robin,mill,31,17,1,1,0,28,18,9,29,30,6,,0
+combined,River Bend,51,Willow,tend,41,21,1,1,0,29,18,8,22,33,7,rest since 1788,12

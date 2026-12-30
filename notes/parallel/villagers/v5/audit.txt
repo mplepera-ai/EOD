@@ -1,0 +1,10 @@
+quiet {'completed': 1318, 'alerts': 0, 'meals': 1168, 'rests': 705, 'visits': 166, 'recalls': 0}
+shortage {'completed': 1297, 'alerts': 0, 'meals': 1167, 'rests': 707, 'visits': 172, 'recalls': 0}
+bridge {'completed': 1318, 'alerts': 0, 'meals': 1171, 'rests': 709, 'visits': 172, 'recalls': 0}
+relief {'completed': 1319, 'alerts': 0, 'meals': 1165, 'rests': 709, 'visits': 166, 'recalls': 0}
+crops {'completed': 1336, 'alerts': 8, 'meals': 1168, 'rests': 702, 'visits': 152, 'recalls': 2}
+shrine {'completed': 1318, 'alerts': 0, 'meals': 1168, 'rests': 705, 'visits': 166, 'recalls': 0}
+surplus {'completed': 1337, 'alerts': 0, 'meals': 1169, 'rests': 707, 'visits': 163, 'recalls': 0}
+combined {'completed': 1368, 'alerts': 16, 'meals': 1166, 'rests': 697, 'visits': 145, 'recalls': 3}
+Maximum ticks {'longest_care': 39, 'longest_alert': 70, 'max_assigned_wait': 88}
+AUDIT_OK 32 household runs, 576000 person-ticks, 24 crop calls, 72000 public samples, 6 negative controls

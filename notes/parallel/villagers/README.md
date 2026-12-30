@@ -1,6 +1,10 @@
 # Session 3 · Villager intelligence
 
-**[V4 · Village days](v4/README.md)** is ready for review. Press **D** in the direct scene to follow any of 40 villagers through the household rota. Select **West Ridge** on Quiet and watch Briar prepare a place for Alder before they meet. Press **V** to find the selected person’s next visit.
+**[V5 · Village trials](v5/README.md)** is ready for review. Press **S** in the direct scene. Watch Alder and Juniper leave their visit when a row wilts, Fern take two logs around a closure, and Gale finish the frame when Elio switches to water. Try **Shortage** for a missing tree and **Combined** for a temporary hold.
+
+[Watch 37 seconds](v5/trials.mp4) · [All 24 crop calls](v5/crops.csv) · [Individual results](v5/people.csv) · [Replay and review](HANDOFF.md) · [V4 handoff](https://github.com/mplepera-ai/EOD/blob/cf31e93574df7321c06ffa6b7903e46204deb0c3/notes/parallel/villagers/HANDOFF.md)
+
+**[V4 · Village days](v4/README.md)** Press **D** in the direct scene to follow any of 40 villagers through the household rota. Select **West Ridge** on Quiet and watch Briar prepare a place for Alder before they meet. Press **V** to find the selected person’s next visit.
 
 [Watch 32 seconds](v4/days.mp4) · [All 40 schedules](v4/quiet.svg) · [Individual results](v4/people.csv) · [V3 handoff](https://github.com/mplepera-ai/EOD/blob/8181ccd179838ace8eb3191a9859ccf4a791ca7e/notes/parallel/villagers/HANDOFF.md)
 
