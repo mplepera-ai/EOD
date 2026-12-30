@@ -83,9 +83,14 @@ static func _work(d: Dictionary, task: Dictionary) -> Dictionary:
 	var h: Dictionary = d.fixture
 	var tree := _tree(h,task.source)
 	var pace := Walker.new(Vector2i.ZERO,d.person.name_seed).pace
-	var approach := _leg(d.worker.pos,tree.pos,pace)
-	var ticks: int = approach.ticks
-	var legs := [approach]
+	var start: Array = d.worker.pos
+	var ticks := 0
+	var legs := []
+	for end in d.get("approach_via",[])+[tree.pos]:
+		var approach := _leg(start,end,pace)
+		legs.append(approach)
+		ticks += approach.ticks
+		start = end
 	var remaining: int = h.home.required_timber-d.at_site-d.in_transit
 	var units: int
 	if task.kind=="haul":

@@ -4,6 +4,8 @@ const Playback = preload("playback.gd")
 const Book = preload("res://presentation/read_models/village_book.gd")
 var choices := preload("choice_panel.gd").new()
 var open_button: Button
+var crew := preload("crew_panel.gd").new()
+var crew_button: Button
 var scene: Node3D
 var pause: Button
 var speed: Button
@@ -81,6 +83,8 @@ func mount(host: Node3D) -> void:
 	details = label(card, 338, 15)
 	button(bottom, "›", 40, next_person.bind(1))
 	follow = button(bottom, "", 103, func(): scene.follow = not scene.follow)
+	crew_button = button(bottom,"Crew  ·  K",108,open_crew)
+	crew_button.add_theme_color_override("font_color",Color("ffda88"))
 	timeline = ProgressBar.new()
 	add_child(timeline)
 	timeline.max_value = Playback.Journeys.WINDOW
@@ -92,6 +96,13 @@ func mount(host: Node3D) -> void:
 	scene.add_child(choices)
 	choices.mount()
 	choices.closed.connect(show)
+	scene.add_child(crew)
+	crew.mount()
+	crew.closed.connect(show)
+
+func open_crew() -> void:
+	crew.open()
+	hide()
 
 func open_choices() -> void:
 	choices.open(scene.review, scene.play.source.names, scene.selected, scene.play.current.tick)

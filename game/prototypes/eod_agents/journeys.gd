@@ -103,7 +103,7 @@ func advance() -> Dictionary:
 			return {}
 		var w: Dictionary = session.display_state().world
 		if tick % Routes.Config.CADENCE == 0:
-			frame.review = Visits.project(w, session)
+			frame.review = Visits.schedule(w, session)
 		frame.cells = w.spell.cells
 		obstacles = Routes.obstacles(w)
 		for id: int in walkers:

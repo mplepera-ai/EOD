@@ -102,6 +102,12 @@ static func length_cm(delta: Vector2i) -> int:
 			hi = mid
 	return lo
 
+# Both a village leg and a crew approach spend the same integer budget.
+static func toward(origin: Vector2i, target: Vector2i, budget: int, distance: int) -> Vector2i:
+	if distance<=budget: return target
+	@warning_ignore("integer_division")
+	return origin+((target-origin)*budget)/distance
+
 func step(t: int, obstacles: Array, occupied := {}) -> Dictionary:
 	var sample := {"path":[pos], "decision":0, "action":"idle", "phase":"home",
 		"loaded":false, "budget":0, "end":-1, "reason":""}
@@ -128,10 +134,7 @@ func step(t: int, obstacles: Array, occupied := {}) -> Dictionary:
 		var target := remaining.front() as Vector2i
 		var delta := target - pos
 		var distance := length_cm(delta)
-		var next := target
-		if distance > left:
-			@warning_ignore("integer_division")
-			next = pos + (delta * left) / distance
+		var next := toward(pos,target,left,distance)
 		if next == pos and distance > 0:
 			break
 		waiting = Routes.obstruction(pos, next, obstacles)

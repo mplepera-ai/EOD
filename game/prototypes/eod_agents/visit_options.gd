@@ -2,6 +2,7 @@ extends RefCounted
 ## Read-only question at a committed maintenance boundary. If neighbors with a
 ## meal or mat were still free to visit, who could meet without displacing an
 ## existing visit? No change is submitted to the session or the walkers.
+const Care = preload("care_priority.gd")
 const Daily = preload("res://simulation/humans/daily_life.gd")
 const Context = preload("res://ai/humans/action_context.gd")
 const Selector = preload("res://ai/humans/utility_selector.gd")
@@ -95,4 +96,13 @@ static func project(world: Dictionary, source: RefCounted) -> Dictionary:
 			var r: Dictionary = rows[v.id]
 			if r.partner:
 				r.mutual = r.proposal.selected_action=="socialize" and rows[r.partner].proposal.selected_action=="socialize"
+	return rows
+
+# Keep the raw preference trace separate from the decision that can run.
+static func schedule(world: Dictionary, source: RefCounted) -> Dictionary:
+	var rows := project(world,source)
+	var plan := Care.schedule(rows)
+	for id in rows:
+		rows[id].scheduled = plan[id]
+		rows[id].visit_agreed = plan[id]=="socialize"
 	return rows

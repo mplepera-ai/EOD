@@ -1,26 +1,14 @@
-extends CanvasLayer
-## Modal inspector for the direct prototype. Clock and camera stay put.
-signal closed
+extends "inspector.gd"
 const Cases = preload("choice_cases.gd")
 const Model = preload("choice_model.gd")
 const SIZE := Vector2(990,596)
-const PAPER := "fff3d8"
-const GOLD := "ffce7e"
-const MINT := "8ae2c0"
-const MUTED := "b3cfc5"
-const INK := "163733"
 const TABS := ["Forester","Carrier","Fern","Village records"]
 const OFFERS := [["Meal available","Path to tree open"],["Mat available","Timber ready"],["Gale available","Cairn open"]]
-var page := Control.new()
-var veil := ColorRect.new()
 var tabs := []
 var switches := []
 var nav := []
 var slider := HSlider.new()
 var reset: Button
-var back: Button
-var font: Font
-var bold := FontVariation.new()
 var current := 0
 var templates := {}
 var model := {}
@@ -30,46 +18,10 @@ var names := {}
 var person := 0
 var tick := 0
 
-func _style(color: String, radius := 9) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(color)
-	box.set_corner_radius_all(radius)
-	return box
-
-func _button(caption: String, rect: Rect2, callback: Callable, toggle := false) -> Button:
-	var b := Button.new()
-	page.add_child(b)
-	b.text = caption
-	b.toggle_mode = toggle
-	b.position = rect.position
-	b.size = rect.size
-	b.add_theme_font_size_override("font_size",16)
-	b.add_theme_font_override("font",bold)
-	b.add_theme_color_override("font_color",Color(PAPER))
-	b.add_theme_color_override("font_hover_color",Color.WHITE)
-	b.add_theme_color_override("font_pressed_color",Color(INK))
-	b.add_theme_color_override("font_hover_pressed_color",Color(INK))
-	b.add_theme_stylebox_override("normal",_style("30564e"))
-	b.add_theme_stylebox_override("hover",_style("407568"))
-	b.add_theme_stylebox_override("pressed",_style(MINT))
-	b.add_theme_stylebox_override("hover_pressed",_style("a1f2d4"))
-	b.pressed.connect(callback)
-	return b
-
 func mount() -> void:
-	hide()
+	mount_page(SIZE,_paint)
 	for key in Cases.KEYS: templates[key] = Cases.make(key)
 	templates["initial"] = Cases.make("carrier",false)
-	layer = 5
-	font = ThemeDB.fallback_font
-	bold.base_font = font
-	bold.variation_embolden = 0.7
-	add_child(veil)
-	veil.color = Color("091e20ad")
-	add_child(page)
-	page.size = SIZE
-	page.draw.connect(_paint)
-	back = _button("Back to village    ×",Rect2(780,22,178,40),close)
 	for i in TABS.size():
 		tabs.append(_button(TABS[i],Rect2(32+i*234,81,224,42),select.bind(i),true))
 	page.add_child(slider)
@@ -91,15 +43,6 @@ func mount() -> void:
 	reset = _button("Reset inputs",Rect2(56,499,346,42),select.bind(-1))
 	nav.append(_button("‹   Previous",Rect2(56,488,164,42),_step.bind(-1)))
 	nav.append(_button("Next   ›",Rect2(238,488,164,42),_step.bind(1)))
-	get_viewport().size_changed.connect(_fit)
-	_fit()
-
-func _fit() -> void:
-	var size := get_viewport().get_visible_rect().size
-	veil.size = size
-	var k := minf(1.0,minf((size.x-24)/SIZE.x,(size.y-24)/SIZE.y))
-	page.scale = Vector2.ONE*k
-	page.position = ((size-SIZE*k)/2).round()
 
 func open(rows: Dictionary, roster: Dictionary, selected: int, time: int) -> void:
 	records = rows
@@ -110,10 +53,6 @@ func open(rows: Dictionary, roster: Dictionary, selected: int, time: int) -> voi
 	tabs[3].text = "Meals and rests"
 	show()
 	select(0)
-
-func close() -> void:
-	hide()
-	closed.emit()
 
 func _input(event: InputEvent) -> void:
 	if not visible or not event is InputEventKey or not event.pressed or event.echo: return
@@ -166,14 +105,6 @@ func _recalculate() -> void:
 	result = Model.evaluate(model,hold)
 	page.queue_redraw()
 
-func _box(x: int, y: int, w: float, h: int, color: String, radius := 10) -> void:
-	page.draw_style_box(_style(color,radius),Rect2(x,y,w,h))
-
-func _line(x: int, baseline: int, text: String, pixels: int, tint: String, strong := false, limit := 0) -> void:
-	var face: Font = bold if strong else font
-	if limit: assert(face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x<=limit,text)
-	page.draw_string(face,Vector2(x,baseline),text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels,Color(tint))
-
 func _paint() -> void:
 	_box(0,0,990,596,"102d2c",20)
 	_line(32,51,"Villager choices",29,PAPER,true)
@@ -218,20 +149,23 @@ func _record() -> void:
 	var neighbor: String = names.get(r.partner,"a neighbor")
 	if r.partner:
 		_line(56,371,neighbor+" was 5 m away.",18,INK,true)
-		var reply: Dictionary = records[r.partner].proposal
-		_line(56,402,neighbor+" prefers",16,INK)
-		_line(56,429,Model.title(reply.selected_action,actor),19,INK,true)
+		_line(56,402,neighbor+" is scheduled to",16,INK)
+		_line(56,429,Model.title(records[r.partner].scheduled,actor),19,INK,true)
 	else:
 		_line(56,371,r.excluded,18,INK,true)
 	_line(56,471,"Meals and rests    ·    %d of %d"%[records.keys().find(person)+1,records.size()],15,"337663")
 	var f: Dictionary = r.proposal if r.partner else r.original
-	_outcome(f.selected_action,"If the visit were offered" if r.partner else "Original offers only",f.tie_break,neighbor)
+	_line(470,181,"SCHEDULED FIRST",14,MINT,true)
+	_line(470,217,Model.title(r.scheduled),26,PAPER,true,456)
+	_line(470,244,"A visit cannot replace a meal or rest.",16,MUTED)
 	for i in 3:
-		_bar(i,[selected,"socialize","idle"][i],f.candidates,r.excluded,neighbor,f.selected_action)
-	_line(470,506,"HOUSEHOLD    /    PREVIEW ONLY",13,MUTED,true)
+		_bar(i,[selected,"socialize","idle"][i],f.candidates,r.excluded,neighbor,r.scheduled)
+	_line(470,506,"BEFORE MEAL AND REST PRIORITY",13,MUTED,true)
 	var message := "No additional visit offered."
-	if r.partner: message = "Both prefer a visit." if r.mutual else "No mutual choice to visit."
-	_line(470,536,message+" The original job stays.",16,GOLD,true,465)
+	if r.partner:
+		message = "Both wanted to visit." if r.mutual else "No mutual choice to visit."
+		if f.tie_break: message = "Tie broken by seed. "+message
+	_line(470,536,message,16,GOLD,true,465)
 
 func _outcome(key: String, reason: String, tie: Dictionary, neighbor := "Gale") -> void:
 	_line(470,181,"PREFERENCE",14,MINT,true)
