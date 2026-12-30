@@ -1,0 +1,31 @@
+Starting commit cb8ef98247f4fae7c9b9b0da69986e96a2addb0f
+7d410b7083da217cbdffc9a75e4d70c2344489b9
+72cea7d3be028667e4ca7e94a1e9ec8c4d8dc3f9
+B1 source is an ancestor of the starting commit, exit=0
+B1 handoff game diff exit=0
+game/prototypes/eod_build/clearing.gd: OK
+game/prototypes/eod_build/first-home.json: OK
+game/prototypes/eod_build/receipt_strip.gd: OK
+game/prototypes/eod_build/scripted_workers.gd: OK
+game/prototypes/eod_build/test_timber.gd: OK
+game/prototypes/eod_build/timber_run.gd: OK
+game/prototypes/eod_build/worksite.gd: OK
+game/prototypes/eod_build/worksite.tscn: OK
+notes/parallel/building/HANDOFF.md: OK
+notes/parallel/building/B1/README.md: OK
+notes/parallel/building/B1/capture.txt: OK
+notes/parallel/building/B1/carrying.png: OK
+notes/parallel/building/B1/first-timber.mp4: OK
+notes/parallel/building/B1/parent-suite.txt: OK
+notes/parallel/building/B1/prototype-suite.txt: OK
+notes/parallel/building/B1/startup.txt: OK
+notes/parallel/building/B1/test-timber.txt: OK
+Fixture vs docs cmp exit=0
+f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff  game/prototypes/eod_build/first-home.json
+b2run/b1-before.txt vs B1/test-timber.txt cmp exit=0
+B1 checks=427 failures=0
+b2-pass1/test-timber.txt vs B1/test-timber.txt cmp exit=0
+B1 checks=427 failures=0
+b2-pass2/test-timber.txt vs B1/test-timber.txt cmp exit=0
+B1 checks=427 failures=0
+55f97df754ac87df05af9aaed6daedb83950aef75127ff6abbebd58e9412e1ea  notes/parallel/building/B1/test-timber.txt

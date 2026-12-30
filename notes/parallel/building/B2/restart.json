@@ -1,0 +1,70 @@
+{
+  "cargo": [
+    "302-1",
+    "302-2"
+  ],
+  "carrier": 202,
+  "custody": {
+    "claim": {
+      "expiry": 96,
+      "id": 27,
+      "revision": 80,
+      "task_id": 605,
+      "units": 2,
+      "worker": 202
+    },
+    "holder": 202,
+    "logs": [
+      "302-1",
+      "302-2"
+    ],
+    "permit": 29,
+    "pickup": 29
+  },
+  "delivered": [
+    "301-1",
+    "301-2",
+    "301-3"
+  ],
+  "format": "eod.b2.detached.v1",
+  "last_receipt": 29,
+  "loose": [
+    "302-3"
+  ],
+  "next_command": "move",
+  "owner": 202,
+  "packet_bytes": 5028,
+  "packet_sha256": "08b3dc004305676c9b5b2949051d1c8524d70abf9358bc5c982d2aad4ee9d2ad",
+  "permit": 29,
+  "phase": "to_plot",
+  "positions_cm": [
+    [
+      201,
+      885,
+      300
+    ],
+    [
+      202,
+      871,
+      397
+    ]
+  ],
+  "reserved": [],
+  "seed": 104,
+  "sha256": "b095aa3dd47c544c47104ed8bed0f76b2c530cd1d28e8ed31e5852a631b3a2ce",
+  "task": 605,
+  "tick": 95,
+  "trip": {
+    "from": [
+      960,
+      405
+    ],
+    "pace_cm": 45,
+    "progress": 2,
+    "ticks": 14,
+    "to": [
+      335,
+      350
+    ]
+  }
+}
