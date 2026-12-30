@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ACCESS parcel conflicts=268 exits=2 seats=6
+MESH parts=168 levels=9 aisle=160cm
+CASE hall ticks=81 installed=12 labor=8 gathering=6 shelter=0 holds=[]
+CASE skeptical ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+CASE home ticks=35 installed=6 labor=4 gathering=0 shelter=1 holds=["timber", "labor"]
+CASE divided ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE shortage ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["timber"]
+CASE declined ticks=3 installed=0 labor=0 gathering=0 shelter=0 holds=["no_volunteer"]
+CASE blocked ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["access"]
+CASE interrupted ticks=8 installed=0 labor=0 gathering=0 shelter=0 holds=["route_closed"]
+CASE withdrawn ticks=15 installed=2 labor=1 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE inspection ticks=81 installed=12 labor=7 gathering=0 shelter=0 holds=["inspector_declined"]
+CASE quiet ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+PLAYBACK events=230 cases=11 schedules=2
+B5 checks=14719 failures=0

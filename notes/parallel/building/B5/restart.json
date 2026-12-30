@@ -1,0 +1,1020 @@
+{
+  "format": "eod.b5.detached.v1",
+  "runs": {
+    "blocked": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 0,
+          "missing": 0,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 0,
+          "owner": 91052,
+          "reason": "access",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": false,
+          "site": 91000,
+          "stage": "proposed",
+          "stock": [],
+          "units": 0,
+          "used": []
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 12
+      },
+      "fingerprints": [
+        "d49d393b8cf1a61301d2fb3ed75873579e3de52b38c2e300bd4afceb39e09c2f",
+        "3bd67f07aba8f09594ba3ffc2ae07f7d2c281ff99f104986e17d049ad783139b",
+        "8d9a6760b570ae13126d5ccf3e77cab045af612ad5e8883ea179bd9613213b72"
+      ],
+      "holds": [
+        "access"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": [
+        "store-01",
+        "store-02",
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "declined": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 0,
+          "missing": 0,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 0,
+          "owner": 91052,
+          "reason": "no_volunteer",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": false,
+          "site": 91000,
+          "stage": "proposed",
+          "stock": [],
+          "units": 0,
+          "used": []
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 12
+      },
+      "fingerprints": [
+        "ae82083338c5c0221bec05531aa80911d5341779635f13b7a2c58208af3bf315",
+        "98615c381ad31620aa8cc9adc49030df663382698266c1cd74248e8d4d733b6f",
+        "2b006395b770614f0f0f7597e478d61bd6c2153711b42fdefb465554d6b01d2e",
+        "775e5efed92d4ac596decaa2ba89d505b5d79eaafbd5b1e089f32bd8b9cebe4f"
+      ],
+      "holds": [
+        "no_volunteer"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": [
+        "store-01",
+        "store-02",
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "divided": {
+      "cards": {},
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 12
+      },
+      "fingerprints": [
+        "10d2111c21c39395a38e4ff7c5f082a73f19a9f1d545afdff6a7e3b834b569c3",
+        "f08e431b774bad0e4cc03fa344bdb7449e6b2c683ba2441c06a7cb9711806893"
+      ],
+      "holds": [
+        "insufficient_support"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7,
+          9,
+          12,
+          13
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": "insufficient_support"
+      },
+      "yard": [
+        "store-01",
+        "store-02",
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "hall": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 8,
+          "missing": 0,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 0,
+          "owner": 91052,
+          "reason": "in_service",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": true,
+          "site": 91000,
+          "stage": "open",
+          "stock": [],
+          "units": 6,
+          "used": [
+            "store-01",
+            "store-02",
+            "store-03",
+            "store-04",
+            "store-05",
+            "store-06",
+            "store-07",
+            "store-08",
+            "store-09",
+            "store-10",
+            "store-11",
+            "store-12"
+          ]
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 6,
+        "held": 0,
+        "incoming": 0,
+        "installed": 12,
+        "labor": 8,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 0
+      },
+      "fingerprints": [
+        "7a4917933ca7a1394783b5dfcb5abae3d2ec0b643c9fc416fbaf2a468607d0ca",
+        "cbf17ac40c23189e7ca74179e87f2e36528db33c113e29c100c4b52af47d8632",
+        "6a612af671c5f506a898bd1374fc09286cf83218248609c964494333a765e4c3",
+        "f084f158f8c995414cb0d7706a6bc418d24b07c276873db24ddd650479640803",
+        "048a13fb2a976ba51170239d36fd1e1eee71dc4879168788bbddcda7bc67eede",
+        "f670d811efc598503e79ff14c11df8271f006d7bc7aa61c021b31c1d96a94464",
+        "cb8e4a17a27b2d1ba4e158db98a866c5124f6937026be02c4bb3db86abbdfd9a",
+        "1015e0eb3a3f65d26e85f54ef2fb9c9f734ab472d00f89bb98fc31aca7134fe6",
+        "8a25499d788d6dd5525a2cf510f6b873d19bea03327c7f38d653374b33bb134a",
+        "30c2538e1656340f94eb949879fde3874c7afae6a1f49e521628d613eaa63a62",
+        "8011c4c7a5ad88bde541276907ef0a8bf6a4e40ef5ed2f9f2803c7582ffb5591",
+        "de0e0064394a871cbb41932277c90a174bed907a83d33bf51c1ad35720709ecd",
+        "ed0a9728895a13b2582261c9447a9154379fe0e360be7638ec1f447a33f36af2",
+        "47b40f1c0e6a49e06c7b7e08d4e9cd93bca0607b4a2a9a556b4bac1f9aa9d913",
+        "ce6dd6ca18ba8a22a46d607f2bbdc13f436706dc10d67b96d6315a91ae8c84ae",
+        "eddbcf42103b30c9d1822452aaf64bf2096662cef7c19aa6ae605b96746a6282",
+        "abe2212ceb64cb04fcea61cb3f66efede721e817fcd6b2f488b4a85e41e7c484",
+        "b9df9bfbfbfbe5098d47da66f58a3e57c5b7768658ed4a7c3b80ae6da6b627fa",
+        "4e5082c6693e8abc609480c6dc2261d331ba8743743bbb5b55a46e9b8735c583",
+        "1533d8a3d0befbdbca9871885574fe10a0a1856fb98118939c109b1f478bcc64",
+        "c2ac6fe1de33e0d2df23f1e04cacba3d2206d78332c3cb7f4f2fac7d1a8cdac7",
+        "5c1b397dbceffdae468ac250568316b3f57fda4d58a09d40aa46387b7bdc21f4",
+        "4972b4661701d5561673547c047500d65779d23c6a64ef321be9b19ec9f2f1b9",
+        "484075b29957aee1ca942dd0e864a63760ad56082533555c01f070fa106868d8",
+        "d1dc96631dedbc666bad496ceba8bc76fe9860ad57fe1c0814b3b18abd4a3820",
+        "e17c95b5c9f3f37e7eb813da36c591e24eaa80d449e7b60508fdd5b6fdad0087",
+        "6d6bb12c304cc699bb88758da885e225e77a94ebfb37bbd6c0122eb5e0378de5",
+        "be8ca3b6209cad35e8901eee5a904920ca2945796d853cc075fb9ff13725ef73",
+        "2af07c9016e9a817c8278339796ae8ed222c383ad6b0d499bc530c443f8b1a0b",
+        "3cdfb06717d99296f6cd6e1c5686bd99ef23e2e62bf7936a5457246c9854a9fb",
+        "417accecaed1ea69b2c1943db8dea21eebfcf0aaa449460b13322b3720b4c8ee",
+        "c49dfa7807311857ab97b8b270bd9f060915004fd888891a47a3782315258547",
+        "307d065d40c5b9529c24119365ecf932fe8383b433aa5abb21a8a7acc87fcfbc",
+        "520dc7783ed61316e42863ebf94472d3d50a59be58a112b690173d1e7d92ae5b",
+        "450c30d60aca0b54f6d7a36cbb97126c0cfc99785a5a1779e243d5fa604f7872",
+        "5015e1b121cfa1d583da91369c0281eb720abd9bf0024953b03eb52ab6ef414a",
+        "138c9cbaf59526db3c62ed9e9067e1ca92aba5d771b5810eb1f8936e009c920a",
+        "22770563f470ed4b2bbfb96d309b79051bf1f22061e44343af7c755f49ef2b51",
+        "6c25c3d401ca2787aa2b0721f8c0be85a64284f035abbba1c0d15de39048f0bc",
+        "d969e818be514b81793cf1a9a663c527512e6e3bc4e138d467865cf25ab14de7",
+        "b1c424472415fc9132bb7a5a0068e1204c0d2ac661d6d45cbc00e8f231f7dae5",
+        "b7a48bfe2a3f8da8d90a13de7bdede9f2c6eda2df763596c4d8db80f55bf608a",
+        "5e55a460e276bd4459a5fafe4a0a377ba1be31cdd4911dbec434cafad9513885",
+        "986068974776d9f815cd0d29dcc7b0ac6b8771aba1fafa582856d3d5af251e22",
+        "6a972bed54de3b11b7af1df3c07cff6706ca43cc65ff55d871832cfa1f6bfe2d",
+        "059fe9dd53aed736a63e886cead42d9eb96d22651e3bf2b9b8d294c34fe13ab7",
+        "651afbe081dc74753560417c72584c63aface3776639499d42ca3ce124169d30",
+        "5920a47ebfcd1c3ee699039d08959ee1f81e06d656ec9f1e3ecd5306cd9ade46",
+        "673cb1b75fba0c4c80a9f4abbe9fb86755225256640acdac3a49ad955e879bd2",
+        "1466faac0b559d6dd1f26d593493942c2a4f698880b98f6183c1b8a9af9babe1",
+        "355ab99e63bf378dca1cb2a0aaecf494971d057daf696a0f48ac9c3600130f48",
+        "54080692290b01ef81313e22bd88eb076ffa824aa0a9c2260df93f185276e40e",
+        "62b5583178a90dbcca1fe0bb428e3c7e303e864aed242ba6c7faaf276a112015",
+        "b23176c45dec7f7c5bdb54320da861d6dabcbdad0d08c93e4d8106ac55014e1b",
+        "d7892b12f5cd6595c1b742bc3d7b60e60ce20344eb47ab847985d20f439dd09b",
+        "756f3ca7e419b86b6d7063cb4f59dd2e50806bb6eb40260c740dac0b146b2ac0",
+        "d142f41433f935fd2a8638768cb1891f1eb559b365d0b6aa127dbcbec088fb10",
+        "d85be203722aa5fc69f2a4db02eafe4e851cf9c479b28b28324243e07d88acd7",
+        "15b66ae13b62b281969f427d26d028dc0f4b3b5fab02969c44f6fccf8fe303f8",
+        "e240d64631e5b9fb10bec1e0561344f09704e8ff626715b08c8c186b5d4ce7d7",
+        "f362cf71dc70cb2fd7f49e36ba0664de1856e87619c49388094fb8d685bd0aaa",
+        "a51bdbf6034457ac13ff82127ea869bff64c73a08a3742e29ffee01102a190ea",
+        "66d6189a2b2415b8efa430b85f5984d3c2326d99cd0fc0ffa5a61e75f14ec88e",
+        "6d48b8d2c892151ae6fbe19f6170b5531f2a5f939bf4190801f072241611f985",
+        "74313671adbbed4ee32c601ffd2a45cb4ff5ffd659244d982bed87067912c8f0",
+        "8f401f2e7b3eb3c4a6a987e2d2672a7d34e5d6a963942b62e4ff10627dd41a7e",
+        "4c308a75db3845324a0a457d29b5f16b64a3f2d8f0232618e684ffa4e6bc346f",
+        "ba5711fe71dd9ec45ca35bf4158f6d2e81920b287992db0006c3cc439796dd14",
+        "f5fa0e9f3119dc01529c9f1da6aa8165c3234ee109f90834b764378aa5e11ee0",
+        "526292f6840a5c07c050347a0bf2d4ade8f4fad3015652aec60d76b3f305f2a8",
+        "bbfaa3fc78b25d430d93d1b4ea805590da056ada47c0f5abb31883c41ca55ff6",
+        "f98aa0090173c0630722bad63d6a56792ebd1805073fb294972252bfdc75e0ca",
+        "e46076e69fef38b70285ad83c966e2352516f482b0c751483fd5afeeb2480285",
+        "1c53580f7fe64d9c3a0799a642476bc133d11b16162116809b609343bf9f5bfc",
+        "d17d6befe970c025016c99d37d1896e676e06b5908e430ec0466b448e8c86842",
+        "f607e99c5a022a9873d0ade9edca42378a354a5daf2ea477c0c21b007aaf6c1a",
+        "8493e20cee8a2dd4d68484fc80df65f6343f59f2c5369cfd22cf9c34900416a4",
+        "025cb9a469aad3b0e475466749a00755a535a170ff78ffcff2a104d609e53ce5",
+        "3b0dbe7ca80c6c4f041a726de8b4a8e0c7c087b5486345477b1995a350cce2af",
+        "1f5d5f133af02401788ab0a7778289f56b59edc60ac228e207648a23f956a952",
+        "c1a24626bdb17e9727efa089d1cca5827b76be28b38e1c4f52cbdc1b33290877",
+        "969eca3ba8ed097e907fab375a8ab37f4437ca1a5222550b04e4033c963627a3"
+      ],
+      "holds": [],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": []
+    },
+    "home": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 0,
+          "missing": 6,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 0,
+          "owner": 91052,
+          "reason": "timber",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": false,
+          "site": 91000,
+          "stage": "proposed",
+          "stock": [],
+          "units": 0,
+          "used": []
+        },
+        "91050": {
+          "active": false,
+          "damaged": false,
+          "labor": 4,
+          "missing": 0,
+          "name": "Cottage",
+          "need": "shelter",
+          "next_cost": 0,
+          "owner": 91051,
+          "reason": "in_service",
+          "required": 6,
+          "required_labor": 4,
+          "reserved": true,
+          "site": 91050,
+          "stage": "occupied",
+          "stock": [],
+          "units": 1,
+          "used": [
+            "store-01",
+            "store-02",
+            "store-03",
+            "store-04",
+            "store-05",
+            "store-06"
+          ]
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 6,
+        "labor": 4,
+        "lost": 0,
+        "shelter": 1,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 6
+      },
+      "fingerprints": [
+        "7b10d36218b6ac7ef6fd2ff81aeac33ead4ac67a795cbcaba636d5f371d0fc6b",
+        "9fdbbbe0b5d410e1f240e37960373a1e1f8406828501e8003fa034bb459e356c",
+        "b5999f048bdb89c44f6538376936a177655b50fd7f9db81e954d25017db332ce",
+        "b624ee8a17893763f6b9babf50df5386b3ac1a3e4ae65438f805864f37a15314",
+        "ea7c8f4e21c0ef6eefe0523002d171f3afaecb26fa04ab1e4396a467dd4903d7",
+        "7c7b4b3d4a6793eb2f334984b6fa0540eda631a7be47066dafc25bcd96de79c9",
+        "087a26b762c092cab02fa97d56059806754930cafb2afd76ca2f33336d838618",
+        "7ca44e75ced108a68cde93c4ce7892d28e8cbe80f725518130d8e0363a7c2eea",
+        "22bed87eaf20f8fbc628147e9311f3dea5921254071652372b167b5280a2b104",
+        "8632037a7226d716e778a0f522df414ffb88b2897a889550e94752e2ef8f4d46",
+        "a7dd075a75ca3f6a1af8e9d286eebebaeda3bb7e5dda36209c7d0721c8afe5e1",
+        "0c92053d8782477ce39996098a8dd2bf37dda7a2cc834e9094576e1b3ba3c145",
+        "26618a772cf5b0ee5c3ca8d1a5416cab0b2ba631ff29059ad2ec65f7efd20bed",
+        "56665b6804cd6a28fed559efffcda09f5b281109b7381fd728a0f3e2025f6614",
+        "7eb56acb449ddff1dcc1ed18587f0cf5dc4b4c74206906206d35663eb90e7c39",
+        "8510530258a65941dd63e76d0c5e1ecbd0e5bcb6cc0245e4f8e28cff06eb4265",
+        "bf25d575345bf5e93ddf1facdee58a0278b3c3b05a7606d0fb00180d3b7f6f6c",
+        "e3f14ab2f66973c199d9b9e9e9bfc4a8c2bb51ac370a513d7e5f62fa526d2cf6",
+        "bc7788e3dbd163c35f0591c6007c530ea2fee56ba27719bc721ea4c5ddf6f4ac",
+        "96a7be183ca4cfd2faf07335d1725c96cb9bfb52569f337d34853303352c1cbe",
+        "abb03a4d8f6e032eebc6149b43ea72d72175cfcf9a098f1470e9bf5406b82b98",
+        "92bd7d353019fd1044eba263271928457690769511498ae1c2b1c9d564c552e4",
+        "2e4003cd8df470651b19da7dc9ebd17ee51bf0199d41282a0701b997dd4e2aad",
+        "24c6de4b94c6cd09c190fd80604a777cf95a6498e0c3552e3be121d9347ad850",
+        "435e00fd7327fed3dc5f1792616cdfe30b8d7ca2959208cf0b484ee4a96cbc53",
+        "a9a62f410e40a3e11b1e52c2c1b80096ec98db6a6af7c446c108976f773360fa",
+        "7298f549c8fdb2cd19e99271a79b23fda379cb0d32beac67d85f663871a9c70b",
+        "a6ae7666db092cf5513abd21c1f1ef9bebe7977eb2cb282442fddcb3de895315",
+        "4462e6f00c2c48145e5785e0b34ba14c740b078c39d946bdacecc85431bdd933",
+        "4e7dd764ebb493a68701fad5b1cce82f24cf53c35ceaa70346fc6aac7e5db421",
+        "a99721094de74f07f48dbf6515318dd851b1978141f9c62987088e36cd4d3031",
+        "e894e775ca5de0bc6ec157fb4bd6746b918b1142b87cfe2e98b3a4ca829c18de",
+        "f4926029f7c943bc91e2b3567860fb30994c6d22d0cda711b280727c20c28028",
+        "0a8145f460f065ffddc7fa0096024d22a1e3c935dc5acc5e12f00bdc5830834a",
+        "7c20223afa24531b4d9755bdf56ae2d5140b947da510937c6034fe11e7ab5227",
+        "6e569b25c59c8cdaf14556114c91fb1a1a4f3c4ea79bd790748cec3f1d90abf2"
+      ],
+      "holds": [
+        "timber",
+        "labor"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": [
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "inspection": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 7,
+          "missing": 0,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 0,
+          "owner": 91052,
+          "reason": "inspector_declined",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": true,
+          "site": 91000,
+          "stage": "secured",
+          "stock": [],
+          "units": 0,
+          "used": [
+            "store-01",
+            "store-02",
+            "store-03",
+            "store-04",
+            "store-05",
+            "store-06",
+            "store-07",
+            "store-08",
+            "store-09",
+            "store-10",
+            "store-11",
+            "store-12"
+          ]
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 12,
+        "labor": 7,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 0
+      },
+      "fingerprints": [
+        "e2ac640fb2043ba1351d5a90bb445daa8cf3f6334dcc3f8d6071535f74902875",
+        "21ae9f550de562540baa82c4aec3028b7b8ad9a6b852475d42dcf1fb294ad77f",
+        "c0e265e9fcecfe20425b683b4fdfdd99c0f2bb2075bbc14b83b17b71689bfc27",
+        "c6d603dbc123a20530918b6cb6f676e3b86ea188bee201a786e473a5ccd294cb",
+        "4809bbef67c5075c3690d0fe75c995cd7ab338320bf1edf44f4fb58a1b2d0f97",
+        "d6c0b81d032f6525bbf4711ed39094450243442870a091b10a9a0a1710deda39",
+        "f8a544b05f18bf69e359da510ca3a6e808b5dfc74e461b07c5a13f1d4d52c969",
+        "0dfa7d13e4b239458692cb2393fd69a91a9faacaa17bcc4f3108f3fb00ea4a49",
+        "374902c49850efc0f16fb4e99e3feddd858a57238ef798d04d120ec602b8091f",
+        "a2af86a6b268bd25e05a1424035a13ee1eb8ba9b2ce90186a5d3fd2af7459659",
+        "ea548e6a262b1c5c166dd92c6363f34436d16f42b7a192d75a3955aa80d6897a",
+        "5c2277d3d43f45764ef569dd77c4f8745abbfbd62f9fefc682b862b7cc83a3de",
+        "3985c6d8d199e4fcb77d6f3b462d91d40bea74580b95d0ed3f50218802387778",
+        "edcacae11af47b396f6aeac5797c833911ae0fd5c1e92438e621f941f10f2b85",
+        "153e143d3b2102c25abc17fd2166047c6080e97dd278f8a4caeaf0b8253270ab",
+        "e9ac6d2703b1a1adaf45e5f8b12e733bce4644c98e1521c57d226ebe3224e748",
+        "8b9cf42fe607ffd234fccf9948c928885f23ee285dd2475f191ef605be4893b1",
+        "3c8fbed81eded037bd8c26cbbd08cf69c4111ad9603320aa30dac15351825400",
+        "1359d812d491a9d0718abb9983781e13a6a037abe2476add4a004dcc52aa9743",
+        "442d0f2c89164dfbb57232ec354eb031eeb6e08f8ffa652f2d4d89ddd3c0ef90",
+        "39ec0f4d194c212a9130dd29dd09a57d72610d8ef86abb16582e0e79e1d739c9",
+        "65d5488c2f562e9638f87b64d98e8fd4816f29e4989a04a937c8ff9533a82f35",
+        "bbf2c585abdfa6f82da25775cbf1de4b02f63ec055bbe732da950415f2c02e88",
+        "e70c39bc52b49b4738087fe809b26e23a58beef55ef62fd2f8b2382a78a34263",
+        "42c75611c45a49cf9218e60206a536bc65f6551b51701afc68e8988c9493d7e0",
+        "e3fa0e2d654cae4ce0fcad10fd6aefb85668b103ee405f7a482dadbb88138bad",
+        "2ca2ff36642624d0785994f752ba0eb95a5409ca9f506a702661bd5efc599715",
+        "e8e4e211573961c72395d8f29eb7435c95c9d46a5ec05ff23ce007b4479acc83",
+        "0cb704b4b5c192964e433699c7b00e2281e869fa6f26fa3d54552c1a41a32a46",
+        "ad32d206621158134b3cc86cf4722e82e33d55183f77880f7a0f6585da8ff0db",
+        "87126bd0110d046b2c080283016e19c98d3c8c3b7e90c367573ff56608175505",
+        "fefc9a701fd44fe0a88ce502bf2dc89e3b619aef7ec91265ae0257b6402f8da3",
+        "5b35f3a5822ebb983534f1e684e436e94ea5c7082d0101b1d0af53945a476cfa",
+        "9a4a168ee1f0c3e7f7eab23cdce3546c6533b6d4b23c05e5da8c50fe69877c91",
+        "f344d7d51f1f40730256768bdb919879413037dc9dc334f025cd605a86f1ee62",
+        "9192a058967fab358cf837de2480bf8a94f25f8c5da36e53175d8d3893b5cf0b",
+        "c8d37b2d298a4f75f3cb2cdad4d2bc4359554f44f49c2d84c624e001d3c84197",
+        "b11f229a43795fb0daeca11276bdc82205a8a74cc6507ed8559614df07f52bee",
+        "e48e717c081e8bebde498cdc152d05cabff6fa593a49e32c01d457214d05aa9c",
+        "2a64606bfffa8af7abb3a590ddb91459410c6017089b86595d6b2ade2dd66c9c",
+        "170c40d9492e79f0336dec283bda907cc41d5046d3343c05195661f31fbbd4c6",
+        "11a74f1ef018b3840392155d43d0715bff39b854cad292b8f4581d721bc5657f",
+        "77c1c7b855cf4cfd124ea3f73bb3fef94ad4b73a13751f0519537cbedcbafc10",
+        "b089aed30894c6d9aee93fd083a5a6ddcb2da98695ebc629562ba2e1a5e41859",
+        "b8dba1894d27d85daaa757b2541258b8d304c230e3fce5621a20bd457fd71ce3",
+        "7fd8b675f244ed60a10dc571a4340b74416556509deb2978ef3932a938a07c66",
+        "eb5f38ab45cecf394a0e5db84ea63fbe7fedeb4e660ac0571b9454f6c02db8fe",
+        "d4c58dbc578a5944f9bffa1e541817995f7a82aebe6ee66b1b6245fefcbd3d67",
+        "135f67644f21254782f0886d17a216919add116d71cacf2169a65b4e0071557f",
+        "d088d7fed3e0c319883de44cafde95566dffd173d38de8cd0ac38632e14a1250",
+        "e32a7c4831370f567d2738b16e88965b159402de92bfdf38e632a78aeebd8110",
+        "a4a2fbecca3d4a675b520576c31a36f1ecc85846a9d53388cecadd0b5e15ee60",
+        "5528b28556c717a25512cb4789ff0e5d9d7dacda9b86bc3387648a95943501e9",
+        "1a9527f26d445bae020a5f2b4434cb1f7a76d05090ecdb66495c7ffcbdb5c460",
+        "56dcd35aa9a1db210a38d7c0e46ecf6e61c7eed0bfa55d14394d208c94dee494",
+        "cc2839d832d25bca3475e83ad548eef1f9b87848c7189055372d607a609c6ff8",
+        "a996afcdc971ac1dca14ce010047ce9d563ccdc23b5e3ddce853fc9ac7dd0d57",
+        "0e31e32e21c32ec527e3a2a84059bc8ff849c9abef0c9e2412b8de4c8e522213",
+        "263454be79e06c269392793fa7d1455838955b72d46ebce61dc7bdc3e109d966",
+        "c4379f97f36e8084ebca71309fe2d35eed77d7658e1b06ff96b6b3a4b0590769",
+        "02b61ec477e7b19e88be7c627bad74088fdad3a4cff7dff5f6cb8fe5b8efe67e",
+        "55b44fac8a2f6e683af707d9d11d9bf08a66052fcabad52df6867add1cd164a7",
+        "0ddf74a75016812fea9e8ee7e0b38e44ccd33e711b3b1e8ac0b24cd53cf8f07f",
+        "2f85d24013abfc6929aaafd589c88f380b645cb3e475c0eb3d0bb0710a22b441",
+        "259609b6264ca697b2ce1558c47734d3852f817a80effed569261a11b62a274a",
+        "30188089700adf13c2606d7e7620807d7015727bc9edab94ff6c12e745279c9e",
+        "2086a65a54a89647f7b97ec4b22d87964e8213616b281d661e170df26b046499",
+        "42ff95358bd8e7de3cbfc510cb90b40310d52af7ec9478bc33305f93f2d5b959",
+        "8f3f2040739d926f0615ca28de01c7401fcdabfb48d0654709d4209c45577b9f",
+        "a088d1dc696e2ce2539abed6f6a55b8b699bcb1155783e937bd23328353fda07",
+        "ef629760709c538d7d5756824eafe8d3c38e600df3063d07c67cd83d7c1007b8",
+        "a48ad003bb8313dd32856f8cbae365a3b43af9585179b899cbfbc1836b29182e",
+        "7cef34ed0f73091156d54b4172b7f492296c33449510f925e7163633be0d29b1",
+        "9bb81e2f274168570d4c7949fc523fe99bcf80a1d5ec1d36ca7fc23d20b146be",
+        "c15546fccf14d3c006f6a0eea5a05708008973c1231b09d13507966ff0ee4cc6",
+        "39aa4d1890c829324108e219203b34a2a521ed56f54868db6f0b3097d97d1733",
+        "ffff3bd6be29346fdd9f15fde83f38a6421f8f1b14bbf0de362f7c378f73adc7",
+        "aeeff5d126b6a47336248f3c360b68e3f83c414b86a1ff4b8f6a394c4cdcc0b7",
+        "1c755ca685516bf7d333a0e620b601b6cf3da5d0207ec60107fcdbf366e71519",
+        "c3b54c29c25eb8aaa9c7d76e1d674a69ad73713035753c1c93141b7f3bfa1b18",
+        "a449a17db481acb2a53712de66827d25b8c326c752149062e2ea2fec5a633dff",
+        "9a14f8fa2d697cd5b451ae002b390facad04c763881ce909e1ef8381ccae0ed2"
+      ],
+      "holds": [
+        "inspector_declined"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": []
+    },
+    "interrupted": {
+      "cards": {
+        "91000": {
+          "active": true,
+          "damaged": false,
+          "labor": 0,
+          "missing": 0,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 2,
+          "owner": 91052,
+          "reason": "route_closed",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": true,
+          "site": 91000,
+          "stage": "footprint",
+          "stock": [],
+          "units": 0,
+          "used": []
+        }
+      },
+      "cargo": [
+        "store-01",
+        "store-02"
+      ],
+      "end": {
+        "cargo": 2,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 10
+      },
+      "fingerprints": [
+        "4f0b13a4a1395b73271161b01bcfee5a4db402a2f582f81e48fb8d46c49a8dcf",
+        "43ed2583357f4d7c59a7720264acd4df965b4cc7b11a763733cc01788301f382",
+        "146ef76613f12949ec711ff513d6e1bd4e8dcf2d4d7176ca57ebb5f20466f89e",
+        "2fe1535967d1dd7971f55e160f22980f7420108eec283c90f709a51a447292e6",
+        "7a7fa0890bbe85307b42aa1421e9e3d46f5112f0ca316066a87f712d57288950",
+        "98c12740e66fc2e27c89f97baf6d405ce3159f6d27453356233dafdee033bd8e",
+        "66045e1a94adcf924766beae5d9bb52b3db3d05ba6b0a3e43d6c57735cb32f69",
+        "1350e9effdaa0089e6b8cb58d6e12a983979dd6cff6c0ed67a7ec66e5ff606e2",
+        "aed5fc8dc7ebd7b4f7911b5c05d82346a583cd0f495a7336decc40f3e3cb44b0"
+      ],
+      "holds": [
+        "route_closed"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": [
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "quiet": {
+      "cards": {},
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 12
+      },
+      "fingerprints": [
+        "0b1e415d3e332c797d80e32128ed077677be42bc43e9001878d7c1fdd387f63a",
+        "6a1e77d34f258eb3f3bcd474807ad4da785b7804c914546e6fadfc075c354529"
+      ],
+      "holds": [
+        "no_request"
+      ],
+      "support": {
+        "backers": [],
+        "objections": [],
+        "petitioners": [],
+        "reason": "no_request"
+      },
+      "yard": [
+        "store-01",
+        "store-02",
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "shortage": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 0,
+          "missing": 2,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 0,
+          "owner": 91052,
+          "reason": "timber",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": false,
+          "site": 91000,
+          "stage": "proposed",
+          "stock": [],
+          "units": 0,
+          "used": []
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 10
+      },
+      "fingerprints": [
+        "e0fffb05811d6f7999373d2f816014728b6a76f0f64b4d822ef625635fc7ab7b",
+        "66177a163b494260aa261ed51eea75f96f6fa09ce1facb45719e4c289f569489",
+        "ff26aa30d6fe0d826d244d5b3696c044eea86abcef7659efd92b3cd5baa602a6"
+      ],
+      "holds": [
+        "timber"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          10,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": ""
+      },
+      "yard": [
+        "store-01",
+        "store-02",
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10"
+      ]
+    },
+    "skeptical": {
+      "cards": {},
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 0,
+        "labor": 0,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 12
+      },
+      "fingerprints": [
+        "92748fb69a7a51c9d07b0bbf0f44717fa0ca988983797d1f758957fb7190e04a",
+        "58a1556a837551a37370921312ab225c50b5168fc3f4ed493aa47467c24fec05"
+      ],
+      "holds": [
+        "no_request"
+      ],
+      "support": {
+        "backers": [],
+        "objections": [],
+        "petitioners": [],
+        "reason": "no_request"
+      },
+      "yard": [
+        "store-01",
+        "store-02",
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    },
+    "withdrawn": {
+      "cards": {
+        "91000": {
+          "active": false,
+          "damaged": false,
+          "labor": 1,
+          "missing": 0,
+          "name": "Open timber temple",
+          "need": "gathering",
+          "next_cost": 2,
+          "owner": 91052,
+          "reason": "insufficient_support",
+          "required": 12,
+          "required_labor": 8,
+          "reserved": true,
+          "site": 91000,
+          "stage": "sills",
+          "stock": [],
+          "units": 0,
+          "used": [
+            "store-01",
+            "store-02"
+          ]
+        }
+      },
+      "cargo": [],
+      "end": {
+        "cargo": 0,
+        "gathering": 0,
+        "held": 0,
+        "incoming": 0,
+        "installed": 2,
+        "labor": 1,
+        "lost": 0,
+        "shelter": 0,
+        "shortfall": 0,
+        "staged": 0,
+        "storage": 0,
+        "stored": 0,
+        "yard": 10
+      },
+      "fingerprints": [
+        "90b99853d51ff6e9bbdb4cd9e1af0241a10b49ac749072fb3b64d8ddb05c183d",
+        "7b9fadc8e8901ebbce0cc8910a7431976ddd3128380cd8af56cee74b4d31bb8e",
+        "4049ad28688049016b2368909655ffe7fb4089a63ccc10c0e9731f9f52dbd3eb",
+        "384dec3e2a40321fcade90fb4f9173249e1332ab852791215eb887b103ed55d5",
+        "bd3ee4e428e6feef7f90ec49873523947e8f47d1abf70c7f4b3f3217813b9cd1",
+        "750c7cb54758f3d54c068f638ed601fd9fdb87e70e2fa6f6632cfa40b4578a59",
+        "2082a1be0caa15f75000dd16280df4571c7a64e23955548aceb047e7436d0f68",
+        "05646f388994217a20b90af31c46c29a43ae96f26ce05a5e281e1d6b972bd24c",
+        "f8f4b106782047846d57f49d027427387e31a96c84428002d25efb54615549ca",
+        "53952536d12d270b21dda9621a883844959ae0bf300a7f24b7df0351f274bc5b",
+        "e04e7c11762ca788866d19dbf09db2e878fa28e5820a6476db81cbfad815f8fe",
+        "5f5ec3df0afa4fc257d4e38179595cb468772cfc52780271d1ab0919e0227d52",
+        "24796b94924705a383e1d6c6fc12fdecd3628a4d3cb3908ff328f17498547055",
+        "d8dce98836a794ae80c4d5ffca8b22073763a048fca432f07324c68743363c16",
+        "1d1c5954c8b895d61facfd58939edd5646fda8512de1e671bdc31c22cef35b22",
+        "f3efd618f4ba209219508dadd6e570b4d4aa986827365359d86e666973e24908"
+      ],
+      "holds": [
+        "insufficient_support"
+      ],
+      "support": {
+        "backers": [
+          11,
+          14,
+          6,
+          8,
+          15
+        ],
+        "objections": [
+          7
+        ],
+        "petitioners": [
+          11,
+          14
+        ],
+        "reason": "insufficient_support"
+      },
+      "yard": [
+        "store-03",
+        "store-04",
+        "store-05",
+        "store-06",
+        "store-07",
+        "store-08",
+        "store-09",
+        "store-10",
+        "store-11",
+        "store-12"
+      ]
+    }
+  },
+  "seed": 104
+}

@@ -1,0 +1,102 @@
+B4a control archived before editing, B5 passes 1 and 2
+B1-B4 transcripts and full focused output directories match across all three passes.
+B4a withdrawal outputs match B4a/combined.txt. Additional control used both source archives.
+B5 writer outputs match between fresh runs, including 241 packets, 11 histories and restart.json.
+B5 cold readers match. All focused processes exited 0.
+Full benchmark exited 1 on both pins. Normalization replaces only microsecond fields.
+e31a29b0942e2fca34e7845913e1a1d0b881b10f80c4a2a92a299607be8c3188  baseline.txt
+e31a29b0942e2fca34e7845913e1a1d0b881b10f80c4a2a92a299607be8c3188  pass1.txt
+e31a29b0942e2fca34e7845913e1a1d0b881b10f80c4a2a92a299607be8c3188  pass2.txt
+60a0719f43009fcde2e44eceeeca8e14ea8e3153d701babf98acc3a0df64d006  withdrawal-before.txt
+60a0719f43009fcde2e44eceeeca8e14ea8e3153d701babf98acc3a0df64d006  withdrawal-pass1.txt
+60a0719f43009fcde2e44eceeeca8e14ea8e3153d701babf98acc3a0df64d006  withdrawal-pass2.txt
+d1fa5e123a4b739e0d6f72aeb7baadcef8f091cacb946a9f1316b218ea893f8f  test-temple.txt
+d1fa5e123a4b739e0d6f72aeb7baadcef8f091cacb946a9f1316b218ea893f8f  test-temple-2.txt
+56b26c9f0189fa4754e0288f04b1b33c69e43102d1c6408bc196859d55b51440  control.txt
+56b26c9f0189fa4754e0288f04b1b33c69e43102d1c6408bc196859d55b51440  control-after.txt
+f0580d715bde0368518dd46b2bc4500d6d1494697bf67dac31f1e4cb393d5f7c  final1-write.txt
+6b5dd1f46333ba0d351892c416064c5feb875dc83902e337b1f22ac1100f5300  final1-read.txt
+f0580d715bde0368518dd46b2bc4500d6d1494697bf67dac31f1e4cb393d5f7c  final2-write.txt
+6b5dd1f46333ba0d351892c416064c5feb875dc83902e337b1f22ac1100f5300  final2-read.txt
+3d5af017dcb1e1498a81d61c7b7b03cc5d8ac7b7cfdf1b00676e8fd9f5eda7cf  before-norm.txt
+3d5af017dcb1e1498a81d61c7b7b03cc5d8ac7b7cfdf1b00676e8fd9f5eda7cf  after-norm.txt
+Focused outputs
+test-timber exit=0
+B1 checks=427 failures=0
+test-supply exit=0
+B2 checks=1992 failures=0
+test-cottage exit=0
+B3 checks=1213 failures=0
+test-building exit=0
+B4 checks=5654 failures=0
+supply-write exit=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+supply-read exit=0
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+cottage-write exit=0
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+cottage-read exit=0
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+building-write exit=0
+WRITE repair ticks=42 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+building-read exit=0
+MATCH restores=169 later ticks=3113
+MATCH B1/test-timber.txt
+MATCH B2/test-supply.txt
+MATCH B3/test-cottage.txt
+MATCH B4/test-building.txt
+MATCH B2/tasks.jsonl
+MATCH B2/receipts.jsonl
+MATCH B2/restart.json
+MATCH B2/continuous.jsonl
+MATCH B2/restarted.jsonl
+MATCH B3/construction.jsonl
+MATCH B3/move-in.json
+MATCH B4/six.jsonl
+MATCH B4/late.jsonl
+MATCH B4/partial.jsonl
+MATCH B4/cancel.jsonl
+MATCH B4/repair.jsonl
+MATCH B4/restart.json
+MATCH restores=169 later ticks=3113
+B2 exit=0
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+B3 exit=0
+SWEEP_OK
+B4 exit=0
+CANCEL_OK
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+SWEEP_OK
+CANCEL_OK
+Focused runs, byte comparisons and sweeps OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restart boundaries=100 matched later ticks=4950
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+normal restores=9 later ticks matched=36 final=occupied shelter=1
+paused restores=11 later ticks matched=55 final=occupied shelter=1
+blocked restores=11 later ticks matched=55 final=occupied shelter=1
+five restores=4 later ticks matched=6 final=walls shelter=0
+no_timber restores=1 later ticks matched=0 final=footprint shelter=0
+SWEEP_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+six build boundaries=23 accepted=7
+late build boundaries=17 accepted=6
+Cancel boundaries=40 accepted=13 busy carrying=20 away from plot=7
+Across independent cases recovered=26 lost=8 salvage ticks=92
+CANCEL_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ six restores=29 matched later ticks=406
+READ late restores=40 matched later ticks=780
+READ partial restores=13 matched later ticks=78
+READ cancel restores=44 matched later ticks=946
+READ repair restores=43 matched later ticks=903
+MATCH restores=169 later ticks=3113
+B4a checks=26981 failures=0
+exit=0
+B5 checks=14719 failures=0
+MATCH restores=241 later ticks=7443
