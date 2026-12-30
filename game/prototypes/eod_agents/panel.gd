@@ -19,6 +19,7 @@ var follow: Button
 var timer: Label
 var nameplate: Label
 var details: Label
+var estimate: Label
 var moving: Label
 var previous := 1
 var top: HBoxContainer
@@ -93,6 +94,10 @@ func mount(host: Node3D) -> void:
 	crew_button.add_theme_color_override("font_color",Color("ffda88"))
 	days_button = button(bottom,"Days  ·  D",104,open_days)
 	days_button.add_theme_color_override("font_color",Color("8ae2c0"))
+	estimate = label(bottom, 166, 15, "bcdfc9")
+	estimate.add_theme_stylebox_override("normal", style("203f3a", 9))
+	estimate.mouse_filter = Control.MOUSE_FILTER_STOP
+	estimate.tooltip_text = "Projected arrival against the original time limit. Only the original simulation records task outcomes."
 	timeline = ProgressBar.new()
 	add_child(timeline)
 	timeline.max_value = Playback.Journeys.WINDOW
@@ -153,6 +158,27 @@ func next_person(step: int) -> void:
 	var ids: Array = scene.actors.keys()
 	scene.selected = ids[posmod(ids.find(scene.selected) + step, ids.size())]
 
+# The walking study borrows a time limit, never a live claim. Judge the
+# outward arrival once, even if the return walk continues past that limit.
+func _walking_estimate(sample: Dictionary, tick: int) -> String:
+	if sample.end < 0 or not sample.decision:
+		return ""
+	# Lookahead may already have replaced the walker's job or computed
+	# next tick's arrival. Match the displayed decision and clock.
+	var trips: Array = scene.play.source.trips
+	for i in range(trips.size() - 1, -1, -1):
+		var trip: Dictionary = trips[i]
+		if trip.decision != sample.decision or trip.actor != scene.selected: continue
+		var arrival: int = trip.arrival
+		if arrival >= 0 and arrival <= tick:
+			if arrival < sample.end: return "On time · %d s" % arrival
+			if arrival == sample.end: return "At expiry · %d s" % arrival
+			return "Late arrival · %d s" % arrival
+		if trip.interrupt >= 0 and trip.interrupt <= tick: return "Interrupted"
+		if tick >= sample.end: return "Late · limit %d s" % sample.end
+		return "Limit at %d s" % sample.end
+	return ""
+
 func refresh() -> void:
 	var play: RefCounted = scene.play
 	var done: bool = play.current.tick == Playback.Journeys.WINDOW
@@ -179,9 +205,10 @@ func refresh() -> void:
 		state = "Carrying water"
 	elif s.reason:
 		state = s.reason
-	if s.end >= 0 and play.current.tick >= s.end and scene.mode == "walking":
-		state += "   ·   Lease expired"
 	details.text = "End of sample" if done else "%.2f m/s    ·    %s" % [meters, state]
+	var timing := _walking_estimate(s, play.current.tick) if scene.mode == "walking" and not done else ""
+	estimate.text = "Walking estimate\n" + timing if timing else ""
+	estimate.visible = not timing.is_empty()
 	var size := get_viewport().get_visible_rect().size
 	var k := minf(1.0, minf((size.x-20) / 982.0, size.y / 630.0))
 	transform = Transform2D().scaled(Vector2(k,k))
