@@ -1,8 +1,16 @@
 # Echoes of Divinity · First Miracle Codex queue
 
-**Current work — [Resume 1E.2 on draft #16](post-audit/Resume_1E_2_PR16.md)**. Corrected household-offer and historical-decision work was reported locally. Verification and publication were interrupted. Compare the [published head](https://github.com/mplepera-ai/EOD/pull/16) against the recovered source before relying on the existing evidence. Use the [corrected assignment](post-audit/Codex_1E_2_Village_Why.md).
+**[Five-session roadmap and restart prompts](parallel/README.md)** · [Shared example and file ownership](parallel/contracts.md) · [Integration checklist](parallel/integration.md)
 
-## Codex dispatch in the original work session
+The recovered 1E.2 work is integrated on `develop` at `7156d5c8ac0216bc169156a94a5b321b247c61db`. The next correction is [1E.2a](post-audit/Codex_1E_2a_Villager_Explanations.md). If it is already running, keep it in the same session. The parallel briefs are plans for separate dispatches.
+
+## Historical recovery instructions
+
+The 1E.2 recovery below is complete. Keep these instructions for provenance. Do not restart that job.
+
+**Archived work — [Resume 1E.2 on draft #16](post-audit/Resume_1E_2_PR16.md)**. Corrected household-offer and historical-decision work was reported locally. Verification and publication were interrupted. Compare the [published head](https://github.com/mplepera-ai/EOD/pull/16) against the recovered source before relying on the existing evidence. Use the [corrected assignment](post-audit/Codex_1E_2_Village_Why.md).
+
+### Archived Codex dispatch in the original work session
 
 ```text
 Resume the existing mplepera-ai/EOD draft #16. Preserve all local edits, test outputs and checkpoints before changing anything. Fetch origin and follow this recovery handoff.

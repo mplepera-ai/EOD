@@ -1,0 +1,125 @@
+{
+  "fixture": "eod.first-home.v1",
+  "scope": "isolated_example",
+  "tick": 0,
+  "units": {
+    "position": "cm_xz",
+    "time": "tick",
+    "wood": "timber_unit"
+  },
+  "household": {
+    "id": 101,
+    "shelter_shortfall": 1
+  },
+  "workers": [
+    {
+      "id": 201,
+      "pos": [
+        0,
+        0
+      ],
+      "offers": [
+        "fell",
+        "eat"
+      ]
+    },
+    {
+      "id": 202,
+      "pos": [
+        100,
+        0
+      ],
+      "offers": [
+        "haul_when_ready",
+        "build_when_ready"
+      ]
+    }
+  ],
+  "trees": [
+    {
+      "id": 301,
+      "pos": [
+        900,
+        0
+      ],
+      "yield_timber": 3
+    },
+    {
+      "id": 302,
+      "pos": [
+        1000,
+        300
+      ],
+      "yield_timber": 3
+    },
+    {
+      "id": 303,
+      "pos": [
+        3300,
+        0
+      ],
+      "yield_timber": 3,
+      "control": true
+    }
+  ],
+  "meal": {
+    "id": 401,
+    "pos": [
+      0,
+      200
+    ],
+    "portions": 1
+  },
+  "loose_timber": 0,
+  "carry_limit": 2,
+  "home": {
+    "id": 501,
+    "pos": [
+      200,
+      400
+    ],
+    "required_timber": 6,
+    "required_work": 4,
+    "added_shelter": 1,
+    "stages": [
+      [
+        "footprint",
+        0,
+        0
+      ],
+      [
+        "frame",
+        2,
+        1
+      ],
+      [
+        "walls",
+        4,
+        2
+      ],
+      [
+        "roof",
+        6,
+        3
+      ],
+      [
+        "occupied",
+        6,
+        4
+      ]
+    ]
+  },
+  "stage_columns": [
+    "name",
+    "cumulative_installed_timber",
+    "cumulative_work"
+  ],
+  "cases": [
+    "no_intervention",
+    "meal_interrupt",
+    "load_in_transit",
+    "blocked_path",
+    "duplicate_receipt",
+    "contested_load"
+  ]
+}
