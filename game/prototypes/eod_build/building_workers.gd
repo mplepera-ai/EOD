@@ -13,6 +13,7 @@ static func start(source: Run.Source, profile: String) -> Run:
 static func order(s: Dictionary, profile: String) -> Dictionary:
 	for site: int in [Plans.HOME, Plans.SHED]:
 		if not s.projects.has(site): return Run.command(s, "propose", site)
+		if s.projects[site].cancelled: continue
 		if s.projects[site].index < 0: return Run.command(s, "reserve", site)
 	if s.paused: return {}
 	if not s.job.is_empty():
