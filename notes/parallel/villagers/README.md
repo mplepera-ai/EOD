@@ -1,6 +1,8 @@
 # Session 3 · Villager intelligence
 
-**[V2 · Villager choices](v2/README.md)** is ready for review. In the direct scene, press **C** to compare three decisions or inspect possible visits in the latest meal and rest window. [Latest handoff](HANDOFF.md) · [V1 handoff at its original commit](https://github.com/mplepera-ai/EOD/blob/7b96eb8b3472c5b00e53ca0d7a4bf6a14c26632e/notes/parallel/villagers/HANDOFF.md)
+**[V3 · First home crew](v3/README.md)** is ready for review. Press **K** in the direct scene to follow the forester and carrier. Compare a meal break with a handoff, or [watch them reach the last log](v3/crew.mp4). The crew uses fixed replies. Press **C → Meals and rests** to see which essential activity stays scheduled when a visit scores higher.
+
+[Latest handoff](HANDOFF.md) · [Worker timeline](v3/workers.csv) · [V2 choices](v2/README.md) · [V2 handoff](https://github.com/mplepera-ai/EOD/blob/78acea6970698661c3a3b020ad3d356456bd2454/notes/parallel/villagers/HANDOFF.md) · [V1 handoff](https://github.com/mplepera-ai/EOD/blob/7b96eb8b3472c5b00e53ca0d7a4bf6a14c26632e/notes/parallel/villagers/HANDOFF.md)
 
 ## Village walks · V1
 
