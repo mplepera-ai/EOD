@@ -1,0 +1,35 @@
+M1 fresh verification
+hand exit=0 M1_HAND checks=353 failures=0
+stone exit=0 M1_STONE production control checks=18 failures=0
+lab exit=0 M1_LAB checks=88 failures=0
+lab-repeat exit=0 M1_LAB checks=88 failures=0
+Fresh-process traces match
+test_miracle exit=0 FIRST_MIRACLE checks=26 failures=0
+dry_spell exit=0 DRY_SPELL checks=115 failures=0
+decision_commit exit=0 DECISION_COMMIT checks=32 failures=0
+powers exit=0 DIVINE_POWERS checks=372 failures=0
+power_input exit=0 POWER_INPUT checks=9 failures=0
+witnesses exit=0 WITNESSES checks=149 failures=0
+village exit=0 LOGIC_OK 258
+book exit=0 WHY_OK 127
+offers-12-write exit=0 OFFERS_OK 12 write
+offers-12-read exit=0 OFFERS_OK 12 read
+offers-24-write exit=0 OFFERS_OK 24 write
+offers-24-read exit=0 OFFERS_OK 24 read
+offers-96-write exit=0 OFFERS_OK 96 write
+offers-96-read exit=0 OFFERS_OK 96 read
+film exit=0 M1_LAB checks=198 failures=0
+M2 fresh verification
+model exit=0 M2_GROVE checks=712 failures=0
+write-a exit=0 M2_REPLAY write checks=251 failures=0
+read-a exit=0 M2_REPLAY read checks=5410 failures=0
+scene-a exit=0 M2_SEASON checks=190 failures=0
+write-b exit=0 M2_REPLAY write checks=251 failures=0
+read-b exit=0 M2_REPLAY read checks=5410 failures=0
+scene-b exit=0 M2_SEASON checks=190 failures=0
+MATCH tape-?/grove.tape 32A23C3D153231796F74960450BCA442B7B29FC52C4DCA19D2CF743FCBD63B56
+MATCH write-?.txt 273FC152FDAA887FD0DED0B2D1D1B8B263A9B7004E238085C2CE59902160C3E1
+MATCH read-?.txt 53E53BA40D4F0A6132E7A6F5331699094916D6EE940AB61CD5B0C320A568F44B
+MATCH scene-?.txt D38EAF4CF2D3339241AE44EB3E1877AB88CF0B304DE4C2296A74136976A52E73
+small exit=0 M2_SEASON checks=20 failures=0
+film exit=0 M2_SEASON checks=383 failures=0

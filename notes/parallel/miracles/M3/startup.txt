@@ -1,0 +1,18 @@
+Parent ab5edc06fe2a5ba929ed15da918c9e3518f2e431
+Candidate bada627b9533d1f4f20b3b61cf4ee6c88fbffaa8
+Godot 4.7.2 stable official ed1daf0bf. New profiles per command.
+MATCH default resources, diagnostics and exit
+Loading resource: res://performance/android_launcher.tscn remapped: res://performance/android_launcher.tscn
+Loading resource: res://performance/android_launcher.gd remapped: res://performance/android_launcher.gd
+exit=0
+MATCH village resources, diagnostics and exit
+Loading resource: res://preview/village_life.tscn remapped: res://preview/village_life.tscn
+Loading resource: res://preview/village_life.gd remapped: res://preview/village_life.gd
+Loading resource: res://presentation/world/world_root.tscn remapped: res://presentation/world/world_root.tscn
+Loading resource: res://presentation/world/world_root.gd remapped: res://presentation/world/world_root.gd
+Loading resource: res://presentation/world/first_miracle_island_shell.tscn remapped: res://presentation/world/first_miracle_island_shell.tscn
+Loading resource: res://presentation/entities/entity_visual_pool.gd remapped: res://presentation/entities/entity_visual_pool.gd
+Loading resource: res://presentation/entities/villager_proxy.tscn remapped: res://presentation/entities/villager_proxy.tscn
+Loading resource: res://presentation/entities/world_object_proxy.tscn remapped: res://presentation/entities/world_object_proxy.tscn
+exit=0
+MATCH all 56 groups and diagnostics after normalizing microseconds only. Both exit 1.

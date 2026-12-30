@@ -1,71 +1,75 @@
-# Session 6 · M2 Forest Growth and Spring
+# Session 6 · M3 Fire & Weather
 
-**Ready for Matthew's review** · [Watch the 30-second trial](M2/grove.webm) · [Play, compare and inspect the captures](M2/README.md) · [Checksums](M2/checksums.sha256) · [M1 handoff at submission](https://github.com/mplepera-ai/EOD/blob/c3de05446263a7f8f5bd3bdf43801b63c562a424/notes/parallel/miracles/HANDOFF.md)
+**Ready for independent review** · [Watch the 28-second trial](M3/storm.webm) · [Annotated film, controls and arithmetic](M3/README.md) · [Checksums](M3/checksums.sha256) · [M2 handoff](https://github.com/mplepera-ai/EOD/blob/ab5edc06fe2a5ba929ed15da918c9e3518f2e431/notes/parallel/miracles/HANDOFF.md)
 
-![The wet willow has matured. The dry sapling and household stock remain unchanged.](M2/mature.png)
+![Eight tiles burning at tick 5 on the dry Spark route. Two cottage exposure bars are filled.](M3/after.png)
 
-The spring feeds a living willow across a three-reach channel. Growth can accelerate the willow once it has water. Neither miracle grants timber. A separate, simulated harvest creates three distinct loose pieces once. No physical stock enters a production inventory.
+**The north gust bought two ticks.** On seed 63, dry Spark at D3 reaches E3 at tick 1. A north gust sends the first spread to D2. The wind returns east after three spreads and the cottage still reaches three bars. Extinguish or Rain at tick 1 keeps the cottage at zero. The proxy records heat only. There are no repair jobs, building changes or belief effects.
 
-## Launch
+| Control | First exposure | Fuel used out of 123 | Reserve left |
+| --- | ---: | ---: | ---: |
+| Dry Spark | 4 | 54 | 4 |
+| Wet D3, no fuel, altered quote or idle | Never | 0 | 5 |
+| Spark and north gust at 0 | 6 | 51 | 3 |
+| Spark then Rain at 1 | Never | 1 | 2 |
+| Spark then Extinguish at 1 | Never | 1 | 3 |
+| Dry Lightning | 4 | 54 | 3 |
 
-From the repository root on Windows use the official Godot 4.7.2 console executable. The PowerShell runner isolates the player profile. Set `$Godot` to the full executable path if necessary.
+Compare [before](M3/before.png), [east](M3/east.png), [north](M3/north.png), [partial suppression](M3/mist.png) and [complete containment](M3/contained.png). The [full measurements](M3/routes.csv) include the damp, edge and quiet controls. The film also pairs Lightning with Rain and demonstrates the limit of a late cross-shaped intervention. See [exact frame references](M3/README.md#film-guide).
+
+## Launch and reproduce
+
+From the repository root on Windows, use the official Godot 4.7.2 console build with assertions. Set `$Godot` to the executable path if it is outside PATH. Each runner uses disposable profiles. Film runs write numbered frames in the temporary directory. Check free space before recording.
 
 ```powershell
 $Godot = (Get-Command Godot_v4.7.2-stable_win64_console.exe).Source
-& ./notes/parallel/miracles/M2/verify.ps1 -Godot $Godot -Play
+& ./notes/parallel/miracles/M3/verify.ps1 -Godot $Godot -Play
 ```
 
-The shared F6 entry stays [miracle_lab.tscn](../../../game/prototypes/eod_miracles/miracle_lab.tscn). Choose **Forest & Spring** in the top bar. [grove.tscn](../../../game/prototypes/eod_miracles/grove/grove.tscn) opens M2 directly. Switching either way starts a clean run. Try a dry season, restart and open Spring, then try adding Forest Growth at tick 3. Use **Step**, **1×**, **4×** or **Pause**. Aiming pauses the clock. Confirm explicitly or cancel. **Field notes** records stage timing and watering shortfalls. See the [annotated film and exact assumptions](M2/README.md).
-
-| Same starting fixture | Maturity | Reserve remaining | Loose timber | Household timber |
-| --- | ---: | ---: | ---: | ---: |
-| Dry, no intervention | Never in 36 ticks | 5 | 0 | 2 |
-| Spring at tick 0 | 13 | 3 | 0 | 2 |
-| Spring plus Growth at 3 | 10 | 2 | 0 | 2 |
-| Same, harvest at 10 | 10 | 2 | 3 | 2 |
-| Spring plus Growth at 3 and 6, harvest at 8 | 8 | 1 | 3 | 2 |
-
-**First expected differences.** Opening the source at tick 0 spends two trial reserve. The first 4 L move at tick 1. At tick 2 the willow uses its first litre. The boosted and spring-only paths first differ in reserve and pending acceleration at tick 3. The first point difference occurs at tick 4, the first visibly distinct stage at tick 6. The moisture histories remain identical. Site 501 cannot receive Growth. Control 305 stays dry. A boost at 11 of 12 points is refused because it cannot save a tick.
-
-**Water accounting.** Eleven releases of 4 L and one of 3 L exhaust the 47 L source at tick 12. Six litres are still traveling then. The outlet finishes by tick 14. By tick 36 there are 38 L used or evaporated, 9 L out and 0 L left. [Measurements](M2/water.csv) include each store, transfer rates and root/control comparisons. In the six-inspection dry-season example, potential 2 L watering trips fall from six to one. [Field notes](M2/notes.png) show the demand returning at tick 24. No trips or automatic watering are granted.
-
-## Identity and scope
-
-- Matthew directly dispatched M2. The [Session 6 brief](https://github.com/mplepera-ai/EOD/blob/1527d5742a5d2b94761619826c233612c98bac5c/notes/1b-gameplay-prompts/parallel/06-miracles.md) is unchanged. Docs `1527d5742a5d2b94761619826c233612c98bac5c` added the first-home decisions and [a separate M1 review request](https://github.com/mplepera-ai/EOD/blob/1527d5742a5d2b94761619826c233612c98bac5c/notes/1b-gameplay-prompts/parallel/post-audit-actions.md). No independent M1 result was found on the fetched branches. This dispatch does not accept M1 or supersede its audit.
-- Continued the private `EOD-M1` worktree on `prototype/divine-powers`, tracking `origin/prototype/divine-powers`. Ancestor develop `7156d5c8ac0216bc169156a94a5b321b247c61db`, main design `c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3`. Parent M1 `c3de05446263a7f8f5bd3bdf43801b63c562a424`, tested M1 code `f4c2b671b6eca96874d6c3d7e78fa455e61b753e`, game tree `aa8c5393437e72f2396a5d585f63e7aaee4116fc`. All 30 original hashes matched before work. Verify the historical manifest at the original M1 commit, where its handoff and tab header are intact.
-- **Tested code** `1182728729dd8cb2053d6251c0296117017d91d1`, game `2b246b96d7a57024050baedd7a12a82b8652fb77`, M2 subtree `0d42c31ad5f383297492a961f6e86b4092ec454f`. The handoff is a separate notes-only child. Resolve it with `git log -1 --format=%H -- notes/parallel/miracles/M2/checksums.sha256`. No outstanding game edits.
-- [grove/](../../../game/prototypes/eod_miracles/grove/) holds the detached owner in `grove_fixture.gd`, the F6 scene and controls in `grove.tscn` and `grove.gd`, static landscape in `valley.gd`, dynamic plant and water art in `grove_art.gd`, and model, replay and viewport drivers in `test_grove.gd`, `test_replay.gd` and `test_season.gd`. The only M1 code change replaces the subtitle with navigation. All M1 test sources and evidence in M1/ are intact.
-- Shared fixture blob `c6b5fac2f6244de9f786d2651a8c64f264b23a4f` stays unchanged. New IDs and all overlay stock are M2-only. See [the direct request, receipt and visible effect example](M2/exchange.json) and [proposed F/G/V/B/R boundaries](M2/README.md#interfaces-offered-for-review). No sibling scripts were imported. Real material custody, timing, pricing, perception and persistence remain unresolved for integration.
-
-## Reproduce and review
-
-Windows, `4.7.2.stable.official.ed1daf0bf` with assertions. Separate empty APPDATA and LOCALAPPDATA per process except the intentional production writer/reader pairs. Rendered on Vulkan 1.3.260 Forward Mobile, AMD Radeon graphics. No device test, network runtime, new dependency or gameplay export.
+For F6 open [miracle_lab.tscn](../../../game/prototypes/eod_miracles/miracle_lab.tscn) and select **Fire & Weather** in the [header](M3/entry.png). The direct scene is [storm.tscn](../../../game/prototypes/eod_miracles/storm/storm.tscn). Tap D3, cast Spark, then Step. Restart, cast Spark and Gust toward North, then Step. Restart on Wet and try Spark again. Aiming holds time. The highlighted area, cost, conditional odds and risk appear before confirmation. Each route starts with a fresh trial reserve. [More controls](M3/README.md#play).
 
 ```powershell
-& ./notes/parallel/miracles/M2/verify.ps1 -Godot $Godot -Film
+& ./notes/parallel/miracles/M3/verify.ps1 -Godot $Godot -Film
+& ./notes/parallel/miracles/M3/check-exports.ps1
 & ./notes/parallel/miracles/M1/verify.ps1 -Godot $Godot -Regression -Film
+& ./notes/parallel/miracles/M2/verify.ps1 -Godot $Godot -Film
 ```
 
-For the legacy floor, run the [parent comparison procedure](M1/reproduce.md#parent-comparison-and-the-known-failure) in fresh game archives of the M1 submission and M2 tested code above. Both startup commands use five headless frames at fixed 30 fps. Run the full suite separately with `godot --headless --path game --script res://tests/run.gd --quit-after 600`. The suite pair ran in sequence. Some other functional checks and rendering overlapped. No isolated performance measurement is claimed.
+Omit `-Film` for headless checks only. For fresh startup and suite comparisons, unpack separate `git archive <revision> game` archives for the parent and tested code below. Give each command empty APPDATA and LOCALAPPDATA directories. In each archive run the following commands. Compare the loaded resource list and diagnostics for startup and normalize only microsecond fields in the suite output.
 
-| Gate | Fresh evidence |
+```powershell
+& $Godot --headless --path game --verbose --fixed-fps 30 --quit-after 5
+& $Godot --headless --path game --verbose --fixed-fps 30 --quit-after 5 res://preview/village_life.tscn
+& $Godot --headless --path game --script res://tests/run.gd --quit-after 600
+```
+
+## Source identity
+
+- Matthew dispatched M3 on the existing `prototype/divine-powers` branch in the isolated `EOD-M1` worktree tracking origin. The [brief](https://github.com/mplepera-ai/EOD/blob/1527d5742a5d2b94761619826c233612c98bac5c/notes/1b-gameplay-prompts/parallel/06-miracles.md) and [catalog](https://github.com/mplepera-ai/EOD/blob/1527d5742a5d2b94761619826c233612c98bac5c/notes/1b-gameplay-prompts/parallel/miracle-catalog.md) remain at docs `1527d5742a5d2b94761619826c233612c98bac5c`. Develop ancestor `7156d5c8ac0216bc169156a94a5b321b247c61db` and main design `c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3` remain unchanged. No independent M1 or M2 verdict was found on fetched branches. This delivery leaves earlier reviews open.
+- Parent `ab5edc06fe2a5ba929ed15da918c9e3518f2e431` contains M2 code `1182728729dd8cb2053d6251c0296117017d91d1`, game tree `2b246b96d7a57024050baedd7a12a82b8652fb77`. At the parent all 49 M2 hashes matched. The fresh M2 paired replay reproduced its archived tape before M3 work. Verify old manifests at their historical submissions because the launcher and handoff change between milestones.
+- **Tested M3 code** `bada627b9533d1f4f20b3b61cf4ee6c88fbffaa8`, game tree `54226ac28d74bec5c977d65a7b571aa241058633`, [storm subtree](../../../game/prototypes/eod_miracles/storm/) `935e339acc1a10bfda716284e12b0c46f6e0b66f`. The handoff is a separate notes-only commit. Resolve its SHA with `git log -1 --format=%H -- notes/parallel/miracles/M3/checksums.sha256`. No game edits remain uncommitted.
+- The launcher adds navigation and makes room for it. All new game files are under `storm/`. The M2 grove tree `0d42c31ad5f383297492a961f6e86b4092ec454f`, original fixture blob `c6b5fac2f6244de9f786d2651a8c64f264b23a4f`, old tests and prior evidence directories are unchanged. No sibling, production, project settings, save schema, dependency or export changes.
+
+## Fresh review evidence
+
+Windows, `4.7.2.stable.official.ed1daf0bf`, Vulkan 1.3.260 Forward Mobile on AMD Radeon graphics. Each profile was empty at start except intentional save writer/reader pairs. The two production suites ran in sequence. Other functional checks and rendering overlapped some runs. Timings are incidental. No hardware, performance or mobile-device claim.
+
+| Gate | Result |
 | --- | --- |
-| Logic | [712 checks](M2/model.txt), exit 0. Costs, denials, controlled occupancy, wet and dry paths, partial last release, per-reach and whole-patch accounting, unavailable owner, late retries and one harvest per generation. [Independent cross-checks](M2/cross-checks.txt) verify the exported budget and event links. |
-| Compatibility | [M1, powers and village runs](M2/regression.txt) exited 0, including historical save controls and three Village Book writer/reader pairs. [Startup loads](M2/startup.txt) matched. Both [M1](M2/parent-suite.txt) and [M2](M2/candidate-suite.txt) passed 5,178 of 5,179 checks across 56 groups and exited 1 on the same P1A3 assertion that expects the gameplay shell. F5 still selects the benchmark. Only timing fields differed. |
-| Endurance | [Writer A](M2/write-a.txt) and [writer B](M2/write-b.txt) passed 251 checks each. [Reader A](M2/read-a.txt) and [reader B](M2/read-b.txt) passed 5,410 each, all exit 0. Each pair rebuilt six histories at 235 boundaries and compared 4,501 later steps, including interrupted preview, partial releases and both sides of harvest. Same tape SHA-256 `32a23c3d153231796f74960450bca442b7b29fc52c4dca19d2cf743fcbd63b56`. Trusted replay only, no live save, long-duration or migration claim. |
-| Meaning | Wet growth leaves wood at zero until a separate simulated felling. IDs 304-1 through 304-3 stay on the ground. Household 101 retains both stored logs. The demand projection grants no work, devotion, housing or income. |
-| Experience | [Viewport A](M2/scene-a.txt) and [B](M2/scene-b.txt) passed 190 checks each, equal across 1×, 4× and split frame schedules. [Small](M2/small.txt) and [film](M2/film.txt) passed 20 and 383 checks at 960×540 and 1440×810. All exit 0. Reviewed [small notes](M2/notes-small.png), growth, refusal, harvest and final accounting. [Full VP9 decode](M2/decode.txt) verified 363 frames at 12 fps. Human interpretation is for Matthew. |
-| Scope | Nine game files in the assigned prototype path. Notes and evidence only under this lane. Production weather, saves, startup, five controls, tests, RNG and sibling branches unchanged. |
-| Explainability | The time series, annotated stills, field notes, sample commands, effect geometry and one-to-one spend records can be inspected without consulting any private saves. Candidate source and all M2 evidence except the checksum file itself are covered by the manifest. |
+| Logic | [5,000 model checks](M3/model.txt), exit 0. Includes 72 boundary trials, 32 paired damp seeds, conservation, eligibility, cooldown, no-op, cancellation, retry and changed-price controls. A damp miss costs the disclosed amount. Refusals draw nothing. |
+| Compatibility | [Fresh M1, M2 and production controls](M3/regression.txt) exited 0, including the five powers, historical saves and Village Book pairs. [Startup](M3/startup.txt) matched. [Parent](M3/parent-suite.txt) and [M3](M3/candidate-suite.txt) each passed 5,178 of 5,179 checks in 56 groups, exit 1. Both hit the existing P1A3 assertion expecting the gameplay shell. The default still loads the benchmark. Only microsecond fields differed. |
+| Endurance | [A](M3/routes-a.txt) and [B](M3/routes-b.txt) passed 4,044 checks each, exit 0. Twelve scenarios × four seeds × 17 boundaries compared across one- and four-tick batches. [Event order and random streams](M3/trace.json), CSV, exposure export and both pairs of logs matched byte for byte between processes. No divergence across speeds. This is bounded deterministic replay, with no long-duration or persistence claim. |
+| Meaning | [Independent cross-check](M3/cross-checks.txt) reconciled 204 default-seed boundaries and 79 [G/V samples](M3/exposure.json). The synthetic outdoor probe had 73 visible samples. Both controls had zero. No perception grants work, belief or rewards. |
+| Experience | [Viewport A](M3/scene-a.txt) and [B](M3/scene-b.txt) passed 696 checks each, including the F6 route, touch, mouse, focus loss, pause, 1×, 4× and split frames. [Small](M3/small.txt) and [film](M3/film.txt) passed 24 and 355 checks. All exit 0. [Full decode](M3/decode.txt) confirmed 331 frames. Human comprehension remains for review. |
+| Scope | Detached 45-cell experiment, synthetic wind, fuel and moisture, one cottage proxy and capped heat. Reused isolated NamedRng, typed data equality, perception and the production Rain cost and delay. No production weather, stock, power, villager or RNG writes. |
+| Explainability | [Guide](M3/README.md) maps inputs to states, first differences and captures. [Proposed interfaces](M3/README.md#interfaces-offered-for-review) cover G, V, F, B and R at the tested code SHA. Only observable fields leave the debug trace for the witness example. |
 
-The viewport driver produces numbered JPEGs and PNG keyframes. The silent WebM was encoded locally using FFmpeg with 12 fps, MJPEG image pipe, libvpx-vp9, realtime deadline, cpu-used 3, CRF 18, zero target bitrate and yuv420p. No encoder is required to play or run the checks. Earlier M1 logs are archived evidence only. M1 checks in the table were run afresh.
+**Failures and recovery.** Early review found that unchanged wind and repeated saturation could spend reserve, and that old flame art could remain cached when the last fire ended. The final build refuses those casts and refreshes the effect layer. The temporary drive filled during the first capture and archive comparison. [Interrupted attempts](M3/interrupted.txt) include save and image-write failures. After clearing temporary numbered frame intermediates, all affected runs were repeated from fresh profiles. No interrupted output supplies a passing result. The inherited launcher assertion is the sole remaining suite failure.
 
-**Development findings.** The initial model test miscounted bank evaporation as root use at tick 4 and expected time beyond tick 36. Per-reach checks now independently reconcile those losses and the season stop. A first render reported invalid triangulation at a channel bend even with exit 0. The channel now uses stroked paths. Review also caught a second press landing on an unrelated action and a Growth charge too close to maturity. Confirm now has its own hit area. The late cast is refused. All final scripts check engine diagnostics as well as exits.
+## Stop and next operation
 
-## Stop
-
-M2 is submitted for independent review and owner judgment. Review the film and reproduce the dry, spring-only and boosted runs first. No merge, integrated building, approval, permanent water model, or M3 work has been performed.
+Review the film, then repeat the dry, crosswind and suppression controls using the commands above. Trial costs, ignition thresholds, duration, witness geometry and authority over future damage all remain open. Nothing here approves integration or permanent balance. M4 is outside this dispatch.
 
 ```text
-Continue EOD Session 6 on prototype/divine-powers in the isolated miracles worktree. Read notes/parallel/miracles/HANDOFF.md. Verify the M2 tested ancestry, checksums, paired interruption replay and any new review findings. Compare the current docs/1b-gameplay-prompts with 1527d5742a5d2b94761619826c233612c98bac5c. Resolve any outstanding assigned correction first. If M2 is cleared, implement M3 only, Spark, Extinguish, Gust and Lightning, under the Session 6 brief. Keep production weather unchanged. Compare wet, dry, crosswind, no-fuel, rain-after-ignition and failed casts. Check event order and RNG across speeds. Supply before/after captures and G/V exposure examples, update the handoff and stop for independent review. No production or sibling edits and no merge.
+Continue EOD Session 6 on prototype/divine-powers in the isolated miracles worktree. Read notes/parallel/miracles/HANDOFF.md and compare current docs/1b-gameplay-prompts with 1527d5742a5d2b94761619826c233612c98bac5c. Verify M3 ancestry, manifest, ordered replay and any new review findings. Address assigned corrections first. When dispatched for M4, implement Raise and Lower Earth only under the Session 6 brief. Redistribute a bounded soil volume by drag, redirect a spring toward crops and show an unintended pool. Preserve protected footprints, outdoor cairn, doors, paths and stock. Exclude the temple hall only with a verified map. Show profiles, soil and water conservation, walkable approaches, refusal controls, restoration and frozen aim time. Keep production and sibling files unchanged. Return evidence and a separate handoff, then stop for independent review. No merge.
 ```

@@ -1,0 +1,13 @@
+crosswind ticks=17 fuel=51 heat=3 reserve=3 events=74 draws=29
+damp ticks=17 fuel=33 heat=3 reserve=4 events=48 draws=18
+damp_bolt ticks=17 fuel=33 heat=3 reserve=3 events=48 draws=18
+dry ticks=17 fuel=54 heat=3 reserve=4 events=76 draws=28
+edge ticks=17 fuel=3 heat=0 reserve=4 events=5 draws=0
+failed_cast ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+lightning ticks=17 fuel=54 heat=3 reserve=3 events=76 draws=28
+no_fuel ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+quiet ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+rain_after ticks=17 fuel=1 heat=0 reserve=2 events=13 draws=1
+suppression ticks=17 fuel=1 heat=0 reserve=3 events=9 draws=1
+wet ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+PASS 204 boundaries, paired ignition streams, 79 G/V samples, 73 visible outdoors, 0 indoors or distant

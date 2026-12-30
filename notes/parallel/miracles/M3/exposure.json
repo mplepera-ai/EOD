@@ -1,0 +1,2520 @@
+{
+	"crosswind": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 45,
+				"radius_cm": 50,
+				"stage": "sparks",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 45,
+					"stage": "sparks",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 3,
+				"intensity_pct": 75,
+				"radius_cm": 500,
+				"stage": "wind",
+				"tick": 0,
+				"wind": "N",
+				"x_cm": 450,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 75,
+					"stage": "wind",
+					"x_cm": 450,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "N",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 2,
+				"wind": "N",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 3,
+				"wind": "N",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 0,
+				"radius_cm": 50,
+				"stage": "ash",
+				"tick": 3,
+				"wind": "N",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 0,
+					"stage": "ash",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 20,
+				"radius_cm": 50,
+				"stage": "lull",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 20,
+					"stage": "lull",
+					"x_cm": 450,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 30,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 6,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 30,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 6,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 60,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 7,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 60,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 7,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 90,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 8,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 90,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		}
+	],
+	"damp": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 45,
+				"radius_cm": 50,
+				"stage": "sparks",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 45,
+					"stage": "sparks",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 2,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 30,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 30,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 60,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 60,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 90,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 6,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 90,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		}
+	],
+	"damp_bolt": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "bolt",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "bolt",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 2,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 30,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 30,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 60,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 60,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 90,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 6,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 90,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		}
+	],
+	"dry": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 45,
+				"radius_cm": 50,
+				"stage": "sparks",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 45,
+					"stage": "sparks",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 2,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 0,
+				"radius_cm": 50,
+				"stage": "ash",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 0,
+					"stage": "ash",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 30,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 30,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 60,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 60,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 90,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 6,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 90,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		}
+	],
+	"edge": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 45,
+				"radius_cm": 50,
+				"stage": "sparks",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 850,
+				"z_cm": 50
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			}
+		}
+	],
+	"failed_cast": [],
+	"lightning": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "bolt",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "bolt",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 2,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 0,
+				"radius_cm": 50,
+				"stage": "ash",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 0,
+					"stage": "ash",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 3,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 30,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 30,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 4,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 60,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 60,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 33,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 5,
+				"wind": "E",
+				"x_cm": 650,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 33,
+					"stage": "flame",
+					"x_cm": 650,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 90,
+				"radius_cm": 50,
+				"stage": "heat",
+				"tick": 6,
+				"wind": "E",
+				"x_cm": 750,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 90,
+					"stage": "heat",
+					"x_cm": 750,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		}
+	],
+	"no_fuel": [],
+	"quiet": [],
+	"rain_after": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 45,
+				"radius_cm": 50,
+				"stage": "sparks",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 45,
+					"stage": "sparks",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 250,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "shower",
+					"x_cm": 450,
+					"z_cm": 150
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 250,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "shower",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "shower",
+					"x_cm": 450,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 250,
+				"z_cm": 350
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "shower",
+					"x_cm": 250,
+					"z_cm": 350
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 350
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "shower",
+					"x_cm": 350,
+					"z_cm": 350
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "shower",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 350
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "shower",
+					"x_cm": 450,
+					"z_cm": 350
+				},
+				"quality_bps": 6000
+			}
+		}
+	],
+	"suppression": [
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 45,
+				"radius_cm": 50,
+				"stage": "sparks",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 45,
+					"stage": "sparks",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 100,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 0,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 100,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 66,
+				"radius_cm": 50,
+				"stage": "flame",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 66,
+					"stage": "flame",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "mist",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 150
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "mist",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 250,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "mist",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "mist",
+					"x_cm": 350,
+					"z_cm": 250
+				},
+				"quality_bps": 2000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "mist",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 450,
+				"z_cm": 250
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "mist",
+					"x_cm": 450,
+					"z_cm": 250
+				},
+				"quality_bps": 4000
+			}
+		},
+		{
+			"distant": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"graphics": {
+				"duration_ticks": 1,
+				"intensity_pct": 80,
+				"radius_cm": 50,
+				"stage": "mist",
+				"tick": 1,
+				"wind": "E",
+				"x_cm": 350,
+				"z_cm": 350
+			},
+			"indoors": {
+				"ok": true,
+				"perceived_facts": {},
+				"quality_bps": 0
+			},
+			"outdoors": {
+				"ok": true,
+				"perceived_facts": {
+					"intensity_pct": 80,
+					"stage": "mist",
+					"x_cm": 350,
+					"z_cm": 350
+				},
+				"quality_bps": 4000
+			}
+		}
+	],
+	"wet": []
+}
