@@ -42,6 +42,7 @@ for phase in before after; do
             probe "integrated-$route" "$project/notes/1e-2/routes.gd" "$route" plain 1x
         fi
     done
+    SIZE=640x360 probe "delta-$phase" "$here/extra/film-$phase.gd" film
     probe "$phase-open" open
     probe "$phase-breaks" "$root/fit-breaks.gd"
     for size in 640x360 832x468 1280x720; do

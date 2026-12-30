@@ -135,6 +135,18 @@ def pages(root):
     print("Matched 1119 card addresses",dict(changes))
 
 
+def film(root):
+    def geometry(phase, checks):
+        data = log(root/f"delta-{phase}.log", f"TOUR_OK film checks={checks} frames=356")
+        return [json.loads(r[9:]) for r in data if r.startswith("GEOMETRY ")]
+    old, new = geometry("before",34090), geometry("after",34108)
+    assert len(old)==len(new)==219
+    assert [i for i,(a,b) in enumerate(zip(old,new)) if a!=b]==[163]
+    assert old[163][:5]==[24,15,1,15,180] and new[163][:5]==[24,15,2,16,198]
+    assert set(new[163][5])==set(old[163][5])|{"more"}
+    print("Film 219 layouts, one additional More target at tick 24, +18 checks")
+
+
 def pictures(root):
     import struct
     n = 0
@@ -245,6 +257,7 @@ if __name__=="__main__":
     root=Path(sys.argv[1])
     compare(root)
     pages(root)
+    film(root)
     pictures(root)
     for tick in (0,24,36):
         assert records(root,tick,"write")==records(root,tick,"read"),tick

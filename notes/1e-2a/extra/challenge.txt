@@ -1,0 +1,12 @@
+REJECT hunger 219
+REJECT hunger 46
+REJECT allocation
+REJECT table outcome
+REJECT missing observation
+REJECT memory leak foreign
+REJECT order dependence
+REJECT missing row
+REJECT duplicate decision
+REJECT missing after-rain.log
+REJECT missing or duplicate terminal
+CHALLENGES_OK accepted=11 refused=11
