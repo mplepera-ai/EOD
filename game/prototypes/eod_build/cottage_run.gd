@@ -1,6 +1,7 @@
 extends RefCounted
 ## One household and one parcel. The supplier keeps the original cumulative
 ## delivery receipts. Only uninstalled IDs from that history are site stock.
+const Plans = preload("res://prototypes/eod_build/building_plans.gd")
 const Supply = preload("res://prototypes/eod_build/supply_run.gd")
 const Crew = preload("res://prototypes/eod_build/cottage_workers.gd")
 const Plot = preload("res://prototypes/eod_build/cottage_plot.gd")
@@ -23,10 +24,7 @@ func _init(profile := "normal") -> void:
 	_household = int(fixture.household.id)
 	_site = int(fixture.home.id)
 	_places = int(fixture.home.added_shelter)
-	for row: Array in fixture.home.stages:
-		_stages.append({"name": row[0], "installed": int(row[1]), "labor": int(row[2])})
-	assert(_stages.back().installed == int(fixture.home.required_timber))
-	assert(_stages.back().labor == int(fixture.home.required_work))
+	_stages = Plans.cottage(fixture).stages
 	var control := Crew.setup(profile, int(fixture.household.shelter_shortfall), int(fixture.home.required_timber))
 	_c = {"profile": profile, "shortfall": control.shortfall, "initial": control.shortfall,
 		"limit": control.limit, "map": control.map, "proposed": false, "refusal": "",
@@ -141,7 +139,7 @@ func _card(s: Dictionary) -> Dictionary:
 	if _c.index >= 0 and _c.index + 1 < _stages.size():
 		var target: Dictionary = _stages[_c.index + 1]
 		card.next = target.name
-		card.next_cost = target.installed - card.installed
+		card.next_cost = Plans.installment(_stages, _c.index)
 	return card
 
 func view() -> Dictionary:
@@ -221,7 +219,7 @@ func step(cmd: Dictionary) -> Dictionary:
 			"build":
 				# Consume exactly the difference between consecutive cumulative rows.
 				var logs: Array = s.delivered.slice(_c.installed.size(), target.installed)
-				if logs.size() != target.installed - _c.installed.size(): return _deny("awaiting_timber")
+				if logs.size() != Plans.installment(_stages, _c.index): return _deny("awaiting_timber")
 				if target.labor != _c.labor + 1: return _deny("invalid_work")
 				next.installed.append_array(logs)
 				next.labor += 1
