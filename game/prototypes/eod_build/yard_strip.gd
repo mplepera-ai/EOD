@@ -27,6 +27,7 @@ func _project(x: float, id: int) -> void:
 		if p.damaged: label = "Under repair" if p.active else "Needs repair"
 		elif state.receipt.get("facts", {}).get("deferred") == id: label = "Waiting for the sixth log"
 		elif p.units: label = "Household 101 is home" if id == Plans.HOME else "%d of %d spaces filled" % [state.stored.size(), p.units]
+		elif p.reason == "salvage": label = "Cancelled   ·   Recovering timber"
 		elif p.reason == "paused": label += "   ·   Paused"
 		elif p.missing: label += "   ·   Short by %d" % p.missing
 		elif p.active: label += "   ·   In progress"
@@ -57,7 +58,10 @@ func _story() -> Array:
 		"shelter_shortfall": return ["One shelter place needed", "Household 101 proposes a cottage on plot 501."]
 		"storage_shortfall": return ["Dry storage needed", "The shed can protect three logs once it opens."]
 		"access_clear": return [site + " plot reserved", "Footprint and entrance clear. The service lane stays open."]
-		"need_priority": return [site + " goes first", "%d logs set aside. Carriers may take two at a time." % f.logs.size()]
+		"need_priority":
+			if state.cards[Plans.HOME].stage == "cancelled":
+				return ["The shed gets the next load", "Three logs set aside, including recovered log 301-1."]
+			return [site + " goes first", "%d logs set aside. Carriers may take two at a time." % f.logs.size()]
 		"shortage": return ["The shed goes first", "Five available. Worker 201 still holds the sixth log."]
 		"last_load": return ["The last log arrives", "Worker 201 delivered 302-3. Three logs are already claimed."]
 		"install": return [site + "   ·   " + f.stage.capitalize(), "Builder 202 installed " + logs + "   ·   1 work"]

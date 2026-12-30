@@ -250,7 +250,18 @@ func _pad() -> void:
 	var copy := Run.new(source, true, "present")
 	_check(uses == 1 and copy.restore(stone.snapshot(), stone.fingerprint()), "pad checkpoint")
 	_check(not missing.restore(stone.snapshot(), stone.fingerprint()), "reject cross-fixture restore")
-	print("Stone fixture only, installed once on shed posts, missing pad blocks the claim")
+	var stopped := Run.new(source, true, "present")
+	for i: int in 12:
+		var result := stopped.step(Crew.order(stopped.view(), "late"))
+		_check(result.ok, "reach the stone-supported posts")
+	_act(stopped, "cancel", SHED)
+	var after := stopped.view()
+	_check(after.receipt.facts.recovered_fitting == "stone-1" and after.balance.stone == "on_site"
+		and after.balance.lost == 1 and after.balance.staged == 1, "recover the stone separately")
+	_play(stopped, "late")
+	_check(stopped.view().balance.stone == "on_site" and not stopped.view().cards[SHED].reserved,
+		"the recovered pad stays on the cleared parcel")
+	print("Stone fixture only, installed once on shed posts, missing pad blocks the claim, teardown recovers it")
 
 func _within(node: Node3D, center: Vector3, extent: Vector3) -> bool:
 	if not node.is_visible_in_tree(): return true
@@ -261,6 +272,24 @@ func _within(node: Node3D, center: Vector3, extent: Vector3) -> bool:
 	for child: Node in node.get_children():
 		if child is Node3D and not _within(child, center, extent): return false
 	return true
+
+func _parcels(yard: Node) -> void:
+	var art: RefCounted = yard.art
+	for id: int in [HOME, SHED]:
+		var pad: Node3D = art.sites[id]
+		var building: Node3D = art.shed if id == SHED else art.clearing.cottage
+		var plan: Dictionary = yard.state.plans[id]
+		var size := Vector3(plan.radius.x + 0.5, 0, plan.radius.y + 0.5) * Land.CELL / 100.0
+		_check(_within(pad, pad.position, size) and _within(building, pad.position, size),
+			"visible geometry including roof fits the reserved parcel " + str(id))
+		var card: Dictionary = yard.state.cards.get(id, {})
+		_check(pad.visible == card.get("reserved", false), "pegs follow the parcel")
+		var timber: Array = card.get("stock", []) + card.get("used", [])
+		if id == SHED: timber.append_array(yard.state.stored)
+		for log_id: String in timber:
+			var body: Node3D = art.clearing.logs[log_id]
+			_check(pad.visible and body.is_visible_in_tree() and _within(body, pad.position, size),
+				"%s within plot %d at receipt %d" % [log_id, id, yard.state.tick])
 
 func _playback() -> void:
 	var scene := preload("res://prototypes/eod_build/worksite.tscn").instantiate()
@@ -284,23 +313,17 @@ func _playback() -> void:
 			var visible := 0
 			for log: Node3D in art.clearing.logs.values(): visible += int(log.is_visible_in_tree())
 			_check(visible == 6 - b.lost, "every remaining log has a mesh")
+			_parcels(yard)
 			count += 1
 		yard._process(2.0)
+		_parcels(yard)
 		var before: String = yard.run.fingerprint()
-		for id: int in [HOME, SHED]:
-			var pad: Node3D = art.sites[id]
-			var building: Node3D = art.shed if id == SHED else art.clearing.cottage
-			var plan: Dictionary = yard.state.plans[id]
-			var size := Vector3(plan.radius.x + 0.5, 0, plan.radius.y + 0.5) * 0.5
-			_check(_within(pad, pad.position, size) and _within(building, pad.position, size),
-				"visible geometry including roof fits the reserved parcel " + str(id))
-			_check(pad.visible == yard.state.cards[id].reserved, "pegs follow the parcel")
 		_check(art.shed.signboard.is_visible_in_tree() == (yard.state.balance.storage > 0), "shed in service")
 		_check(art.clearing.cottage.occupied.is_visible_in_tree() == (yard.state.balance.shelter == 1), "home in service")
 		yard._reset(profile)
 		for i: int in 36: yard._process(1.0)
 		_check(yard.run.fingerprint() == before, "same receipts with a different frame schedule")
-	print("B4 playback commits=", count, " parcels checked=10 schedules=2")
+	print("B4 playback commits=", count, " parcel pairs checked=", count + Crew.SCENARIOS.size(), " schedules=2")
 	scene.free()
 
 func _test() -> void:

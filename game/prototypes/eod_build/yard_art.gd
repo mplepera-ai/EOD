@@ -134,8 +134,11 @@ func _place(body: Node3D, id: String, s: Dictionary) -> void:
 			var p: Dictionary = s.projects[site]
 			if id in p.stock:
 				var slot: int = p.stock.find(id)
-				point = sites[site].position + Vector3(-1.55 if site == HOME else 1.49,
-					0.2 + 0.37 * slot, 0)
+				# Stage just inside the side boundary, clear of the door and posts.
+				var width := 1.0 if site == HOME else 0.56
+				var edge := -1.55 if site == HOME else 1.125
+				point = sites[site].position + Vector3(edge, (0.2 + 0.38 * slot) * width, 0)
+				scale = Vector3(1, width, width)
 				yaw = PI / 2
 			elif id in p.used:
 				var i: int = p.used.find(id)
