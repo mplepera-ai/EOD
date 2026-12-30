@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B3 footprint=25 cells, 75 overlap controls, entry route=9 cells
+B3 zero_need tick=0 ["idle", "no_shortfall", 0, 0, 0, 0]
+B3 occupied_cell tick=0 ["proposed", "occupied_cell", 0, 0, 0, 1]
+B3 service_route tick=0 ["proposed", "service_route", 0, 0, 0, 1]
+B3 reserved_cell tick=0 ["proposed", "reserved_cell", 0, 0, 0, 1]
+B3 closed_door tick=0 ["proposed", "entrance_blocked", 0, 0, 0, 1]
+B3 no_access tick=0 ["proposed", "no_access", 0, 0, 0, 1]
+B3 no_timber tick=0 ["footprint", "awaiting_timber", 0, 0, 0, 1]
+B3 five tick=116 ["walls", "awaiting_timber", 1, 4, 2, 1]
+B3 paused tick=139 ["frame", "labor_paused", 4, 2, 1, 1]
+B3 blocked tick=141 ["roof", "entrance_blocked", 0, 6, 3, 1]
+B3 seed=104 end=141 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+B3 checks=1213 failures=0

@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WRITE roof tick=140 grant={  } sha256=0516f5a35c3afd8ef34167bdd88fdea86886dd4309a68ceb3b7e0b942158a29b
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+writer exit=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ roof to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+reader exit=0
+diff -r across the two clean output directories exit=0
+e705493ef6808dc9a42af0f104ef7a6adc3541b13f9aab13d085ec7e01d00dbf  roof.bin
+aab1b2d9361562a48b678afb397216bd04abbcb1e007cc27174e73a04789083c  occupied.bin
+7abdf55c1ce83f8797c505f43900ffb085ebcd31f23fd154fc4aeff6134b3105  test-cottage.txt
+16c04de6ff730429021e7b0ea01928e25cd8cfdf2182effdfe44ca55bb3fc5f6  construction.jsonl
+bdf5da1b23c9dc8e325c4f294e109375e89466ff760eb493ffa526b5f83e379f  move-in.json

@@ -1,0 +1,20 @@
+name of display:    127.0.0.1:87
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101016
+Warning: getifaddrs returns Operation not permitted
+Warning: getifaddrs returns Operation not permitted
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+opening (1280, 720) tick=0 stage=footprint site=0 used=0 labor=0 shelter=0 reason=supplying
+finished (1280, 720) tick=141 stage=occupied site=0 used=6 labor=4 shelter=1 reason=occupied
+occupied (1280, 720) tick=141 stage=occupied site=0 used=6 labor=4 shelter=1 reason=occupied
+Pointer toggles=32 unchanged=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+no-timber (1280, 720) tick=0 stage=footprint site=0 used=0 labor=0 shelter=0 reason=awaiting_timber
+five (1280, 720) tick=116 stage=walls site=1 used=4 labor=2 shelter=0 reason=awaiting_timber
+blocked (1280, 720) tick=141 stage=roof site=0 used=6 labor=3 shelter=0 reason=entrance_blocked
+paused (1280, 720) tick=139 stage=frame site=4 used=2 labor=1 shelter=0 reason=labor_paused
+no-access (1280, 720) tick=0 stage=proposed site=0 used=0 labor=0 shelter=0 reason=no_access
+zero-need (1280, 720) tick=0 stage=idle site=0 used=0 labor=0 shelter=0 reason=no_shortfall
+Godot exit=0
