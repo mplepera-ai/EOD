@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PRESERVED partial
+PRESERVED substitute
+PRESERVED backup
+PRESERVED primary
+REJECT byte 0 Invalid or unsupported save container
+REJECT byte 4 Invalid or unsupported save container
+REJECT byte 6 Invalid or unsupported save container
+REJECT byte 8 Invalid or unsupported save container
+REJECT byte 12 Invalid or unsupported save container
+REJECT byte 16 Invalid or unsupported save container
+REJECT byte 48 Invalid or unsupported save container
+REJECT byte 80 Invalid or unsupported save container
+REJECT byte 14525 Invalid or unsupported save container
+REJECT length 0 Invalid or unsupported save container
+REJECT length 16777217 Invalid or unsupported save container
+REJECT length 4294967295 Invalid or unsupported save container
+REJECT short Invalid or unsupported save container
+REJECT truncated Invalid or unsupported save container
+REJECT trailing Invalid or unsupported save container
+REJECT joined Invalid or unsupported save container
+REJECT invalid Malformed JSON
+REJECT integrity Invalid source integrity or checksum mismatch
+REJECT semantic Invalid authoritative state
+REJECT oversize Save exceeds hard size limit
+STORAGE_OK malformed=20 failures=4 retry=1
+EXIT 0

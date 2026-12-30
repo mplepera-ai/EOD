@@ -1,0 +1,10 @@
+ACCEPT intact copies
+REJECT missing refused write exit 1 boundary
+REJECT different restored state exit 1 continuation
+REJECT missing terminal exit 1 revised-focus-write
+REJECT historical denial exit 1 (24, 'PAGE')
+REJECT wrong fit count exit 1 fit
+REJECT duplicate exit exit 1 proof
+REJECT engine warning exit 1 navigation
+ACCEPT restored copies
+CONTROLS_OK accepted=2 refused=7

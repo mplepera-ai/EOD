@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CARD 5 6 {"actions":{"beliefs":"Beliefs","close":"Close","next":"Next","why":"Why?"},"chapter":"Northwest household","copy":"Setting an extra place\nNo meal was offered.\nHealth good · Hunger low\nFatigue low · Company need low","face":6,"invalid":false,"left":true,"title":"Alder","valid":false}
+CARD 5 6 {"actions":{"beliefs":"Beliefs","close":"Close","next":"Next","why":"Why?"},"chapter":"Northwest household","copy":"Setting an extra place\nNo meal was offered.\nHealth good · Hunger low\nFatigue low · Company need low","face":6,"invalid":false,"left":true,"title":"Alder","valid":false}
+WORKER Checkpoint saved elapsed_ms=364
+WORKER Checkpoint restored elapsed_ms=832
+SHOT 16 []
+SHOT 24 [{"action":"fetch_water","actor":15,"anchor":249,"decision":211,"effect":34,"end":36,"goal":[-2000,-300],"home":4,"origin":[-1500,-1550],"phase":"reserved","plot":0,"reason":"","site":60,"start":24,"village":true}]
+SHOT 28 [{"action":"fetch_water","actor":15,"anchor":263,"decision":211,"effect":34,"end":36,"goal":[-2000,-300],"home":4,"origin":[-1500,-1550],"phase":"pickup","plot":0,"reason":"","site":60,"start":24,"village":true}]
+SHOT 30 [{"action":"fetch_water","actor":15,"anchor":263,"decision":211,"effect":34,"end":36,"goal":[-2000,-300],"home":4,"origin":[-1500,-1550],"phase":"pickup","plot":0,"reason":"","site":60,"start":24,"village":true}]
+SHOT 33 [{"action":"fetch_water","actor":15,"anchor":263,"decision":211,"effect":34,"end":36,"goal":[-2000,-300],"home":4,"origin":[-1500,-1550],"phase":"pickup","plot":0,"reason":"","site":60,"start":24,"village":true}]
+SHOT 38 [{"action":"tend_crops","actor":14,"anchor":368,"decision":327,"effect":38,"end":48,"goal":[-2000,-1800],"home":4,"origin":[-2000,-1550],"phase":"completed","plot":0,"reason":"","site":60,"start":36,"village":true},{"action":"fetch_water","actor":24,"anchor":361,"decision":334,"effect":46,"end":48,"goal":[2000,-300],"home":16,"origin":[2000,-1550],"phase":"reserved","plot":2,"reason":"","site":62,"start":36,"village":true}]
+SHOT 68 []
+SHOT 116 []
+ROUTE 120 events=858 ledger=a4d68fe90137ab04885534c00249c4d23fc6796e4cd632e138b0471ed8b55c67 rng=436e42039798db12c9dc2f67d741a579dfd42f10bfc9cdd15f5cc1a42ca00cdf spell=c0ac9a58c983193de3ff07d531fd139d5a1c0d66a7d1477bb8164224f1073f65 authority=cd2c22c13838aac45cd227f4c2f65118e5407ccf567bfc7c5f5a3c4befb1b48a
+RENDER_OK normal 5661
+EXIT 0
