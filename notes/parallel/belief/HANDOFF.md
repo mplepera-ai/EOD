@@ -1,81 +1,69 @@
 # Session 5 · Religion and divine economy
 
-**R4 · Ready for Matthew's review** · [Temple proposal](R4/README.md) · [B, G and V packet](R4/B-G-V.md) · [Balance results](R4/evidence/results.md)
+**R5 · Ready for Matthew's review** · [Recommended rules](R5/README.md) · [Stress results](R5/evidence/results.md) · [Exploit review and implementation limits](R5/review.md)
 
-**Recommendation.** Try a six-person timber hall outside Stone clearing. At 12 timber and eight units of site work it competes with two starter homes. The thriving example builds, the hungry village feeds people and houses a family first, and the divided village postpones the gathering. Access to the stones and outdoor prayer remain available. The hall gives no automatic income or devotion.
+Matthew requested R5 and thorough stress testing before an implementation recommendation. **All five design milestones have been delivered for review.** Only the three-minute Rain target has been selected. No production rules were approved or changed.
 
-**Owner direction.** Matthew requested R4 and thorough checks of the mechanics and balance. The established Rain target remains **180 advancing ticks at 1× from zero while saving**. Keep [R1 recovery](R1/README.md), [R2 attribution](R2/README.md), [R3 shrine demand](R3/README.md) and the rest of R4 provisional. The [R3 handoff](https://github.com/mplepera-ai/EOD/blob/eb0709c24780aad8bd3ebbf235ee95413359deba/notes/parallel/belief/HANDOFF.md) records the previous decisions and tests.
+**Recommendation.** Compare Mixed with Flat in a future isolated trial. From zero while saving, keep Rain affordable within 180 advancing ticks at 1× even with no believers, active site or temple. Limit voluntary worship to three distinct active contributors per god. Keep thanks in the story with no spendable reward. Test whether a player can deliberately time a group by repeating a cheap cast. If so, stop before adoption.
 
-**One review choice.** Is the opportunity to gather worth two homes of material and work? I recommend the middle quote for a first playtest. The lower quote leaves three spare timber. The middle one leaves none and gives the village a reason to weigh maintenance. No production approval is implied.
+**Decision for Matthew.** Is the three-person cap worth testing at its current strength? It allows up to 50 funded Rains per hour from empty versus 20 without worship. Two contributors limit the peak to 40 but also reward spacing a trio apart. The recommendation assumes no player scheduling of worship and preserves the ability to choose a cheaper power first.
 
-## Checkpoint
+## Verification record
 
-| Item | Verified state |
+| Item | Record |
 |---|---|
-| Instructions | `docs/1b-gameplay-prompts` at `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21` · [Map](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/README.md) · [Agreement](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/contracts.md) · [Brief](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/05-belief.md) · [Handoff form](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/handoff.md) · [Integration](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/integration.md). Unchanged since R3. |
-| Repository | `mplepera-ai/EOD` · `design/divine-economy`. Started at `eb0709c24780aad8bd3ebbf235ee95413359deba`, a handoff-only child of tested R3 `8caaf912852c9b5805a86e5dcbcae4598e48ed94`. Matched all 11 inherited files, the R3 digests and ancestry before work. |
-| Baseline | `develop` remains at `7156d5c8ac0216bc169156a94a5b321b247c61db`. Game tree unchanged at `ece162075f7c2b0af82dd29674770b2ef3a06f54`. Design references on main at `c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3`. No applicable AGENTS.md found. |
-| Tested R4 | [8ddbc62402cf01f0e6f322d950ffea6d9a0c711c](https://github.com/mplepera-ai/EOD/commit/8ddbc62402cf01f0e6f322d950ffea6d9a0c711c) adds the five files below. All five Git blob IDs and complete file contents matched the tested copies. The other 3,485 inherited file entries and modes were preserved. This handoff is the only follow-up edit. |
-| Workspace | Existing GitHub lane with exact source copies in isolated Windows scratch, no local Git checkout or upstream change. No unpublished R4 work. Use GitHub for the latest handoff. The earlier scratch copy of this file is stale. |
-| Environment | Python 3.14.8, standard library and assertions. Deterministic arithmetic, no RNG, simulator or renderer. Archived Godot 4.7.2 movement only. No new engine benchmark, hardware test or personal save. |
+| Instructions | `docs/1b-gameplay-prompts` at `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21` · [Map](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/README.md) · [Agreement](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/contracts.md) · [R5 brief](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/05-belief.md) · [Handoff](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/handoff.md) · [Integration limits](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/integration.md). No instruction delta. |
+| Repository | `mplepera-ai/EOD` · `design/divine-economy`. The [R4 handoff](https://github.com/mplepera-ai/EOD/blob/b5b128b39b52c183177b0dcb2e4243f3eb29d61e/notes/parallel/belief/HANDOFF.md) at `b5b128b39b52c183177b0dcb2e4243f3eb29d61e` was the handoff-only child of `8ddbc62402cf01f0e6f322d950ffea6d9a0c711c`. Confirmed ancestry and all 16 inherited blobs. The disconnected workstation's older handoff matched the tested R4 parent exactly. Refreshed that copy from the verified branch before starting. |
+| Baseline | `develop` remains `7156d5c8ac0216bc169156a94a5b321b247c61db`, game tree `ece162075f7c2b0af82dd29674770b2ef3a06f54`. Design references on main at `c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3`. No applicable AGENTS.md found. |
+| R5 checkpoint | [a096ef1ab613e94ee4a60a845a3d7e40ac93c35c](https://github.com/mplepera-ai/EOD/commit/a096ef1ab613e94ee4a60a845a3d7e40ac93c35c) adds five files under R5. Verified its parent, complete contents, modes and Git blob IDs against the tested copies. Preserved all 3,490 inherited file entries. This handoff is the only follow-up edit. No pending local R5 deliverables. |
+| Environment | Existing GitHub branch with isolated copies of exact inputs on Windows. No local Git checkout or upstream change. Python 3.14.8, standard library and assertions. No new engine, renderer, save, device or benchmark session. Fixed event schedules and no RNG. |
+| Dependencies | Inherited [R1](R1/balance.py), [R2](R2/check_prayers.py), [R3](R3/check_shrine.py) and [R4](R4/check_temple.py) at the starting parent. Original source and archive checks in those calculators. [Shared home](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/first-home.json) Git blob `c6b5fac2f6244de9f786d2651a8c64f264b23a4f`. No sibling prototype dependency. Participation, supply, target availability, timing and the malformed claims are supplied examples. |
+| Exchange | [R5/review.md](https://github.com/mplepera-ai/EOD/blob/a096ef1ab613e94ee4a60a845a3d7e40ac93c35c/notes/parallel/belief/R5/review.md) and [R5/evidence/results.md](https://github.com/mplepera-ai/EOD/blob/a096ef1ab613e94ee4a60a845a3d7e40ac93c35c/notes/parallel/belief/R5/evidence/results.md) at the tested revision are available to foundation, construction, villagers and graphics for review. [R3](R3/B-G.md) and [R4](R4/B-G-V.md) retain their original examples. No new integration contract or external approvals. |
 
-## Inputs and exchange
+### Reproduce
 
-- [Original starter budget](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/first-home.json) at the docs pin, Git blob `c6b5fac2f6244de9f786d2651a8c64f264b23a4f`. Initial loose timber is zero. The three matched 12-timber examples are separate assumptions.
-- [R1](R1/balance.py) supplies recovery and five baseline comparisons. [R3](R3/check_shrine.py) checks the home excerpt, optional full input and [two archived surveys](R3/evidence/results.md). [Layout](R4/layout.py) pins six source blobs. Preserve Village Life 65 / 511 / 104, builders 6, 11, 14 apart from Legacy Focus 65 / 486 / 105, builders 6, 12, 13.
-- Offer [R4/B-G-V.md](https://github.com/mplepera-ai/EOD/blob/8ddbc62402cf01f0e6f322d950ffea6d9a0c711c/notes/parallel/belief/R4/B-G-V.md) and [R4/evidence/results.md](https://github.com/mplepera-ai/EOD/blob/8ddbc62402cf01f0e6f322d950ffea6d9a0c711c/notes/parallel/belief/R4/evidence/results.md) at the tested checkpoint. The named occasions, positions, workers, stock, timing, art examples and upkeep are synthetic. The site still needs route and occupancy checks. No sibling code was used in the calculations.
-
-| Read-only reference | Relevant limit |
-|---|---|
-| B · `prototype/resources-construction` · [building/HANDOFF.md](https://github.com/mplepera-ai/EOD/blob/cb8ef98247f4fae7c9b9b0da69986e96a2addb0f/notes/parallel/building/HANDOFF.md) · `cb8ef98247f4fae7c9b9b0da69986e96a2addb0f` | B1 demonstrates a two-unit delivery. R4 supplies a budget only. |
-| G · `prototype/visual-upgrade` · [graphics/HANDOFF.md](https://github.com/mplepera-ai/EOD/blob/d6c8b2f783c3c28e9cd2c8088137c0b4bac3bdf4/notes/parallel/graphics/HANDOFF.md) · `d6c8b2f783c3c28e9cd2c8088137c0b4bac3bdf4` | G2 informs legibility. No assets, collision or art direction adopted here. |
-| V · `prototype/living-village-ai` · [villagers/HANDOFF.md](https://github.com/mplepera-ai/EOD/blob/78acea6970698661c3a3b020ad3d356456bd2454/notes/parallel/villagers/HANDOFF.md) · `78acea6970698661c3a3b020ad3d356456bd2454` | V2 distinguishes alternatives from actual decisions. Travel and consent remain prerequisites for work. |
-
-## Verification and restart
-
-Check local changes, active branch and remote first. Preserve later work. From the lane root, expect the game tree above and only this file in the final diff at handoff time.
+Verify the branch, upstream and any later changes first. Do not overwrite another contributor's work. At this handoff the diff from the tested checkpoint should contain this file only.
 
 ```sh
 git status --short --branch
-git merge-base --is-ancestor 8ddbc62402cf01f0e6f322d950ffea6d9a0c711c HEAD
+git merge-base --is-ancestor a096ef1ab613e94ee4a60a845a3d7e40ac93c35c HEAD
 git rev-parse HEAD:game
-git diff --name-status 8ddbc62402cf01f0e6f322d950ffea6d9a0c711c HEAD
+git diff --name-status a096ef1ab613e94ee4a60a845a3d7e40ac93c35c HEAD
 python -B notes/parallel/belief/R1/balance.py
 python -B notes/parallel/belief/R2/check_prayers.py
 python -B notes/parallel/belief/R3/check_shrine.py
 python -B notes/parallel/belief/R4/check_temple.py
+python -B notes/parallel/belief/R5/check_economy.py
 ```
 
-Append `--home PATH` to the R2, R3 and R4 commands for a full comparison with the exact shared input. All comparisons should exit 0. On mismatch, check source and fixture hashes before generating new evidence.
+Also run R2 through R5 with `--home PATH` using the exact original shared fixture. Check pins and LF digests on any discrepancy before regenerating evidence.
 
-| Tested file | SHA-256 of LF bytes |
+| Tested path | SHA-256 of LF bytes |
 |---|---|
-| [R4/README.md](R4/README.md) | `3c4442fd4edbbbada4b436aacbebafd97486b4c1b22db8b38dd6f3528741fa54` |
-| [R4/B-G-V.md](R4/B-G-V.md) | `4d90cb06958f1d40f1e0ec3ca8459f3c3e74fb4519d2791c5dd4fe967150ea30` |
-| [R4/check_temple.py](R4/check_temple.py) | `66ff281e15afe2f63606635c044ec3a299b256647172178aee235c7c83fe62e2` |
-| [R4/layout.py](R4/layout.py) | `9fe0c62f14ab85ed0c33eb117f4d6652fe66eeb531eabb63f5a71c5ac81316ba` |
-| [R4/evidence/results.md](R4/evidence/results.md) | `6d3a41e4febf2026528ac214065840c3a75e9edce418d9b2a19f083e659061e8` |
+| [R5/README.md](R5/README.md) | `2dfc203eef407d1d306f2b4a59a03319067ae786b04a16095910f8a0f855fadf` |
+| [R5/review.md](R5/review.md) | `a6552d2a0d1133a254750a3b4ce776b4342495b6c3f020dffed9f958215fa4ff` |
+| [R5/budgets.py](R5/budgets.py) | `67b511f247b9009190d941356cdafdf6b49ca0bc04cb5a16ed0589f6a07d5f6e` |
+| [R5/check_economy.py](R5/check_economy.py) | `f2979ee185b5ad50ae129a639a3f9683cef3d7dbd9aea78ca5282e758176d077` |
+| [R5/evidence/results.md](R5/evidence/results.md) | `38f3f158d71bfab4c2dd41b359fd2727cee98add91de84a193e88f63fdd0c619` |
 
-**Observed.** R1 passed 56 archive readings and 60 curves. R2 passed nine variants and nine control groups. R3 reproduced its evidence with the excerpt and full input under hash seeds 13 and 71. R4 ran with `--home PATH --write`, then compared the default output with those bytes. All completed with exit 0. Expected and observed 32 feasible receipt orders out of 3,003, 3,952 resource comparisons, 256 service cases and 2,527 prayer timing cases. Two alternative sites intruded into the clearing or the wilderness. The proposed offset passed the paper screen.
+**Expected and observed.** All normal commands exited 0. R1 reproduced 56 readings and 60 curves. R2 passed nine branches and nine control groups. The full R4 rerun that the earlier workstation disconnect prevented now passes. R3 through R5 reproduced identical per-milestone evidence under Python hash seeds 13 and 71 with the excerpt and full fixture. R5 generation used `--home PATH --write`. Rechecked R5 after publication. Intentionally disabling assertions or supplying the legacy log as the home fixture each exited 1 as expected.
 
-**First design problem.** Allowing a worker one 24-tick meal break moved inspection from 1176 to 1200, when the oldest founding use ceased to qualify. Preserve the use evidence at acceptance. Keep checking current consent and actual needs. The first endorsement still lapses at 1500 without renewal.
+**First discrepancy.** The initial hand estimate for the three-kind reward rotation was 945 points. The actual 180-tick recurrence leaves one earlier result in the 300-tick window, so three full and 57 half payments give 2,835. A second draft estimate for the Sign test missed the base-rate transition. After the 359-point gap closes, the 181st tick gives 810 points with no prayers and 1,729 with three false ones. The final assertions derive both values. The substantive duplicate-credit example and the six-person timing risk remain visible in the review.
 
-**Verification limit.** The Windows session disconnected after the Python checks and file hashing. No calculation was in flight. A further local rerun was unavailable. I read back the five files from GitHub and independently checked the published tables in JavaScript, including the seven stage balances, 32 feasible orders, withdrawal at 864, maintenance and Rain bounds. This is a design checkpoint only.
-
-| Review gate | Evidence and remaining work |
+| Review gate | Evidence and limits |
 |---|---|
-| Logic | The eligible period for an unstarted proposal is 840–1199. Six to four delays it. Repeated inputs, withdrawal, expiry and stock limits are covered. |
-| Compatibility | Unchanged original files and game tree. No adapter, save migration or integrated restart tested. |
-| Endurance | Two archived half hours, upkeep through 3,600 ticks and independent timing sweeps. No new engine endurance claims. |
-| Meaning | People can support shelter and doubt the keeper. A story needs independent public evidence and consent before it changes decoration. |
-| Experience | Spoken reasons, pause messages, six places, two exits and 144,000 movement segments. Still need actual arrival, accessibility, camera and player review. |
-| Scope | R4 design files and this handoff only. No production change, other lane edit, PR, merge, acceptance or R5 dispatch. |
-| Explainability | Public evidence stays separate from private judgments. The worked budget and ledger preserve all timber and identify the opportunity cost. |
+| Logic | 39 core histories and options, 195 observations, 140,400 tick comparisons, 46,800 additional two-contributor comparisons. A separate JavaScript check of the published tables matched all 195 cells, 78 hourly totals and 25 summary cells. |
+| Compatibility | R1 mixed schedules match across all five marks. Original game and historical identities preserved. Village Life 511 / 104 belongs to 6, 11 and 14. Legacy Focus 486 / 105 belongs to 6, 12 and 13. |
+| Endurance | Hour-long calculations, 17 cooldown reconstruction cuts per run and 52 Mixed prayer-window cuts. No integrated restart, performance or live endurance test. |
+| Meaning | An unresolved need can expire, a family can get a home first and a village can disagree. A story alone earns nothing. |
+| Experience | Proposed spending preview and outcomes. Player comprehension, agency and whether the ceiling trivializes hard choices require playtesting. |
+| Scope | Design and standalone evidence only. No production edits, other lane changes, new PR, merge or sign-off. |
+| Explainability | Receipt examples distinguish first relief, personal knowledge and public attribution. The timing advantage is conditional on the supplied choices. No claim of a live exploit. |
 
-## Next eligible milestone
+## Next eligible step
 
-**R5 · Challenge the design before implementation.** Await dispatch. Verify this checkpoint and reproduce its evidence first. Keep all proposed mechanics subject to review.
+**Owner design review.** The pinned roadmap ends at R5. There is no dispatched R6 or implementation authority. Before any prototype, review the proposed cap, evidence for independent worship, exclusions, persistence requirements and acceptance tests with Matthew.
 
 ```text
-Continue EOD Session 5 with R5 only on design/divine-economy. Verify the R4 handoff and latest roadmap. Preserve the three-minute Rain target and both historical cairns. Test the requested exploit, shortage, loss and recovery cases over 1, 5, 15, 30 and 60 minutes. Compare one recommendation with two alternatives, bound a future implementation, record open decisions and update the handoff. Design only. No production edits or merge.
+Review EOD Session 5's R5 checkpoint on design/divine-economy against the latest handoff. Reproduce the stress tables, review Mixed versus Flat and Pulse, and assess the three-person cap, gratitude exclusion and timing risks. Identify any changes needed before a separately authorized trial. Review only. No implementation or merge.
 ```
