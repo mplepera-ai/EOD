@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+six injected={ "revision": 3, "kind": "cancel", "site": 502, "worker": 202 } result={ "ok": true, "replay": false, "receipt": 4 }
+tick=4 yard=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] cargo=[] home eligible= choice=501 shelter=0 home labor=0
+fingerprint=f954b23ee45757fa8a4935a816cdbbc7b3f0fa0c54bf148e241705701f84968b
+policy={ "revision": 4, "kind": "claim", "site": 501, "worker": 202 } result={ "ok": true, "replay": false, "receipt": 5 } unchanged=false
+policy={ "revision": 5, "kind": "pickup", "site": 501, "worker": 202 } result={ "ok": true, "replay": false, "receipt": 6 } unchanged=false
+cancel injected={ "revision": 11, "kind": "move", "site": 501, "worker": 202 } result={ "ok": true, "replay": false, "receipt": 12 }
+tick=17 yard=["302-2", "302-3"] cargo=["301-3", "302-1"] home eligible=crew_busy choice=0 shelter=0 home labor=1
+explicit carry denial={ "ok": false, "reason": "finish_carry" }
+fingerprint=75f90363f3a97750edcdc1b39841b639bb194c2c7e6b3e723e858291510d7dfd
+policy={ "revision": 17, "kind": "deliver", "site": 501, "worker": 202 } result={ "ok": true, "replay": false, "receipt": 18 } unchanged=false
+policy={ "revision": 18, "kind": "work", "site": 501, "worker": 202 } result={ "ok": true, "replay": false, "receipt": 19 } unchanged=false
+TRACE_DONE
