@@ -8,6 +8,8 @@ var crew := preload("crew_panel.gd").new()
 var crew_button: Button
 var days := preload("day_panel.gd").new()
 var days_button: Button
+var trials := preload("crisis_panel.gd").new()
+var trials_button: Button
 var scene: Node3D
 var pause: Button
 var speed: Button
@@ -77,6 +79,8 @@ func mount(host: Node3D) -> void:
 	weather.tooltip_text = "Restart on the other route. Rain falls at 20 seconds."
 	button(top, "Restart", 78, func(): scene.reset(scene.rain))
 	moving = label(top, 115, 15, "bcdfc9")
+	trials_button = button(top,"Trials  ·  S",104,open_trials)
+	trials_button.add_theme_color_override("font_color",Color("8ae2c0"))
 	bottom = bar()
 	button(bottom, "‹", 40, next_person.bind(-1))
 	var card := VBoxContainer.new()
@@ -106,6 +110,13 @@ func mount(host: Node3D) -> void:
 	scene.add_child(days)
 	days.mount()
 	days.closed.connect(show)
+	scene.add_child(trials)
+	trials.mount()
+	trials.closed.connect(show)
+
+func open_trials() -> void:
+	trials.open(scene.play.source,scene.selected)
+	hide()
 
 func open_days() -> void:
 	days.open(scene.play.source,scene.selected,scene.rain)
@@ -172,7 +183,7 @@ func refresh() -> void:
 		state += "   ·   Lease expired"
 	details.text = "End of sample" if done else "%.2f m/s    ·    %s" % [meters, state]
 	var size := get_viewport().get_visible_rect().size
-	var k := minf(1.0, minf((size.x-20) / 855.0, size.y / 630.0))
+	var k := minf(1.0, minf((size.x-20) / 982.0, size.y / 630.0))
 	transform = Transform2D().scaled(Vector2(k,k))
 	top.get_parent().position = Vector2(14,14)
 	bottom.get_parent().position = Vector2(14,size.y/k-92)

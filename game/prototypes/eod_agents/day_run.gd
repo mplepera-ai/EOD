@@ -263,7 +263,7 @@ func _bid(w: Dictionary, order: Dictionary) -> Array:
 	var walk := distance(w.pos,order.point,w.pace)
 	var loaded: bool = not order.to.is_empty()
 	if loaded: walk += distance(order.point,order.to,(w.pace*3)>>2)
-	var duration: int = walk+order.time+2*int(order.step>=0)+2*int(loaded)
+	var duration: int = walk+order.time+2*int(order.step>=0 or order.has("roof"))+2*int(loaded)
 	# Finish an accepted short assignment. Do not start one that would
 	# take us more than one cadence past a service threshold.
 	if crosses_bedtime(w,tick+duration) or not Visits.clear_through(w.person,tick,tick+maxi(0,duration-Config.CADENCE)):
@@ -282,6 +282,9 @@ func _bid(w: Dictionary, order: Dictionary) -> Array:
 	# longest since productive work, and stable order and villager IDs.
 	return [int(order.key!="water"),-score,order.posted,w.last_work,order.id,w.id,skill,duty,walk]
 
+func _order_bids(bids: Array) -> void:
+	bids.sort()
+
 func _work() -> void:
 	var bids := []
 	for w: Dictionary in people.values():
@@ -295,7 +298,7 @@ func _work() -> void:
 			elif _first_call(w,o):
 				w.denied = "Lead or specialist has first call"
 			else: w.denied = "Keeping time for food or rest"
-	bids.sort()
+	_order_bids(bids)
 	# Resolve the sorted bids once per point. A losing worker can still
 	# take another job this tick. Conflicts count bids, not idle seconds.
 	var chosen := {}
@@ -318,7 +321,7 @@ func _work() -> void:
 		var e := _event(w,o.key,why)
 		e.order = o.id
 		e.bid = bid
-		if o.step>=0: _step(e,"reply",2)
+		if o.step>=0 or o.has("roof"): _step(e,"reply",2)
 		_walk(w,e,o.point)
 		if not o.to.is_empty():
 			_step(e,"load",2)
