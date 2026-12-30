@@ -1,0 +1,36 @@
+default parent exit=0
+2 loaded resource / diagnostic lines
+Loading resource: res://performance/android_launcher.tscn remapped: res://performance/android_launcher.tscn
+Loading resource: res://performance/android_launcher.gd remapped: res://performance/android_launcher.gd
+
+default candidate exit=0
+2 loaded resource / diagnostic lines
+Loading resource: res://performance/android_launcher.tscn remapped: res://performance/android_launcher.tscn
+Loading resource: res://performance/android_launcher.gd remapped: res://performance/android_launcher.gd
+
+village parent exit=0
+8 loaded resource / diagnostic lines
+Loading resource: res://preview/village_life.tscn remapped: res://preview/village_life.tscn
+Loading resource: res://preview/village_life.gd remapped: res://preview/village_life.gd
+Loading resource: res://presentation/world/world_root.tscn remapped: res://presentation/world/world_root.tscn
+Loading resource: res://presentation/world/world_root.gd remapped: res://presentation/world/world_root.gd
+Loading resource: res://presentation/world/first_miracle_island_shell.tscn remapped: res://presentation/world/first_miracle_island_shell.tscn
+Loading resource: res://presentation/entities/entity_visual_pool.gd remapped: res://presentation/entities/entity_visual_pool.gd
+Loading resource: res://presentation/entities/villager_proxy.tscn remapped: res://presentation/entities/villager_proxy.tscn
+Loading resource: res://presentation/entities/world_object_proxy.tscn remapped: res://presentation/entities/world_object_proxy.tscn
+
+village candidate exit=0
+8 loaded resource / diagnostic lines
+Loading resource: res://preview/village_life.tscn remapped: res://preview/village_life.tscn
+Loading resource: res://preview/village_life.gd remapped: res://preview/village_life.gd
+Loading resource: res://presentation/world/world_root.tscn remapped: res://presentation/world/world_root.tscn
+Loading resource: res://presentation/world/world_root.gd remapped: res://presentation/world/world_root.gd
+Loading resource: res://presentation/world/first_miracle_island_shell.tscn remapped: res://presentation/world/first_miracle_island_shell.tscn
+Loading resource: res://presentation/entities/entity_visual_pool.gd remapped: res://presentation/entities/entity_visual_pool.gd
+Loading resource: res://presentation/entities/villager_proxy.tscn remapped: res://presentation/entities/villager_proxy.tscn
+Loading resource: res://presentation/entities/world_object_proxy.tscn remapped: res://presentation/entities/world_object_proxy.tscn
+
+lab candidate exit=0
+2 loaded resource / diagnostic lines
+Loading resource: res://prototypes/eod_miracles/miracle_lab.tscn remapped: res://prototypes/eod_miracles/miracle_lab.tscn
+Loading resource: res://prototypes/eod_miracles/miracle_lab.gd remapped: res://prototypes/eod_miracles/miracle_lab.gd
