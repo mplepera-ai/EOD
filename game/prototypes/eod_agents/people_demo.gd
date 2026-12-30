@@ -18,6 +18,7 @@ var fields: RefCounted
 var actors := {}
 var ring: MeshInstance3D
 var hud := Hud.new()
+var review := {}
 var strides := {"walking":{}, "original":{}}
 var last_tick := -1
 var headings := {"walking":{}, "original":{}}
@@ -103,6 +104,7 @@ func reset(with_rain: bool) -> void:
 		valley.showers.clear()
 
 func _commit(frame: Dictionary) -> void:
+	if frame.has("review"): review = frame.review
 	for view in strides:
 		for id in frame[view]:
 			var path: Array = frame[view][id].path
@@ -163,10 +165,12 @@ func show_frame() -> void:
 	hud.refresh()
 
 func _process(delta: float) -> void:
+	if hud.choices.visible: return
 	play.spend(roundi(delta * 1000000.0))
 	show_frame()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if hud.choices.visible: return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var best := 38.0
 		for id in actors:
@@ -179,6 +183,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			follow = true
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_C: hud.open_choices()
 			KEY_SPACE: hud.toggle_pause()
 			KEY_TAB: hud.swap_view()
 			KEY_F: follow = not follow

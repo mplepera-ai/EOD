@@ -2,6 +2,8 @@ extends CanvasLayer
 ## The scene owns all time. The panel only switches how to inspect it.
 const Playback = preload("playback.gd")
 const Book = preload("res://presentation/read_models/village_book.gd")
+var choices := preload("choice_panel.gd").new()
+var open_button: Button
 var scene: Node3D
 var pause: Button
 var speed: Button
@@ -60,7 +62,8 @@ func button(parent: Control, caption: String, width: int, call: Callable) -> But
 func mount(host: Node3D) -> void:
 	scene = host
 	top = bar()
-	label(top, 126, 17, "ffda88").text = "  Village walks"
+	open_button = button(top, "Choices  ·  C", 126, open_choices)
+	open_button.add_theme_color_override("font_color", Color("ffda88"))
 	timer = label(top, 57, 18)
 	pause = button(top, "Pause", 76, toggle_pause)
 	speed = button(top, "1×", 50, cycle_speed)
@@ -85,6 +88,14 @@ func mount(host: Node3D) -> void:
 	timeline.add_theme_stylebox_override("fill", style("ffda88", 0))
 	timeline.add_theme_stylebox_override("background", style("29413799", 0))
 	timeline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	scene.add_child(choices)
+	choices.mount()
+	choices.closed.connect(show)
+
+func open_choices() -> void:
+	choices.open(scene.review, scene.play.source.names, scene.selected, scene.play.current.tick)
+	hide()
 
 func toggle_pause() -> void:
 	if scene.play.current.tick == Playback.Journeys.WINDOW:

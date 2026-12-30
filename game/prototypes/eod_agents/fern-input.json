@@ -1,0 +1,56 @@
+{
+  "event": 751,
+  "tick": 96,
+  "worker": 11,
+  "input": {
+    "context": {
+      "care_available": false,
+      "field": {
+        "action": "pray",
+        "evidence": 216,
+        "site": 65
+      },
+      "food_available": false,
+      "rest_available": false,
+      "safety_destination_available": false,
+      "social_partner_id": 12
+    },
+    "needs": {
+      "energy_bps": 280,
+      "health_bps": 0,
+      "hunger_bps": 1860,
+      "safety_bps": 0,
+      "social_bps": 1880
+    },
+    "previous_intent": {
+      "action_key": "rest",
+      "decision_event_id": 671,
+      "planned_end_tick": 96,
+      "start_tick": 84,
+      "status": "active",
+      "target_id": 0
+    },
+    "traits": {
+      "ambition": 5000,
+      "boldness": 5000,
+      "caution": 3644,
+      "compassion": 5000,
+      "curiosity": 5000,
+      "skepticism": 5000,
+      "sociability": 7854
+    }
+  },
+  "belief": {
+    "recognition_bps": 212,
+    "devotion_bps": 129,
+    "reverence_bps": 0,
+    "trust_bps": 100,
+    "dependence_bps": 0,
+    "fear_bps": 0,
+    "subject_id": 69,
+    "last_update_event_id": 216
+  },
+  "partner_event": 752,
+  "partner_target": 11,
+  "focus_object": 104
+}

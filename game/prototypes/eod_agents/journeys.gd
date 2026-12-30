@@ -5,6 +5,7 @@ const Island = preload("res://app/gameplay/starting_island.gd")
 const Book = preload("res://presentation/read_models/village_book.gd")
 const Routes = preload("routes.gd")
 const Walker = preload("walker.gd")
+const Visits = preload("visit_options.gd")
 const WINDOW := 120
 const RAIN_TICK := 20
 
@@ -101,6 +102,8 @@ func advance() -> Dictionary:
 			push_error("Rain failed")
 			return {}
 		var w: Dictionary = session.display_state().world
+		if tick % Routes.Config.CADENCE == 0:
+			frame.review = Visits.project(w, session)
 		frame.cells = w.spell.cells
 		obstacles = Routes.obstacles(w)
 		for id: int in walkers:
