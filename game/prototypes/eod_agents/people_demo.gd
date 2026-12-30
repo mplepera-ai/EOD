@@ -165,12 +165,12 @@ func show_frame() -> void:
 	hud.refresh()
 
 func _process(delta: float) -> void:
-	if hud.choices.visible or hud.crew.visible: return
+	if hud.choices.visible or hud.crew.visible or hud.days.visible: return
 	play.spend(roundi(delta * 1000000.0))
 	show_frame()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if hud.choices.visible or hud.crew.visible: return
+	if hud.choices.visible or hud.crew.visible or hud.days.visible: return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var best := 38.0
 		for id in actors:
@@ -183,6 +183,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			follow = true
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_D: hud.open_days()
 			KEY_K: hud.open_crew()
 			KEY_C: hud.open_choices()
 			KEY_SPACE: hud.toggle_pause()

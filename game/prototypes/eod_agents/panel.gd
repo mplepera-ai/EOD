@@ -6,6 +6,8 @@ var choices := preload("choice_panel.gd").new()
 var open_button: Button
 var crew := preload("crew_panel.gd").new()
 var crew_button: Button
+var days := preload("day_panel.gd").new()
+var days_button: Button
 var scene: Node3D
 var pause: Button
 var speed: Button
@@ -85,6 +87,8 @@ func mount(host: Node3D) -> void:
 	follow = button(bottom, "", 103, func(): scene.follow = not scene.follow)
 	crew_button = button(bottom,"Crew  ·  K",108,open_crew)
 	crew_button.add_theme_color_override("font_color",Color("ffda88"))
+	days_button = button(bottom,"Days  ·  D",104,open_days)
+	days_button.add_theme_color_override("font_color",Color("8ae2c0"))
 	timeline = ProgressBar.new()
 	add_child(timeline)
 	timeline.max_value = Playback.Journeys.WINDOW
@@ -99,6 +103,13 @@ func mount(host: Node3D) -> void:
 	scene.add_child(crew)
 	crew.mount()
 	crew.closed.connect(show)
+	scene.add_child(days)
+	days.mount()
+	days.closed.connect(show)
+
+func open_days() -> void:
+	days.open(scene.play.source,scene.selected,scene.rain)
+	hide()
 
 func open_crew() -> void:
 	crew.open()
