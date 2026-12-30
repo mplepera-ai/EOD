@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+QUIET [{"actions":{"beliefs":"Beliefs","close":"Close","why":"Why?"},"chapter":"Northwest household","copy":"Dry crops · pond trip next\nSaw wilting crops at West Ridge. Water was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false},{"beliefs":["beliefs",15,0],"why":["why",15,211]},{"beliefs":"Beliefs","close":"Close","why":"Why?"},["1×","4×","Paused","Dry spell  ·  42 s left","?","Reserve","5 / 5","Devotion  0","Recognition  0","2","Rain","1","Grow","2","Heal","1","Move","1","Sign","West Ridge","9 wilting","Juniper","Northwest household","×","Dry crops · pond trip next","Saw wilting crops at West Ridge. Water was","available for dry crops.","Health good · Hunger low","Fatigue low · Company need low","Why?","Beliefs"]]
+WORKER Checkpoint restored elapsed_ms=4625
+RAIN [{"actions":{"beliefs":"Beliefs","close":"Close","why":"Why?"},"chapter":"Northwest household","copy":"Meal table next\nA meal was offered.\nHealth good · Hunger low\nFatigue low · Company need low","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false},{"beliefs":["beliefs",15,0],"why":["why",15,251]},{"beliefs":"Beliefs","close":"Close","why":"Why?"},["1×","4×","Paused","Dry spell  ·  42 s left","?","Reserve","3 / 5","Devotion  3","Recognition  5","2s","Rain","1","Grow","2","Heal","1","Move","1","Sign","Mill Field","2 wilting","Juniper","Northwest household","×","Meal table next","A meal was offered.","Health good · Hunger low","Fatigue low · Company need low","Why?","Beliefs"]]
+WORKER Checkpoint restored elapsed_ms=5465
+REPLACEMENT_OK 4308
+EXIT 0

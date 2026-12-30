@@ -1,0 +1,22 @@
+set -eu
+. /workspace/e2a-qa/env
+name=$1; script=$2;shift 2
+game=${GAME:-$PWD/game}
+export HOME=$A/home/${PROFILE:-$name}
+export XDG_DATA_HOME=$HOME/data XDG_CONFIG_HOME=$HOME/config XDG_CACHE_HOME=$HOME/cache
+log=$A/logs/$name.log
+mkdir -p "$HOME" "$A/pics/$name"
+test ! -e "$log"
+flags=(--headless --quit-after 1500)
+if [[ -n ${SIZE:-} ]];then flags=(--resolution "$SIZE" --rendering-method mobile --max-fps 15 --disable-vsync --audio-driver Dummy);set -- "$A/pics/$name" "$@";fi
+[[ $script = /* ]] || script=$PWD/notes/1e-2a/$script.gd
+cmd=(timeout 5000 godot --path "$game" "${flags[@]}" --script "$script" -- "$@")
+pin=$(git -C "$game" rev-parse HEAD)
+echo "$(date -u +%FT%TZ) START $name $pin $(sha256sum "$script") HOME=$HOME $(printf '%q ' "${cmd[@]}")" >>$A/progress.txt
+r=0
+"${cmd[@]}" >"$log" 2>&1 || r=$?
+echo EXIT "$r" >>"$log"
+echo "$(date -u +%FT%TZ) END $name exit=$r $(sha256sum "$log")" >>$A/progress.txt
+tail -2 "$log"|cut -c1-150
+if grep -E 'ERROR:|WARNING:|FAIL:|Assertion failed|FATAL' "$log"|head -4|cut -c1-135|grep .;then exit 1;fi
+exit "$r"

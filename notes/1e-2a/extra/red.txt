@@ -1,0 +1,4 @@
+DEFECT false hunger una
+DEFECT missing observation
+RED both defects reproduced
+EXIT 1

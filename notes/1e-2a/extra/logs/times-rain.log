@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MEASURE rain {"backup":508830,"decoded":14736911,"load_us":26346178,"phases_us":{"backup_publish_return":908993,"copy_envelope_sign":4938428,"copy_validate_setup":12183839,"encode_pack":4649459,"previous":25411930,"verify_copy":12171111,"write":5050},"primary":508839,"snapshot_us":195791,"total_save_us":60268802}
+TIMES_OK rain
+EXIT 0

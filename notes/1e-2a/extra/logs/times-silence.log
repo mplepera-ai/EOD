@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MEASURE silence {"backup":486038,"decoded":14314431,"load_us":23264272,"phases_us":{"backup_publish_return":1279081,"copy_envelope_sign":8039092,"copy_validate_setup":14562121,"encode_pack":4000177,"previous":31440957,"verify_copy":11945794,"write":3313},"primary":486039,"snapshot_us":380571,"total_save_us":71270528}
+TIMES_OK silence
+EXIT 0

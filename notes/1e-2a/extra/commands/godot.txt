@@ -1,0 +1,10 @@
+#!/bin/bash
+record=/workspace/e2a-qa/engines.txt
+log=$(readlink /proc/$$/fd/1)
+printf '%s START %d cwd=%q HOME=%q output=%q godot %s\n' "$(date -u +%FT%TZ)" "$$" "$PWD" "$HOME" "$log" "$(printf '%q ' "$@")" >> "$record"
+result=0
+/usr/local/bin/godot "$@" || result=$?
+hash=-
+if [[ -f $log ]];then hash=$(sha256sum "$log"|cut -d' ' -f1);fi
+printf '%s END %d exit=%d stdout-before-runner-trailer=%s\n' "$(date -u +%FT%TZ)" "$$" "$result" "$hash" >>"$record"
+exit "$result"

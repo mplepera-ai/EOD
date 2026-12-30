@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BUILD focus [486,"human.focus_built",[6,12,13],[105],56]
+MEAL [[117,86],{"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nNo meal was offered.\nSet a place at 7 s. Holly used it at 20 s. No meal for setting it.\nHunger then · low.","links":{"follow":["why",13,117]},"title":"Alder"},{"chapter":"Why · 12 s","copy":"Only task offered · Eat a meal\nA meal was offered.\nAte at 20 s. Hunger fell. Alder set this place.\nNow · Fed · heading home\nHunger then · low.","links":{"follow":["why",6,46],"older":["why",13,53]},"title":"Holly"}]
+BUILD village [511,"human.focus_built",[6,11,14],[104],56]
+ANCHORS_OK
+EXIT 0
