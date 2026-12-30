@@ -49,7 +49,12 @@ func _ready() -> void:
 	_button("action","Select timber",Rect2(1066,405,308,54),_action)
 	_button("cancel","Cancel aim",Rect2(1066,468,308,44),_cancel)
 	_button("rack","Receiving point    On",Rect2(772,748,229,45),_toggle)
+	_button("grove","Forest & Spring   →",Rect2(337,23,201,45),_open_grove)
 	_sync()
+
+func _open_grove() -> void:
+	_play(0)
+	get_tree().change_scene_to_file("res://prototypes/eod_miracles/grove/grove.tscn")
 
 func _resize() -> void:
 	var window := get_viewport_rect().size
@@ -351,7 +356,6 @@ func _hud() -> void:
 	_star(Vector2(53,45),19,GOLD)
 	for i in 4: draw_circle(Vector2(53,45)+Vector2(14,14).rotated(i*PI/2),2,GOLD)
 	_text(100,55,"Divine Hand",36,PAPER,_serif)
-	_text(334,51,"THE FIRST HOME",16,MUTED,_strong)
 	_text(578,51,"Reserve",18,MUTED,_strong)
 	for i in Hand.Spell.POWER_RESERVE:
 		_star(Vector2(675+27*i,45),12,GOLD if i < h.reserve else Color("496259"))
