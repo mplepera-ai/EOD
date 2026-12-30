@@ -10,11 +10,13 @@ var targets := {}
 var factor := 1.0
 var menu := false
 var marker := Vector2.ZERO
+var next_action := ""
 
-func update_view(s: Dictionary, stopped: bool, done: bool, opened: bool, choosing: bool, point: Vector2) -> void:
+func update_view(s: Dictionary, stopped: bool, action: String, opened: bool, choosing: bool, point: Vector2) -> void:
 	state = s
 	paused = stopped
-	finished = done
+	next_action = action
+	finished = action.is_empty()
 	inspect = opened
 	menu = choosing
 	marker = point
@@ -42,14 +44,23 @@ func _story() -> Array:
 	if not state.shift: return ["Six neighbors back the hall", "Fern and Iris ask for space to sing. The plan needs 12 logs and 8 work units."]
 	var home: bool = state.shift == Crew.HOUSE
 	var place := "cottage" if home else "temple"
-	var stage: String = state.cards[state.shift].stage
+	var card: Dictionary = state.cards[state.shift]
+	var stage: String = card.stage
 	var destination := "the " + place
 	if stage == "proposed": return ["Alder volunteered", "The crew checks the plot and its access before reserving land."]
 	if stage == "boards": return ["The roof is laid", "One shift to secure the boards. One more to check the exits."]
-	if stage == "secured": return ["Checking both exits", "The hall stays closed until inspection is complete."]
+	if stage == "secured":
+		var title := "Checking both exits" if next_action == "work" else "Awaiting inspection"
+		return [title, "The hall stays closed until inspection is complete."]
+	if home and stage == "roof" and next_action == "work":
+		return ["Roof in place", "All six logs are installed. One work unit remains before move-in."]
 	if b.cargo: return ["Carrying two logs", "Alder is taking %s and %s to %s." % [state.cargo[0], state.cargo[1], destination]]
 	if b.staged: return ["Two logs delivered", "Both pieces are at %s. The next work unit will install them." % destination]
-	if b.installed: return [stage.capitalize() + " in place", "Alder returns for the next load. %d logs remain in the store." % b.yard]
+	if b.installed:
+		var stock := "%d logs remain in the store." % b.yard
+		if card.next_cost > 0 and next_action in ["move", "pickup"]:
+			stock = "Alder returns for the next load. " + stock
+		return [stage.capitalize() + " in place", stock]
 	return ["Preparing " + destination, "%d logs in the store. A claim holds timber there until pickup." % b.yard]
 
 func _hit(key: String, rect: Rect2) -> void:

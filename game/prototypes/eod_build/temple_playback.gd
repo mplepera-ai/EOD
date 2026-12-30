@@ -73,10 +73,13 @@ func _process(delta: float) -> void:
 
 func _present() -> void:
 	art.present(state, order, minf(elapsed / _duration(), 1.0), inspect)
-	strip.update_view(state, paused, order.is_empty(), inspect, menu,
+	strip.update_view(state, paused, order.get("kind", ""), inspect, menu,
 		camera.unproject_position(art.cairn.position + Vector3.UP * 2.7))
 
 func _unhandled_input(event: InputEvent) -> void:
+	# A touch can also generate a mouse press before the strip redraws.
+	# Handle the native event once and leave project-wide emulation alone.
+	if event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION: return
 	var key := ""
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode >= KEY_1 and event.keycode <= KEY_9:

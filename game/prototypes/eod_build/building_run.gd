@@ -80,7 +80,6 @@ func step(cmd: Dictionary) -> Dictionary:
 	var error := _apply(next, cmd, facts)
 	if not error.is_empty(): return _deny(error)
 	next.tick += 1
-	next.labor += facts.labor_delta
 	if not _valid(next): return _deny("invalid_balance")
 	var plan: Dictionary = next.plans[cmd.site]
 	facts.owner = plan.owner
@@ -236,6 +235,13 @@ static func _transfer(s: Dictionary, p: Dictionary, kind: String, facts: Diction
 	facts.cause = job.kind + "_" + kind
 	return ""
 
+# Update both balances on the transaction copy before a caller derives
+# receipt facts such as the remaining labor for another project.
+static func _spend_labor(s: Dictionary, p: Dictionary, facts: Dictionary) -> void:
+	facts.labor_delta = 1
+	p.labor += facts.labor_delta
+	s.labor += facts.labor_delta
+
 static func _work(s: Dictionary, p: Dictionary, facts: Dictionary) -> String:
 	var reason := Land.survey(s.land, p.plan, p.site)
 	if not reason.is_empty(): return reason
@@ -244,8 +250,7 @@ static func _work(s: Dictionary, p: Dictionary, facts: Dictionary) -> String:
 	facts.logs = p.stock.slice(0, cost)
 	p.used.append_array(facts.logs)
 	p.stock = p.stock.slice(cost)
-	facts.labor_delta = 1
-	p.labor += 1
+	_spend_labor(s, p, facts)
 	if p.damaged:
 		p.damaged = false
 		p.repairs += 1
@@ -279,9 +284,8 @@ static func _cancel(s: Dictionary, p: Dictionary, facts: Dictionary) -> String:
 		p.used.clear()
 		facts.salvaged = p.stock.duplicate()
 		facts.logs = facts.salvaged + facts.lost
-		facts.labor_delta = 1
+		_spend_labor(s, p, facts)
 		p.teardown = 1
-		p.labor += 1
 		s.job = {"kind": "salvage", "site": p.site, "held": p.stock.duplicate()}
 		if p.stock.is_empty():
 			Land.release(s.land, p.site)
