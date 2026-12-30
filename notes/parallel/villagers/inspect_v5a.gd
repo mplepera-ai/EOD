@@ -45,6 +45,7 @@ func shot(name: String) -> void:
 	await process_frame
 	await RenderingServer.frame_post_draw
 	var bar: Control = scene.hud.bottom.get_parent()
+	if name=="original": assert(bar.size==bar.get_combined_minimum_size())
 	var bounds: Rect2 = bar.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,bar.size)
 	assert(root.get_visible_rect().encloses(bounds))
 	var screen := root.get_texture().get_image()
@@ -153,6 +154,7 @@ func check_routes() -> bool:
 	var labels := {"early":"On time","boundary":"At expiry","late":"Late arrival"}
 	for route in trips:
 		scene.reset(route=="rain")
+		assert(scene.actors.size()==40)
 		var p: RefCounted = scene.play
 		var shown := 0
 		var recalls := 0
@@ -180,6 +182,7 @@ func check_routes() -> bool:
 				if s.decision!=p.source.walkers[id].record.decision: recalls += 1
 				shown += 1
 			p.spend(1000000)
+		assert(shown==(3194 if route=="rain" else 3124))
 		assert(recalls==(3 if route=="rain" else 2))
 		print("ROUTE ",route," 4800 selections per view, ",shown," active estimates, ",recalls," pre-recall samples")
 	return true

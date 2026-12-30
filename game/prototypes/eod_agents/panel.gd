@@ -95,9 +95,15 @@ func mount(host: Node3D) -> void:
 	days_button = button(bottom,"Days  ·  D",104,open_days)
 	days_button.add_theme_color_override("font_color",Color("8ae2c0"))
 	estimate = label(bottom, 166, 15, "bcdfc9")
-	estimate.add_theme_stylebox_override("normal", style("203f3a", 9))
+	var inset := style("203f3a", 9)
+	inset.content_margin_top = 3
+	inset.content_margin_bottom = 3
+	estimate.add_theme_stylebox_override("normal", inset)
 	estimate.mouse_filter = Control.MOUSE_FILTER_STOP
 	estimate.tooltip_text = "Projected arrival against the original time limit. Only the original simulation records task outcomes."
+	# Reclaim the space when switching back to Original or an idle actor.
+	var dock: Control = bottom.get_parent()
+	dock.minimum_size_changed.connect(dock.reset_size)
 	timeline = ProgressBar.new()
 	add_child(timeline)
 	timeline.max_value = Playback.Journeys.WINDOW

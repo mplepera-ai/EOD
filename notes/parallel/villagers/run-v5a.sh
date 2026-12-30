@@ -79,6 +79,7 @@ timeout 720 godot --headless --path game --script res://tests/run.gd >"$out/suit
 echo "EXIT $code" >>"$out/suite.txt"
 grep -E '^(FAIL|SUMMARY|EXIT)' "$out/suite.txt"
 test "$code" = 1
+if grep -Eq "ERROR:|WARNING:|Assertion failed|FATAL" "$out/suite.txt"; then exit 1; fi
 diff -u <(grep -E '^(PASS |FAIL|SUMMARY|EXIT)' "$here/v5/suite.txt") \
         <(grep -E '^(PASS |FAIL|SUMMARY|EXIT)' "$out/suite.txt")
 echo V5A_OK
