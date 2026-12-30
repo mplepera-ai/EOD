@@ -90,7 +90,7 @@ func set_look(index: int) -> void:
 	choice = index
 	for i in looks.size():
 		looks[i].visible = i == index
-	get_window().title = "Willow Bend   ·   %s    |    1 / 2  Look     C  Zoom     O  Orbit     Space  Hold     R  Reset     L  Labor     B  Build     V  Village" % looks[index].name
+	get_window().title = "Willow Bend   ·   %s    |    1 / 2  Look     C  Zoom     O  Orbit     Space  Hold     R  Reset     L  Labor     B  Build     V  Village     S  Sacred site" % looks[index].name
 	pose(elapsed)
 
 func pose(seconds: float) -> void:
@@ -114,6 +114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_L: get_tree().change_scene_to_file("res://prototypes/eod_visual/labor.tscn")
 			KEY_B: get_tree().change_scene_to_file("res://prototypes/eod_visual/construction.tscn")
 			KEY_V: get_tree().change_scene_to_file("res://prototypes/eod_visual/village.tscn")
+			KEY_S: get_tree().change_scene_to_file("res://prototypes/eod_visual/sanctuary.tscn")
 			KEY_SPACE: frozen = not frozen
 			KEY_C: home(CLOSE if camera.size > CLOSE+0.01 else PLAY)
 			KEY_O: orbit = not orbit

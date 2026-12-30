@@ -1,0 +1,20 @@
+{
+  "source":"d42823504fb9f0737d4942b4e7d57dc3818b40cd",
+  "space":"absolute cm X,Z. Ground Y = 0. Rectangles minX,minZ,maxX,maxZ",
+  "origin":{"profile":"village","site":65,"agreement":491,"arrival":504,"built":511,"object":104,"builders":[6,11,14],"center":[-3400,-600],"radius":400,"keep_clear":200},
+  "shrine":{
+    "example":90000,"revision":1,"roof":[-3715,-745,-3085,-405],
+    "posts":[[-3605,-435],[-3195,-435]],"post_radius":15,"minimum_clearance":300,
+    "places":[[-3660,-600],[-3400,-860],[-3140,-600]],"test_radius":45,
+    "visit_example":{"event":1899,"tick":320,"actor":6,"slot":0}
+  },
+  "hall":{
+    "example":91000,"revision":1,"roof":[-3780,-80,-3020,400],
+    "posts":[[-3740,-40],[-3515,-40],[-3285,-40],[-3060,-40],[-3740,360],[-3515,360],[-3285,360],[-3060,360]],
+    "post_radius":15,"minimum_clearance":300,"ridge":[[-3780,160],[-3020,160]],
+    "places":[[-3630,25],[-3400,25],[-3170,25],[-3630,295],[-3400,295],[-3170,295]],
+    "test_radius":45,"aisle":[-3840,80,-2760,240],"turn":[-3400,160],"turn_radius":80,
+    "exits":[[-3840,160],[-2760,160]],"delivery":[-2950,-130,-2830,-10],
+    "bundle_centers":[[-2890,-98],[-2890,-42]]
+  }
+}

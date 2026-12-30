@@ -121,9 +121,13 @@ func _trails() -> void:
 	stamp(Commons.MILL-Vector3(2,0,2.6),8.56,9.11,1.0)
 	stamp(Commons.MILL+Z*3.29,5.2,6.81,0.54,1.36,1)
 	for x in [-34,34]:
-		stamp(Vector3(x-0.53,0,stream(x)),4.91,7.8,0.88)
+		var crossing := bridge_x(x)
+		stamp(Vector3(crossing-0.53,0,stream(crossing)),4.91,7.8,0.88)
 
-static func stream(x: float) -> float:
+func bridge_x(x: float) -> float:
+	return signf(x)*34
+
+func stream(x: float) -> float:
 	return 7.29+1.83*sin(x*0.247)+0.67*sin(x*0.413)
 
 static func radius(x: float) -> float:
@@ -170,7 +174,7 @@ func _bank() -> void:
 				var b := Vector3(xx,0.021,stream(xx)+s*radius(xx))
 				var lip := Z*s*0.642
 				g.quad(a,b,b+lip,a+lip,SAND)
-				if absf(absf(x)-34)>2.96 and rng.randf()<0.441:
+				if absf(x-bridge_x(x))>2.96 and rng.randf()<0.441:
 					_stone(a+lip*0.23,rng.randf_range(0.21,0.794))
 	for i in 46:
 		var d := X.rotated(Y,i*TAU/46.0)
@@ -314,7 +318,7 @@ func _verge() -> void:
 	g.repeat(self,"Tufts",clusters)
 	for j in 168:
 		var x := rng.randf_range(16,56)*(2*(j%2)-1)
-		if absf(absf(x)-34)<3.4 or (x<0 and absf(x+16)<4.55):
+		if absf(x-bridge_x(x))<3.4 or (x<0 and absf(x+16)<4.55):
 			continue
 		var p := Vector3(x,0.026,stream(x)+radius(x)*(-1 if j%3 else 1))
 		for i in 3:
