@@ -1,51 +1,50 @@
 # Session 2 · Graphics and animation
 
-**G4 · Ready for Matthew’s review.** [Film](G4/village.mp4) · [Matched village views](G4/village.png) · [Interaction sheet](G4/inspection.png) · [Offline slider](G4/compare.html) · [Playable scene and review](G4/README.md)
+**G5 · Ready for Matthew’s review.** [Review sheet](G5/review.png) · [Skyline](G5/skyline.png) · [Film](G5/clearing.mp4) · [Reversible gallery](G5/gallery.html) · [Controls, budget and anchors](G5/README.md)
 
-Matthew dispatched G4 with the hybrid art direction, painted shadows by default and an emphasis on smaller GPUs. G4 keeps painted shade throughout, uses six shared 3D materials and draws 40 recorded villagers in one batch. The prototype has an independent V shortcut. Human readability and any adoption in the game remain Matthew’s decisions.
+Matthew requested G5 with painted shadows and a modest graphics workload. The study preserves the historical cairn through separate shrine and hall proposals. It opens on the empty hall. The owner decision is whether to carry the forked ridge and open sides forward for production art. I recommend retaining them and checking the smaller canopy’s visibility at playing distance. Neither building has been adopted in the simulation.
 
-## Record
+## Source and recovery
 
-| Item | Pin or evidence |
+| Item | Record |
 | --- | --- |
-| Instructions | [Roadmap](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/02-graphics.md), agreement and handoff at `docs/1b-gameplay-prompts` revision `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21` |
-| Repository | `mplepera-ai/EOD`, `/workspace/EOD-graphics`, branch `prototype/visual-upgrade`, upstream `origin/prototype/visual-upgrade` |
-| Starting point | [G3 handoff](https://github.com/mplepera-ai/EOD/blob/5615dfacdaad4c170c464e4545a421ce120f3a1c/notes/parallel/graphics/HANDOFF.md) at `5615dfacdaad4c170c464e4545a421ce120f3a1c`. Pinned develop remained `7156d5c8ac0216bc169156a94a5b321b247c61db` at dispatch. |
-| Tested code | `97130f0057352f47ebb8bf6ab61485330bebbc62`, game tree `8c1798259cd16aeaf1b8f87533cadd828aebb6b4`, `game/prototypes/eod_visual` tree `e591d99e8588d7740c0fdcb1c5e4e6d332a79a9d` |
-| Handoff | Separate notes-only successor with [checksums](G4/SHA256SUMS), [commands](G4/validation.md), [results](G4/observations.txt) and [keep/rework list](G4/README.md#keep-and-rework). No outstanding local edits. |
-| Environment | Debian 13, assertion-enabled Godot `4.7.2.stable.official.ed1daf0bf`, Vulkan Forward Mobile on software Mesa lavapipe with Xorg dummy. Disposable test homes. |
-| Supplier | `prototype/living-village-ai` revision `78acea6970698661c3a3b020ad3d356456bd2454`, `notes/parallel/villagers/v1/quiet.csv.gz`. SHA-256 of the expanded walk source matched their V2 motion manifest and a fresh isolated probe at `613243767f8acfd64781f83dea277159b660cc7c`. [Extraction](G4/extract.py) stores drawing inputs only. |
-| Offered for review | At the tested code revision, `game/prototypes/eod_visual/village.tscn` and `village/{commons,crowd,land,settlement}.gd` show field and service markers, visual clearance, water, buildings and lightweight replay. [Crowd inspection](G4/inspection.png) is available to V and B. No integration API or route authority. |
+| Instructions | [Roadmap](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/02-graphics.md), agreement and handoff at `docs/1b-gameplay-prompts` revision `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21`. No change at dispatch. |
+| Repository | `mplepera-ai/EOD`, `/workspace/EOD-graphics`, `prototype/visual-upgrade`, tracking `origin/prototype/visual-upgrade`. |
+| Start | [G4 handoff](https://github.com/mplepera-ai/EOD/blob/ea118a7c109fda62554bcd23fefa8853e549fa7b/notes/parallel/graphics/HANDOFF.md) at `ea118a7c109fda62554bcd23fefa8853e549fa7b`. Its tested ancestor, both game trees and all 43 manifest entries verified. Pinned develop remained `7156d5c8ac0216bc169156a94a5b321b247c61db`. |
+| Tested code | `c94b19e77f8964db429e3b71cf68b7a4e91d3d42`, game tree `45b1a5c1d23f6cd06a7eea25025fd5d76ebac700`, prototype tree `52abe7ccd46d3a19627c993cdd5e1b3754d539fe`. |
+| Handoff | Separate notes-only successor. [Reproduction](G5/validation.md), [results and input hashes](G5/observations.txt), [manifest](G5/SHA256SUMS). No outstanding local edits. |
+| Environment | Debian 13, assertion-enabled Godot `4.7.2.stable.official.ed1daf0bf`, Mobile renderer on Vulkan Mesa lavapipe and disposable Xorg dummy. |
+| Input | `design/divine-economy` at `d42823504fb9f0737d4942b4e7d57dc3818b40cd`, `notes/parallel/belief/R3/B-G.md`, `R4/B-G-V.md`, `R4/layout.py`. Matched R4-tested `8ddbc62402cf01f0e6f322d950ffea6d9a0c711c`. The independent R3 and R4 checks passed with the exact shared home example. |
+| Stand-ins | B2 handoff `34ef94982f449b53dccd06015328d0449b51a3fc` on `prototype/resources-construction`. B5 receipts are absent. G5 uses the supplied paper sequence, hypothetical attendance and the pinned G4 background, with no new game authority. |
+| Offered to B and V | At the tested code revision, [anchors.json](../../../game/prototypes/eod_visual/sanctuary/anchors.json), `exhibit.gd`, `architecture.gd` and `sanctuary.tscn` under `game/prototypes/eod_visual/`. [Access notes](G5/README.md#for-construction-and-movement-review) and [plan](G5/plan.png) accompany them. The small delivery markers require separate full-size cargo and route review. |
 
 ## Review gates
 
-| Gate | What the evidence supports |
+| Gate | Result and boundaries |
 | --- | --- |
-| Logic | 26,114 G4 checks passed in place and from the tested archive. All 6,280 completed-tick actor samples, 572 intermediate bends and 73 loaded samples were checked. |
-| Compatibility | 1,164 G1, 76,085 G2 and 24,953 G3 checks passed. Normal startup output, the G3 check log and the fixed-rate G1 Village Life control image matched. Save migration and integration outside scope. |
-| Endurance | Two complete playbacks at 24 and 60 steps per second. Two traversal passes at each of two zooms and two resolutions. All 15 small renders repeated byte for byte from the clean archive. No device soak. |
-| Meaning | Public action and loaded state come from the walk trace. Rain, paths, occupied houses, crop rows and bridges are presentation studies. Rain does not alter a need, route or resource. |
-| Experience | Wide and close, day and dusk, localized Rain and two taps in a crowd. A number remains above the selected villager behind a roof. Wide shots are the heaviest. Occlusion, tiny cargo and interpretation still need human review. |
-| Scope | Only the two graphics directories changed. No new dependencies, production writes, startup changes, sibling code imports, merges or hardware claims. |
-| Explainability | Matched environment comparison uses identical proxies and camera. Source and limits are documented. No inferred motivations, choices or hidden belief. |
+| Logic | 7,486 checks pass in place and in a clean archive. Both detail levels fit the supplied roof envelopes. The original stone stays selectable. The first post test found 144 outlying vertex samples. Facet-aligned trim and inset beam cuts resolved the post and roof issues. |
+| Compatibility | G1 1,164, G2 76,085, G3 24,953 and G4 26,114 checks passed. Default startup, the G1 Village Life reference and all 15 small G4 control frames matched. |
+| Endurance | Two camera passes at each scale, 384 rendered intervals. All 16 backward shots and two fresh restores matched at both sizes. All 46 small images repeated in a clean archive. No hardware endurance or thermal claims. |
+| Meaning | The R3 shelter and R4 hall are distinct proposals. A roof inspection changes barriers. Opening produces no visitors. The six people illustrate capacity. No private motivation, worship reward or automatic miracle. |
+| Experience | Fixed wide and near views, approach, cutaway, 22-second film and owner sheet. The wide hall adds 2,052 primitives over the cairn-only frame. The wide software-rendered sweep remains expensive. Readability and production choices are open to Matthew. |
+| Scope | Graphics code and notes only. No worker, stock, belief, access validation, save, startup, dependencies or production settings changed. No merge or release. |
+| Explainability | Builders, object, access, public proposal, objections and discrete study states are visible. The current production site check still prevents extra presences in the clearing. A visual clearance check cannot authorize placement. |
 
-The first close draft submitted nearly 147,000 primitives. Simplified stalks and view-based tree compaction reduced the final close still to 85,052. Early traversal repeats differed by a draw on the first 11 close frames. Fixed tree-group bounds removed the repeat discrepancy in both final runs. The six trimmed and untrimmed pairs stayed pixel-identical. Frame intervals varied across passes. See [run details](G4/validation.md) for the controlled comparison.
+## Resume for review
 
-## Resume
-
-Verify ancestry, the game and prototype trees, the manifest and current documentation before making new edits. Start at the worktree root. Press **V** for G4, **C** for zoom, **D** for dusk, **R** for Rain, **P** for the plan and **Tab** to return.
+Verify the latest instruction, branch, pins and manifest. From the worktree root, run these checks, then press **S**. Use **1–5** or the arrow keys for stages, **C** for camera, **P** for plan, **I** for the stones and **Tab** to return.
 
 ```bash
 git status --short --branch
-git merge-base --is-ancestor 97130f0057352f47ebb8bf6ab61485330bebbc62 HEAD
+git merge-base --is-ancestor c94b19e77f8964db429e3b71cf68b7a4e91d3d42 HEAD
 git rev-parse HEAD:game HEAD:game/prototypes/eod_visual
-(cd notes/parallel/graphics/G4 && sha256sum --check --quiet SHA256SUMS)
-godot --headless --path game --script res://prototypes/eod_visual/village/check.gd
+(cd notes/parallel/graphics/G5 && sha256sum --check --quiet SHA256SUMS)
+godot --headless --path game --script res://prototypes/eod_visual/sanctuary/check.gd
 godot --path game --rendering-method mobile --resolution 1280x720 res://prototypes/eod_visual/showcase.tscn
 ```
 
-## Next eligible assignment
+## Next eligible work
 
-**G5 · Make a sacred site recognizable.** Wait for dispatch.
+G5 is the final graphics milestone in the pinned roadmap. All five studies have been delivered for review. There is no assigned G6. Temple integration has its own prerequisites and needs explicit dispatch.
 
-> Continue EOD Session 2 on prototype/visual-upgrade. Verify the G4 handoff and roadmap. Execute G5 only. Keep the hybrid look, painted shadows and modest rendering cost. Use R3/R4 layouts if available or label an example. Build a related cairn, timber shrine, temple under construction and completed temple around the same founding stone. Show the entrance, gathering space and an empty version without revealing private belief. Supply a reversible gallery, skyline views, construction anchors for B, an owner review sheet and a prioritized asset budget. Update the handoff. No merge or device claims.
+> Reopen EOD Session 2 on prototype/visual-upgrade for G5 owner review. Verify the handoff, branch, trees and manifest. Compare the thin shrine, tied rafters and forked hall from the same wide camera. Inspect the original stones, both exits and the delivery markers. Record my review decisions and only implement the specific revisions I request. Keep painted shadows and the read-only boundary. No merge or integration.

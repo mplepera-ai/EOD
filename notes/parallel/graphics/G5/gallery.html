@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stone clearing · EOD</title>
+<style>
+:root{color-scheme:dark;--pine:#112625;--paper:#fff4dd;--gold:#ffca7b;--sage:#94dbc0;--muted:#c3d6c8;--rule:#3d594f}
+*{box-sizing:border-box}
+body{background:var(--pine);color:var(--paper);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(94vw,1190px,max(800px,calc((100svh - 295px)*16/9)));margin:22px auto}
+header,nav,.intro,.switch,.head,.captions,.picker{display:flex;align-items:center;gap:13px}
+header,.head,.captions,nav{justify-content:space-between}
+h1,h2{font:normal 37px/1.16 Georgia,serif;margin:0}
+h2{font-size:26px}
+small{color:var(--gold);font-weight:650;font-size:11px;letter-spacing:.17em}
+svg{width:58px;color:var(--gold)}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{background:none;border:0;padding:7px 14px;border-radius:4px}
+button:hover{background:var(--rule)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.switch{border:1px solid var(--rule);border-radius:7px;gap:3px;padding:4px}
+.switch [aria-pressed=true]{color:var(--pine);background:var(--paper)}
+nav{border-bottom:1px solid var(--rule);margin:10px 0 14px;flex-wrap:wrap}
+.picker{gap:23px}
+nav button{padding:8px 0 12px;border-bottom:2px solid transparent;border-radius:0}
+nav button:hover{background:none;color:var(--sage)}
+nav button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}
+#page{color:var(--sage);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+img{display:block;width:100%;aspect-ratio:16/9;border-radius:5px;background:#0f201e;object-fit:contain}
+.controls{display:grid;grid-template-columns:43px auto 43px;align-items:center;gap:17px;margin:14px 0}
+.controls button{border:1px solid var(--rule);height:37px;padding:0;font-size:21px}
+input{width:100%;margin:0;accent-color:var(--gold)}
+.controls button:disabled{opacity:.3;cursor:default}
+.captions{align-items:baseline}
+p{color:var(--muted);margin:5px 0 0}
+#note{color:var(--sage);text-align:right}
+@media(max-width:760px){main{margin:12px auto}header,.captions{align-items:flex-start;flex-direction:column;gap:10px}
+.switch{width:100%}.switch button{flex:1;padding:7px 10px}.picker{gap:14px}nav{font-size:13px;gap:2px}
+h1{font-size:31px}h2{font-size:23px}#note{text-align:left}.controls{margin:11px 0}.captions{gap:0}}
+</style>
+<main>
+<header>
+<div class="intro"><svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+<path d="M4 18l12-8h6L32 4l10 6h6l12 8H4zm8 1v28m40-28v28M5 51h54M9 4l6 6m34 0 6-6M19 47l1-7 23-1 2 8zm3-8 2-7 14-2 3 8m-14-7 2-7h7l2 6"/>
+</svg><div><small>ECHOES OF DIVINITY　/　G5</small><h1>Stone clearing</h1></div></div>
+<div class="switch" role="group" aria-label="Gallery">
+<button data-set="0">Stages</button><button data-set="1">Details</button><button data-set="2">Access</button>
+</div>
+</header>
+<nav aria-label="Jump to a view"><div class="picker"></div><span id="page"></span></nav>
+<img alt="The three stones and the completed hall in daylight" src="stage-11.png">
+<div class="controls">
+<button id="prev" aria-label="Previous view">←</button>
+<input aria-label="Gallery position" type="range" min="0" max="15" value="11" step="1">
+<button id="next" aria-label="Next view">→</button>
+</div>
+<div class="captions" aria-live="polite"><h2></h2><div id="note"></div></div>
+<p id="description"></p>
+</main>
+<script>
+const sets = [
+[
+['The three stones','Cairn 104','Alder, Fern and Iris set the stones in clearing 65. They stay in place in every view.'],
+['Two braced posts','Shrine · 2 timber · 1 work','The first proposal gives two visitors a place under cover. Its front remains open to the sky.'],
+['Timber shrine','Shrine · 3 timber · 2 work','A shallow canopy sheds rain to the rear. Briar would leave the stones in the open.'],
+['Under the eaves','One sample visitor','The position comes from visit 1899. The shelter is a hypothetical addition.'],
+['Separate hall site','Temple · 0 timber · 0 work','The second proposal starts again at the original cairn. The hall stands beyond the clearing.'],
+['Sills and corner marks','Temple · 2 timber · 1 work','The central path runs through the hall at ground level.'],
+['Two loads on site','Temple · 2 installed · 4 loose','Four loose timber sit to one side. Delivery alone makes no change to the structure.'],
+['Eight uprights','Temple · 6 timber · 3 work','The aisle and both post rows are visible. The barriers remain in place.'],
+['Tied rafters','Temple · 10 timber · 5 work','Light falls between the open trusses. Compare the view from the same position after boarding.'],
+['Roof laid','Temple · 12 timber · 6 work','The boards are in place. The roof still needs to be secured.'],
+['Inspection hold','Temple · 12 timber · 7 work','Pins and a ridge cap secure the roof. Both ends remain closed pending inspection.'],
+['Quiet temple','Temple · 12 timber · 8 work','The hall is open and empty. Move the slider to compare the separate shrine and temple proposals.'],
+['Gathering study','Six sample occupants','Two groups face the aisle. These figures test the space and make no claim about anyone’s beliefs.'],
+['Service due','Hosting paused','The repair notice stands outside the aisle. The cairn remains accessible.'],
+['Closed temple','Entry barred','Barriers close both ends. The stones stay where the builders set them.'],
+['Weathered hall','Abandoned','The boards have faded. The openwork ridge, standing posts and original cairn remain.']
+].map((row,i)=>['stage-'+String(i).padStart(2,'0'),...row]),
+[
+['shrine-02','Open canopy','Front approach','A pair of posts supports a shallow timber roof.'],
+['shrine-03','Beside the stones','One recorded position','The historical visitor stood on the west side.'],
+['hall-11','Quiet hall','Exposed timber','The forked ends and wooden diamond lift the ridge above the eaves.'],
+['hall-12','Gathering space','Six positions','The visitors stand to either side of the through route.'],
+['entry','View from the approach','Facing the water','The stones stay outside the hall.'],
+['dusk','Evening at the clearing','Painted shade','The same quiet building at dusk. No light responds to belief.']
+],
+[
+['history','Founding record','Cairn 104','Selecting the original stones reveals the builders and opens the roof for inspection.'],
+['shrine-plan','Open shrine','Two covered positions','White marks the structure. Gold marks the central disk and three approach positions.'],
+['plan','Hall and delivery bay','1.6 m through aisle','Mint marks the aisle and turning circle. Gold marks places, the stones and the off-aisle delivery bay.'],
+['loads','Delivery detail','Two bundles of two','This compact marker tests staging space. Full-length cargo and its route require separate validation.'],
+['aisle','Looking along the aisle','Both ends open','The six sample visitors leave room to pass between the rows.']
+]];
+const groups = [[[0,'Cairn'],[1,'Shrine'],[4,'Construction'],[11,'Temple'],[13,'Upkeep']],[[0,'Shelter'],[2,'Temple'],[4,'Approach'],[5,'Dusk']],[[0,'History'],[1,'Shrine'],[2,'Plan'],[3,'Timber'],[4,'Aisle']]];
+const media = {};
+const $ = s=>document.querySelector(s);
+const slider=$('input');
+let section=0, saved=[11,2,2];
+function show(value) {
+  const list=sets[section], i=Math.max(0,Math.min(list.length-1,value));
+  saved[section]=i;
+  const [name,title,cost,text]=list[i];
+  $('img').src=media[name]||name+'.png';
+  $('img').alt=title+'. '+text;
+  $('h2').textContent=title;
+  $('#note').textContent=cost;
+  $('#description').textContent=text;
+  $('#page').textContent=String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+  slider.max=list.length-1;
+  slider.value=i;
+  slider.setAttribute('aria-valuetext',title);
+  $('#prev').disabled=i===0;
+  $('#next').disabled=i===list.length-1;
+  const current=groups[section].filter(([n])=>n<=i).at(-1)[0];
+  for (const b of $('.picker').children) b.setAttribute('aria-pressed',+b.value===current);
+}
+function switchTo(index) {
+  section=index;
+  for(const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed',+b.dataset.set===section);
+  $('.picker').replaceChildren();
+  for(const [n,text] of groups[section]){
+    const b=document.createElement('button');
+    b.textContent=text;b.value=n;b.onclick=()=>show(n);$('.picker').append(b);
+  }
+  show(saved[section]);
+}
+for(const b of document.querySelectorAll('[data-set]')) b.onclick=()=>switchTo(+b.dataset.set);
+slider.oninput=()=>show(+slider.value);
+$('#prev').onclick=()=>show(saved[section]-1);
+$('#next').onclick=()=>show(saved[section]+1);
+document.addEventListener('keydown',e=>{
+  if(e.target!==slider&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();show(saved[section]+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+switchTo(0);
+</script>
+</html>
