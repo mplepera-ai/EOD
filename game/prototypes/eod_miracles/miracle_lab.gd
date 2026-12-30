@@ -49,8 +49,13 @@ func _ready() -> void:
 	_button("action","Select timber",Rect2(1066,405,308,54),_action)
 	_button("cancel","Cancel aim",Rect2(1066,468,308,44),_cancel)
 	_button("rack","Receiving point    On",Rect2(772,748,229,45),_toggle)
-	_button("grove","Forest & Spring   →",Rect2(337,23,201,45),_open_grove)
+	_button("grove","Forest & Spring",Rect2(315,23,151,45),_open_grove)
+	_button("storm","Fire & Weather",Rect2(475,23,149,45),_open_storm)
 	_sync()
+
+func _open_storm() -> void:
+	_play(0)
+	get_tree().change_scene_to_file("res://prototypes/eod_miracles/storm/storm.tscn")
 
 func _open_grove() -> void:
 	_play(0)
@@ -356,10 +361,10 @@ func _hud() -> void:
 	_star(Vector2(53,45),19,GOLD)
 	for i in 4: draw_circle(Vector2(53,45)+Vector2(14,14).rotated(i*PI/2),2,GOLD)
 	_text(100,55,"Divine Hand",36,PAPER,_serif)
-	_text(578,51,"Reserve",18,MUTED,_strong)
+	_text(641,51,"Reserve",17,MUTED,_strong)
 	for i in Hand.Spell.POWER_RESERVE:
-		_star(Vector2(675+27*i,45),12,GOLD if i < h.reserve else Color("496259"))
-	_text(809,52,str(h.reserve) + " / 5",19,PAPER,_strong)
+		_star(Vector2(728+20*i,45),10,GOLD if i < h.reserve else Color("496259"))
+	_text(826,52,str(h.reserve) + "/5",18,PAPER,_strong)
 	_text(873,52,"Tick %02d" % h.tick,18,MUTED,_strong)
 	_text(36,778,"M1    /    Detached transfer fixture",18,GOLD,_strong)
 	_text(380,778,"Two standing trees   ·   Control 303 untouched",16,MUTED)
