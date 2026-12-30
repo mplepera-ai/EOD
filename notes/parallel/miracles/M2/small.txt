@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward Mobile - Using Device #0: AMD - AMD Radeon (TM) Graphics
+
+M2_SEASON detached grove, trial reserve, mock household and B harvest
+M2_WINDOW (960, 540)
+M2_STILL opening frame=0 tick=0 stage=Sapling { "source": 47, "surface": 0, "flow": 0, "soil": 0, "used": 0, "out": 0 }
+M2_STILL blocked frame=15 tick=0 stage=Sapling { "source": 47, "surface": 0, "flow": 0, "soil": 0, "used": 0, "out": 0 }
+M2_STILL quote frame=29 tick=0 stage=Sapling { "source": 47, "surface": 0, "flow": 0, "soil": 0, "used": 0, "out": 0 }
+M2_STILL wet frame=83 tick=3 stage=Sapling { "source": 35, "surface": 3, "flow": 3, "soil": 4, "used": 2, "out": 0 }
+M2_STILL leafing frame=112 tick=4 stage=Leafing { "source": 31, "surface": 3, "flow": 3, "soil": 6, "used": 4, "out": 0 }
+M2_STILL young frame=136 tick=6 stage=Young { "source": 23, "surface": 5, "flow": 5, "soil": 8, "used": 6, "out": 0 }
+M2_STILL mature frame=184 tick=10 stage=Mature { "source": 7, "surface": 7, "flow": 5, "soil": 15, "used": 12, "out": 1 }
+M2_STILL harvest frame=220 tick=10 stage=Stump { "source": 7, "surface": 7, "flow": 5, "soil": 15, "used": 12, "out": 1 }
+M2_STILL spent frame=245 tick=12 stage=Stump { "source": 0, "surface": 5, "flow": 6, "soil": 15, "used": 16, "out": 5 }
+M2_STILL end frame=317 tick=36 stage=Stump { "source": 0, "surface": 0, "flow": 0, "soil": 0, "used": 38, "out": 9 }
+M2_STILL notes frame=331 tick=36 stage=Stump { "source": 0, "surface": 0, "flow": 0, "soil": 0, "used": 38, "out": 9 }
+M2_CAPTURE frames=363 fps=12 mode=stills
+M2_SEASON checks=20 failures=0
+exit=0

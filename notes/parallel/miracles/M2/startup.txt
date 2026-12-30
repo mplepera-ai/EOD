@@ -1,0 +1,28 @@
+---- parent-default ----
+Loading resource: res://performance/android_launcher.tscn remapped: res://performance/android_launcher.tscn
+Loading resource: res://performance/android_launcher.gd remapped: res://performance/android_launcher.gd
+exit=0
+---- candidate-default ----
+Loading resource: res://performance/android_launcher.tscn remapped: res://performance/android_launcher.tscn
+Loading resource: res://performance/android_launcher.gd remapped: res://performance/android_launcher.gd
+exit=0
+---- parent-village ----
+Loading resource: res://preview/village_life.tscn remapped: res://preview/village_life.tscn
+Loading resource: res://preview/village_life.gd remapped: res://preview/village_life.gd
+Loading resource: res://presentation/world/world_root.tscn remapped: res://presentation/world/world_root.tscn
+Loading resource: res://presentation/world/world_root.gd remapped: res://presentation/world/world_root.gd
+Loading resource: res://presentation/world/first_miracle_island_shell.tscn remapped: res://presentation/world/first_miracle_island_shell.tscn
+Loading resource: res://presentation/entities/entity_visual_pool.gd remapped: res://presentation/entities/entity_visual_pool.gd
+Loading resource: res://presentation/entities/villager_proxy.tscn remapped: res://presentation/entities/villager_proxy.tscn
+Loading resource: res://presentation/entities/world_object_proxy.tscn remapped: res://presentation/entities/world_object_proxy.tscn
+exit=0
+---- candidate-village ----
+Loading resource: res://preview/village_life.tscn remapped: res://preview/village_life.tscn
+Loading resource: res://preview/village_life.gd remapped: res://preview/village_life.gd
+Loading resource: res://presentation/world/world_root.tscn remapped: res://presentation/world/world_root.tscn
+Loading resource: res://presentation/world/world_root.gd remapped: res://presentation/world/world_root.gd
+Loading resource: res://presentation/world/first_miracle_island_shell.tscn remapped: res://presentation/world/first_miracle_island_shell.tscn
+Loading resource: res://presentation/entities/entity_visual_pool.gd remapped: res://presentation/entities/entity_visual_pool.gd
+Loading resource: res://presentation/entities/villager_proxy.tscn remapped: res://presentation/entities/villager_proxy.tscn
+Loading resource: res://presentation/entities/world_object_proxy.tscn remapped: res://presentation/entities/world_object_proxy.tscn
+exit=0
