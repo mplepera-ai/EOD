@@ -1,0 +1,110 @@
+file,original_line,classification,original_statement
+game/prototypes/eod_agents/choice_cases.gd,16,Reuse whole number returned by fixture decoder,assert(value==int(value))
+game/prototypes/eod_agents/choice_probe.gd,13,Read-only diagnostic,assert(OS.is_debug_build() and args.size()==1 and FileAccess.get_sha256(Cases.HOME)==FIXTURE)
+game/prototypes/eod_agents/choice_probe.gd,27,Session state or time transition,"assert(s.awaken(""village"") and s.advance_time(20) and s.cast_power(s.preview_power(""rain"",0)).ok)"
+game/prototypes/eod_agents/choice_probe.gd,28,Session state or time transition,assert(s.advance_time(76))
+game/prototypes/eod_agents/choice_probe.gd,38,Read-only diagnostic,assert(s.event(f.input.context.field.evidence).actors==[person.id])
+game/prototypes/eod_agents/choice_probe.gd,44,Read-only diagnostic,"assert(r==Model.evaluate(d,held) and d==before)"
+game/prototypes/eod_agents/choice_probe.gd,47,Read-only diagnostic,"assert(Model.evaluate(shuffled,held)==r)"
+game/prototypes/eod_agents/choice_probe.gd,49,Read-only diagnostic,assert(r.considered.size()==jobs and r.scores.size()==jobs+1)
+game/prototypes/eod_agents/choice_probe.gd,50,Read-only diagnostic,assert(r.excluded.size()+jobs==d.tasks.size())
+game/prototypes/eod_agents/choice_probe.gd,69,Read-only diagnostic,assert(top==r.tie_break.action_keys and top[r.tie_break.draw%top.size()]==expected)
+game/prototypes/eod_agents/choice_probe.gd,87,Read-only diagnostic,"assert(job.units==(3 if key==""forester"" else 2))"
+game/prototypes/eod_agents/choice_probe.gd,88,Read-only diagnostic,"assert(job.walking_ticks==(7 if key==""forester"" else 14) and job.final_score==(43 if key==""forester"" else 24))"
+game/prototypes/eod_agents/choice_probe.gd,187,Read-only diagnostic,"assert(Model.evaluate(d).error==""Unknown offer list"")"
+game/prototypes/eod_agents/choice_probe.gd,190,Read-only diagnostic,"assert(Model.evaluate(d).error==""Ambiguous task"")"
+game/prototypes/eod_agents/choice_probe.gd,193,Read-only diagnostic,"assert(Model.evaluate(d).error==""Incomplete task"")"
+game/prototypes/eod_agents/crew_probe.gd,8,Read-only diagnostic,assert(OS.is_debug_build() and OS.get_cmdline_user_args().size()==1)
+game/prototypes/eod_agents/crew_probe.gd,9,Read-only diagnostic,"assert(FileAccess.get_sha256(Cases.HOME)==""f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff"")"
+game/prototypes/eod_agents/crew_probe.gd,18,Advances a fresh comparison crew,assert(result==Run.new(key).replay())
+game/prototypes/eod_agents/crew_probe.gd,19,Read-only diagnostic,"assert(run.supplier.total(""site"")==(3 if key==""shortage"" else 6))"
+game/prototypes/eod_agents/crew_probe.gd,20,Read-only diagnostic,"assert(not run.supplier.total(""cargo"") and not run.supplier.total(""loose""))"
+game/prototypes/eod_agents/crew_probe.gd,39,Read-only diagnostic,"assert(ok==""socialize"" and Care.pair(ok,ok)==[""socialize"",""socialize""])"
+game/prototypes/eod_agents/crew_probe.gd,40,Read-only diagnostic,"assert(Care.pair(ok,""idle"")==[""idle"",""idle""])"
+game/prototypes/eod_agents/crew_probe.gd,45,Read-only diagnostic,"assert(wait==""await_""+key and Care.pair(ok,wait)==[""idle"",wait])"
+game/prototypes/eod_agents/crew_probe.gd,46,Read-only diagnostic,"assert(Care.pair(wait,ok)==[wait,""idle""])"
+game/prototypes/eod_agents/crew_probe.gd,48,Read-only diagnostic,"assert(Care.before_visit(v,"""",true)==wait)"
+game/prototypes/eod_agents/crew_probe.gd,50,Read-only diagnostic,"assert(Care.before_visit(v,key,true)==key)"
+game/prototypes/eod_agents/crew_probe.gd,52,Read-only diagnostic,"assert(Care.before_visit(v,"""",true)==""socialize"")"
+game/prototypes/eod_agents/crew_probe.gd,53,Read-only diagnostic,"assert(Care.pair(""eat"",""rest"")==[""eat"",""rest""])"
+game/prototypes/eod_agents/crew_probe.gd,61,Read-only diagnostic,"assert(not test.failure and test.supplier.total(""site"")==6)"
+game/prototypes/eod_agents/crew_probe.gd,65,Read-only diagnostic,assert(count==int(pressure>=edge))
+game/prototypes/eod_agents/crew_probe.gd,69,Read-only diagnostic,"assert(no_mat.failure and no_mat.supplier.cargo().size()==2 and no_mat.supplier.total(""site"")==0)"
+game/prototypes/eod_agents/crew_probe.gd,92,Read-only diagnostic,"assert(overload.failure and overload.supplier.total(""loose"")==3 and overload.supplier.total(""cargo"")==0)"
+game/prototypes/eod_agents/crew_probe.gd,101,Read-only diagnostic,"assert(expired.failure and expired.supplier.cargo()==[""301-1"",""301-2""] and expired.supplier.total(""site"")==0)"
+game/prototypes/eod_agents/crew_probe.gd,108,Observation can publish receipt and change custody,"assert(run.supplier.observe(w,""half"",run.tick).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,110,Observation can publish receipt and change custody,"assert(w.arrived==run.tick and run.supplier.observe(w,""half"",run.tick).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,112,Observation can publish receipt and change custody,"assert(run.supplier.observe(w,""half"",run.tick+1).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,115,Observation can publish receipt and change custody,"assert(other.arrived==run.tick and run.supplier.observe(other,""pickup"",run.tick).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,118,Observation can publish receipt and change custody,"assert(run.supplier.observe(wrong,""pickup"",run.tick+1).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,121,Observation can publish receipt and change custody,"assert(run.supplier.observe(wrong,""pickup"",run.tick+1).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,123,Observation can publish receipt and change custody,"assert(run.supplier.observe(other,""deliver"",run.tick+1).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,128,Observation can publish receipt and change custody,"assert(run.supplier.observe(retry,""deliver"",28).is_empty() and run.supplier.total(""site"")==0)"
+game/prototypes/eod_agents/crew_probe.gd,132,Observation can publish receipt and change custody,"assert(run.supplier.observe(wrong,""deliver"",run.tick+1).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,134,Observation can publish receipt and change custody,"assert(run.supplier.observe(retry,""deliver"",run.tick).is_empty() and run.supplier.total(""site"")==2)"
+game/prototypes/eod_agents/crew_probe.gd,140,Observation can publish receipt and change custody,"assert(relief.supplier.observe(old,""cut"",13).is_empty())"
+game/prototypes/eod_agents/crew_probe.gd,145,Observation can publish receipt and change custody,"assert(contested.supplier.observe(worker,""pickup"",65).is_empty())"
+game/prototypes/eod_agents/crisis_probe.gd,9,Read-only diagnostic,"assert(TestYard.roof_hold(false,false,3,true).begins_with(""Shelter""))"
+game/prototypes/eod_agents/crisis_probe.gd,10,Read-only diagnostic,"assert(TestYard.roof_hold(true,true,3,true).begins_with(""Save""))"
+game/prototypes/eod_agents/crisis_probe.gd,11,Read-only diagnostic,"assert(TestYard.roof_hold(true,false,2,true).begins_with(""No spare""))"
+game/prototypes/eod_agents/crisis_probe.gd,12,Read-only diagnostic,"assert(TestYard.roof_hold(true,false,3,false).begins_with(""No safe""))"
+game/prototypes/eod_agents/crisis_probe.gd,13,Read-only diagnostic,"assert(TestYard.roof_hold(true,false,3,true)=="""")"
+game/prototypes/eod_agents/crisis_probe.gd,18,Read-only diagnostic,"assert(blocked.yard.last_reason.begins_with(""No safe""))"
+game/prototypes/eod_agents/crisis_probe.gd,35,Read-only diagnostic,"assert(bids.map(func(b: Array) -> int: return b[4])==[3,1,2])"
+game/prototypes/eod_agents/crisis_probe.gd,38,Read-only diagnostic,"assert(not r.yard.can_receive(award.id,6,69) and not r.yard.can_receive(award.id,7,70))"
+game/prototypes/eod_agents/crisis_probe.gd,39,Read-only diagnostic,"assert(not r.yard.can_receive(award.id,6,71) and r.yard.can_receive(award.id,6,70))"
+game/prototypes/eod_agents/crisis_probe.gd,41,Read-only diagnostic,"assert(not r.yard.can_receive(award.id,6,70))"
+game/prototypes/eod_agents/crisis_probe.gd,47,Read-only diagnostic,"assert(y.stages.size()==(5 if y.scenario==""shortage"" else 11))"
+game/prototypes/eod_agents/crisis_probe.gd,48,Read-only diagnostic,"assert(y.shrine.size()==(5 if y.scenario in [""combined"",""surplus""] else 0))"
+game/prototypes/eod_agents/crisis_probe.gd,49,Read-only diagnostic,"assert((y.first_loss>=0)==y.enabled(""shortage""))"
+game/prototypes/eod_agents/crisis_probe.gd,50,Read-only diagnostic,"assert((y.bridge>=0)==y.enabled(""bridge""))"
+game/prototypes/eod_agents/crisis_probe.gd,51,Read-only diagnostic,"assert((y.stopped>=0)==y.enabled(""relief""))"
+game/prototypes/eod_agents/crisis_probe.gd,52,Read-only diagnostic,"assert(y.alarms.size()==(4 if y.scenario==""combined"" else (2 if y.scenario==""crops"" else 0)))"
+game/prototypes/eod_agents/crisis_probe.gd,57,Read-only diagnostic,"assert(not y.can_receive(o.id,o.worker,o.end))"
+game/prototypes/eod_agents/crisis_probe.gd,58,Read-only diagnostic,"assert(o.has(""received"")!=o.has(""cancelled""))"
+game/prototypes/eod_agents/crisis_probe.gd,60,Read-only diagnostic,"assert(not y.can_receive(o.id,o.worker,o.end-1))"
+game/prototypes/eod_agents/crisis_probe.gd,61,Read-only diagnostic,"assert(not y.can_receive(o.id,-1,o.end))"
+game/prototypes/eod_agents/crisis_probe.gd,66,Read-only diagnostic,"assert(Visits.clear_through(person,e.start,e.end))"
+game/prototypes/eod_agents/crisis_probe.gd,69,Read-only diagnostic,assert(OS.is_debug_build())
+game/prototypes/eod_agents/crisis_probe.gd,94,Read-only diagnostic,assert(src.session.snapshot()==state and JSON.stringify(src.initial)==initial)
+game/prototypes/eod_agents/crisis_run.gd,55,Reuse leg for subsequent interruption write,"assert(e.legs.back()[0]==""visit"" and e.legs.back()[1]<tick and e.end>tick)"
+game/prototypes/eod_agents/crisis_yard.gd,128,Reuse leg for subsequent interruption write,"assert(e.legs.back()[0]==""work"" and now-e.legs.back()[1]==PARTIAL)"
+game/prototypes/eod_agents/crisis_yard.gd,160,Read-only diagnostic,assert(row.water==id and offers.back().parent==id)
+game/prototypes/eod_agents/crisis_yard.gd,177,Read-only diagnostic,assert(shrine.size()==task.roof+1)
+game/prototypes/eod_agents/day_probe.gd,21,Invitation can increment protected_pairs,"assert(r.social.invite(a,b,6,12).is_empty())"
+game/prototypes/eod_agents/day_probe.gd,22,Invitation can increment protected_pairs,"assert(not r.social.invite(a,b,6,11).is_empty())"
+game/prototypes/eod_agents/day_probe.gd,25,Invitation can increment protected_pairs,"assert(r.social.invite(a,b,6,12).is_empty())"
+game/prototypes/eod_agents/day_probe.gd,28,Invitation can increment protected_pairs,"assert(r.social.invite(a,b,6,11).is_empty())"
+game/prototypes/eod_agents/day_probe.gd,31,Invitation can increment protected_pairs,"assert(r.social.invite(a,b,6,13).score>ok.score)"
+game/prototypes/eod_agents/day_probe.gd,33,Invitation can increment protected_pairs,"assert(r.social.invite(a,b,6,13).is_empty())"
+game/prototypes/eod_agents/day_probe.gd,34,Read-only diagnostic,"assert(not r.crosses_bedtime(a,Run.bedtime(a,0)))"
+game/prototypes/eod_agents/day_probe.gd,35,Read-only diagnostic,"assert(r.crosses_bedtime(a,Run.bedtime(a,0)+1))"
+game/prototypes/eod_agents/day_probe.gd,66,Read-only diagnostic,assert(OS.is_debug_build() and Yard.DAY*360==Run.Config.TICKS_PER_YEAR)
+game/prototypes/eod_agents/day_probe.gd,87,Read-only diagnostic,assert(r.tick==1800 and r.yard.stages.back()[3]==4)
+game/prototypes/eod_agents/day_probe.gd,90,Read-only diagnostic,assert(row==JSON.stringify(_record(r)))
+game/prototypes/eod_agents/day_probe.gd,96,Read-only diagnostic,assert(src.session.snapshot()==state and JSON.stringify(src.initial)==initial)
+game/prototypes/eod_agents/day_run.gd,45,Read-only diagnostic,assert(people.size()==10 and yard.leads.size()==10)
+game/prototypes/eod_agents/day_yard.gd,117,Read-only diagnostic,assert(pending.has(order.id))
+game/prototypes/eod_agents/day_yard.gd,134,Read-only diagnostic,assert(o.step==stages.size()-1)
+game/prototypes/eod_agents/inspector.gd,71,Conditional text width diagnostic,"if limit: assert(face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x<=limit,text)"
+game/prototypes/eod_agents/probe.gd,18,Read-only diagnostic,assert(output.is_absolute_path() and DirAccess.dir_exists_absolute(output))
+game/prototypes/eod_agents/probe.gd,19,Read-only diagnostic,"assert(Engine.get_version_info().hash.begins_with(""ed1daf0bf""))"
+game/prototypes/eod_agents/probe.gd,27,Assertion message formatting,"assert(result == reference, ""Frame-rate divergence: "" + scenario + str(comparison))"
+game/prototypes/eod_agents/probe.gd,30,Session state or time transition,"assert(clean.awaken(""village""))"
+game/prototypes/eod_agents/probe.gd,32,Session state or time transition,assert(clean.advance_time(1))
+game/prototypes/eod_agents/probe.gd,34,Session state or time transition,"assert(clean.cast_power(clean.preview_power(""rain"", 0)).ok)"
+game/prototypes/eod_agents/probe.gd,35,Read-only diagnostic,assert(digest(clean.snapshot()) == reference.authority)
+game/prototypes/eod_agents/probe.gd,65,Read-only diagnostic,assert(sim.names.size() == 40 and sim.trips.size() == sim.source_jobs.size())
+game/prototypes/eod_agents/probe.gd,69,Read-only diagnostic,assert(not sim.busy())
+game/prototypes/eod_agents/probe.gd,90,Read-only diagnostic,assert(frame[mode].size() == 40)
+game/prototypes/eod_agents/probe.gd,94,Read-only diagnostic,assert(Playback.distance(s.path) <= s.budget + 0.0001)
+game/prototypes/eod_agents/probe.gd,109,Session state or time transition,"assert(world.awaken(""village"") and world.advance_time(2))"
+game/prototypes/eod_agents/probe.gd,111,Read-only diagnostic,"assert(world.preview_power(""move"", target).has(""error""))"
+game/prototypes/eod_agents/probe.gd,113,Session state or time transition,"assert(world.cast_power(world.preview_power(""move"", target)).ok)"
+game/prototypes/eod_agents/probe.gd,115,Read-only diagnostic,"assert(Routes.obstruction(Vector2i(-1500,0), Vector2i(-1100,0), live) == ""stone 66"")"
+game/prototypes/eod_agents/probe.gd,116,Read-only diagnostic,"assert(Routes.obstruction(Vector2i(-1500,-145), Vector2i(-1100,-145), live) == """")"
+game/prototypes/eod_agents/probe.gd,117,Read-only diagnostic,"assert(Routes.obstruction(Vector2i(-1100,-2300), Vector2i(-820,-2050), live) == ""meal table"")"
+game/prototypes/eod_agents/probe.gd,118,Session state or time transition,assert(world.advance_time(22))
+game/prototypes/eod_agents/probe.gd,131,Read-only diagnostic,"assert(carrier.back == [Vector2i(-1500,-145), carrier.home])"
+game/prototypes/eod_agents/probe.gd,166,Read-only diagnostic,"assert(Playback.at([Vector2i.ZERO,Vector2i(0,100),Vector2i(100,100)],0.5) == Vector2(0,100))"
+game/prototypes/eod_agents/walker.gd,53,Lazy approach endpoint diagnostic,assert((pos if approach.is_empty() else approach.back()) == r.home)
