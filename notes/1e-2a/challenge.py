@@ -53,5 +53,11 @@ quiet("missing row","ROW [46,",lambda s:"")
 quiet("duplicate decision","ROW [219,",lambda s:s.replace("[219,","[46,"))
 challenge("after-rain",lambda root:census(root,"after","rain"),"missing after-rain.log")
 quiet("missing or duplicate terminal","CENSUS_OK ",lambda s:"")
-assert passed==11
-print("CHALLENGES_OK accepted=11 refused=11")
+challenge("anchors",anchors,"diner identity","MEAL ",lambda s:s.replace('"title":"Holly"','"title":"Briar"'))
+challenge("anchors",anchors,"setter return link","MEAL ",lambda s:s.replace('"follow":["why",6,46],',''))
+challenge(name,card,"fetch history link","CARD fetch ",lambda s:s.replace('"older":["why",15,119]',''))
+challenge("after-rain",lambda root:census(root,"after","rain"),"incorrect terminal after-rain.log",
+          "CENSUS_OK ",lambda s:s.replace("5510","55100"))
+challenge(name,card,"incorrect terminal after-640x360-normal.log","CARDS_OK ",lambda s:s.replace("9497","0"))
+assert passed==16
+print(f"CHALLENGES_OK accepted={passed} refused={passed}")

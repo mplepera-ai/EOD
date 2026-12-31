@@ -16,7 +16,8 @@ def log(path, marker):
     lines = path.read_text().splitlines()
     assert lines[0].startswith(ENGINE) and lines[-1] == "EXIT 0", path
     assert not any(re.search(r"ERROR:|WARNING:|Assertion failed|FATAL|FAIL", row) for row in lines), path
-    assert lines[-2].startswith(marker) and sum(r.startswith(marker.split()[0]) for r in lines)==1, "missing or duplicate terminal"
+    assert sum(r.startswith(marker.split()[0]) for r in lines)==1, "missing or duplicate terminal"
+    assert lines[-2] == marker, "incorrect terminal "+path.name
     return lines
 
 
@@ -56,10 +57,25 @@ def census(root, phase, route):
 
 
 def transcript(path):
-    rows = log(path,"CARDS_OK ")
+    phase, viewport, mode = path.stem.split("-")
+    counts = {"640x360": (9497,13472), "832x468": (4924,5166), "1280x720": (4924,5166)}
+    checks = counts[viewport][("normal","large").index(mode)]
+    rows = log(path, f"CARDS_OK {phase} {mode} {checks}")
     cards = [r.split(" ",2) for r in rows if r.startswith("CARD ")]
     assert [k for _,k,_ in cards] == ["juniper","fetch","back","belief-back","una","idle","alder","setting"]
-    return {label:json.loads(value) for _,label,value in cards}
+    data = {label:json.loads(value) for _,label,value in cards}
+    for title, actor, decision, tick, previous, card, why in (
+        ("Juniper", 15, 211, 24, 119, "juniper", "fetch"),
+        ("Sage", 26, 219, 24, 127, "una", "idle"),
+        ("Alder", 6, 46, 0, None, "alder", "setting"),
+    ):
+        for key in (card, why):
+            row = data[key]
+            assert (row["card"]["title"],row["actor"],row["decision"],row["tick"]) == (title,actor,decision,tick), key+" identity"
+        assert data[card]["links"] == {"why":["why",actor,decision],"beliefs":["beliefs",actor,0]}, card+" links"
+        older = {"older":["why",actor,previous]} if previous else {}
+        assert data[why]["links"] == older, why+" history link"
+    return data
 
 
 def hunger(cards):
@@ -212,7 +228,12 @@ def records(root, t, op):
 def anchors(root):
     rows=log(root/"anchors.log","ANCHORS_OK")
     parents,setter,diner=payload(rows,"MEAL ")
-    assert parents==[117,86] and setter["links"]["follow"]==["why",13,117]
+    assert parents==[117,86]
+    assert (setter["title"],setter["chapter"]) == ("Alder","Earlier · 0 s"), "setter identity"
+    assert (diner["title"],diner["chapter"]) == ("Holly","Why · 12 s"), "diner identity"
+    assert setter["links"].get("follow")==["why",13,117], "diner link"
+    assert diner["links"].get("follow")==["why",6,46], "setter return link"
+    assert diner["links"].get("older")==["why",13,53], "diner history link"
     assert "Set a place at 7 s. Holly used it at 20 s. No meal for setting it." in setter["copy"], "table outcome"
     assert "Ate at 20 s. Hunger fell. Alder set this place." in diner["copy"]
     assert payload(rows,"BUILD focus ")==[486,"human.focus_built",[6,12,13],[105],56]
@@ -239,15 +260,20 @@ def openings(root):
 
 def integrated(root, fresh):
     marks=[0,7,20,24,28,34,56,108,109,110,111,300,600,1800]
-    def proof(path):
-        rows=log(path,"MATCH_OK ")
+    counts = {("plain","1x"):(1828,2263), ("plain","Fast"):(595,1030),
+              ("read","1x"):(31428,32379), ("read","Fast"):(30195,31146)}
+    def proof(path, route, view="plain", rate="1x"):
+        checks = counts[view,rate][("silence","rain").index(route)]
+        rows=log(path, f"MATCH_OK {json.dumps([route,view,rate])} {checks}")
         data=[r for r in rows if r.startswith(("ROUTE ","PROOF "))]
         assert [r.split()[:2] for r in data]==[[key,str(t)] for t in marks for key in ("ROUTE","PROOF")]
         return data
     for route in EXPECTED:
-        baseline=proof(root/f"integrated-{route}.log")
-        for tag in ["parent-"+route]+[f"{route}-{view}-{rate}" for view in ("plain","read") for rate in ("1x","Fast")]:
-            other=proof(fresh/"logs"/(tag+".log"))
+        baseline=proof(root/f"integrated-{route}.log",route)
+        runs = [("parent-"+route, "plain", "1x")]
+        runs.extend((f"{route}-{view}-{rate}",view,rate) for view in ("plain","read") for rate in ("1x","Fast"))
+        for tag,view,rate in runs:
+            other=proof(fresh/"logs"/(tag+".log"),route,view,rate)
             for a,b in zip(baseline,other):
                 assert a==b, (tag,a,b)
     print("112 candidate comparisons and 28 Village Life points against integrated develop")

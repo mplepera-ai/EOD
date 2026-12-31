@@ -16,6 +16,15 @@ const READING = {"possible_keeper":"Perhaps the valley keeper.","unsure":"Unsure
 	"sun_glint":"Perhaps a glint of sun.","dry_weather":"Perhaps dry weather.","normal_recovery":"It seemed like natural recovery."}
 const DIMENSIONS = ["recognition","trust","devotion","reverence","fear","dependence"]
 const LIMIT = 10
+const INTENT_TICKS = 12
+const FIELDS = ["West Ridge","Mill Field","East Meadow"]
+const SIGHTS = {"island.rain":["shower"],"island.growth":["shoots"],"island.heal":["steadier"],
+	"island.move":["displacement"],"island.sign":["glow"],"island.field_stress":["wilting"],
+	"island.crop":["wilting","upright","lost"]}
+# Labels for the recorded trace only. Never rerun the selector in the notebook.
+const PRESSURE = {"idle":"","eat":"hunger_bps","set_table":"hunger_bps","fetch_water":"hunger_bps",
+	"tend_crops":"hunger_bps","rest":"energy_bps","socialize":"social_bps","pray":"social_bps",
+	"attend_focus":"social_bps","construct_sacred_focus":"social_bps","seek_care":"health_bps","seek_safety":"safety_bps"}
 var _source: RefCounted
 var _view := {}
 var _people := {}
@@ -62,7 +71,7 @@ func bind(source: RefCounted, display: Dictionary) -> bool:
 		counts[label]=counts.get(label,0)+1
 		_names[id]=label if counts[label]==1 else label+" "+String.chr(64+counts[label])
 	for m: Dictionary in display.world.memories:
-		if valid(m.id): _memories[m.id]=m
+		if valid(m.get("id")): _memories[m.id]=m
 	return replaced
 
 func name_of(id: Variant) -> String:
@@ -72,7 +81,7 @@ func name_of(id: Variant) -> String:
 func event(id: Variant, kind: String="", person: Variant=0) -> Dictionary:
 	if not valid(id) or id>=_view.ledger.event_next or not person is int: return {}
 	var e: Dictionary=_source.event(id)
-	if not valid(e.get("event_id")) or e.event_id!=id or not e.get("tick") is int or e.tick>_view.world.tick: return {}
+	if not valid(e.get("event_id")) or e.event_id!=id or not e.get("tick") is int or e.tick<0 or e.tick>_view.world.tick: return {}
 	if not e.get("facts") is Dictionary or not e.get("event_type") is String: return {}
 	for key in ["actors","targets","parent_event_ids"]:
 		if not e.get(key) is Array: return {}
@@ -126,6 +135,37 @@ func _page(title: String, tag: String, copy: String, links: Dictionary={}) -> Di
 func missing() -> Dictionary:
 	return _page("Record unavailable","History","There isn’t enough evidence to follow this part of the story.")
 
+# A direct account must agree with the original public projection. A listener
+# can verify the words addressed to them, never the speaker's private evidence.
+func _direct(source: Dictionary, f: Dictionary) -> bool:
+	if source.get("source_system")!="island.spell" or f.has("report"): return false
+	if f.get("sight") not in SIGHTS.get(source.event_type,[]): return false
+	if source.facts.get("place")!=f.get("place"): return false
+	for key in f:
+		if not is_same(source.facts.get(key),f[key]): return false
+	if source.event_type in ["island.field_stress","island.crop"]:
+		var plot: Variant=source.facts.get("plot")
+		if not plot is int or plot<0 or plot>=FIELDS.size() or f.get("place")!=FIELDS[plot]: return false
+	return true
+
+func _shared_with(claim: Dictionary, person: int, made: Dictionary, f: Dictionary) -> int:
+	if not claim or claim.tick<made.tick or claim.targets.size()!=1 or made.event_id not in claim.parent_event_ids: return 0
+	if not is_same(claim.facts.get("heard_from"),person) or not is_same(claim.facts.get("report"),f.sight): return 0
+	if claim.facts.get("place")!=f.get("place"): return 0
+	# Cross-check the named listener against the speaker's conversation.
+	for ref in claim.parent_event_ids:
+		var d:=event(ref,"human.decision",person)
+		if d and d.tick==claim.tick and d.facts.get("selected_action")=="socialize" and is_same(d.facts.get("selected_target"),claim.targets[0]):
+			return claim.targets[0]
+	return 0
+
+func _valid_change(f: Dictionary) -> bool:
+	for column in ["old_values","new_values","signed_deltas"]:
+		if not f.get(column) is Dictionary: return false
+		for key: String in DIMENSIONS:
+			if not f[column].get(key+"_bps") is int: return false
+	return true
+
 func _memory(person: int, id: Variant) -> Dictionary:
 	if not valid(id) or not _people.has(person) or not _people[person].memory_ids.has(id): return {}
 	var m: Dictionary=_memories.get(id,{})
@@ -139,54 +179,66 @@ func _memory(person: int, id: Variant) -> Dictionary:
 	if seen.parent_event_ids!=[m.source_event_id] or seen.facts.source_event_id!=m.source_event_id: return {}
 	if reading.parent_event_ids!=[seen.event_id] or reading.facts.observation_event_id!=seen.event_id: return {}
 	if made.parent_event_ids!=[seen.event_id,reading.event_id]: return {}
+	var source:=event(m.source_event_id)
+	# All four records are emitted synchronously, including heard claims.
+	if not source or source.tick!=m.created_tick or seen.tick!=m.created_tick \
+		or reading.tick!=m.created_tick or made.tick!=m.created_tick: return {}
+	if not reading.facts.get("candidates") is Array: return {}
+	var selected:={}
+	for row in reading.facts.candidates:
+		if not row is Dictionary or not row.get("candidate") is Dictionary: return {}
+		if row.candidate.get("interpretation_key")==reading.facts.get("selected_key"): selected=row
+	if not selected or not selected.get("trait_contributions") is Array or not selected.get("evidence_contributions") is Array: return {}
+	if not selected.get("support_bps") is int or not is_same(selected.support_bps,reading.facts.get("confidence_bps")): return {}
 	var f: Dictionary=m.encoded_facts
 	if seen.facts.get("perceived_facts")!=f: return {}
 	var heard:=f.has("heard_from")
 	var topic: String=TOPIC.get(f.get("report" if heard else "sight"),"")
 	var meaning: String=READING.get(reading.facts.get("selected_key"),"")
 	if topic.is_empty() or meaning.is_empty(): return {}
-	if f.get("place") in ["West Ridge","Mill Field","East Meadow"]: topic+=" at "+f.place
+	if f.get("place") in FIELDS: topic+=" at "+f.place
 	var who:=0
 	var how:="Saw "+topic+"."
 	if heard:
 		if not valid(f.heard_from) or f.heard_from==person or f.has("sight"): return {}
-		var claim:=event(m.source_event_id,"human.claim_shared",f.heard_from)
-		if not claim or claim.targets!=[person] or not valid(claim.facts.get("heard_from")): return {}
+		if source.event_type!="human.claim_shared" or source.actors!=[f.heard_from] or source.targets!=[person]: return {}
+		if f.get("tone") not in ["plain","tentative"]: return {}
 		for key in ["heard_from","report","tone","place"]:
-			if claim.facts.get(key)!=f.get(key): return {}
+			if not is_same(source.facts.get(key),f.get(key)): return {}
 		who=f.heard_from
 		how="Heard from "+name_of(who)+" · "+topic+("?" if f.tone=="tentative" else ".")
 	else:
-		if not event(m.source_event_id) or f.has("report"): return {}
+		if not _direct(source,f): return {}
 		var told:=event(_shared.get(made.event_id),"human.claim_shared",person)
-		if told and made.event_id in told.parent_event_ids and told.targets.size()==1 and told.facts.report==f.sight:
-			who=told.targets[0]
-			how+=" Told "+name_of(who)+"."
+		who=_shared_with(told,person,made,f)
+		if who: how+=" Told "+name_of(who)+"."
 	var update:=event(_updates.get(made.event_id),"human.belief_updated",person)
 	var subject: Variant=_view.world.spell.divine.god
-	if not valid(subject) or not update or update.targets!=[subject] or not valid(update.facts.get("subject_id")) \
+	if not valid(subject) or not update or update.tick!=made.tick or not _valid_change(update.facts) \
+		or not is_same(reading.facts.get("attributed_subject_id"),subject) \
+		or not is_same(update.facts.get("memory_created_event_id"),made.event_id) or update.targets!=[subject] or not valid(update.facts.get("subject_id")) \
 		or update.facts.subject_id!=subject or not valid(update.facts.get("interpretation_event_id")) \
 		or update.parent_event_ids!=[reading.event_id,made.event_id] or update.facts.interpretation_event_id!=reading.event_id:
 		update={}
-	return {"id":id,"who":who,"how":how,"meaning":meaning,"tick":m.created_tick,"update":update,"reading":reading.facts}
+	return {"id":id,"who":who,"how":how,"meaning":meaning,"tick":m.created_tick,"update":update,"reading":selected,"creation":made.event_id}
 
 func _belief(person: int) -> Dictionary:
 	var subject: Variant=_view.world.spell.divine.god
 	for b: Dictionary in _people[person].beliefs:
-		if valid(subject) and valid(b.subject_id) and b.subject_id==subject: return b
+		if valid(subject) and valid(b.get("subject_id")) and b.subject_id==subject: return b
 	return {}
 
-func _basis(person: int, b: Dictionary) -> Dictionary:
-	var update:=event(b.last_update_event_id,"human.belief_updated",person)
+func _basis(person: int, update_id: Variant) -> Dictionary:
+	var update:=event(update_id,"human.belief_updated",person)
 	if not update: return {}
-	var made:=event(update.facts.memory_created_event_id,"human.memory_created",person)
-	if not made: return {}
-	var account:=_memory(person,made.facts.record.id)
+	var made:=event(update.facts.get("memory_created_event_id"),"human.memory_created",person)
+	if not made or not made.facts.get("record") is Dictionary: return {}
+	var account:=_memory(person,made.facts.record.get("id"))
 	return account if account.get("update")==update else {}
 
 func _values(person: int, b: Dictionary) -> Dictionary:
 	if not b: return missing()
-	var basis:=_basis(person,b)
+	var basis:=_basis(person,b.get("last_update_event_id"))
 	var lines:=["The valley keeper","Current levels in basis points.","Attitudes, not odds of a miracle."]
 	if basis: lines.append("Last change · %d s"%basis.tick)
 	else: lines.append("Last change unavailable.")
@@ -209,7 +261,7 @@ func pin(at: Array) -> Array:
 	var person: int=at[1]
 	var b:=_belief(person)
 	var ids: Array=_people[person].memory_ids
-	if b: return address("beliefs",person,_basis(person,b).get("id",-2))
+	if b: return address("beliefs",person,_basis(person,b.get("last_update_event_id")).get("id",-2))
 	return address("beliefs",person,ids.back() if ids and valid(ids.back()) else -1)
 
 func _beliefs(person: int, id: int) -> Dictionary:
@@ -245,14 +297,14 @@ func _account(person: int, id: int) -> Dictionary:
 	if a.who and _people.has(a.who):
 		links.follow=address("beliefs",a.who)
 		body+="\nView "+name_of(a.who)+"’s own account."
-	for row: Dictionary in a.reading.candidates:
-		if row.candidate.interpretation_key!=a.reading.selected_key: continue
-		for item: Dictionary in row.evidence_contributions:
-			if item.evidence_key=="observation_quality_bps" and item.contribution_bps!=0:
-				body+="\nClarity "+("favored" if item.contribution_bps>0 else "weighed against")+" this reading."
-		for item: Dictionary in row.trait_contributions:
-			if item.contribution_bps!=0 and item.trait_key in ["curiosity","caution","skepticism"]:
-				body+=" "+item.trait_key.capitalize()+(" added weight." if item.contribution_bps>0 else " reduced its weight.")
+	for item in a.reading.evidence_contributions:
+		if not item is Dictionary or not item.get("contribution_bps") is int: return missing()
+		if item.get("evidence_key")=="observation_quality_bps" and item.contribution_bps!=0:
+			body+="\nClarity "+("favored" if item.contribution_bps>0 else "weighed against")+" this reading."
+	for item in a.reading.trait_contributions:
+		if not item is Dictionary or not item.get("contribution_bps") is int: return missing()
+		if item.contribution_bps!=0 and item.get("trait_key") in ["curiosity","caution","skepticism"]:
+			body+=" "+item.trait_key.capitalize()+(" added weight." if item.contribution_bps>0 else " reduced its weight.")
 	if a.update:
 		body+="\nKeeper · change in basis points"
 		for key: String in DIMENSIONS:
@@ -261,6 +313,23 @@ func _account(person: int, id: int) -> Dictionary:
 				body+="\n%s   %d → %d"%[key.capitalize(),f.old_values[key+"_bps"],f.new_values[key+"_bps"]]
 	else: body+="\nNo linked belief change."
 	return _page(name_of(person),"Memory · %d s"%a.tick,body,links)
+
+# An idle row still needs an explicit zero pressure and a complete trace.
+func _candidate(row: Dictionary, needs: Dictionary) -> bool:
+	var pressure: String=PRESSURE[row.action_key]
+	if not is_same(row.get("pressure_key"),pressure): return false
+	var need: Variant=needs.get(pressure) if pressure else 0
+	if not need is int or need<0 or need>10000 or not is_same(row.get("need_bps"),need): return false
+	for key in ["base_desire","continuation_component","bounded_adjustment","final_score"]:
+		if not row.get(key) is int: return false
+	if not row.get("trait_contributions") is Array or not row.get("modifiers") is Array or row.modifiers.size()!=2: return false
+	for item in row.trait_contributions:
+		if not item is Dictionary or not item.get("trait_key") is String or not item.get("contribution_bps") is int: return false
+	for i in 2:
+		var step: Variant=row.modifiers[i]
+		if not step is Dictionary or step.get("key")!=["trait","context"][i]: return false
+		if not step.get("input") is int or not step.get("output") is int or not step.get("bps") is int: return false
+	return true
 
 # Only the recorded opportunity set is visible. Check it against the original
 # offer flags to catch a missing row, without rerunning allocation or scoring.
@@ -287,27 +356,53 @@ func _offers(f: Dictionary) -> Dictionary:
 	for row in f.candidates:
 		if not row is Dictionary or not expected.has(row.get("action_key")): return {}
 		var action: String=row.action_key
-		if not row.get("target_id") is int or expected[action]!=row.target_id or not row.get("final_score") is int: return {}
+		if not row.get("target_id") is int or expected[action]!=row.target_id or not _candidate(row,f.input.needs): return {}
 		expected.erase(action)
 		if action!="idle": jobs.append(row)
 		if action==f.get("selected_action") and f.get("selected_target") is int and row.target_id==f.selected_target:
 			selected=row
 	var hunger: Variant=f.input.needs.get("hunger_bps")
 	if expected or not selected or not hunger is int or hunger<0 or hunger>10000: return {}
-	if selected.get("pressure_key")=="hunger_bps" and (not selected.get("need_bps") is int or selected.need_bps!=hunger): return {}
+	if not f.get("tie_break") is Dictionary or (f.tie_break and not f.tie_break.get("action_keys") is Array): return {}
 	return {"jobs":jobs,"selected":selected}
 
 func _task(row: Dictionary) -> String:
 	if row.action_key=="socialize": return "Talk with "+name_of(row.target_id)
 	return TASK.get(row.action_key,"Another task")
 
-func _reason(e: Dictionary, offers: Dictionary) -> String:
+func _matches(intent: Dictionary, e: Dictionary) -> bool:
+	return not e.is_empty() and intent.get("target_id") is int and intent.get("action_key") is String \
+		and is_same(intent.get("decision_event_id"),e.event_id) \
+		and is_same(intent.get("start_tick"),e.tick) and is_same(intent.get("planned_end_tick"),e.tick+INTENT_TICKS) \
+		and is_same(intent.get("action_key"),e.facts.get("selected_action")) \
+		and is_same(intent.get("target_id"),e.facts.get("selected_target")) \
+		and e.targets==([intent.target_id] if intent.target_id else [])
+
+func _field_site(place: String, site: int) -> bool:
+	# Field sites are published in plot order. Resolve the live site id
+	# from the display instead of assuming a particular allocator offset.
+	var plot:=FIELDS.find(place)
+	if plot<0: return false
+	for entry in _view.world.spatial.sites:
+		if entry.site_type!="field": continue
+		if plot==0: return entry.site_id==site
+		plot-=1
+	return false
+
+func _reason(e: Dictionary, offers: Dictionary, links: Dictionary={}) -> String:
 	if not offers: return "The list of available tasks is incomplete."
 	var f: Dictionary=e.facts
 	var action: String=f.selected_action
 	if action=="idle":
 		var line:="No task was offered." if not offers.jobs else "No task was accepted."
 		return line+" No recorded cause."
+	if action in ["construct_sacred_focus","pray","attend_focus"]:
+		index_links()
+		var evidence: int=f.input.context.field.evidence
+		var basis:=_basis(e.actors[0],evidence)
+		if evidence not in e.parent_event_ids or not basis or basis.tick>e.tick:
+			return "The belief behind this task is unavailable."
+		links.follow=address("memory",e.actors[0],basis.id)
 	var why: String={
 		"eat":"A meal was offered.",
 		"rest":"A rest mat was offered.",
@@ -328,8 +423,9 @@ func _reason(e: Dictionary, offers: Dictionary) -> String:
 			# A person card can precede every history page. Resolve the creation
 			# receipt through the same incremental index before verifying ownership.
 			index_links()
-			if not _memory(e.actors[0],mid) or m.created_tick>e.tick: continue
-			if m.encoded_facts.get("sight")=="wilting" and m.encoded_facts.get("place") in ["West Ridge","Mill Field","East Meadow"]:
+			var account:=_memory(e.actors[0],mid)
+			if not account or account.tick>e.tick or account.creation>=e.event_id: continue
+			if m.encoded_facts.get("sight")=="wilting" and _field_site(m.encoded_facts.place,field.site):
 				why="Saw wilting crops at "+m.encoded_facts.place+". "+why
 				break
 	return why
@@ -375,7 +471,8 @@ func _outcome(e: Dictionary, links: Dictionary) -> String:
 			if action!="socialize" or id not in r.parent_event_ids: continue
 			if not valid(e.facts.selected_target): continue
 			var other: int=e.facts.selected_target
-			if r.actors==[actor] and r.targets==[other]: parts.append("Told "+name_of(other)+" about "+TOPIC.get(r.facts.report,"a change")+".")
+			if not TOPIC.has(r.facts.get("report")): continue
+			if r.actors==[actor] and r.targets==[other]: parts.append("Told "+name_of(other)+" about "+TOPIC[r.facts.report]+".")
 			elif r.targets==[actor] and r.actors==[other]: parts.append("Heard from "+name_of(other)+".")
 			else: continue
 			links.follow=address("beliefs",actor)
@@ -442,37 +539,32 @@ func _outcome(e: Dictionary, links: Dictionary) -> String:
 
 func _why(v: Dictionary, id: int, current: String) -> Dictionary:
 	var e:=event(id,"human.decision",v.id)
-	if not e or not TASK.has(e.facts.get("selected_action")) or not e.facts.get("selected_target") is int:
+	var prior: Variant=e.facts.input.get("previous_intent") if e and e.facts.get("input") is Dictionary else null
+	if not e or not TASK.has(e.facts.get("selected_action")) or not e.facts.get("selected_target") is int \
+		or e.targets!=([e.facts.selected_target] if e.facts.selected_target else []) \
+		or (prior is Dictionary and (not prior.get("start_tick") is int or prior.start_tick>=e.tick)):
 		return _page(name_of(v.id),"Decision unavailable","The original decision is missing or incomplete. Available tasks are unknown.")
 	var offers:=_offers(e.facts)
 	if not offers: return _page(name_of(v.id),"Decision · %d s"%e.tick,_reason(e,offers))
 	# Repeated actions retain their first decision ID beyond the original
 	# window. The latest denial can only explain the current window.
-	var live: bool=v.current_intent!=null and valid(v.current_intent.decision_event_id) \
-		and v.current_intent.decision_event_id==id and v.current_intent.start_tick==e.tick \
+	var live: bool=v.current_intent!=null and _matches(v.current_intent,e) \
 		and _view.world.tick<v.current_intent.planned_end_tick
 	var tag: String=("Why" if live else "Earlier")+" · %d s"%e.tick
 	var links:={}
-	var old: Variant=e.facts.input.get("previous_intent")
-	if old is Dictionary and valid(old.get("decision_event_id")) and old.decision_event_id<id:
-		links.older=address("why",v.id,old.decision_event_id)
+	if prior is Dictionary and valid(prior.get("decision_event_id")) and prior.decision_event_id<id:
+		links.older=address("why",v.id,prior.decision_event_id)
 	var outcome:=_outcome(e,links)
 	var chosen: String=TASK[e.facts.selected_action]
 	if e.facts.selected_action=="socialize": chosen+=" with "+name_of(e.facts.selected_target)
 	if offers.jobs.size()==1 and e.facts.selected_action!="idle":
 		chosen="Only task offered · "+chosen
-	var lines:=[chosen,_reason(e,offers)]
+	var lines:=[chosen,_reason(e,offers,links)]
 	if outcome: lines.append(outcome)
 	elif not live and e.facts.selected_action!="idle": lines.append("No completion recorded.")
 	if live:
 		if current.begins_with("Missed"): current=current.trim_suffix(" · No recorded cause.")
 		lines.append("Now · "+current)
-	if e.facts.selected_action in ["construct_sacred_focus","pray","attend_focus"]:
-		var update:=event(e.facts.input.context.field.evidence,"human.belief_updated",v.id)
-		if update and update.targets==[_view.world.spell.divine.god] and update.event_id in e.parent_event_ids:
-			var made:=event(update.facts.memory_created_event_id,"human.memory_created",v.id)
-			if made and _memory(v.id,made.facts.record.id):
-				links.follow=address("memory",v.id,made.facts.record.id)
 	return _page(name_of(v.id),tag,"\n".join(lines)+_choice(e.facts,offers),links)
 
 func _site(id: int, kind: String, anchor: int) -> Dictionary:
@@ -546,10 +638,10 @@ func page(at: Array) -> Dictionary:
 			var links:={}
 			var lines:=[activity(v)]
 			if v.current_intent!=null:
-				var e:=event(v.current_intent.decision_event_id,"human.decision",person)
-				if valid(v.current_intent.decision_event_id):
-					links.why=address("why",person,v.current_intent.decision_event_id)
-				if not e:
+				var e:=event(v.current_intent.get("decision_event_id"),"human.decision",person)
+				var matches:=_matches(v.current_intent,e)
+				if matches: links.why=address("why",person,e.event_id)
+				if not matches:
 					lines.append("The original decision is unavailable.")
 				elif _view.world.tick>=v.current_intent.planned_end_tick:
 					lines.append("No new decision recorded. Why? shows the earlier one.")

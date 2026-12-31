@@ -1,8 +1,11 @@
 extends SceneTree
 const Island=preload("res://app/gameplay/starting_island.gd")
 const Book=preload("res://presentation/read_models/village_book.gd")
+const Utility=preload("res://ai/humans/utility_selector.gd")
+const Config=preload("res://simulation/humans/human_config.gd")
 func _initialize() -> void:
 	assert(OS.is_debug_build())
+	assert(Book.INTENT_TICKS==Config.CADENCE and Book.PRESSURE==Utility.PRESSURE)
 	for village in [false,true]:
 		var s:=Island.create(true,true,true,true,true,village)
 		var scenario:="village" if village else "focus"
@@ -15,7 +18,10 @@ func _initialize() -> void:
 			b.bind(s,s.display_state())
 			var page:=b.page(["why",6,46])
 			assert(page.links.follow==["why",13,117])
-			print("MEAL ",JSON.stringify([meal.parent_event_ids,page,b.page(page.links.follow)]))
+			var diner:=b.page(page.links.follow)
+			assert(page.title=="Alder" and diner.title=="Holly" and diner.links.follow==["why",6,46])
+			assert(b.page(diner.links.follow)==page)
+			print("MEAL ",JSON.stringify([meal.parent_event_ids,page,diner]))
 		assert(s.cast_power(s.preview_power("rain",0)).ok and s.advance_time(36))
 		var object:=104 if village else 105
 		var id:=511 if village else 486

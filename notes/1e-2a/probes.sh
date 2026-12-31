@@ -9,7 +9,7 @@ test -z "$(git status --porcelain)"
 test "$(godot --version)" = 4.7.2.stable.official.ed1daf0bf
 git merge-base --is-ancestor "$parent" HEAD
 test "$(git rev-parse "$parent:game")" = ece162075f7c2b0af82dd29674770b2ef3a06f54
-test "$(git rev-parse HEAD:game)" = a92515ece62e7451c3b6548be024228f8380c998
+test "$(git rev-parse HEAD:game)" = fd10bb8486f052cfbd3868e63f1f4c4b68dea23f
 mkdir "$root"
 mkdir "$root"/{logs,home,pics}
 git worktree add --detach "$root/parent" "$parent"
@@ -63,6 +63,8 @@ for tick in 0 24 36; do
 done
 SIZE=832x468 probe replacement replacement
 probe anchors anchors
+probe defensive defensive
+grep -Fxq 'DEFENSIVE 109 checks, 0 failures' "$root/logs/defensive.log"
 for route in silence rain; do probe "times-$route" save_times "$route"; done
 python3 "$here/review.py" "$root/logs" "${2:?fresh suite output}" | tee "$root/review.txt"
 python3 "$here/challenge.py" "$root/logs" | tee "$root/challenge.txt"
