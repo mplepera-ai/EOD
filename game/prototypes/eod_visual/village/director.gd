@@ -11,6 +11,9 @@ const START := 31.5
 const WIDE := 66.0
 const CLOSE := 25.6
 const ANGLE := 0.12
+const REFERENCE_HEIGHT := 360.0
+const PICK_RADIUS := 12.5 # Include half a reference pixel for rounded pointer positions.
+const REPEAT_RADIUS := 6.0
 var camera := Camera3D.new()
 var controller := Camera.new(camera)
 var layout := Commons.new()
@@ -29,6 +32,8 @@ var field := 0
 var selected := -1
 var place := -1
 var prior_tap := Vector2(-100,-100)
+var tap_cycle: Array[int] = []
+var _tap_view: Dictionary
 
 func _ready() -> void:
 	add_child(camera)
@@ -55,7 +60,7 @@ func _ready() -> void:
 	add_child(ui)
 	ui.bind(self)
 	get_window().title = "Willow Bend   ·   Replay      C  Zoom    K  Light    R  Rain    P  Paths    1–3  Plot    N  Next    Space  Pause    H  HUD    Tab  Back"
-	get_viewport().size_changed.connect(_sync_view)
+	get_viewport().size_changed.connect(_resized)
 	view(Vector3.ZERO,WIDE)
 	weather(false,false)
 	sample(START)
@@ -84,12 +89,19 @@ func view(p: Vector3, height: float, yaw := ANGLE) -> void:
 	controller._yaw = yaw
 	_sync_view()
 
+func _resized() -> void:
+	controller.cancel_gesture()
+	tap_cycle.clear()
+	_sync_view()
+
 func _sync_view() -> void:
 	# Keep the complete replay within reach even at the tightest zoom.
 	var limit := lerpf(43,8,inverse_lerp(19.2,WIDE,controller._zoom))
 	controller._focus.x = clampf(controller._focus.x,-limit,limit)
 	controller._focus.z = clampf(controller._focus.z,-limit,limit)
 	controller.sync_camera()
+	if not tap_cycle.is_empty() and controller.state()!=_tap_view:
+		tap_cycle.clear()
 	land.trim(camera)
 	if people.multimesh and (camera.size<40 or people.precise):
 		people.sample(clock,camera.size<40)
@@ -98,6 +110,12 @@ func _sync_view() -> void:
 func sample(t: float) -> void:
 	clock = clampf(t,0,Crowd.LAST)
 	people.sample(clock,camera.size<40)
+	# Keep the selected identity as the replay moves, but retire the group
+	# once any member leaves the original hit area.
+	for actor in tap_cycle:
+		if actor_pixel(actor).distance_to(prior_tap)>pick_radius():
+			tap_cycle.clear()
+			break
 	village.wheel.rotation.z = -clock*0.38
 	for mat in paints:
 		mat.set_shader_parameter("seconds",clock)
@@ -117,9 +135,15 @@ func ground(pixel: Vector2) -> Vector3:
 func actor_pixel(index: int) -> Vector2:
 	return camera.unproject_position(people.positions[index]+Vector3.UP*1.36)
 
+func pick_radius() -> float:
+	# The orthographic camera keeps height. Both the pointer and projected
+	# actors use viewport pixels, independent of the 3D rendering scale.
+	var height := get_viewport().get_visible_rect().size.y
+	return height*maxf(PICK_RADIUS/REFERENCE_HEIGHT,1.07/camera.size)
+
 func candidates(pixel: Vector2) -> Array[int]:
 	var near: Array[int] = []
-	var radius := maxf(12.0,1.07*get_viewport().get_visible_rect().size.y/camera.size)
+	var radius := pick_radius()
 	for i in Crowd.COUNT:
 		if actor_pixel(i).distance_to(pixel)<=radius:
 			near.append(i)
@@ -130,12 +154,18 @@ func candidates(pixel: Vector2) -> Array[int]:
 	return near
 
 func tap(pixel: Vector2) -> void:
-	var options := candidates(pixel)
-	if not options.is_empty():
-		var next := 0
-		if pixel.distance_to(prior_tap)<6 and selected in options:
-			next = (options.find(selected)+1)%options.size()
-		selected = options[next]
+	# Anchor the whole cycle to the first tap. Small pointer variations
+	# must not shift the center, reorder the group or change the label.
+	var tolerance := REPEAT_RADIUS*get_viewport().get_visible_rect().size.y/REFERENCE_HEIGHT
+	var next := 0
+	if tap_cycle.size()>1 and selected in tap_cycle and pixel.distance_to(prior_tap)<tolerance:
+		next = (tap_cycle.find(selected)+1)%tap_cycle.size()
+	else:
+		prior_tap = pixel
+		tap_cycle = candidates(pixel)
+		_tap_view = controller.state()
+	if not tap_cycle.is_empty():
+		selected = tap_cycle[next]
 		place = -1
 	else:
 		selected = -1
@@ -150,10 +180,11 @@ func tap(pixel: Vector2) -> void:
 		if place in [0,1,2]:
 			field = place
 			weather(evening,wet)
-	prior_tap = pixel
 	ui.queue_redraw()
 
 func command(key: Key) -> void:
+	if key in [KEY_1,KEY_2,KEY_3,KEY_N,KEY_HOME,KEY_ESCAPE]:
+		tap_cycle.clear()
 	match key:
 		KEY_SPACE:
 			if clock>=Crowd.LAST:
@@ -197,6 +228,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.pressed and (not event.echo or event.keycode in [KEY_RIGHT,KEY_LEFT]):
 			command(event.keycode)
+		return
+	if event is InputEventMouseButton and event.device!=-1 and event.canceled:
+		controller.cancel_gesture()
 		return
 	var point: Variant = controller.handle(event)
 	_sync_view()

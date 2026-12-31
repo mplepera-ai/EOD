@@ -82,7 +82,7 @@ func _draw() -> void:
 	var title := ""
 	if scene.selected>=0:
 		var point: Vector2 = scene.actor_pixel(scene.selected)
-		var r := maxf(12*k,size.y/scene.camera.size*1.38)
+		var r: float = scene.pick_radius()
 		var c := point.clamp(Vector2.ONE*18, size-Vector2.ONE*18)
 		draw_arc(c,r,0,TAU,40,INK,5*k,true)
 		draw_arc(c,r,0,TAU,40,GOLD,2.7*k,true)
@@ -94,7 +94,7 @@ func _draw() -> void:
 			draw_circle(badge,12*k,INK,true,-1,true)
 			label(badge,str(id),GOLD,roundi(13*k))
 		title = scene.people.caption(scene.selected)
-		var count: int = scene.candidates(point).size()
+		var count: int = scene.tap_cycle.size()
 		if count>1:
 			title += "    ·    %d nearby"%count
 		if not Rect2(Vector2.ZERO,size).has_point(point):
