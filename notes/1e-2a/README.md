@@ -1,5 +1,22 @@
 # 1E.2a · Accurate and consistent villager explanations
 
+## IV-01 through IV-04 • correction for review
+
+Reviewed head `36ddb053698e93b224ce7e014f23e75e3357449f`. Corrected code `f7600d3dd3d25ce100b10fa9632949a0543f7e28`, game tree `fd10bb8486f052cfbd3868e63f1f4c4b68dea23f`. The integrated parent and 1E.2a assignment below are unchanged.
+
+* IV-01 checks the creation receipt, update and shared claim before displaying a belief or linking a memory. A missing basis leaves the recorded task outcome visible.
+* IV-02 checks the action, target and decision window against the current intent. Genuine repeats retain their Earlier link. Incomplete candidate rows and incorrect need keys leave a gap.
+* IV-03 checks the source, observation, interpretation, creation and field site. A contradictory or late sight cannot explain a decision. Testimony remains limited to the words received.
+* IV-04 checks card identities, history links, both directions of the meal link and complete terminal records. All 16 [supplemental controls](challenge.py) rejected their altered copies and accepted intact copies.
+
+The [detached regression probe](defensive.gd) failed 58 of 109 checks on the reviewed head. All 109 passed on the correction with no script errors. The two new decision censuses through 1800 matched the reviewed logs byte for byte across 10,974 decisions. Record checks at 0/24/36 and offer checks at 12/24/96 matched after fresh-process loads.
+
+Additional checks passed on the corrected code with Godot 4.7.2 and isolated profiles. These covered 380 need combinations, 127 inspection, 9,153 navigation and 439,531 layout checks. Both text settings at 640×360, 832×468 and 1280×720 reproduced all six prior card transcripts. Same-tick F8 replacement passed 4,308 checks. The original 30-minute session and long historical suite were not rerun for this correction.
+
+## Original 1E.2a review record
+
+The evidence, timings, source manifest and full-suite results below belong to the original candidate. They remain archived unchanged. The IV corrections received targeted verification only.
+
 **Ready for independent review.** [Owner playtest](PLAY.md) · [Independent assignment](Claude_Audit.md) · [Persistence proposal](save-options.md) · [Fresh verification](evidence/verified.txt) · [Comparison transcripts](extra/review.txt) · [Walkthrough](evidence/walkthrough.mp4)
 
 Sage was offered no task. The household did not record a cause. Alder was offered a place to set and no meal. Juniper's own record supports the West Ridge observation as soon as the card opens. All three examples now tell the same story before and after following a link.
