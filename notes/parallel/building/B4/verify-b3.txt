@@ -1,0 +1,129 @@
+Before B4, source verification
+42f10321bfab0f797fe86a74de6ec9eeebcd22f0
+13ce7648562a8d8e536520eb5af213e9b7e43150
+2d37a95019739cad8076c87dd0be845432557997
+B3 ancestry, game, scope and shared fixture comparison exit=0
+game/prototypes/eod_build/clearing.gd: OK
+game/prototypes/eod_build/cottage.gd: OK
+game/prototypes/eod_build/cottage_plot.gd: OK
+game/prototypes/eod_build/cottage_probe.gd: OK
+game/prototypes/eod_build/cottage_run.gd: OK
+game/prototypes/eod_build/cottage_workers.gd: OK
+game/prototypes/eod_build/first-home.json: OK
+game/prototypes/eod_build/receipt_strip.gd: OK
+game/prototypes/eod_build/scripted_workers.gd: OK
+game/prototypes/eod_build/supply_probe.gd: OK
+game/prototypes/eod_build/supply_route.gd: OK
+game/prototypes/eod_build/supply_run.gd: OK
+game/prototypes/eod_build/supply_workers.gd: OK
+game/prototypes/eod_build/test_cottage.gd: OK
+game/prototypes/eod_build/test_supply.gd: OK
+game/prototypes/eod_build/test_timber.gd: OK
+game/prototypes/eod_build/timber_run.gd: OK
+game/prototypes/eod_build/worksite.gd: OK
+game/prototypes/eod_build/worksite.tscn: OK
+notes/parallel/building/B3/README.md: OK
+notes/parallel/building/B3/b2-suite.txt: OK
+notes/parallel/building/B3/b3-suite.txt: OK
+notes/parallel/building/B3/blocked.png: OK
+notes/parallel/building/B3/boundaries.md: OK
+notes/parallel/building/B3/capture.txt: OK
+notes/parallel/building/B3/construction.jsonl: OK
+notes/parallel/building/B3/first-home.mp4: OK
+notes/parallel/building/B3/five.png: OK
+notes/parallel/building/B3/inspection.txt: OK
+notes/parallel/building/B3/materials.csv: OK
+notes/parallel/building/B3/move-in.json: OK
+notes/parallel/building/B3/no-timber.png: OK
+notes/parallel/building/B3/occupied.png: OK
+notes/parallel/building/B3/reload.txt: OK
+notes/parallel/building/B3/review.md: OK
+notes/parallel/building/B3/startup.txt: OK
+notes/parallel/building/B3/test-cottage.txt: OK
+notes/parallel/building/B3/verify-b2.txt: OK
+notes/parallel/building/B3/village.txt: OK
+notes/parallel/building/HANDOFF.md: OK
+B3 original manifest, exit=0
+
+B3 42f10321bfab0f797fe86a74de6ec9eeebcd22f0
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B3 checks=1213 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+Pass 1 matches all pinned outputs
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B3 checks=1213 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+Pass 2 matches all pinned outputs
+Two passes identical including packets
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restart boundaries=100 matched later ticks=4950
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+normal restores=9 later ticks matched=36 final=occupied shelter=1
+paused restores=11 later ticks matched=55 final=occupied shelter=1
+blocked restores=11 later ticks matched=55 final=occupied shelter=1
+five restores=4 later ticks matched=6 final=walls shelter=0
+no_timber restores=1 later ticks matched=0 final=footprint shelter=0
+SWEEP_OK
+Both repetitions plus B2 and B3 boundary tests, exit=0
+
+B4 b040932f254cc71837b5727a2545d2b0f24652a3
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B3 checks=1213 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+Pass 1 matches all pinned outputs
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B3 checks=1213 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+Pass 2 matches all pinned outputs
+Two passes identical including packets
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restart boundaries=100 matched later ticks=4950
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+normal restores=9 later ticks matched=36 final=occupied shelter=1
+paused restores=11 later ticks matched=55 final=occupied shelter=1
+blocked restores=11 later ticks matched=55 final=occupied shelter=1
+five restores=4 later ticks matched=6 final=walls shelter=0
+no_timber restores=1 later ticks matched=0 final=footprint shelter=0
+SWEEP_OK
+Both repetitions plus B2 and B3 boundary tests, exit=0
+
+B3 and B4 complete result directories, including packets and sweeps, diff exit=0
+Unabridged writer and reader outputs from one matched pair
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 continuous tick=95 carrier=202 logs=["302-1", "302-2"] leg=2/14 sha256=b095aa3dd47c544c47104ed8bed0f76b2c530cd1d28e8ed31e5852a631b3a2ce
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restarted tick=95 carrier=202 logs=["302-1", "302-2"] leg=2/14 sha256=b095aa3dd47c544c47104ed8bed0f76b2c530cd1d28e8ed31e5852a631b3a2ce
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WRITE roof tick=140 grant={  } sha256=0516f5a35c3afd8ef34167bdd88fdea86886dd4309a68ceb3b7e0b942158a29b
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ roof to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b

@@ -1,0 +1,65 @@
+skeptical
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 14 FPS...
+WARNING: MovieWriter's audio mix rate (48000) can not be divided by the recording FPS (14). Audio may go out of sync over time.
+     at: begin (servers/movie_writer/movie_writer.cpp:129)
+--------------------------------------------------------------------------------
+Done recording movie at path: film/skeptical/frame.png
+49 frames at 14 FPS (movie length: 00:00:03:07), recorded in 00:02:31 (1% of real-time speed).
+CPU render time: 1.27 seconds (average: 25.95 ms/frame)
+GPU render time: 33.14 seconds (average: 676.29 ms/frame)
+Encoding time: 12.69 seconds (average: 258.93 ms/frame)
+--------------------------------------------------------------------------------
+home
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 14 FPS...
+WARNING: MovieWriter's audio mix rate (48000) can not be divided by the recording FPS (14). Audio may go out of sync over time.
+     at: begin (servers/movie_writer/movie_writer.cpp:129)
+--------------------------------------------------------------------------------
+Done recording movie at path: film/home/frame.png
+196 frames at 14 FPS (movie length: 00:00:14:00), recorded in 00:02:59 (7% of real-time speed).
+CPU render time: 1.52 seconds (average: 7.74 ms/frame)
+GPU render time: 76.95 seconds (average: 392.59 ms/frame)
+Encoding time: 34.47 seconds (average: 175.85 ms/frame)
+--------------------------------------------------------------------------------
+hall
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 14 FPS...
+WARNING: MovieWriter's audio mix rate (48000) can not be divided by the recording FPS (14). Audio may go out of sync over time.
+     at: begin (servers/movie_writer/movie_writer.cpp:129)
+--------------------------------------------------------------------------------
+Done recording movie at path: film/hall/frame.png
+301 frames at 14 FPS (movie length: 00:00:21:07), recorded in 00:05:29 (6% of real-time speed).
+CPU render time: 2.49 seconds (average: 8.28 ms/frame)
+GPU render time: 165.92 seconds (average: 551.22 ms/frame)
+Encoding time: 74.52 seconds (average: 247.59 ms/frame)
+--------------------------------------------------------------------------------
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe with frame count
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "14/1",
+            "duration": "39.000000",
+            "nb_frames": "546",
+            "nb_read_frames": "546"
+        }
+    ]
+}
+Full FFmpeg decode exit=0

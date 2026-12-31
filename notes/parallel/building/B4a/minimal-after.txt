@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+site 501 { "revision": 2, "kind": "propose", "site": 502, "worker": 0 } -> { "ok": true, "replay": false, "receipt": 3 } unchanged=false
+site 501 { "revision": 3, "kind": "reserve", "site": 502, "worker": 0 } -> { "ok": true, "replay": false, "receipt": 4 } unchanged=false
+site 501 { "revision": 2, "kind": "propose", "site": 502, "worker": 0 } -> { "ok": true, "replay": false, "receipt": 3 } unchanged=false
+site 501 { "revision": 3, "kind": "reserve", "site": 502, "worker": 0 } -> { "ok": true, "replay": false, "receipt": 4 } unchanged=false
+site 502 { "revision": 4, "kind": "claim", "site": 501, "worker": 202 } -> { "ok": true, "replay": false, "receipt": 5 } unchanged=false
+site 502 { "revision": 5, "kind": "pickup", "site": 501, "worker": 202 } -> { "ok": true, "replay": false, "receipt": 6 } unchanged=false
+site 502 { "revision": 4, "kind": "claim", "site": 501, "worker": 202 } -> { "ok": true, "replay": false, "receipt": 5 } unchanged=false
+site 502 { "revision": 5, "kind": "pickup", "site": 501, "worker": 202 } -> { "ok": true, "replay": false, "receipt": 6 } unchanged=false

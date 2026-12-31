@@ -1,0 +1,7 @@
+log,B2 harvest,B2 delivery,B2 arrival tick,six,late,partial,cancel,repair
+301-1,5,10,33,cottage,shed,cottage,shed,shed
+301-2,5,10,33,cottage,shed,cottage,lost,shed
+301-3,5,26,80,cottage,shed,yard,shed,lost
+302-1,16,33,113,cottage,stored,yard,shed,shed
+302-2,16,33,113,cottage,stored,yard,stored,stored
+302-3,16,39,133,cottage,stored,yard,stored,stored

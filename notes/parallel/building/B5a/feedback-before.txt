@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL home 14 receipt must include every post-payment hold
+FAIL home 14 restored receipt agrees with view
+HOME 14 left=7 receipt=["shelter", "timber"] live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"]
+HOME 24 left=6 receipt=["shelter", "timber", "labor"] live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"]
+CAPTION home 24 next=move ["Walls in place", "Alder returns for the next load. 8 logs remain in the store."]
+HOME 34 left=5 receipt=["shelter", "timber", "labor"] live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"]
+FAIL home 34 expected Roof in place / before move-in
+CAPTION home 34 next=work ["Roof in place", "Alder returns for the next load. 6 logs remain in the store."]
+FAIL home 34 another load requires an actual collection trip
+HOME 35 left=4 receipt=["timber", "labor"] live=["timber", "labor"] restored=["timber", "labor"]
+CAPTION home 35 next=stop ["A family has a home", "The temple still needs six more logs and four more work units."]
+CAPTION withdrawn 14 next=pause ["Sills in place", "Alder returns for the next load. 10 logs remain in the store."]
+FAIL withdrawn 14 another load requires an actual collection trip
+CAPTION withdrawn 15 next=stop ["Elio withdrew his support", "Five backers remain. The sills stay in place and ten logs are free."]
+FAIL inspection 80 expected Awaiting inspection / stays closed
+CAPTION inspection 80 next=pause ["Checking both exits", "The hall stays closed until inspection is complete."]
+CAPTION inspection 81 next=stop ["Roof secured, hall closed", "The last shift was declined. Both exits still need inspection."]
+CAPTION hall 14 next=move ["Sills in place", "Alder returns for the next load. 10 logs remain in the store."]
+CAPTION hall 80 next=work ["Checking both exits", "The hall stays closed until inspection is complete."]
+CAPTION hall 81 next=stop ["The temple is open", "Six places, two open exits. The path to the stones is clear."]
+B5a feedback payments=4 captions=10 checks=271 failures=6
+exit=1

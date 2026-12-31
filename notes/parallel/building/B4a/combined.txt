@@ -1,0 +1,106 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MATRIX six site=501 reserved=false path=live other_complete=true used=0 tick=38 next={  } digest=edc44b67422894925a4155de37d4aae211cf749bf2dce7b821dc975acbe2c9c3
+MATRIX six site=501 reserved=false path=restored other_complete=true used=0 tick=38 next={  } digest=edc44b67422894925a4155de37d4aae211cf749bf2dce7b821dc975acbe2c9c3
+FUNDED tick=4 choice=501 yard=6 next={ "revision": 4, "kind": "claim", "site": 501, "worker": 202 }
+MATRIX six site=502 reserved=false path=live other_complete=true used=0 tick=28 next={  } digest=4ffb20e6c8e1266ca5f5b6841df842c98232953f03af28a5c06d1002905f812f
+FUNDED tick=4 choice=501 yard=6 next={ "revision": 4, "kind": "claim", "site": 501, "worker": 202 }
+MATRIX six site=502 reserved=false path=restored other_complete=true used=0 tick=28 next={  } digest=4ffb20e6c8e1266ca5f5b6841df842c98232953f03af28a5c06d1002905f812f
+BOTH six reserved=false yard=6 next={  }
+MATRIX six site=501 reserved=true path=live other_complete=true used=0 tick=39 next={  } digest=d390e618e4d73c7ab0315388660bc38d8e0e8b0b7a1208e6dcb733be0c4d1c6b
+MATRIX six site=501 reserved=true path=restored other_complete=true used=0 tick=39 next={  } digest=d390e618e4d73c7ab0315388660bc38d8e0e8b0b7a1208e6dcb733be0c4d1c6b
+MATRIX six site=502 reserved=true path=live other_complete=true used=0 tick=29 next={  } digest=7759491d8ea4501fbcef8926ddacfcdf3e26c4d0f7b2309b903a7d12f070763d
+MATRIX six site=502 reserved=true path=restored other_complete=true used=0 tick=29 next={  } digest=7759491d8ea4501fbcef8926ddacfcdf3e26c4d0f7b2309b903a7d12f070763d
+BOTH six reserved=true yard=6 next={  }
+MATRIX late site=501 reserved=false path=live other_complete=true used=0 tick=39 next={  } digest=37ac24d72a2bac8f1555ecb835a032feb668d2dfb4056ed0a0193ba64558e420
+MATRIX late site=501 reserved=false path=restored other_complete=true used=0 tick=39 next={  } digest=37ac24d72a2bac8f1555ecb835a032feb668d2dfb4056ed0a0193ba64558e420
+MATRIX late site=502 reserved=false path=live other_complete=true used=0 tick=29 next={  } digest=5af61b5e99baf2e3f0d4b2c315ef9fb47609aae59ec7140cfbeef516e4512342
+MATRIX late site=502 reserved=false path=restored other_complete=true used=0 tick=29 next={  } digest=5af61b5e99baf2e3f0d4b2c315ef9fb47609aae59ec7140cfbeef516e4512342
+BOTH late reserved=false yard=6 next={  }
+MATRIX late site=501 reserved=true path=live other_complete=true used=0 tick=40 next={  } digest=fcaa01b6760904b8842deed9e332fdd815e2f212caa80b5ad044870ccc8e314b
+MATRIX late site=501 reserved=true path=restored other_complete=true used=0 tick=40 next={  } digest=fcaa01b6760904b8842deed9e332fdd815e2f212caa80b5ad044870ccc8e314b
+MATRIX late site=502 reserved=true path=live other_complete=true used=0 tick=30 next={  } digest=6d633932b0c2e3690f888a88e5898412eeffefe92d0fd3506beb0d96ee603ea2
+MATRIX late site=502 reserved=true path=restored other_complete=true used=0 tick=30 next={  } digest=6d633932b0c2e3690f888a88e5898412eeffefe92d0fd3506beb0d96ee603ea2
+BOTH late reserved=true yard=6 next={  }
+B-CANCEL-01 matrix=16/16
+BOUNDARY six tick=1 site=501 original=false end=38 stopped=true paused=false digest=edc44b67422894925a4155de37d4aae211cf749bf2dce7b821dc975acbe2c9c3
+BOUNDARY six tick=2 site=501 original=false end=39 stopped=true paused=false digest=d390e618e4d73c7ab0315388660bc38d8e0e8b0b7a1208e6dcb733be0c4d1c6b
+BOUNDARY six tick=3 site=501 original=false end=39 stopped=true paused=false digest=dd2293ebf3bea79bed359860977fa204f35d0f735afdc4eee3f97c11af39a1be
+BOUNDARY six tick=3 site=502 original=false end=28 stopped=true paused=false digest=4ffb20e6c8e1266ca5f5b6841df842c98232953f03af28a5c06d1002905f812f
+BOUNDARY six tick=4 site=501 original=false end=39 stopped=true paused=false digest=d0a044eb73b286713369acb3092a35abce054db17a3f88e83a954dfc544683ee
+BOUNDARY six tick=4 site=502 original=false end=29 stopped=true paused=false digest=7759491d8ea4501fbcef8926ddacfcdf3e26c4d0f7b2309b903a7d12f070763d
+BOUNDARY six tick=5 site=501 original=false end=40 stopped=true paused=false digest=a593c90f941c9f25f3719948441b5e6887032d54c95921c62e8096aeafc91f8b
+BOUNDARY six tick=10 site=501 original=false end=50 stopped=true paused=false digest=d64f321e4e6ec7ceb7e6987f95db6a1834ae5630beb3ffa392a2d2a5d38670b7
+BOUNDARY six tick=11 site=501 original=false end=43 stopped=true paused=false digest=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+BOUNDARY six tick=18 site=501 original=false end=57 stopped=true paused=false digest=df0e3f0a9df3a09de3be742ee9cbd028ca04381d645761ba5ee5ebe796ee261c
+BOUNDARY six tick=19 site=501 original=false end=58 stopped=true paused=false digest=852b1e96308fa821d81bedde85df28a7016ffeed1b179bf2dfc4112dbda20124
+BOUNDARY six tick=26 site=501 original=false end=72 stopped=true paused=false digest=725024fbd42e9d8fc6d9dd4dd90760c0f34e03b0923214fd3a9d3bd890303715
+BOUNDARY six tick=27 site=501 original=false end=73 stopped=true paused=false digest=0c3078370528dfccd0bb16f63826ed820af3ca5e6bd8f70804d09cfa4cec8e15
+BOUNDARY six tick=28 site=502 original=false end=29 stopped=true paused=false digest=9c6dde5151d8d36d034651379801ee43090cb6784a85692ba099b1acd99d9927
+ACCEPTED six { 501: [1, 2, 3, 4, 5, 10, 11, 18, 19, 26, 27], 502: [3, 4, 28] }
+BOUNDARY late tick=1 site=501 original=false end=39 stopped=true paused=false digest=37ac24d72a2bac8f1555ecb835a032feb668d2dfb4056ed0a0193ba64558e420
+BOUNDARY late tick=2 site=501 original=false end=40 stopped=true paused=false digest=fcaa01b6760904b8842deed9e332fdd815e2f212caa80b5ad044870ccc8e314b
+BOUNDARY late tick=3 site=501 original=false end=40 stopped=true paused=false digest=c1daefa108e57de17a4532ebb5c7baee3555d03a49251924bab8bbdada7a3fd7
+BOUNDARY late tick=3 site=502 original=false end=29 stopped=true paused=false digest=5af61b5e99baf2e3f0d4b2c315ef9fb47609aae59ec7140cfbeef516e4512342
+BOUNDARY late tick=4 site=501 original=false end=40 stopped=true paused=false digest=eb29d9b8ac52b8eff26bdc285657186bbb277bce3c7cda854252fd81e71994b3
+BOUNDARY late tick=4 site=502 original=false end=30 stopped=true paused=false digest=6d633932b0c2e3690f888a88e5898412eeffefe92d0fd3506beb0d96ee603ea2
+BOUNDARY late tick=5 site=502 original=false end=31 stopped=true paused=false digest=95d9f63c86560a9c645b504d33fc12f8885fdb2c091409cd3527043cba498cd0
+BOUNDARY late tick=6 site=502 original=false end=31 stopped=true paused=false digest=97405ac26b1f432747eab382cbf8e4fe7ac1b829094b64cabbe3a98609cf4cf5
+BOUNDARY late tick=11 site=502 original=false end=41 stopped=true paused=false digest=ac7b65fab451ad71106c9691379828b20a19a80d4c054bb3836d176533726ba3
+BOUNDARY late tick=12 site=502 original=false end=18 stopped=true paused=false digest=653604360c4331c0a16520e3298ccb9861c8313383b62d437a697469e1acc4ea
+BOUNDARY late tick=20 site=502 original=false end=26 stopped=true paused=false digest=aed61b865038f82a2b9b2018c43b8bc62f8b5ca785214f64462736b68c0fe5a0
+BOUNDARY late tick=21 site=502 original=false end=27 stopped=true paused=false digest=25607b389e965d7c2556c9f512918a746bb2481e6b700b9e33cf8a5e4431cb89
+BOUNDARY late tick=22 site=501 original=false end=40 stopped=true paused=false digest=b8d5b0e2b3188c247c0c5f2d0d527cb62b060f18c7fd8eb1490b61a64fdb9ce1
+BOUNDARY late tick=39 site=501 original=false end=40 stopped=true paused=false digest=4164603809f2fdedf8593245b3c8537372886a37de2242d1e1878c9b864fbe7d
+ACCEPTED late { 501: [1, 2, 3, 4, 22, 39], 502: [3, 4, 5, 6, 11, 12, 20, 21] }
+BOUNDARY partial tick=1 site=501 original=false end=12 stopped=true paused=true digest=f4498bc54fccf104c80d946c8a8a167080a4607dcdf7b00a1ccf3d3666b5fc6b
+BOUNDARY partial tick=2 site=501 original=false end=13 stopped=true paused=true digest=94760ee43c49257fe993c63fe2ee48f57c41a9db4e7f161522e7c341e9c1c29b
+BOUNDARY partial tick=3 site=501 original=false end=13 stopped=true paused=true digest=73733da98a65ff7f05c45d34dc3a7b6ba956aa262b9936a27d4e88d21cac0760
+BOUNDARY partial tick=3 site=502 original=false end=12 stopped=true paused=true digest=19da49163a041ffb143c315853a41890ede3fb47e7bcb0d1a0a0df7c03acd1bd
+BOUNDARY partial tick=4 site=501 original=false end=13 stopped=true paused=true digest=332c0313833ca67af90f1074cafc5a93593e9a77786ec23c4a0a88da69a46baf
+BOUNDARY partial tick=4 site=502 original=false end=13 stopped=true paused=true digest=615b128c94fe66e4bc6eec12104fc9552b4c4f9d3830d48f84f43af1962b15bd
+BOUNDARY partial tick=5 site=501 original=false end=14 stopped=true paused=true digest=423bc9c1b3b8b939da365054050d17c185c0a18248707c8d5072d689981bbc72
+BOUNDARY partial tick=10 site=501 original=false end=24 stopped=true paused=true digest=50dd267c56fa8a0d90ba328215a9776725d147dba592fd5ee48a9ec64b96ccc0
+BOUNDARY partial tick=11 site=501 original=false end=25 stopped=true paused=true digest=bd3eb624eb956debc1f67229341496912a1f0778eee22fd9071adfdc74784550
+BOUNDARY partial tick=12 site=501 original=false end=26 stopped=true paused=true digest=51953a1a530da694911c3f6eb51e91dcd6c57dccd7cb42c36bd8a46a81a89d7d
+ACCEPTED partial { 501: [1, 2, 3, 4, 5, 10, 11, 12], 502: [3, 4] }
+BOUNDARY cancel tick=1 site=501 original=false end=38 stopped=true paused=false digest=edc44b67422894925a4155de37d4aae211cf749bf2dce7b821dc975acbe2c9c3
+BOUNDARY cancel tick=2 site=501 original=false end=39 stopped=true paused=false digest=d390e618e4d73c7ab0315388660bc38d8e0e8b0b7a1208e6dcb733be0c4d1c6b
+BOUNDARY cancel tick=3 site=501 original=false end=39 stopped=true paused=false digest=dd2293ebf3bea79bed359860977fa204f35d0f735afdc4eee3f97c11af39a1be
+BOUNDARY cancel tick=3 site=502 original=false end=17 stopped=true paused=false digest=b03329bc96e5b46f3313945e93fd85491770605fbfae22035c92706ee75a5f0d
+BOUNDARY cancel tick=4 site=501 original=false end=39 stopped=true paused=false digest=d0a044eb73b286713369acb3092a35abce054db17a3f88e83a954dfc544683ee
+BOUNDARY cancel tick=4 site=502 original=false end=18 stopped=true paused=false digest=f5a432b9d460dc7ef81bf0c6e34c9b4d37b01d601e6b4cdee877948547a16988
+BOUNDARY cancel tick=5 site=501 original=false end=40 stopped=true paused=false digest=a593c90f941c9f25f3719948441b5e6887032d54c95921c62e8096aeafc91f8b
+BOUNDARY cancel tick=10 site=501 original=false end=50 stopped=true paused=false digest=d64f321e4e6ec7ceb7e6987f95db6a1834ae5630beb3ffa392a2d2a5d38670b7
+BOUNDARY cancel tick=11 site=501 original=true end=43 stopped=true paused=false digest=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+BOUNDARY cancel tick=17 site=502 original=false end=18 stopped=true paused=false digest=abe3022418dafff1b2a6a1364ecdac9e1b888f852fde38217c9d7c3dc24c5216
+BOUNDARY cancel tick=18 site=502 original=false end=19 stopped=true paused=false digest=eb468bca94a1ed8bc1d769bd075a43361132bebb33cda6a05d4effcb0752248f
+BOUNDARY cancel tick=23 site=502 original=false end=29 stopped=true paused=false digest=e669ae958ca4cc02e8a65b6fbd38fa2f5d4268094c343fc24437960f3403f3e2
+BOUNDARY cancel tick=24 site=502 original=false end=30 stopped=true paused=false digest=a4eba4692c9a34bbddc08dfa67e6efd36bb48bb87b74914610a27d92848f484e
+BOUNDARY cancel tick=32 site=502 original=false end=38 stopped=true paused=false digest=053d574726dba61bb5cb51dbf3b64bc65e3c46246fc49e91b521f43f82a2900b
+BOUNDARY cancel tick=33 site=502 original=false end=39 stopped=true paused=false digest=924a84c7013b5417cb6039ca05f2baae046561b8febec46560181649dc45569f
+ACCEPTED cancel { 501: [1, 2, 3, 4, 5, 10, 11], 502: [3, 4, 17, 18, 23, 24, 32, 33] }
+BOUNDARY repair tick=1 site=501 original=false end=42 stopped=true paused=false digest=bbc3d0ab532d4bc31152f17c7484d5aec539bcbe7d65c56b83b7f9fae5643ed6
+BOUNDARY repair tick=2 site=501 original=false end=43 stopped=true paused=false digest=b8b182d63e41e73659991f88bd0e59e31a033c3b2df0a459f5fc0bdd1673293c
+BOUNDARY repair tick=3 site=501 original=false end=43 stopped=true paused=false digest=92be2c4d40e21d581fc97bdd9ebd6aa27f17b3f5e1b45365b44e94e406cc69e9
+BOUNDARY repair tick=3 site=502 original=false end=29 stopped=true paused=false digest=5af61b5e99baf2e3f0d4b2c315ef9fb47609aae59ec7140cfbeef516e4512342
+BOUNDARY repair tick=4 site=501 original=false end=43 stopped=true paused=false digest=65790c6f4666cf89f85eef609fec23c8185169a0552c13aa5d9c812b2c062a4f
+BOUNDARY repair tick=4 site=502 original=false end=30 stopped=true paused=false digest=6d633932b0c2e3690f888a88e5898412eeffefe92d0fd3506beb0d96ee603ea2
+BOUNDARY repair tick=5 site=502 original=false end=31 stopped=true paused=false digest=95d9f63c86560a9c645b504d33fc12f8885fdb2c091409cd3527043cba498cd0
+BOUNDARY repair tick=6 site=502 original=false end=31 stopped=true paused=false digest=97405ac26b1f432747eab382cbf8e4fe7ac1b829094b64cabbe3a98609cf4cf5
+BOUNDARY repair tick=11 site=502 original=false end=41 stopped=true paused=false digest=ac7b65fab451ad71106c9691379828b20a19a80d4c054bb3836d176533726ba3
+BOUNDARY repair tick=12 site=502 original=false end=18 stopped=true paused=false digest=653604360c4331c0a16520e3298ccb9861c8313383b62d437a697469e1acc4ea
+BOUNDARY repair tick=20 site=502 original=false end=26 stopped=true paused=false digest=aed61b865038f82a2b9b2018c43b8bc62f8b5ca785214f64462736b68c0fe5a0
+BOUNDARY repair tick=21 site=502 original=false end=27 stopped=true paused=false digest=25607b389e965d7c2556c9f512918a746bb2481e6b700b9e33cf8a5e4431cb89
+BOUNDARY repair tick=22 site=501 original=false end=43 stopped=true paused=false digest=bc0f8ddfb2964b0d2910f6108da1bff6305f967a5ae0b49b8724435d3f3f7f83
+BOUNDARY repair tick=23 site=501 original=false end=43 stopped=true paused=false digest=65a06af608d8226847fa51ca1dae2c313279115ae8ad6cc30438ddeed45417b9
+BOUNDARY repair tick=33 site=501 original=false end=43 stopped=true paused=false digest=8d0cc793f09f793b958a3776da03c437eaea1eb4ce2b567ba94d14f259e379c5
+BOUNDARY repair tick=42 site=501 original=false end=43 stopped=true paused=false digest=68a2088fe448c39a21bf7862b5f0bdd696adf192179b36eedf8e6def7cdebb40
+ACCEPTED repair { 501: [1, 2, 3, 4, 22, 23, 33, 42], 502: [3, 4, 5, 6, 11, 12, 20, 21] }
+SWEEP attempts=338 refused=269 scripted=1 injected=68 stopped=68 paused=10
+B-SCRIPT-01 tick=17 cargo=["301-3", "302-1"] explicit=finish_carry next={ "revision": 17, "kind": "deliver", "site": 501, "worker": 202 }
+B-SCRIPT-01 delivered=true stopped=true tick=28 shelter=1 digest=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+B-SCRIPT-01 tick=17 cargo=["301-3", "302-1"] explicit=finish_carry next={ "revision": 17, "kind": "deliver", "site": 501, "worker": 202 }
+B-SCRIPT-01 delivered=true stopped=true tick=28 shelter=1 digest=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+B4a checks=26981 failures=0
+exit=0

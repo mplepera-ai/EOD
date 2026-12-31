@@ -1,0 +1,41 @@
+{
+  "format": "eod.b3.detached.v1",
+  "occupied": {
+    "installed": [
+      "301-1",
+      "301-2",
+      "301-3",
+      "302-1",
+      "302-2",
+      "302-3"
+    ],
+    "labor": 4,
+    "packet_sha256": "aab1b2d9361562a48b678afb397216bd04abbcb1e007cc27174e73a04789083c",
+    "receipt": 14,
+    "sha256": "12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b",
+    "shelter": 1,
+    "shortfall": 0,
+    "stock": [],
+    "tick": 141
+  },
+  "roof": {
+    "installed": [
+      "301-1",
+      "301-2",
+      "301-3",
+      "302-1",
+      "302-2",
+      "302-3"
+    ],
+    "labor": 3,
+    "packet_sha256": "e705493ef6808dc9a42af0f104ef7a6adc3541b13f9aab13d085ec7e01d00dbf",
+    "receipt": 13,
+    "sha256": "0516f5a35c3afd8ef34167bdd88fdea86886dd4309a68ceb3b7e0b942158a29b",
+    "shelter": 0,
+    "shortfall": 1,
+    "stock": [],
+    "tick": 140
+  },
+  "seed": 104,
+  "supplier_sha256": "bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8"
+}

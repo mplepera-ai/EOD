@@ -1,0 +1,38 @@
+B4 on b040932f254cc71837b5727a2545d2b0f24652a3
+Pass 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WRITE six ticks=28 sha256=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+WRITE late ticks=39 sha256=778d4f5fc94d6165bc034942b7871077bc13227d95467ed5af5550b137936d4f
+WRITE partial ticks=12 sha256=44de1a1cc6995dde8cf513e726cc7e68c9d6eecfb14edec563be5715e97eba3f
+WRITE cancel ticks=43 sha256=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+WRITE repair ticks=42 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+write exit=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ six restores=29 matched later ticks=406
+READ late restores=40 matched later ticks=780
+READ partial restores=13 matched later ticks=78
+READ cancel restores=44 matched later ticks=946
+READ repair restores=43 matched later ticks=903
+MATCH restores=169 later ticks=3113
+read exit=0
+Pass 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WRITE six ticks=28 sha256=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+WRITE late ticks=39 sha256=778d4f5fc94d6165bc034942b7871077bc13227d95467ed5af5550b137936d4f
+WRITE partial ticks=12 sha256=44de1a1cc6995dde8cf513e726cc7e68c9d6eecfb14edec563be5715e97eba3f
+WRITE cancel ticks=43 sha256=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+WRITE repair ticks=42 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+write exit=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ six restores=29 matched later ticks=406
+READ late restores=40 matched later ticks=780
+READ partial restores=13 matched later ticks=78
+READ cancel restores=44 matched later ticks=946
+READ repair restores=43 matched later ticks=903
+MATCH restores=169 later ticks=3113
+read exit=0
+Recursive diff, 169 packets plus five ledgers, restart.json, focused and probe outputs, exit=0

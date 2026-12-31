@@ -1,0 +1,82 @@
+Vulkan Mobile on X11 and Mesa llvmpipe. Simulation fingerprints checked against the fresh B5a restart report.
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+claim (640, 360) tick=5 profile=hall digest=f670d811efc598503e79ff14c11df8271f006d7bc7aa61c021b31c1d96a94464
+carry (640, 360) tick=9 profile=hall digest=30c2538e1656340f94eb949879fde3874c7afae6a1f49e521628d613eaa63a62
+frame (640, 360) tick=40 profile=hall digest=b1c424472415fc9132bb7a5a0068e1204c0d2ac661d6d45cbc00e8f231f7dae5
+open (640, 360) tick=81 profile=hall digest=969eca3ba8ed097e907fab375a8ab37f4437ca1a5222550b04e4033c963627a3
+history (640, 360) tick=81 profile=hall digest=969eca3ba8ed097e907fab375a8ab37f4437ca1a5222550b04e4033c963627a3
+skeptical (640, 360) tick=1 profile=skeptical digest=58a1556a837551a37370921312ab225c50b5168fc3f4ed493aa47467c24fec05
+food (640, 360) tick=2 profile=home digest=b5999f048bdb89c44f6538376936a177655b50fd7f9db81e954d25017db332ce
+home (640, 360) tick=35 profile=home digest=08feb0c705dfcd5d2b89d6bb9dc7c1058a6c0e3319fedcb3b4ad8be166d052c7
+divided (640, 360) tick=1 profile=divided digest=f08e431b774bad0e4cc03fa344bdb7449e6b2c683ba2441c06a7cb9711806893
+shortage (640, 360) tick=2 profile=shortage digest=ff26aa30d6fe0d826d244d5b3696c044eea86abcef7659efd92b3cd5baa602a6
+declined (640, 360) tick=3 profile=declined digest=775e5efed92d4ac596decaa2ba89d505b5d79eaafbd5b1e089f32bd8b9cebe4f
+blocked (640, 360) tick=2 profile=blocked digest=8d9a6760b570ae13126d5ccf3e77cab045af612ad5e8883ea179bd9613213b72
+interrupted (640, 360) tick=8 profile=interrupted digest=aed5fc8dc7ebd7b4f7911b5c05d82346a583cd0f495a7336decc40f3e3cb44b0
+withdrawn (640, 360) tick=15 profile=withdrawn digest=f3efd618f4ba209219508dadd6e570b4d4aa986827365359d86e666973e24908
+inspection (640, 360) tick=81 profile=inspection digest=9a14f8fa2d697cd5b451ae002b390facad04c763881ce909e1ef8381ccae0ed2
+quiet (640, 360) tick=1 profile=quiet digest=6a1e77d34f258eb3f3bcd474807ad4da785b7804c914546e6fadfc075c354529
+VIEWPORT_OK
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+claim (1280, 720) tick=5 profile=hall digest=f670d811efc598503e79ff14c11df8271f006d7bc7aa61c021b31c1d96a94464
+carry (1280, 720) tick=9 profile=hall digest=30c2538e1656340f94eb949879fde3874c7afae6a1f49e521628d613eaa63a62
+frame (1280, 720) tick=40 profile=hall digest=b1c424472415fc9132bb7a5a0068e1204c0d2ac661d6d45cbc00e8f231f7dae5
+open (1280, 720) tick=81 profile=hall digest=969eca3ba8ed097e907fab375a8ab37f4437ca1a5222550b04e4033c963627a3
+history (1280, 720) tick=81 profile=hall digest=969eca3ba8ed097e907fab375a8ab37f4437ca1a5222550b04e4033c963627a3
+skeptical (1280, 720) tick=1 profile=skeptical digest=58a1556a837551a37370921312ab225c50b5168fc3f4ed493aa47467c24fec05
+food (1280, 720) tick=2 profile=home digest=b5999f048bdb89c44f6538376936a177655b50fd7f9db81e954d25017db332ce
+home (1280, 720) tick=35 profile=home digest=08feb0c705dfcd5d2b89d6bb9dc7c1058a6c0e3319fedcb3b4ad8be166d052c7
+divided (1280, 720) tick=1 profile=divided digest=f08e431b774bad0e4cc03fa344bdb7449e6b2c683ba2441c06a7cb9711806893
+shortage (1280, 720) tick=2 profile=shortage digest=ff26aa30d6fe0d826d244d5b3696c044eea86abcef7659efd92b3cd5baa602a6
+declined (1280, 720) tick=3 profile=declined digest=775e5efed92d4ac596decaa2ba89d505b5d79eaafbd5b1e089f32bd8b9cebe4f
+blocked (1280, 720) tick=2 profile=blocked digest=8d9a6760b570ae13126d5ccf3e77cab045af612ad5e8883ea179bd9613213b72
+interrupted (1280, 720) tick=8 profile=interrupted digest=aed5fc8dc7ebd7b4f7911b5c05d82346a583cd0f495a7336decc40f3e3cb44b0
+withdrawn (1280, 720) tick=15 profile=withdrawn digest=f3efd618f4ba209219508dadd6e570b4d4aa986827365359d86e666973e24908
+inspection (1280, 720) tick=81 profile=inspection digest=9a14f8fa2d697cd5b451ae002b390facad04c763881ce909e1ef8381ccae0ed2
+quiet (1280, 720) tick=1 profile=quiet digest=6a1e77d34f258eb3f3bcd474807ad4da785b7804c914546e6fadfc075c354529
+VIEWPORT_OK
+
+Archive comparisons
+MATCH 854c485882907a2eae4a4303ae0bc896e1ec8891c813f28d58276ed26a4f9d90 carry.png
+MATCH 1e517f58fbad4fcf98f4373266a6e08cf2ff9f81dc9cc5f8ac592eef0efdbee3 food.png
+MATCH bfb5f57e675ccf83e3e3168c3f9a2f3e152cb9f79d25713eb64fcc1eeec7161e frame.png
+MATCH 16e201c5ccfc48370a1014d16ecee13aefcd4fde32107acb7e507989e36dc9a6 history.png
+MATCH c5288400cbdc8e2a8c79d9616e802376ec563ae83ace0a9f8731e227a1cba006 home.png
+MATCH 42861ef2f5fa2d1e66b963b2d7fb83f0671a2dc5d7643c9011589a85daa5a1fe inspection.png
+MATCH 22224167aae7ad510dddb3c02edf0e2524570098a49d529b4ac4c0e9bf60ecb4 interrupted.png
+MATCH 19cde9e879088ee42e072474df8f2c21619c439e242c0b73f28ff69691ce4267 open.png
+MATCH 97119566c806b201c0dfc711883f9821a6825163be63e1c08fdf3b30706f622b skeptical.png
+MATCH df9361900a2686eda3d6cda61c07d663147a6fdd02f3bef4947f25bf3fb4da98 small-open.png
+MATCH fe597126b4430b84ff50afe9ee1a3d5f57e997898245949f4f8706042d7f0575 withdrawn.png
+
+New silent comparison, with simulation playback at 1.5x
+Skeptical 49 frames, Home first 196 frames, Temple 301 frames.
+Godot warned that the audio mixing rate was not divisible by 14. Only the video stream was mapped.
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "14/1",
+            "duration": "39.000000",
+            "nb_frames": "546",
+            "nb_read_frames": "546"
+        }
+    ]
+}
+Full FFmpeg decode exit=0
+31cd3e3b40cb49afbce521a39adc05cc7264cb11666d4c65e1c855c595f7680f  stone-clearing.mp4

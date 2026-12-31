@@ -1,0 +1,43 @@
+name of display:    127.0.0.1:86
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101016
+Warning: getifaddrs returns Operation not permitted
+Warning: getifaddrs returns Operation not permitted
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 16 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: frame.png
+800 frames at 16 FPS (movie length: 00:00:50:00), recorded in 00:12:03 (6% of real-time speed).
+CPU render time: 3.09 seconds (average: 3.86 ms/frame)
+GPU render time: 405.89 seconds (average: 507.36 ms/frame)
+Encoding time: 155.83 seconds (average: 194.78 ms/frame)
+--------------------------------------------------------------------------------
+Godot exit=0
+FFmpeg 7.1.6 encoding exit=0
+FFprobe
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "16/1",
+            "duration": "50.000000",
+            "nb_frames": "800",
+            "nb_read_frames": "800"
+        }
+    ]
+}
+FFprobe exit=0
+FFmpeg full decode exit=0
+MP4 bytes=1786915

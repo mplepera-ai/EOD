@@ -1,0 +1,132 @@
+B4, B4a pass 1, B4a pass 2. All three output directories matched recursively, including the 169 B4 packets.
+e31a29b0942e2fca34e7845913e1a1d0b881b10f80c4a2a92a299607be8c3188  before-focus.txt
+e31a29b0942e2fca34e7845913e1a1d0b881b10f80c4a2a92a299607be8c3188  after-focus-1.txt
+e31a29b0942e2fca34e7845913e1a1d0b881b10f80c4a2a92a299607be8c3188  after-focus-2.txt
+Shared focus transcript
+test-timber exit=0
+B1 checks=427 failures=0
+test-supply exit=0
+B2 checks=1992 failures=0
+test-cottage exit=0
+B3 checks=1213 failures=0
+test-building exit=0
+B4 checks=5654 failures=0
+supply-write exit=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+supply-read exit=0
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+cottage-write exit=0
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+cottage-read exit=0
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+building-write exit=0
+WRITE repair ticks=42 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+building-read exit=0
+MATCH restores=169 later ticks=3113
+MATCH B1/test-timber.txt
+MATCH B2/test-supply.txt
+MATCH B3/test-cottage.txt
+MATCH B4/test-building.txt
+MATCH B2/tasks.jsonl
+MATCH B2/receipts.jsonl
+MATCH B2/restart.json
+MATCH B2/continuous.jsonl
+MATCH B2/restarted.jsonl
+MATCH B3/construction.jsonl
+MATCH B3/move-in.json
+MATCH B4/six.jsonl
+MATCH B4/late.jsonl
+MATCH B4/partial.jsonl
+MATCH B4/cancel.jsonl
+MATCH B4/repair.jsonl
+MATCH B4/restart.json
+MATCH restores=169 later ticks=3113
+B2 exit=0
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+B3 exit=0
+SWEEP_OK
+B4 exit=0
+CANCEL_OK
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+SWEEP_OK
+CANCEL_OK
+Focused runs, byte comparisons and sweeps OK
+B4a pass 1 raw probes and sweeps
+pass1/supply-write.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 continuous tick=95 carrier=202 logs=["302-1", "302-2"] leg=2/14 sha256=b095aa3dd47c544c47104ed8bed0f76b2c530cd1d28e8ed31e5852a631b3a2ce
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+pass1/supply-read.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restarted tick=95 carrier=202 logs=["302-1", "302-2"] leg=2/14 sha256=b095aa3dd47c544c47104ed8bed0f76b2c530cd1d28e8ed31e5852a631b3a2ce
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+pass1/cottage-write.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WRITE roof tick=140 grant={  } sha256=0516f5a35c3afd8ef34167bdd88fdea86886dd4309a68ceb3b7e0b942158a29b
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+pass1/cottage-read.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ roof to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+pass1/building-write.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WRITE six ticks=28 sha256=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+WRITE late ticks=39 sha256=778d4f5fc94d6165bc034942b7871077bc13227d95467ed5af5550b137936d4f
+WRITE partial ticks=12 sha256=44de1a1cc6995dde8cf513e726cc7e68c9d6eecfb14edec563be5715e97eba3f
+WRITE cancel ticks=43 sha256=d2411fe1105f231fc517c15fdcfdf872f4b85c38996fe1e62964376f90cad8cb
+WRITE repair ticks=42 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+pass1/building-read.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+READ six restores=29 matched later ticks=406
+READ late restores=40 matched later ticks=780
+READ partial restores=13 matched later ticks=78
+READ cancel restores=44 matched later ticks=946
+READ repair restores=43 matched later ticks=903
+MATCH restores=169 later ticks=3113
+pass1/B2.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restart boundaries=100 matched later ticks=4950
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+pass1/B3.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+normal restores=9 later ticks matched=36 final=occupied shelter=1
+paused restores=11 later ticks matched=55 final=occupied shelter=1
+blocked restores=11 later ticks matched=55 final=occupied shelter=1
+five restores=4 later ticks matched=6 final=walls shelter=0
+no_timber restores=1 later ticks matched=0 final=footprint shelter=0
+SWEEP_OK
+pass1/B4.txt
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+six build boundaries=23 accepted=7
+late build boundaries=17 accepted=6
+Cancel boundaries=40 accepted=13 busy carrying=20 away from plot=7
+Across independent cases recovered=26 lost=8 salvage ticks=92
+CANCEL_OK
+B4a pass 1 serialized histories and restart summary
+a462d20729502293579c245103b3a911e339ef75216423ee324de276ab24ade1  pass1/building/six.jsonl
+9914a779dacb6f6b6c7ef8c4079cd781020d1ff5e394a9fa0e454bd6b9e37dc3  pass1/building/late.jsonl
+74d4022b07aeb9dea74f6461b28874fb0f1ca1564cb8c82696e22a154c6f459f  pass1/building/partial.jsonl
+25e430a586d35efea197f437cfe9bc93f39d6ab0a5b7221abc124223a5fabf99  pass1/building/cancel.jsonl
+411fbd59acbccfa89862582f45e040c740b547ccce324e3a5bf2d60fc9e5d6ef  pass1/building/repair.jsonl
+079b9fd0535da88cdab97f7bf1d4593623a313d1548b5a9b295825fdf97eef98  pass1/building/restart.json
+B4 audit over regenerated B2 receipts and B4 histories, exit=0
+six receipts=28 work=4 shelter=1 storage=0 OK
+late receipts=39 work=3 shelter=0 storage=3 OK
+partial receipts=12 work=1 shelter=0 storage=0 OK
+cancel receipts=43 work=5 shelter=0 storage=3 OK
+repair receipts=42 work=4 shelter=0 storage=3 OK
+af5cabb00821aadd5f02f0ea476cb9dfd3d4f486c6b63bd92aad3a1f0a58bc67  audit/labor.csv
+e4d9d85b83b73795a7d901390ddc395fbbf22be9e00e21d64741259d1e69e306  audit/materials.csv
+5ada62570b4a416d4214f0ab0eb913ddc08290384d6344c36330fea55efe9a58  audit/audit.txt
+Full suite after masking only microsecond fields
+3d5af017dcb1e1498a81d61c7b7b03cc5d8ac7b7cfdf1b00676e8fd9f5eda7cf  before-norm.txt
+3d5af017dcb1e1498a81d61c7b7b03cc5d8ac7b7cfdf1b00676e8fd9f5eda7cf  after-norm.txt

@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REJECT { "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } { "ok": false, "reason": "existing_site" }
+six site=501 afterReserve=0 t=2 next={ "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } yard=6 stored=0 incoming=0 used=0 canceled=true other=false
+REJECT { "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } { "ok": false, "reason": "existing_site" }
+six site=501 afterReserve=0 t=2 next={ "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } yard=6 stored=0 incoming=0 used=0 canceled=true other=false
+six site=501 afterReserve=1 t=39 next={  } yard=0 stored=3 incoming=0 used=0 canceled=true other=true
+six site=501 afterReserve=1 t=39 next={  } yard=0 stored=3 incoming=0 used=0 canceled=true other=true
+REJECT { "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } { "ok": false, "reason": "existing_site" }
+six site=502 afterReserve=0 t=4 next={ "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } yard=6 stored=0 incoming=0 used=0 canceled=true other=false
+REJECT { "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } { "ok": false, "reason": "existing_site" }
+six site=502 afterReserve=0 t=4 next={ "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } yard=6 stored=0 incoming=0 used=0 canceled=true other=false
+six site=502 afterReserve=1 t=29 next={  } yard=0 stored=0 incoming=0 used=0 canceled=true other=true
+six site=502 afterReserve=1 t=29 next={  } yard=0 stored=0 incoming=0 used=0 canceled=true other=true
+REJECT { "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } { "ok": false, "reason": "existing_site" }
+late site=501 afterReserve=0 t=2 next={ "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } yard=5 stored=0 incoming=1 used=0 canceled=true other=false
+REJECT { "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } { "ok": false, "reason": "existing_site" }
+late site=501 afterReserve=0 t=2 next={ "revision": 2, "kind": "reserve", "site": 501, "worker": 0 } yard=5 stored=0 incoming=1 used=0 canceled=true other=false
+late site=501 afterReserve=1 t=40 next={  } yard=0 stored=3 incoming=0 used=0 canceled=true other=true
+late site=501 afterReserve=1 t=40 next={  } yard=0 stored=3 incoming=0 used=0 canceled=true other=true
+REJECT { "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } { "ok": false, "reason": "existing_site" }
+late site=502 afterReserve=0 t=4 next={ "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } yard=5 stored=0 incoming=1 used=0 canceled=true other=false
+REJECT { "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } { "ok": false, "reason": "existing_site" }
+late site=502 afterReserve=0 t=4 next={ "revision": 4, "kind": "reserve", "site": 502, "worker": 0 } yard=5 stored=0 incoming=1 used=0 canceled=true other=false
+late site=502 afterReserve=1 t=30 next={  } yard=0 stored=0 incoming=0 used=0 canceled=true other=true
+late site=502 afterReserve=1 t=30 next={  } yard=0 stored=0 incoming=0 used=0 canceled=true other=true
+DONE
