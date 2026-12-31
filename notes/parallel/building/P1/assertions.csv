@@ -1,0 +1,4 @@
+file,original_line,classification,original_statement
+game/prototypes/eod_build/building_plans.gd,10,Read-only diagnostic,assert(stages.back().installed == int(fixture.home.required_timber))
+game/prototypes/eod_build/building_plans.gd,11,Read-only diagnostic,assert(stages.back().labor == int(fixture.home.required_work))
+game/prototypes/eod_build/building_supply.gd,22,Read-only diagnostic,assert(after.trees[303].standing and after.delivered.size() == 6)

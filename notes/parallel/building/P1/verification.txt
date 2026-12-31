@@ -1,0 +1,364 @@
+P1 on bfc2e9d04decb4da3e66e51a9b603bfcedd473b8
+ASSERTIONS_OK 193 scripts
+
+[scope]
+b game/prototypes/eod_build/building_plans.gd 2 3 3 57c1a639a0c3b5b79cf11f30910acb4b2d0def527a48bca62668ecaf3d6eb69a
+b game/prototypes/eod_build/building_supply.gd 1 4 4 c04aa6c7fd3cc983f898d543b903d68724696d1e903bda3200cb61a057bc721b
+
+[manifests]
+b cb8ef98247f4fae7c9b9b0da69986e96a2addb0f 17 notes/parallel/building/B1/checksums.sha256
+b 34ef94982f449b53dccd06015328d0449b51a3fc 32 notes/parallel/building/B2/checksums.sha256
+b 42f10321bfab0f797fe86a74de6ec9eeebcd22f0 40 notes/parallel/building/B3/checksums.sha256
+b f4ff93549fee8f40b0959ac3173e25bae7d7870f 70 notes/parallel/building/B4/checksums.sha256
+b 2711ebe0c07b4e90a15041ac6c41fb99f15d7856 58 notes/parallel/building/B4a/checksums.sha256
+b 207a43f6226d5f2e9fb63720731d258ec6379e28 88 notes/parallel/building/B5/checksums.sha256
+b adecbcff1a30cb2ae6173cb767bed275b6385053 86 notes/parallel/building/B5a/checksums.sha256
+
+[startups]
+b normal 3 41192d7af8d443a74308f0d2d1e76484a32d15d5c8674ea0d25e75692613e692
+b village 9 9c8c8155dbfa22682fdd368a7a3a488a1c11e86606d84712c41fef15fb4db0bd
+
+[startup.log]
+ASSERTIONS_OK 193 scripts
+working exit 0 STARTUP_OK profiles=8 fallback=1
+h1-working exit 0 H1_DONE
+failure-working exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+clean exit 0 STARTUP_OK profiles=8 fallback=1
+h1-clean exit 0 H1_DONE
+failure-clean exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+suppressed exit 0 STARTUP_OK profiles=8 fallback=1
+h1-suppressed exit 0 H1_DONE
+failure-suppressed exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+allocator exit 0 ALLOCATOR_OK profiles=8
+cards exit 0 CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory
+placement exit 0 PLACEMENT_OK services=5 probes=20 forged=4
+h3 exit 0 H3_DONE
+CORRECTION_OK
+
+[d1.log]
+scenario-write SCENARIO_OK
+scenario-read RESTART_OK drought
+forgeries FORGERIES_OK
+readback READBACK_OK
+clock CLOCK_OK
+faults FAULTS_OK
+storage-write STORAGE_OK
+storage-read RECOVERY_OK
+decision_commit checks=32 failures=0
+drought checks=160 failures=0
+drought_boundaries checks=134 failures=0
+dry_spell checks=115 failures=0
+power_input checks=9 failures=0
+powers checks=372 failures=0
+sacred_focus checks=122 failures=0
+settlement checks=157 failures=0
+stories checks=91 failures=0
+witnesses checks=149 failures=0
+test_miracle checks=26 failures=0
+benchmark SUMMARY groups=56 checks=5179 failures=1
+history SUMMARY groups=56 checks=5179 failures=0
+focus_rain20-write MATRIX_OK focus_rain20 write
+focus_rain20-read MATRIX_OK focus_rain20 read
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence-write MATRIX_OK focus_silence write
+focus_silence-read MATRIX_OK focus_silence read
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20-write MATRIX_OK drought_rain20 write
+drought_rain20-read MATRIX_OK drought_rain20 read
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence-write MATRIX_OK drought_silence write
+drought_silence-read MATRIX_OK drought_silence read
+drought_silence 7 parent hashes and 6 continuation pairs matched
+limit-write HORIZON_OK write
+limit-read HORIZON_OK read
+D1_VERIFIED 4.7.2.stable.official.ed1daf0bf
+
+[restart-1c1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1c2.log]
+expiry exit 0 matches uninterrupted run
+
+[restart-1d1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d2.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d3.log]
+built exit 0 matches uninterrupted run
+
+[pass1.txt]
+test-timber exit=0
+B1 checks=427 failures=0
+test-supply exit=0
+B2 checks=1992 failures=0
+test-cottage exit=0
+B3 checks=1213 failures=0
+test-building exit=0
+B4 checks=5654 failures=0
+supply-write exit=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+supply-read exit=0
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+cottage-write exit=0
+WRITE occupied tick=141 grant={ "household": 101, "site": 501, "places": 1 } sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+cottage-read exit=0
+READ occupied to occupied, 32 card reads and retries, grants=1 sha256=12838f8937764bff04c77b2aa00eb3cc0142bbeb93b06b04e0a7e05cdac78b4b
+building-write exit=0
+WRITE repair ticks=42 sha256=7e56e2ef9c2a58a8d14791c43ad8e34cea59e4139e008aa12a962533ee322b3a
+building-read exit=0
+MATCH restores=169 later ticks=3113
+MATCH B1/test-timber.txt
+MATCH B2/test-supply.txt
+MATCH B3/test-cottage.txt
+MATCH B4/test-building.txt
+MATCH B2/tasks.jsonl
+MATCH B2/receipts.jsonl
+MATCH B2/restart.json
+MATCH B2/continuous.jsonl
+MATCH B2/restarted.jsonl
+MATCH B3/construction.jsonl
+MATCH B3/move-in.json
+MATCH B4/six.jsonl
+MATCH B4/late.jsonl
+MATCH B4/partial.jsonl
+MATCH B4/cancel.jsonl
+MATCH B4/repair.jsonl
+MATCH B4/restart.json
+MATCH restores=169 later ticks=3113
+B2 exit=0
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+B3 exit=0
+SWEEP_OK
+B4 exit=0
+CANCEL_OK
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+SWEEP_OK
+CANCEL_OK
+Focused runs, byte comparisons and sweeps OK
+
+[feedback-final1.txt]
+HOME 14 left=7 receipt=["shelter", "timber", "labor"] live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"]
+HOME 24 left=6 receipt=["shelter", "timber", "labor"] live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"]
+CAPTION home 24 next=move ["Walls in place", "Alder returns for the next load. 8 logs remain in the store."]
+HOME 34 left=5 receipt=["shelter", "timber", "labor"] live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"]
+CAPTION home 34 next=work ["Roof in place", "All six logs are installed. One work unit remains before move-in."]
+HOME 35 left=4 receipt=["timber", "labor"] live=["timber", "labor"] restored=["timber", "labor"]
+CAPTION home 35 next=stop ["A family has a home", "The temple still needs six more logs and four more work units."]
+CAPTION withdrawn 14 next=pause ["Sills in place", "10 logs remain in the store."]
+CAPTION withdrawn 15 next=stop ["Elio withdrew his support", "Five backers remain. The sills stay in place and ten logs are free."]
+CAPTION inspection 80 next=pause ["Awaiting inspection", "The hall stays closed until inspection is complete."]
+CAPTION inspection 81 next=stop ["Roof secured, hall closed", "The last shift was declined. Both exits still need inspection."]
+CAPTION hall 14 next=move ["Sills in place", "Alder returns for the next load. 10 logs remain in the store."]
+CAPTION hall 80 next=work ["Checking both exits", "The hall stays closed until inspection is complete."]
+CAPTION hall 81 next=stop ["The temple is open", "Six places, two open exits. The path to the stones is clear."]
+B5a feedback payments=4 captions=10 checks=271 failures=0
+
+[test-final1.txt]
+ACCESS parcel conflicts=268 exits=2 seats=6
+MESH parts=168 levels=9 aisle=160cm
+CASE hall ticks=81 installed=12 labor=8 gathering=6 shelter=0 holds=[]
+CASE skeptical ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+CASE home ticks=35 installed=6 labor=4 gathering=0 shelter=1 holds=["timber", "labor"]
+CASE divided ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE shortage ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["timber"]
+CASE declined ticks=3 installed=0 labor=0 gathering=0 shelter=0 holds=["no_volunteer"]
+CASE blocked ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["access"]
+CASE interrupted ticks=8 installed=0 labor=0 gathering=0 shelter=0 holds=["route_closed"]
+CASE withdrawn ticks=15 installed=2 labor=1 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE inspection ticks=81 installed=12 labor=7 gathering=0 shelter=0 holds=["inspector_declined"]
+CASE quiet ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+PLAYBACK events=230 cases=11 schedules=2
+B5 checks=14719 failures=0
+
+[final1-write.txt]
+WRITE hall ticks=81 sha256=969eca3ba8ed097e907fab375a8ab37f4437ca1a5222550b04e4033c963627a3
+WRITE skeptical ticks=1 sha256=58a1556a837551a37370921312ab225c50b5168fc3f4ed493aa47467c24fec05
+WRITE home ticks=35 sha256=08feb0c705dfcd5d2b89d6bb9dc7c1058a6c0e3319fedcb3b4ad8be166d052c7
+WRITE divided ticks=1 sha256=f08e431b774bad0e4cc03fa344bdb7449e6b2c683ba2441c06a7cb9711806893
+WRITE shortage ticks=2 sha256=ff26aa30d6fe0d826d244d5b3696c044eea86abcef7659efd92b3cd5baa602a6
+WRITE declined ticks=3 sha256=775e5efed92d4ac596decaa2ba89d505b5d79eaafbd5b1e089f32bd8b9cebe4f
+WRITE blocked ticks=2 sha256=8d9a6760b570ae13126d5ccf3e77cab045af612ad5e8883ea179bd9613213b72
+WRITE interrupted ticks=8 sha256=aed5fc8dc7ebd7b4f7911b5c05d82346a583cd0f495a7336decc40f3e3cb44b0
+WRITE withdrawn ticks=15 sha256=f3efd618f4ba209219508dadd6e570b4d4aa986827365359d86e666973e24908
+WRITE inspection ticks=81 sha256=9a14f8fa2d697cd5b451ae002b390facad04c763881ce909e1ef8381ccae0ed2
+WRITE quiet ticks=1 sha256=6a1e77d34f258eb3f3bcd474807ad4da785b7804c914546e6fadfc075c354529
+
+[final1-read.txt]
+READ hall restores=82 later=3321
+READ skeptical restores=2 later=1
+READ home restores=36 later=630
+READ divided restores=2 later=1
+READ shortage restores=3 later=3
+READ declined restores=4 later=6
+READ blocked restores=3 later=3
+READ interrupted restores=9 later=36
+READ withdrawn restores=16 later=120
+READ inspection restores=82 later=3321
+READ quiet restores=2 later=1
+MATCH restores=241 later ticks=7443
+
+[audit.txt]
+blocked receipts 2 IDs 12 work 0 places 0 homes 0 PASS
+declined receipts 3 IDs 12 work 0 places 0 homes 0 PASS
+divided receipts 1 IDs 12 work 0 places 0 homes 0 PASS
+hall receipts 81 IDs 12 work 8 places 6 homes 0 PASS
+home receipts 35 IDs 12 work 4 places 0 homes 1 PASS
+inspection receipts 81 IDs 12 work 7 places 0 homes 0 PASS
+interrupted receipts 8 IDs 12 work 0 places 0 homes 0 PASS
+quiet receipts 1 IDs 12 work 0 places 0 homes 0 PASS
+shortage receipts 2 IDs 10 work 0 places 0 homes 0 PASS
+skeptical receipts 1 IDs 12 work 0 places 0 homes 0 PASS
+withdrawn receipts 15 IDs 12 work 1 places 0 homes 0 PASS
+MATCH 230 receipts, 11 cases, anchored at Village Life event 511
+
+[delta.txt]
+blocked receipts 2 changed []
+declined receipts 3 changed []
+divided receipts 1 changed []
+hall receipts 81 changed []
+Home work 14 unspent 7 holds ['shelter', 'timber', 'labor']
+Home work 24 unspent 6 holds ['shelter', 'timber', 'labor']
+Home work 34 unspent 5 holds ['shelter', 'timber', 'labor']
+Home work 35 unspent 4 holds ['timber', 'labor']
+home receipts 35 changed [14]
+inspection receipts 81 changed []
+interrupted receipts 8 changed []
+quiet receipts 1 changed []
+shortage receipts 2 changed []
+skeptical receipts 1 changed []
+withdrawn receipts 15 changed []
+MATCH all 230 receipts except home 14 holds, all restart fields except home fingerprints 14 through 35
+
+[packets.txt]
+Home 13 continued to 14, corrected holds=["shelter", "timber", "labor"]
+PACKETS identical=219 corrected=22 errors=0
+
+[control-after.txt]
+six withdrew=501 at=1 other=open yard=0
+six withdrew=501 at=2 other=open yard=0
+six withdrew=502 at=3 other=occupied yard=0
+six withdrew=502 at=4 other=occupied yard=0
+late withdrew=501 at=1 other=open yard=0
+late withdrew=501 at=2 other=open yard=0
+late withdrew=502 at=3 other=occupied yard=0
+late withdrew=502 at=4 other=occupied yard=0
+PASS prior control branches=68 script end=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+
+[input-after-640x360.txt]
+INPUT (640.0, 360.0) default emulation=true
+TAP touch pause held=true tick=9 resumed=true
+TAP touch inspect held=true tick=9 resumed=true
+TAP touch cairn held=true tick=9 resumed=true
+TAP touch menu held=true tick=9 resumed=true
+TAP viewport pause held=true tick=9 resumed=true
+TAP viewport inspect held=true tick=9 resumed=true
+TAP viewport cairn held=true tick=9 resumed=true
+TAP viewport menu held=true tick=9 resumed=true
+TAP mouse pause held=true tick=9 resumed=true
+TAP mouse inspect held=true tick=9 resumed=true
+TAP mouse cairn held=true tick=9 resumed=true
+TAP mouse menu held=true tick=9 resumed=true
+TAP touch_no_emulation pause held=true tick=9 resumed=true
+TAP touch_no_emulation inspect held=true tick=9 resumed=true
+TAP touch_no_emulation cairn held=true tick=9 resumed=true
+TAP touch_no_emulation menu held=true tick=9 resumed=true
+B5a input cases=16 failures=0
+exit=0
+
+[input-after-1280x720.txt]
+INPUT (1280.0, 720.0) default emulation=true
+TAP touch pause held=true tick=9 resumed=true
+TAP touch inspect held=true tick=9 resumed=true
+TAP touch cairn held=true tick=9 resumed=true
+TAP touch menu held=true tick=9 resumed=true
+TAP viewport pause held=true tick=9 resumed=true
+TAP viewport inspect held=true tick=9 resumed=true
+TAP viewport cairn held=true tick=9 resumed=true
+TAP viewport menu held=true tick=9 resumed=true
+TAP mouse pause held=true tick=9 resumed=true
+TAP mouse inspect held=true tick=9 resumed=true
+TAP mouse cairn held=true tick=9 resumed=true
+TAP mouse menu held=true tick=9 resumed=true
+TAP touch_no_emulation pause held=true tick=9 resumed=true
+TAP touch_no_emulation inspect held=true tick=9 resumed=true
+TAP touch_no_emulation cairn held=true tick=9 resumed=true
+TAP touch_no_emulation menu held=true tick=9 resumed=true
+B5a input cases=16 failures=0
+exit=0
+
+[automatic-after.txt]
+live scene default emulation=true processing=true
+PROBE touch pause @9 events=[["InputEventMouseButton", -1], ["InputEventScreenTouch", 0]] paused=true tick=9 cargo=["store-01", "store-02"] success=true
+PROBE mouse pause @9 events=[["InputEventMouseButton", 32]] paused=true tick=9 cargo=["store-01", "store-02"] success=true
+
+[reject.txt]
+REJECT hall receipt 6 logs = ['store-01', 'store-01']
+REJECT hall receipt 13 decision = 0
+REJECT hall receipt 14 event_id = 13
+REJECT hall receipt 14 delivery_receipts = []
+REJECT hall receipt 81 exits_checked = 1
+
+[withdraw-pass1.txt]
+B-CANCEL-01 matrix=16/16
+SWEEP attempts=338 refused=269 scripted=1 injected=68 stopped=68 paused=10
+B-SCRIPT-01 tick=17 cargo=["301-3", "302-1"] explicit=finish_carry next={ "revision": 17, "kind": "deliver", "site": 501, "worker": 202 }
+B-SCRIPT-01 delivered=true stopped=true tick=28 shelter=1 digest=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+B-SCRIPT-01 tick=17 cargo=["301-3", "302-1"] explicit=finish_carry next={ "revision": 17, "kind": "deliver", "site": 501, "worker": 202 }
+B-SCRIPT-01 delivered=true stopped=true tick=28 shelter=1 digest=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d
+B4a checks=26981 failures=0
+
+[construction]
+FAIL: production gameplay shell runnable from project
+SUMMARY groups=56 checks=5179 failures=1
+FAIL: production gameplay shell runnable from project
+SUMMARY groups=56 checks=5179 failures=1
+FAIL: production gameplay shell runnable from project
+SUMMARY groups=56 checks=5179 failures=1
+FAIL: production gameplay shell runnable from project
+SUMMARY groups=56 checks=5179 failures=1
+VIEWPORT_OK
+VIEWPORT_OK
+640x360 16 images across all 11 stories, simulation hashes match
+1280x720 16 images across all 11 stories, simulation hashes match
+KEYS_OK 1-9 Space I M Escape R
+TOUCH_OK (640.0, 360.0) 11 stories, cairn, close, matches restart.json
+            "nb_read_frames": "546"
+B5a checks complete. Review the fresh film and captures in $WORK/run/tmp.ccS9oeqEHr.
+
+[b-late]
+5 shortage 502 ['301-1', '301-2', '301-3'] in transit 1 shed capacity 0 stored 0
+6 last_load 501 ['302-3'] in transit 0 shed capacity 0 stored 0
+22 commission 502 [] in transit 0 shed capacity 3 stored 0
+39 store_deliver 502 ['302-3'] in transit 0 shed capacity 3 stored 3
+LATE_MATCH 9914a779dacb6f6b6c7ef8c4079cd781020d1ff5e394a9fa0e454bd6b9e37dc3
+
+[b-frames]
+film/skeptical 49 different 1 ['frame00000000.png'] ['frame00000000.png']
+film/home 196 different 0 [] []
+film/hall 301 different 0 [] []
+640x360 16 different 0 [] []
+1280x720 16 different 0 [] []
+31cd3e3b40cb49afbce521a39adc05cc7264cb11666d4c65e1c855c595f7680f  run/tmp.YJZMPyB9Kz/film/stone-clearing.mp4
+53e5adf43c2ced9b2ad43b5d09e9bdf58511b5d244da910f1aa486f29e41a224  run/tmp.ccS9oeqEHr/film/stone-clearing.mp4
+
+[bfilm2]
+WARNING: MovieWriter's audio mix rate (48000) can not be divided by the recording FPS (14). Audio may go out of sync over time.
+SKEPTICAL baseb mismatch []
+SKEPTICAL construction mismatch ['frame00000000.png']
+
+[bcompare]
+bytes parent/blocked.jsonl ef9ddaaf78586ccb2e4fcace71f360dce04d5d9430dceef338d216cd090b023b
+bytes parent/declined.jsonl 7c0d746858e6ce6d8d061ff54d2c890a7b3413f84ba3bf4f7020bfd731823c2d
+bytes parent/divided.jsonl bab7053eb4bec6462fba5cd61a3cf272588b99ceea8b53cde49146a64a7ea544
+bytes parent/hall.jsonl e3ed0202ad2a8781ec418d63bbf5292c6e808ac00cb2562d8cbdc363f4e226b1
+bytes parent/home.jsonl 6921c82f71ca1c63dfccb71dd5b78b3254afbc40c5d7621eb30d2cb64cb3c2a8
+bytes parent/inspection.jsonl 9dc1dca4b7345329375bf2a07712cbd66f0b5f2124fc986cee267096f5e1eb75
+bytes parent/interrupted.jsonl 45108359f568993f92efe5deaca229644ae66351d0d6b411a3a59e0145259dd2
+bytes parent/quiet.jsonl ac18b969160219f9e890b2f1e40ff1b3472a27a9e8e7ef994ceaf90871d54033
+bytes parent/restart.json a465a52079646a5461bc779ec0fe28e2a2e4d2f448a48f6a77b66d3c47d2c178
+bytes parent/shortage.jsonl 425e0781f83b0561b4b24bece00b29355a197951952f97025d1e19ab7c61353e
+bytes parent/skeptical.jsonl 69413ad6b4fd72527db10ad730caf0812e8ef2550357335a156e150bc84daf35
+bytes parent/withdrawn.jsonl 2be3fb71a3f679bcc44f60d4e3e7484399ef4188fb2962d29d578a39bb004db8
+B_CHECKS_OK 253
