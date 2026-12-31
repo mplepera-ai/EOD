@@ -1,0 +1,9 @@
+width=960
+height=540
+pix_fmt=yuv420p
+r_frame_rate=24/1
+duration=34.000000
+nb_frames=816
+rebuilt.html 93 images 24640640 bytes
+OFFLINE_GALLERY_OK 93 distinct images in five collections, buttons, selector, divider and keyboard
+REVISION_ASSEMBLE_OK

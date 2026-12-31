@@ -1,0 +1,60 @@
+640x360
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+day-wide draws=27 primitives=105760
+dusk-wide draws=27 primitives=105760
+day-close draws=19 primitives=69119
+dusk-close draws=19 primitives=69119
+G4 foliage trees=290 opaque materials=6
+mill draws=25 primitives=77847
+water draws=22 primitives=78284
+rain draws=43 primitives=78022
+G4 rain materials=6
+access draws=44 primitives=79508
+selected draws=44 primitives=66498
+roof draws=40 primitives=56279
+water-run draws=47 primitives=69999
+crowd-1 draws=51 primitives=106571
+crowd-2 draws=51 primitives=106581
+G4_CAPTURE_OK draft (640, 360) frames=13
+1280x720
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+day-wide draws=27 primitives=105760
+dusk-wide draws=27 primitives=105760
+day-close draws=19 primitives=69119
+dusk-close draws=19 primitives=69119
+G4 foliage trees=290 opaque materials=6
+mill draws=25 primitives=77847
+water draws=22 primitives=78284
+rain draws=43 primitives=78022
+G4 rain materials=6
+access draws=44 primitives=79508
+selected draws=44 primitives=66498
+roof draws=40 primitives=56279
+water-run draws=47 primitives=69999
+crowd-1 draws=51 primitives=106571
+crowd-2 draws=51 primitives=106581
+G4_CAPTURE_OK draft (1280, 720) frames=13
+2400x1080
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+day-wide draws=27 primitives=112546
+dusk-wide draws=27 primitives=112546
+day-close draws=19 primitives=74979
+dusk-close draws=19 primitives=74979
+G4 foliage trees=290 opaque materials=6
+mill draws=25 primitives=83793
+water draws=22 primitives=83972
+rain draws=43 primitives=84402
+G4 rain materials=6
+access draws=44 primitives=85888
+selected draws=44 primitives=73565
+roof draws=41 primitives=62431
+water-run draws=48 primitives=77832
+crowd-1 draws=51 primitives=113357
+crowd-2 draws=51 primitives=113367
+G4_CAPTURE_OK draft (2400, 1080) frames=13

@@ -1,50 +1,51 @@
-# Session 2 · Graphics and animation
+# Session 2 · G5a selection review
 
-**G1–G5 visual revision · Ready for Matthew’s review.** [People](Revision/people.png) · [Film](Revision/riverbank.mp4) · [Lighting](Revision/light.png) · [Matched views](Revision/comparison.png) · [Interactive gallery](Revision/gallery.html) · [Play and budget](Revision/README.md)
+**Ready for independent review of G-SEL-01 only.** The wide view now selects **38 → 36 → 39 → 37 → 38** and displays **4 nearby** on all five taps. This passed at 640×360, 1280×720 and 2400×1080 with both 75% and 100% 3D scale.
 
-Matthew prefers the separate temple and asked for a second pass across the studies, especially villagers, grass, buildings, wood, moving water, shadows, twilight and night on modest graphics hardware. Keep the original cairn outdoors and the open hall to its side. The two artistic treatments, previous shrine proposal and original evidence remain available. The new scene opens with the empty hall when entering **S**. The temple preference is recorded. Adoption in the game remains a separate decision.
+[Rendered captions](G5a/taps.png) · [Results and reproduction](G5a/README.md) · [Manifest](G5a/SHA256SUMS) · [Prior handoff](https://github.com/mplepera-ai/EOD/blob/a6b572268b086b66fc91b65cf66ed0f44bd17e63/notes/parallel/graphics/HANDOFF.md) · [Original visual review](Revision/README.md)
 
 ## Source and recovery
 
 | Item | Record |
 | --- | --- |
-| Worktree | `mplepera-ai/EOD`, `/workspace/EOD-graphics`, `prototype/visual-upgrade` tracking `origin/prototype/visual-upgrade`. |
-| Instructions | [Roadmap](https://github.com/mplepera-ai/EOD/blob/4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21/notes/1b-gameplay-prompts/parallel/02-graphics.md), agreement and handoff from `docs/1b-gameplay-prompts` at `4b23e62d41cfbc8bcdb233f6f4ebe4986fa61d21`. Develop remains `7156d5c8ac0216bc169156a94a5b321b247c61db`. |
-| Start | [G5 handoff](https://github.com/mplepera-ai/EOD/blob/e0d7508311bc78bd5355b531b4031f0163cf8ea6/notes/parallel/graphics/HANDOFF.md) at `e0d7508311bc78bd5355b531b4031f0163cf8ea6`. Verified ancestor `c94b19e77f8964db429e3b71cf68b7a4e91d3d42`, both previous trees and 59 G5 manifest entries. |
-| Tested code | `0794958f06a615293008110e5837a96c6fb299c3`, game tree `402f0d247cf4e78d6c73323fbbe8b9a004eb45d4`, prototype tree `6cc47cf869afa87732ce1f4f904d1ba383a8913d`. |
-| Evidence | Separate notes-only successor. [Reproduction](Revision/validation.md), [console results](Revision/observations.txt), [manifest](Revision/SHA256SUMS). The opt-in [review launcher](Revision/compact.gd) is part of the notes. No uncommitted edits required. |
-| Tools | Debian 13, Godot `4.7.2.stable.official.ed1daf0bf`, Mobile renderer on Vulkan, Mesa lavapipe and isolated Xorg dummy. Original procedural art and Game Render Studio guidance. No plugin changes or new project dependencies. |
-| Inputs | Unchanged V1 [motion](G2/validation.md) and V2 [quiet paths](G4/README.md) from `prototype/living-village-ai`, including the ordered replay from `78acea6970698661c3a3b020ad3d356456bd2454`, `notes/parallel/villagers/v1/quiet.csv.gz`. The common `notes/1b-gameplay-prompts/parallel/first-home.json` remains the G3 stand-in. |
-| Sacred site | Unchanged [G5 inputs](G5/README.md) from `design/divine-economy` at `d42823504fb9f0737d4942b4e7d57dc3818b40cd`, `notes/parallel/belief/R3/B-G.md`, `R4/B-G-V.md` and `R4/layout.py`. The open hall, stock markers and six visitors are display examples. No new supplier outputs or game receipts were adopted. |
-| Offered for review | At the tested code SHA, `game/prototypes/eod_visual/atelier/river.tscn`, `labor/worker.gd`, `village/crowd.gd` and `sanctuary/architecture.gd`. B and V can still inspect the original `sanctuary/anchors.json`. Full cargo and route validation remain outside the visual study. |
+| Repository | `mplepera-ai/EOD`, `/workspace/EOD-graphics`, `prototype/visual-upgrade` tracking the same branch on `origin`. |
+| [Audit](https://github.com/mplepera-ai/EOD/tree/6c11be6833adac03f60130ecb3b6d6d1881c86c5/notes/1b-gameplay-prompts/parallel/audit-2026-12-30) | `audit/parallel-2026-12-30` at `6c11be6833adac03f60130ecb3b6d6d1881c86c5`. [All nine references, six common ancestors and game trees, and five fixture copies matched before editing](G5a/logs/pins.txt). The checker records the historical matrix. Publication advances the graphics reference. |
+| Planning | [G5a dispatch](https://github.com/mplepera-ai/EOD/blob/1527d5742a5d2b94761619826c233612c98bac5c/notes/1b-gameplay-prompts/parallel/post-audit-actions.md) on `docs/1b-gameplay-prompts` at `1527d5742a5d2b94761619826c233612c98bac5c`. |
+| Develop ancestor | `7156d5c8ac0216bc169156a94a5b321b247c61db`, game tree `ece162075f7c2b0af82dd29674770b2ef3a06f54`. |
+| Unchanged fixture | `notes/1b-gameplay-prompts/parallel/first-home.json` and `game/prototypes/eod_visual/construction/first-home.json` share SHA-256 `f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff`. |
+| Verified start | Local and remote `a6b572268b086b66fc91b65cf66ed0f44bd17e63`, prior code `0794958f06a615293008110e5837a96c6fb299c3`, game tree `402f0d247cf4e78d6c73323fbbe8b9a004eb45d4`. |
+| Tested correction | `1d7590e78f6c741045ac554a90b42e0bb97c3a5c`, game tree `2bdcc71a94c0833950ee19162123c64d1aa068ba`, prototype tree `e905e3d0f4e79ad7bd62bc00f4dd5bfced3da2b9`. |
+| Delivery | The direct notes-only successor of the correction. Record the full SHA returned by `git rev-parse HEAD` and compare it with the published review pin. The manifest covers the corrected sources, this handoff and the G5a evidence. |
+| Tools | Assertion-enabled Godot `4.7.2.stable.official.ed1daf0bf`, Mobile on Vulkan via Mesa lavapipe, disposable Xorg display and user profiles. No project dependencies added. |
+
+### Reference change during validation
+
+The [unmodified audit checker](G5a/logs/pins-prepublication.txt) exited 1 before publication. Only `fix/1e2a-villager-explanations` had moved, from `36ddb053698e93b224ce7e014f23e75e3357449f` to `340fc72723a1998ed83f7101782ff086976d102b`. The graphics head still matched `a6b5722`. Publication paused for a [comparison of the two Foundation commits and current references](G5a/logs/reconciled.txt). The change affected `game/presentation/read_models/village_book.gd` and eight files in `notes/1e-2a/`. Its code and evidence game trees match, the develop ancestor and all fixture hashes are unchanged, and no G5a inputs overlap. This review applies only to the isolated graphics branch. The shared audit remains at its original pins. No combined validation or approval is implied.
 
 ## Review gates
 
-| Gate | Result and boundaries |
+| Gate | Evidence and limits |
 | --- | --- |
-| Logic | All six suites passed in a clean archive, 140,489 checks. G1 1,164, G2 76,085, G3 24,955, G4 26,114, G5 7,486 and new checks 4,685. The first development render exposed an unresolved type in the head builder. A later lily-pad triangle lacked its normal argument. Both were corrected before the final captures. |
-| Compatibility | Startup transcript and production Village Life control image matched the originals. Painted shade is the default across the studies. The optional live comparison remains confined to G3. |
-| Endurance | 2,400 post-draw intervals across previous, revised and reduced-scale runs. Every pair of traversals repeated its draw, primitive and material counts. All 19 daylight restores, six tree compaction comparisons and the 75% scale restore matched. 816 motion samples encoded and decoded successfully. |
-| Meaning | The old stone remains selectable. No inferred worship, beliefs, workforce changes, stock movement or placement authority. The new portraits are four staged examples independent of replay identity. |
-| Experience | 93 gallery images with a comparison slider. The first portraits were obscured by foreground trees, corrected with the close camera. The final wide village submits 21.9% fewer primitives. Native close views cost more time in software. The optional 75% mode retains the UI and lowers measured medians. Physical GPU, sustained thermal performance and user readability remain untested. |
-| Scope | Only `game/prototypes/eod_visual/` and `notes/parallel/graphics/`. No merge, production launch change, sibling edits, save migration or integration. |
-| Explainability | The matched cameras and pre-compression checks separate art, time and resolution changes. The source displays retain the history of the stone, construction stages, plan, public actions and selection labels. |
+| Logic | The unmodified audit probe reproduced the two large-view failures and passed after the correction. The six existing suites passed 140,489 checks and the new suite passed 307 more, also repeated rendered. |
+| Compatibility | Startup transcripts matched. The production Village Life reference, scale restore and compact launch passed. Source changes are confined to `village/director.gd`, `village/overlay.gd` and the new `village/selection_check.gd` inside `game/prototypes/eod_visual/`. |
+| Endurance | Repeated taps, motion, canceled gestures, pan and resize passed. Revision repeated the six tree comparisons, 19 daylight restores, 816 motion samples and five 480-interval traversals. See [validation](G5a/README.md#revision-validation) for results. |
+| Meaning | The count refers to the ordered group under the original tap. The selected badge follows the villager. Existing G4 replay positions and IDs remain read-only examples from the V2 quiet path. No decisions, custody or simulation events changed. |
+| Experience | All 30 corrected X11 clicks matched the expected ID and footer pixels. The half reference pixel added for rounded input increased ambiguous G4 samples from 1,393 to 1,487 of 6,280, still at most four per sample. Review the ring and target overlap visually. Touch was simulated. Device performance was outside scope. |
+| Scope | Only the three prototype files above and `notes/parallel/graphics/`. Painted shadows, the separate hall and outdoor cairn, art, scale defaults, archived evidence and production game remain unchanged. |
+| Explainability | [Side-by-side player-visible captions](G5a/taps.png) document every click. The audit probe’s `recentered_query` is the old diagnostic query. The displayed count now comes from the stored group. |
 
-## Resume for review
+## Independent review
+
+Verify the delivery pin before running the [reproduction commands](G5a/README.md#reproduce-the-selection-checks). The earlier Revision manifest belongs to its own source archive at `a6b5722`. The new manifest checks the current files.
 
 ```bash
 git status --short --branch
-git merge-base --is-ancestor 0794958f06a615293008110e5837a96c6fb299c3 HEAD
-git rev-parse HEAD:game HEAD:game/prototypes/eod_visual
-(cd notes/parallel/graphics/Revision && sha256sum --check --quiet SHA256SUMS)
-godot --headless --path game --script res://prototypes/eod_visual/atelier/check.gd
-godot --path game --rendering-method mobile --resolution 1280x720 --script "$PWD/notes/parallel/graphics/Revision/compact.gd"
+git rev-parse HEAD HEAD^ HEAD:game HEAD:game/prototypes/eod_visual
+git ls-remote origin refs/heads/prototype/visual-upgrade
+test "$(git rev-parse HEAD^)" = 1d7590e78f6c741045ac554a90b42e0bb97c3a5c
+git diff --exit-code HEAD^ HEAD -- game
+git diff --name-only a6b572268b086b66fc91b65cf66ed0f44bd17e63 HEAD -- game
+(cd notes/parallel/graphics/G5a && sha256sum --check --quiet SHA256SUMS)
 ```
 
-Use **J** for 3D scale and **K** for daylight, twilight and night. Press **Tab**, then **M** for people or **S** for the separate temple. In the people study use **1–4** and **C**.
-
-## Next eligible work
-
-G5 remains the final assigned graphics milestone. The next step is owner review of the revised people, lighting and play-scale readability. No G6 or integration has been dispatched.
-
-> Resume Session 2 on prototype/visual-upgrade at the G1–G5 revision handoff. Check the source trees, manifest and latest instructions. Keep the separate temple, combined miniature and watercolour style and default painted shadows. Review villagers and the village at both render scales. Implement only the revisions I request. Keep production integration separate.
+> Independently review G5a on the published graphics head. Recheck the three resolutions and both scales at wide sample 28, inspect the actual caption after each tap, and verify the control cases and scope. Report any drift or failure. Leave integration, acceptance and any further milestone pending.
