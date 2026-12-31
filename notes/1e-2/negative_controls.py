@@ -6,7 +6,7 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / "audit-evidence"
+SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "1e-2a/evidence"
 if not __debug__:
     raise SystemExit("Assertions must be enabled")
 
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as scratch:
     mutate(root, "revised-focus-write", "missing terminal", "ADJACENT_OK ", lambda _: "", "revised-focus-write")
     mutate(root, "offer-24-read", "historical denial", 'PAGE 24 ["why", 23, 124]',
            lambda row: row.replace("No recorded cause.", "Missed a table place."), "(24, 'PAGE')")
-    mutate(root, "fit", "wrong fit count", "FIT_OK ", lambda row: row.replace("447077", "447078"), "fit")
+    mutate(root, "fit", "wrong fit count", "FIT_OK ", lambda row: row.replace("439531", "439532"), "fit")
     mutate(root, "proof", "duplicate exit", "EXIT ", lambda row: row + row, "proof")
     mutate(root, "navigation", "engine warning", "NAV_OK ", lambda row: "WARNING: control\n" + row, "navigation")
     accepted(root)

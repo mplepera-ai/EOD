@@ -1,0 +1,23 @@
+set -euo pipefail
+source /workspace/e2a-qa/env
+cd "$A/candidate"
+export PATH=$A/bin:$PATH
+test -z "$(git status --porcelain)" && test "$(git rev-parse --is-shallow-repository)" = false || exit 1
+out="$(mktemp -d "$A/suite.XXXXXX")"
+echo "$out" >"$A/out"
+phase() { echo "$(date -u +%FT%TZ) $*" | tee -a "$A/progress.txt"; }
+trap 'phase "exit $? at $LINENO"' EXIT
+phase "HEAD $(git rev-parse HEAD) tree $(git rev-parse HEAD:game) $(godot --version)"
+git ls-files -z game notes/1e-2/*.gd notes/1e-2/*.py notes/1e-2/run.sh notes/1e-1/run.sh notes/1e-1b/run.sh |xargs -0 sha256sum >"$out/source.sha256"
+phase "bash notes/1e-2/run.sh $out/fresh"
+bash notes/1e-2/run.sh "$out/fresh" > "$out/run.log" 2>&1
+phase "exit 0 $(sha256sum "$out/run.log")"
+phase "python3 notes/1e-2/verify.py $out/fresh"
+python3 notes/1e-2/verify.py "$out/fresh" >"$out/verify.log" 2>&1
+cmp "$out/verify.log" "$out/fresh/verified.txt"
+phase "exit 0 $(sha256sum "$out/verify.log")"
+phase "python3 notes/1e-2/negative_controls.py $out/fresh"
+python3 notes/1e-2/negative_controls.py "$out/fresh" >"$out/negative.log" 2>&1
+cmp "$out/negative.log" "$out/fresh/controls.txt"
+phase "exit 0 $(sha256sum "$out/negative.log")"
+touch "$out/completed"

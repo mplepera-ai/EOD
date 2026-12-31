@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CASE reserve_plus_one plain+compressed accepted=false
+CASE cell_water_plus_one plain+compressed accepted=false
+CASE water_unit_free_plus_one plain+compressed accepted=false
+CASE drop_last_event plain+compressed accepted=false
+CASE villager_moved_1cm plain+compressed accepted=false
+CASE belief_devotion_plus_one plain+compressed accepted=false
+CASE rng_state_changed plain+compressed accepted=false
+CASE float_tick plain+compressed accepted=false
+CASE control_unchanged plain+compressed accepted=true
+FORGERIES_OK
+EXIT 0

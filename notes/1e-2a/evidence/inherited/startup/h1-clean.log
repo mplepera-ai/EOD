@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+H1 {"advance":true,"awaken":false,"island":true,"objects":3,"presences":43,"profile":"plain","sites":4,"spell":false,"villagers":40}
+H1 {"advance":true,"awaken":true,"island":true,"objects":3,"presences":43,"profile":"rain","sites":4,"spell":true,"villagers":40}
+H1 {"advance":true,"awaken":true,"island":true,"objects":3,"presences":43,"profile":"focus","sites":18,"spell":true,"villagers":40}
+H1_FIELDS {"has_spell":true}
+H1_DONE

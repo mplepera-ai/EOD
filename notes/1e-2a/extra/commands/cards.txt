@@ -1,0 +1,10 @@
+set -eu
+phase=$1
+export GAME=$PWD/game
+if [[ $phase == before ]];then export GAME=$A/parent/game;fi
+for size in 640x360 832x468 1280x720;do for mode in normal large;do
+ n=$phase-$size-$mode
+ if test -f "$A/logs/$n.log" && grep -q "^CARDS_OK $phase $mode " "$A/logs/$n.log" && grep -qx 'EXIT 0' "$A/logs/$n.log";then continue;fi
+ SIZE=$size "$A/probe" "$n" cards "$phase" "$mode" "$(git -C "$GAME" rev-parse HEAD)"
+ grep "^CARDS_OK $phase $mode " "$A/logs/$n.log"
+done;done

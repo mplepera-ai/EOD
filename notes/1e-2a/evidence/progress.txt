@@ -1,0 +1,51 @@
+2026-12-29T23:47:29Z HEAD e8a92fdc577f0d87137751801585f1d25d404ec9 game a92515ece62e7451c3b6548be024228f8380c998
+2026-12-29T23:50:49Z base-rain-write exit 0 ADJACENT_OK rain write
+2026-12-29T23:54:29Z revised-rain-write exit 0 ADJACENT_OK rain write
+2026-12-29T23:55:17Z base-rain-read exit 0 ADJACENT_OK rain read
+2026-12-29T23:56:06Z revised-rain-read exit 0 ADJACENT_OK rain read
+2026-12-29T23:59:40Z base-silence-write exit 0 ADJACENT_OK silence write
+2026-12-30T00:03:15Z revised-silence-write exit 0 ADJACENT_OK silence write
+2026-12-30T00:04:03Z base-silence-read exit 0 ADJACENT_OK silence read
+2026-12-30T00:04:49Z revised-silence-read exit 0 ADJACENT_OK silence read
+2026-12-30T00:07:50Z base-focus-write exit 0 ADJACENT_OK focus write
+2026-12-30T00:10:40Z revised-focus-write exit 0 ADJACENT_OK focus write
+2026-12-30T00:11:28Z base-focus-read exit 0 ADJACENT_OK focus read
+2026-12-30T00:12:16Z revised-focus-read exit 0 ADJACENT_OK focus read
+2026-12-30T00:12:20Z offer-12-write exit 0 OFFERS_OK 12 write
+2026-12-30T00:12:21Z offer-12-read exit 0 OFFERS_OK 12 read
+2026-12-30T00:12:26Z offer-24-write exit 0 OFFERS_OK 24 write
+2026-12-30T00:12:28Z offer-24-read exit 0 OFFERS_OK 24 read
+2026-12-30T00:12:36Z offer-96-write exit 0 OFFERS_OK 96 write
+2026-12-30T00:12:40Z offer-96-read exit 0 OFFERS_OK 96 read
+2026-12-30T00:13:08Z base-double exit 0 DOUBLE_OK 1800 42f62b2806c4d88feca999ebd59d79213fc79b2fd32a422f5809268c3b991687
+2026-12-30T00:13:34Z revised-double exit 0 DOUBLE_OK 1800 42f62b2806c4d88feca999ebd59d79213fc79b2fd32a422f5809268c3b991687
+2026-12-30T00:13:50Z proof exit 0 WHY_OK 127
+2026-12-30T00:14:05Z fit exit 0 FIT_OK 439531 pages 2481
+2026-12-30T00:14:14Z navigation exit 0 NAV_OK 9153
+2026-12-30T00:17:06Z parent-rain exit 0 MATCH_OK ["rain", "plain", "1x"] 2263
+2026-12-30T00:19:59Z rain-plain-1x exit 0 MATCH_OK ["rain", "plain", "1x"] 2263
+2026-12-30T00:23:10Z rain-read-1x exit 0 MATCH_OK ["rain", "read", "1x"] 32379
+2026-12-30T00:25:27Z rain-plain-Fast exit 0 MATCH_OK ["rain", "plain", "Fast"] 1030
+2026-12-30T00:27:52Z rain-read-Fast exit 0 MATCH_OK ["rain", "read", "Fast"] 31146
+2026-12-30T00:30:32Z parent-silence exit 0 MATCH_OK ["silence", "plain", "1x"] 1828
+2026-12-30T00:33:30Z silence-plain-1x exit 0 MATCH_OK ["silence", "plain", "1x"] 1828
+2026-12-30T00:36:56Z silence-read-1x exit 0 MATCH_OK ["silence", "read", "1x"] 31428
+2026-12-30T00:39:42Z silence-plain-Fast exit 0 MATCH_OK ["silence", "plain", "Fast"] 595
+2026-12-30T00:42:39Z silence-read-Fast exit 0 MATCH_OK ["silence", "read", "Fast"] 30195
+2026-12-30T00:42:57Z offers exit 0 TOUR_OK offers checks=6383 frames=0
+2026-12-30T00:43:08Z locks exit 0 TOUR_OK locks checks=1916 frames=0
+2026-12-30T00:43:26Z normal exit 0 TOUR_OK normal checks=13646 frames=0
+2026-12-30T00:43:39Z small exit 0 TOUR_OK small checks=15985 frames=0
+2026-12-30T00:43:51Z wide exit 0 TOUR_OK wide checks=14396 frames=0
+2026-12-30T00:44:08Z tablet exit 0 TOUR_OK tablet checks=12389 frames=0
+2026-12-30T00:44:19Z early exit 0 TOUR_OK early checks=4015 frames=0
+2026-12-30T00:44:31Z late exit 0 TOUR_OK late checks=4113 frames=0
+2026-12-30T00:44:41Z water exit 0 TOUR_OK water checks=2975 frames=0
+2026-12-30T00:44:52Z double exit 0 TOUR_OK double checks=2537 frames=0
+2026-12-30T00:45:53Z film exit 0 TOUR_OK film checks=34108 frames=356
+2026-12-30T01:16:18Z desktop exit 0 LIVE_OK 1x 1800
+2026-12-30T01:16:54Z fast exit 0 LIVE_OK Fast 108
+2026-12-30T05:28:07Z project exit 0 TOUR_OK normal checks=10416 frames=0
+2026-12-30T05:28:20Z extracted exit 0 TOUR_OK offers checks=6383 frames=0
+2026-12-30T05:29:07Z package exit 0 LIVE_OK Fast 108
+2026-12-30T05:29:19Z WHY_VERIFIED and negative controls complete

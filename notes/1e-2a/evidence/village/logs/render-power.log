@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+INVALID rain Select a field unchanged=3873364446c0de3e86681d9d8d831f471e54455e94d069885b560c69a50398e7
+CANCEL rain unchanged=3873364446c0de3e86681d9d8d831f471e54455e94d069885b560c69a50398e7
+STATE rain before=3873364446c0de3e86681d9d8d831f471e54455e94d069885b560c69a50398e7 after=49234483f4a5a260deac88f72bbadae659eefc43265fefb18b4a55d05894b557 rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=190 -> 230 ready=26
+CAST rain serial=1 reserve=3 commands=1 Rain reached 9 beds at West Ridge.  −2 reserve
+INVALID rain Ready in 6 s unchanged=49234483f4a5a260deac88f72bbadae659eefc43265fefb18b4a55d05894b557
+INVALID growth Select a field unchanged=49234483f4a5a260deac88f72bbadae659eefc43265fefb18b4a55d05894b557
+CANCEL growth unchanged=49234483f4a5a260deac88f72bbadae659eefc43265fefb18b4a55d05894b557
+STATE growth before=49234483f4a5a260deac88f72bbadae659eefc43265fefb18b4a55d05894b557 after=9471d17ca01d3c06677c79eb433ac03f1aaded8e58d83c180c7e693e2bb67a4e rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=230 -> 246 ready=23
+CAST growth serial=2 reserve=2 commands=2 9 beds grew at West Ridge.  −1 reserve
+RENDER_OK power 2631
+EXIT 0

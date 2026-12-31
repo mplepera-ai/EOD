@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CLOCK touch_discovery Pause expected=0.25 actual=0.0
+FOCUS_OUT touch_discovery foreground=false
+F7 touch_discovery started=false
+PROBE_END touch_discovery
+EXIT 0

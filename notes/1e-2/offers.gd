@@ -28,11 +28,12 @@ func probe(s: RefCounted, at: Array, mode: String) -> void:
 	for forbidden in ["Table full","every seat","won this time","Staying home","priority","All meal","All mats","vs 5"]:
 		assert(forbidden not in text)
 	var opening:=book.page(["person",at[1],0])
+	assert("Hungry" not in text and "Hungry" not in opening.copy)
 	if mode=="single":
 		assert("Only task offered" in text and "Set another place" in text and "No meal was offered" in text)
-		assert("Table full" not in opening.copy and "Task scores" not in text)
+		assert("Table full" not in opening.copy and "Task scores" not in text and "Hunger then · low." in text)
 	elif mode=="none":
-		assert("No task was offered" in text and "Hungry" in text and "No recorded cause" in text)
+		assert("No task was offered. No recorded cause." in text)
 		assert("Task scores" not in text and "Only task" not in text)
 		if view.world.tick==24: assert("Earlier" in page.chapter and "Missed" not in text)
 	else:

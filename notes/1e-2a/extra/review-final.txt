@@ -1,0 +1,14 @@
+silence (5464, 811, 1306, 0) -> (5464, 0, 0, 0) facts and all other wording identical
+rain (5510, 834, 1307, 1) -> (5510, 0, 0, 1) facts and all other wording identical
+Matched 1119 card addresses {('why', 2, 1): 14, ('person', 3, 2): 24, ('why', 4, 3): 3}
+Film 219 layouts, one additional More target at tick 24, +18 checks
+12 Mobile captures 132 screenshots
+before 24 median us 180 176
+before 600 median us 181 169
+before 1800 median us 300 279
+after 24 median us 10686 511
+after 600 median us 317 309
+after 1800 median us 403 297
+EXPLANATIONS_OK
+112 candidate comparisons and 28 Village Life points against integrated develop
+INTEGRATED_OK

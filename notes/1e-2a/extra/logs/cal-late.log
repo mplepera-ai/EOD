@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PAGE fetch 24 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nNow · Dry crops · pond trip next\nHunger then · low.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+PAGE pickup 28 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s.\nNow · Carrying water to West Ridge\nHunger then · low.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+STATE rain before=99ff684e2f416bbcc307c7ab76f72d0281a7aa3916d96a4f9343baaf373ee1d2 after=82f1574085dbd25c620aae65fbe3e8c41743fc042e59ec3ce1ddf0da49905c69 rng=6c326fd7248f8aa303485399a5a5a566070a6a4fd92cff799b5e323c0fc7548a -> 6c326fd7248f8aa303485399a5a5a566070a6a4fd92cff799b5e323c0fc7548a events=264 -> 308 ready=35
+CAST rain serial=1 reserve=3 commands=1 Rain reached 9 beds at West Ridge.  −2 reserve
+PAGE result 34 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Stopped at 34 s. No beds still qualified. Returned the load after pickup. No water delivered.\nNow · Job ended · heading home\nHunger then · low.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+PAGE home 36 15 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Earlier · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Stopped at 34 s. No beds still qualified. Returned the load after pickup. No water delivered. Back home at 36 s.\nHunger then · low.","face":15,"invalid":false,"left":false,"title":"Juniper","valid":false}
+TOUR_OK late checks=4113 frames=0
+EXIT 0

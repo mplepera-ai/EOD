@@ -257,7 +257,7 @@ func run() -> void:
 		pick(6)
 		await see("table","Setting")
 		click(button("why"))
-		await see("reason","Hungry")
+		await see("reason","No meal was offered.")
 		advance(7)
 		await see("available","Still available")
 		advance(20)

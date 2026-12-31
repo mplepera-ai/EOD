@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PAGE wait 12 6 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · Missed a table place","face":6,"invalid":false,"left":false,"title":"Alder","valid":false}
+PAGE before 24 6 {"actions":{"back":"Back","close":"Close","older":"Older"},"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. No recorded cause.","face":6,"invalid":false,"left":false,"title":"Alder","valid":false}
+STATE rain before=3873364446c0de3e86681d9d8d831f471e54455e94d069885b560c69a50398e7 after=49234483f4a5a260deac88f72bbadae659eefc43265fefb18b4a55d05894b557 rng=44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a -> 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a events=190 -> 230 ready=26
+CAST rain serial=1 reserve=3 commands=1 Rain reached 9 beds at West Ridge.  −2 reserve
+PAGE cloud 56 12 {"actions":{"account":"Memory","back":"Back","close":"Close"},"chapter":"Beliefs","copy":"Saw rain at West Ridge.\nA passing cloud seems likely.\nNo settled belief about the keeper.","face":12,"invalid":false,"left":false,"title":"Gale","valid":false}
+PAGE recovery 56 13 {"actions":{"account":"Memory","back":"Back","close":"Close"},"chapter":"Beliefs","copy":"Saw crops recovering at West Ridge.\nUnsure what caused it.\nNo settled belief about the keeper.","face":13,"invalid":false,"left":false,"title":"Holly","valid":false}
+PAGE earlier-rain 56 13 {"actions":{"back":"Back","close":"Close","newer":"Newer","older":"Older"},"chapter":"Memory · 20 s","copy":"Saw rain at West Ridge.\nA passing cloud seems likely.\nClarity favored this reading.\nNo linked belief change.","face":13,"invalid":false,"left":false,"title":"Holly","valid":false}
+PAGE options 96 11 {"actions":{"back":"Back","close":"Close","follow":"Beliefs","older":"Older"},"chapter":"Why · 96 s","copy":"Talk with Gale\nThere was a chance for company.\nTold Gale about wilting crops.\nNow · Telling Gale\nTask scores · Pray 18, Talk with Gale 20. Sociability lifted conversation from 18 to 20.\nNeed for company then · low.","face":11,"invalid":false,"left":false,"title":"Fern","valid":false}
+TOUR_OK offers checks=6383 frames=0
+EXIT 0

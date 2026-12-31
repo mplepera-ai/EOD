@@ -1,0 +1,24 @@
+TOUR_OK film checks=34108 frames=356
+EXIT 0
+TOUR_OK small checks=15985 frames=0
+EXIT 0
+TOUR_OK wide checks=14396 frames=0
+EXIT 0
+TOUR_OK tablet checks=12389 frames=0
+EXIT 0
+TOUR_OK normal checks=13646 frames=0
+EXIT 0
+TOUR_OK offers checks=6383 frames=0
+EXIT 0
+TOUR_OK locks checks=1916 frames=0
+EXIT 0
+TOUR_OK early checks=4015 frames=0
+EXIT 0
+TOUR_OK late checks=4113 frames=0
+EXIT 0
+TOUR_OK water checks=2975 frames=0
+EXIT 0
+TOUR_OK double checks=2537 frames=0
+EXIT 0
+TOUR_OK normal checks=10416 frames=0
+EXIT 0

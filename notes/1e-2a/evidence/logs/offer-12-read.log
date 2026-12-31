@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 12 ["why", 6, 46] {"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nNo meal was offered.\nSet a place at 7 s. Still available. Nobody has used it yet. No meal for setting it.\nHunger then · low.","links":{},"title":"Alder"}
+GAPS ["why", 6, 46] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+DENIED 12 {"22":"eat","23":"eat","27":"eat","42":"eat","43":"eat","51":"eat","6":"eat"}
+PAGE 12 ["why", 6, 110] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",6,46]},"title":"Alder"}
+GAPS ["why", 6, 110] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 23, 124] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",23,61]},"title":"Pip"}
+GAPS ["why", 23, 124] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 39, 137] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",39,75]},"title":"Elm"}
+GAPS ["why", 39, 137] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 42, 138] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",42,76]},"title":"Flint"}
+GAPS ["why", 42, 138] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 43, 139] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",43,77]},"title":"Hazel"}
+GAPS ["why", 43, 139] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 51, 147] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",51,85]},"title":"Willow"}
+GAPS ["why", 51, 147] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 12 read
+EXIT 0

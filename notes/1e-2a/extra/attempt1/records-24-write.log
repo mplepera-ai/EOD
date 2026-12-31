@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REAL [[6,46],{"chapter":"Northwest household","copy":"Meal table next\nA meal was offered.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",6,0],"why":["why",6,202]},"title":"Alder"},{"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nNo meal was offered.\nSet a place at 7 s. Holly used it at 20 s. No meal for setting it.\nHunger then · low.","links":{"follow":["why",13,117]},"title":"Alder"}]
+REAL [[26,219],{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"},{"chapter":"Why · 24 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",26,127]},"title":"Sage"}]
+REAL [[15,211],{"chapter":"Northwest household","copy":"Dry crops · pond trip next\nSaw wilting crops at West Ridge. Water was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"},{"chapter":"Why · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nNow · Dry crops · pond trip next\nHunger then · low.","links":{"older":["why",15,119]},"title":"Juniper"}]
+NEED [26,219,0,{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"},{"chapter":"Why · 24 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",26,127]},"title":"Sage"},{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger urgent\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"}]
+NEED [26,219,1,{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"},{"chapter":"Why · 24 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",26,127]},"title":"Sage"},{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger urgent\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"}]
+NEED [26,219,540,{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"},{"chapter":"Why · 24 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",26,127]},"title":"Sage"},{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger urgent\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"}]
+NEED [26,219,999,{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"},{"chapter":"Why · 24 s","copy":"At home\nNo task was offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",26,127]},"title":"Sage"},{"chapter":"Northeast household","copy":"At home · free time\nNo task was offered. No recorded cause.\nHealth good · Hunger urgent\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,219]},"title":"Sage"}]
+SCRIPT ERROR: Assertion failed.
+          at: need (/workspace/e2a/notes/1e-2a/records.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] need (/workspace/e2a/notes/1e-2a/records.gd:34)
+              [1] _initialize (/workspace/e2a/notes/1e-2a/records.gd:136)
+SCRIPT ERROR: Assertion failed.
+          at: need (/workspace/e2a/notes/1e-2a/records.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] need (/workspace/e2a/notes/1e-2a/records.gd:34)
+              [1] _initialize (/workspace/e2a/notes/1e-2a/records.gd:136)
+SCRIPT ERROR: Assertion failed.
+          at: need (/workspace/e2a/notes/1e-2a/records.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] need (/workspace/e2a/notes/1e-2a/records.gd:34)
+              [1] _initialize (/workspace/e2a/notes/1e-2a/records.gd:136)
+SCRIPT ERROR: Assertion failed.
+          at: need (/workspace/e2a/notes/1e-2a/records.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] need (/workspace/e2a/notes/1e-2a/records.gd:34)
+              [1] _initialize (/workspace/e2a/notes/1e-2a/records.gd:136)
+SCRIPT ERROR: Assertion failed.
+          at: need (/workspace/e2a/notes/1e-2a/records.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] need (/workspace/e2a/notes/1e-2a/records.gd:34)
+              [1] _initialize (/workspace/e2a/notes/1e-2a/records.gd:136)
+SCRIPT ERROR: Assertion failed.
+          at: need (/workspace/e2a/notes/1e-2a/records.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] need (/workspace/e2a/notes/1e-2a/records.gd:34)
+              [1] _initialize (/workspace/e2a/notes/1e-2a/records.gd:136)
+DIRECT {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nSaw wilting crops at West Ridge. Water was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+GAP missing The original decision is missing or incomplete. Available tasks are unknown.
+GAP truncated The list of available tasks is incomplete.
+GAP float The list of available tasks is incomplete.
+GAP negative The list of available tasks is incomplete.
+GAP overflow The list of available tasks is incomplete.
+GAP wrong_actor The original decision is missing or incomplete. Available tasks are unknown.
+GAP future The original decision is missing or incomplete. Available tasks are unknown.
+ISOLATED absent {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED foreign {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED malformed {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED unrelated {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED wrong_owner {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED float_link {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED unlinked {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED missing_record {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ISOLATED future {"chapter":"Northwest household","copy":"Dry crops · pond trip next\nWater was available for dry crops.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,211]},"title":"Juniper"}
+ADVANCED {"chapter":"Northwest household","copy":"Meal table next\nA meal was offered.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,328]},"title":"Juniper"}
+RECORDS_OK 24 write
+EXIT 0

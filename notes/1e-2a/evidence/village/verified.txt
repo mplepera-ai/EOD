@@ -1,0 +1,15 @@
+parent-silence [(9.2292, 8.3542, 25), (8.0625, 7.125, 17), (8.2958, 7.2521, 12), (8.2958, 7.2917, 25), (9.1875, 8.3125, 23)]
+parent-rain [(10.9583, 10.0208, 27), (9.2292, 8.3229, 22), (9.5687, 8.5188, 14), (9.5708, 8.5667, 27), (10.875, 9.9375, 24)]
+village-silence moving segments / distinct 25012 1240
+village-silence [(62.0, 58.7292, 40), (59.0052, 53.9792, 40), (59.6562, 54.5833, 40), (59.6389, 54.6986, 40), (61.6458, 58.375, 40)]
+village-rain moving segments / distinct 25566 1290
+village-rain [(62.4792, 59.25, 40), (59.1146, 54.0521, 40), (60.7167, 55.6229, 40), (60.4069, 55.4458, 40), (62.0833, 58.8542, 40)]
+village-repeat moving segments / distinct 24964 1244
+village-repeat [(61.9375, 58.5833, 40), (58.4115, 53.3542, 40), (59.5458, 54.4062, 40), (59.4028, 54.4042, 40), (61.5417, 58.1875, 40)]
+rain three matched view runs, 13 exact restorations and continuations SAVE 1800 14736911 508831 LIMIT_OK 2160 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. continued=2172
+life-desktop committed 1800 draws 12667 last commit us 1800173399 elapsed us 1800325728 admitted us 1800085034 stop ['1800315978', '0.315978', 'active_us=1800315978', 'paused_us=1468881'] worst gap us 724984 gaps >=500 ms 3 max pending 0.999976
+silence three matched view runs, 13 exact restorations and continuations SAVE 1800 14314431 486043 LIMIT_OK 2160 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. continued=2172
+life-fast committed 108 draws 150 last commit us 27099328 elapsed us 27309211 admitted us 108071965 stop ['109291277', '1.291277', 'active_us=27351200', 'paused_us=2518606'] worst gap us 374723 gaps >=500 ms 0 max pending 0.997721
+FIRST_OK 122
+LOGIC_OK 258
+VILLAGE_VERIFIED

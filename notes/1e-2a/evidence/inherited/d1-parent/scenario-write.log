@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+GENERIC_OK legacy_copy my_notes rain_source
+RECOVERY_OK focus control, foreign, plain, rain, no eligible generation
+REFUSAL_OK focus primary, backup and temporary bytes unchanged
+ROTATION_OK focus successful replacement preserves good backup
+FINAL_FAILURE_OK focus live=14 backup=12
+RECOVERY_OK drought control, foreign, plain, rain, no eligible generation
+REFUSAL_OK drought primary, backup and temporary bytes unchanged
+ROTATION_OK drought successful replacement preserves good backup
+FINAL_FAILURE_OK drought live=14 backup=12
+SCENARIO_OK
+EXIT 0

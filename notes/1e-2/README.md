@@ -8,9 +8,11 @@
 
 ## What the player can learn
 
-Alder is hungry and sets another place. The household offered that job without offering a meal. At seven seconds the place is available. At twenty seconds the consumption record lets the player follow the place to Holly. On the Rain route Fern actually has two possible jobs. Prayer and conversation start at 18 each. Her recorded sociability adjustment raises conversation to 20. The player can learn why she talks with Gale without being told a story about who got priority for a seat.
+Alder sets another place. The decision records low hunger. The household offered that job without offering a meal. At seven seconds the place is available. At twenty seconds the consumption record lets the player follow the place to Holly. On the Rain route Fern actually has two possible jobs. Prayer and conversation start at 18 each. Her recorded sociability adjustment raises conversation to 20. The player can learn why she talks with Gale without being told a story about who got priority for a seat.
 
 Open **Why?** to examine the action. **Beliefs** starts with what the selected person knows. **View** switches people. **Back** returns to the earlier page and viewpoint. The notebook can stay open as time advances. “Earlier” distinguishes the held decision from the latest activity. The guide also covers the pond, interrupted work, accounts of rain, six attitudes and the public cairn.
+
+For the 1E.2a correction and updated test counts, see [villager explanations](../1e-2a/README.md). Reproduce the historical results below using the original verifier at `7156d5c`.
 
 ## Which source was tested
 
@@ -69,7 +71,7 @@ Values are median / p95 / maximum in milliseconds, rounded from [raw summaries](
 
 ### Meaning
 
-The [quiet survey](audit-evidence/logs/revised-silence-write.log) counts 5,464 decisions. 1,404 have no job offer, 4,060 have one and zero have more. Rain gives 1,396 / 4,113 / 1 respectively. Idle is a fallback. Neither route records the household ranking rationale. All six hungry idle cases at tick 12 show an unavailable meal and an unknown cause. At tick 24 even Pip's retained intent cannot inherit a later denial. The original offer and current outcome stay separate.
+The [quiet survey](audit-evidence/logs/revised-silence-write.log) counts 5,464 decisions. 1,404 have no job offer, 4,060 have one and zero have more. Rain gives 1,396 / 4,113 / 1 respectively. Idle is a fallback. Neither route records the household ranking rationale. All six idle cases with positive hunger at tick 12 show an unavailable meal and an unknown cause. At tick 24 even Pip's retained intent cannot inherit a later denial. The original offer and current outcome stay separate.
 
 The listener can see a report and the speaker's name. Following that name changes viewpoint. An ordinary visit carries no testimony. Dara's direct doubt and later report coexist. Holly's cloud reading of rain differs from her uncertainty about crop recovery. The [two-cast case](audit-evidence/logs/revised-double.log) goes to 1800 with no construction. An uninformed villager retains an empty account. The public cairn describes agreement, arrival and construction without assigning faith.
 
