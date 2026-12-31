@@ -19,7 +19,9 @@ func _init() -> void:
 		assert(result.ok and not result.replay)
 	after = supply.view()
 	assert(before.cargo == ["302-3"] and before.carrier == 201 and after.delivered == before.delivered + before.cargo)
-	assert(after.trees[303].standing and after.delivered.size() == 6)
+	if OS.is_debug_build():
+		var supply_complete: bool = after.trees[303].standing and after.delivered.size() == 6
+		assert(supply_complete)
 	for e: Dictionary in supply.history().events:
 		if e.event_type != "timber.deliver": continue
 		for id: String in e.facts.logs: origins[id] = e.event_id

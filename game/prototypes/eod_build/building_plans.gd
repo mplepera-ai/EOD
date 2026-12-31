@@ -7,8 +7,12 @@ static func cottage(fixture: Dictionary) -> Dictionary:
 	var stages := []
 	for row: Array in fixture.home.stages:
 		stages.append({"name": row[0], "installed": int(row[1]), "labor": int(row[2])})
-	assert(stages.back().installed == int(fixture.home.required_timber))
-	assert(stages.back().labor == int(fixture.home.required_work))
+	if OS.is_debug_build():
+		var final_stage: Dictionary = stages.back()
+		var required_timber := int(fixture.home.required_timber)
+		assert(final_stage.installed == required_timber)
+		var required_work := int(fixture.home.required_work)
+		assert(final_stage.labor == required_work)
 	return {"name": "Cottage", "need": "shelter", "owner": int(fixture.household.id),
 		"units": int(fixture.home.added_shelter), "priority": 1, "stages": stages,
 		"radius": Vector2i(3, 3), "center": Vector2i(int(fixture.home.pos[0]), int(fixture.home.pos[1])),
