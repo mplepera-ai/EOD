@@ -1,0 +1,189 @@
+P1 on d9e0ebe84339fb21f51d79ec25e14f1854536dfe
+ASSERTIONS_OK 202 scripts
+
+[scope]
+g game/prototypes/eod_visual/atelier/compare.gd 1 2 2 dfe27739b2183deb9b056e05f96913087c66eec091b76f039deedabcaf3f2b82
+g game/prototypes/eod_visual/atelier/film.gd 1 3 3 7a9f0f00797dd86b9b5e8f9ecde7f7a14e01645e83fe0b361e9fef1dbf704ea3
+
+[manifests]
+g 2093d94fd96f08cc076ec676a6c8bd6d7ed5b5bc 25 notes/parallel/graphics/G1/SHA256SUMS
+g d6c8b2f783c3c28e9cd2c8088137c0b4bac3bdf4 33 notes/parallel/graphics/G2/SHA256SUMS
+g 5615dfacdaad4c170c464e4545a421ce120f3a1c 57 notes/parallel/graphics/G3/SHA256SUMS
+g ea118a7c109fda62554bcd23fefa8853e549fa7b 43 notes/parallel/graphics/G4/SHA256SUMS
+g e0d7508311bc78bd5355b531b4031f0163cf8ea6 59 notes/parallel/graphics/G5/SHA256SUMS
+g b1e9c5fb647ae9b36b3e533a51a72889b45c1a01 161 notes/parallel/graphics/G5a/SHA256SUMS
+g a6b572268b086b66fc91b65cf66ed0f44bd17e63 174 notes/parallel/graphics/Revision/SHA256SUMS
+
+[startups]
+g normal 3 41192d7af8d443a74308f0d2d1e76484a32d15d5c8674ea0d25e75692613e692
+g village 9 9c8c8155dbfa22682fdd368a7a3a488a1c11e86606d84712c41fef15fb4db0bd
+
+[startup.log]
+ASSERTIONS_OK 202 scripts
+working exit 0 STARTUP_OK profiles=8 fallback=1
+h1-working exit 0 H1_DONE
+failure-working exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+clean exit 0 STARTUP_OK profiles=8 fallback=1
+h1-clean exit 0 H1_DONE
+failure-clean exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+suppressed exit 0 STARTUP_OK profiles=8 fallback=1
+h1-suppressed exit 0 H1_DONE
+failure-suppressed exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+allocator exit 0 ALLOCATOR_OK profiles=8
+cards exit 0 CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory
+placement exit 0 PLACEMENT_OK services=5 probes=20 forged=4
+h3 exit 0 H3_DONE
+CORRECTION_OK
+
+[d1.log]
+scenario-write SCENARIO_OK
+scenario-read RESTART_OK drought
+forgeries FORGERIES_OK
+readback READBACK_OK
+clock CLOCK_OK
+faults FAULTS_OK
+storage-write STORAGE_OK
+storage-read RECOVERY_OK
+decision_commit checks=32 failures=0
+drought checks=160 failures=0
+drought_boundaries checks=134 failures=0
+dry_spell checks=115 failures=0
+power_input checks=9 failures=0
+powers checks=372 failures=0
+sacred_focus checks=122 failures=0
+settlement checks=157 failures=0
+stories checks=91 failures=0
+witnesses checks=149 failures=0
+test_miracle checks=26 failures=0
+benchmark SUMMARY groups=56 checks=5179 failures=1
+history SUMMARY groups=56 checks=5179 failures=0
+focus_rain20-write MATRIX_OK focus_rain20 write
+focus_rain20-read MATRIX_OK focus_rain20 read
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence-write MATRIX_OK focus_silence write
+focus_silence-read MATRIX_OK focus_silence read
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20-write MATRIX_OK drought_rain20 write
+drought_rain20-read MATRIX_OK drought_rain20 read
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence-write MATRIX_OK drought_silence write
+drought_silence-read MATRIX_OK drought_silence read
+drought_silence 7 parent hashes and 6 continuation pairs matched
+limit-write HORIZON_OK write
+limit-read HORIZON_OK read
+D1_VERIFIED 4.7.2.stable.official.ed1daf0bf
+
+[restart-1c1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1c2.log]
+expiry exit 0 matches uninterrupted run
+
+[restart-1d1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d2.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d3.log]
+built exit 0 matches uninterrupted run
+
+[graphics]
+G1 checks=1164 failures=0 trees=296
+G2 checks=76085 failures=0
+G3 checks=24955 failures=0
+G4 checks=26114 failures=0
+G5 checks=7486 failures=0
+Revision checks=4685 failures=0
+G5A_INPUT checks=307 failures=0
+CROWD (640, 360) ids=[38, 36, 39, 37] direct=[38, 36, 39, 37, 38] pointer=[38, 36, 39, 37, 38] recentered_query=[4, 3, 2, 3, 4]
+CROWD (1280, 720) ids=[38, 36, 39, 37] direct=[38, 36, 39, 37, 38] pointer=[38, 36, 39, 37, 38] recentered_query=[4, 3, 2, 3, 4]
+CROWD (2400, 1080) ids=[38, 36, 39, 37] direct=[38, 36, 39, 37, 38] pointer=[38, 36, 39, 37, 38] recentered_query=[4, 3, 2, 3, 4]
+SELECTION_ONLY failures=0; verify the actual HUD separately.
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+G5A_INPUT checks=307 failures=0
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+INPUT 640x360-100 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 640x360-75 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 1280x720-100 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 1280x720-75 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 2400x1080-100 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 2400x1080-75 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+G5A_RENDERED presses=30 releases=30 failures=0
+G5A_RENDERED presses=30 releases=30 failures=0
+
+[revision]
+G5A_ARCHIVE_OK 30 captions, 2 published full frames, 4 additional full frames
+G4_CAPTURE_OK draft (640, 360) frames=13
+G4_CAPTURE_OK draft (1280, 720) frames=13
+G4_CAPTURE_OK draft (2400, 1080) frames=13
+SCALE_OK
+G4_CAPTURE_OK trim (640, 360) frames=12
+REVISION_CONTROLS_OK
+REV_CAPTURE_OK matched 12
+REV_CAPTURE_OK matched 12
+REV_CAPTURE_OK 69 day restores=19
+REVISION_CAPTURES_OK
+REV_CAPTURE_OK 816
+REVISION_FILM_OK
+
+[revision]
+$WORK/gfx-g/revision/rebuild/riverbank.mp4 $WORK/g/notes/parallel/graphics/Revision/riverbank.mp4 differ: byte 617, line 1
+
+[codec]
+72 different decoded frames of 816 [456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469] [520, 521, 522, 523, 524, 525, 526, 527]
+0 different decoded frames of 816 [] []
+
+[gcontrol]
+FRAME_DIFF 384
+FRAME_DIFF 456
+RAW 814 of 816 5bae516dd408f1138c1f32badf3fb4647a6b0d7cd1e84aeaf488df8ebe67d198 13f8db8679c6b496171608f675df3121eee3095f8a6c83e616e3e3ade1827d41
+
+[film2]
+REV_CAPTURE_OK 816
+REVISION_FILM_OK
+repeat ee4dd439878a1b33011ba2c262fe656c56a2a1d89a8e90d2f188cd569ea0e6ae
+revision 13f8db8679c6b496171608f675df3121eee3095f8a6c83e616e3e3ade1827d41
+control 5bae516dd408f1138c1f32badf3fb4647a6b0d7cd1e84aeaf488df8ebe67d198
+RAW repeat revision changed 1 [456]
+RAW repeat control changed 1 [384]
+nb_frames=816
+OFFLINE_GALLERY_OK 93 distinct images in five collections, buttons, selector, divider and keyboard
+REVISION_ASSEMBLE_OK
+
+[g-film-hashes]
+c321bc2baa34fc6a4a072ab7e5a510b841e52f1864d4e84e2a9d2b68057d640d  gfx-g/revision/rebuild/riverbank.mp4
+a6edba6e74fe3cca453f9daebfe5c7a65cd77867ab27723933082a6e81cd457c  gfx-g/control/encoded/riverbank.mp4
+f52979b1af46fe7b7da49cff1f0c1b25652f7817ac561bdf07dce130c9a54eb9  gfx-g/repeat/rebuild/riverbank.mp4
+f52979b1af46fe7b7da49cff1f0c1b25652f7817ac561bdf07dce130c9a54eb9  g/notes/parallel/graphics/Revision/riverbank.mp4
+
+[draft-hashes]
+G5A_DRAFT_OK 39
+
+[timing]
+wide  both 240   131.53   253.13   496.56  1289.93    39-46   105500-109780      6
+repeat counter differences 0
+close both 240    63.95   104.41   147.49   194.40    29-41     54895-89597      6
+repeat counter differences 0
+wide  both 240   107.78   178.37   316.05   378.08    39-46   134763-140933      6
+repeat counter differences 0
+close both 240    67.02   107.37   143.57   162.19    29-41     70774-96909      6
+repeat counter differences 0
+wide  both 240   178.79   379.19   481.85   541.02    39-46   134763-140933      6
+repeat counter differences 0
+close both 240   108.30   220.92   381.43   415.55    29-41     70774-96909      6
+repeat counter differences 0
+wide  both 240   172.21   392.76   762.98   867.38    39-46   105500-109780      6
+repeat counter differences 0
+close both 240   123.43   349.11   598.64   649.52    29-41     54895-89597      6
+repeat counter differences 0
+wide  both 240   140.47   277.08   522.73   631.63    39-46   105500-109780      6
+repeat counter differences 0
+close both 240   102.68   257.94   389.02   656.86    29-41     54895-89597      6
+repeat counter differences 0
+REVISION_TIMING_OK
+COUNTERS_OK revised-360 480
+COUNTERS_OK previous-360 480
+COUNTERS_OK previous-720 480
+COUNTERS_OK revised-720 480
+COUNTERS_OK compact-720 480

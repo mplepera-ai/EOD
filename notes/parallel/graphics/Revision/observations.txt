@@ -1,0 +1,255 @@
+Godot 4.7.2 on Debian 13. Game and prototype trees, followed by fixture digests.
+0794958f06a615293008110e5837a96c6fb299c3
+402f0d247cf4e78d6c73323fbbe8b9a004eb45d4
+6cc47cf869afa87732ce1f4f904d1ba383a8913d
+f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff  game/prototypes/eod_visual/construction/first-home.json
+7f2612f28973afdf46c7878ab31fc33bedd51a7273a914932fb85164f656e89b  game/prototypes/eod_visual/village/quiet.json
+f526b05ff7741478142f243d5f3fe93dd4cc1e77292ed8007e8f18ea37a2dafd  game/prototypes/eod_visual/sanctuary/anchors.json
+Original measurements from the pinned G5 branch, 960x540
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+grove 93 draws  609158 primitives
+face 30 draws  7936 primitives
+work 96 draws  392846 primitives
+carry 88 draws  371242 primitives
+cottage 21 draws  49241 primitives
+timber 11 draws  36690 primitives
+wide 27 draws  135491 primitives
+lane 19 draws  85052 primitives
+water 22 draws  93409 primitives
+homes 15 draws  68765 primitives
+temple 29 draws  68989 primitives
+gathering 29 draws  69435 primitives
+REV_CAPTURE_OK matched 12
+Revised checks, clean archive and same-camera measurements
+4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G1 checks=1164 failures=0 trees=296
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G2 actions=10 samples/action=501 sequence_hz=120 planted_pairs=3354
+Max metres reach=0.00000023126602 grip=0.00000006664002 support=0.00000393209984 boundary=0.00004515137334
+Loop seam under 1e-12 m=true
+G2 checks=76085 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G3 frames=2065 shots=14 paints=4 mesh_instances=68 distinct_meshes=65 max_support_m=0.00001641849303
+G3 checks=24955 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G4 layout sites=21 paths=39 trees=290 materials=6
+G4 samples=6280 loads=73 bends=572 max_error_m=0.00000381469727 ambiguous=1393 max_group=4 tick=28 index=28 size=(640, 360)
+G4 checks=26114 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G5 components=15 near_triangles_all_variants=13644 distant_substitutions=6 trees=296
+G5 checks=7486 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Revision checks=4685 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+{ "focus": (-10.0, 0.0, -7.0), "yaw": 0.12, "zoom": 66.0, "min_zoom": 19.2, "max_zoom": 208.0, "pan_half": (72.0, 72.0) } camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] sun=(-53.0, -28.0, 0.0) draws=1838.0
+Startup and G1 control reproduced. All tests passed.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+grove 39 draws  204172 primitives
+face 16 draws  7162 primitives
+work 51 draws  143529 primitives
+carry 42 draws  138069 primitives
+cottage 21 draws  55671 primitives
+timber 11 draws  43792 primitives
+wide 27 draws  105760 primitives
+lane 19 draws  69119 primitives
+water 22 draws  78284 primitives
+homes 15 draws  49457 primitives
+temple 29 draws  70593 primitives
+gathering 29 draws  70923 primitives
+REV_CAPTURE_OK matched 12
+Full lighting series, tree culling comparison, film, review controls and scale
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+portrait00 25 draws  47982 primitives
+portrait01 25 draws  47982 primitives
+portrait02 25 draws  47982 primitives
+standing0 29 draws  48418 primitives
+tools0 31 draws  49445 primitives
+portrait10 25 draws  48055 primitives
+portrait11 25 draws  48055 primitives
+portrait12 25 draws  48055 primitives
+standing1 29 draws  48491 primitives
+tools1 32 draws  49214 primitives
+portrait20 25 draws  48298 primitives
+portrait21 25 draws  48298 primitives
+portrait22 25 draws  48298 primitives
+standing2 29 draws  48734 primitives
+tools2 32 draws  48821 primitives
+portrait30 25 draws  47910 primitives
+portrait31 25 draws  47910 primitives
+portrait32 25 draws  47910 primitives
+standing3 29 draws  48346 primitives
+tools3 31 draws  48349 primitives
+wide0 27 draws  105760 primitives
+wide1 27 draws  105760 primitives
+wide2 27 draws  105760 primitives
+lane0 19 draws  68812 primitives
+lane1 19 draws  68812 primitives
+lane2 19 draws  68812 primitives
+water0 22 draws  78284 primitives
+water1 22 draws  78284 primitives
+water2 22 draws  78284 primitives
+temple0 29 draws  70593 primitives
+temple1 29 draws  70593 primitives
+temple2 29 draws  70593 primitives
+homes0 16 draws  39489 primitives
+homes1 16 draws  39489 primitives
+homes2 16 draws  39489 primitives
+bridge0 21 draws  51846 primitives
+bridge1 21 draws  51846 primitives
+bridge2 21 draws  51846 primitives
+bank0 17 draws  45317 primitives
+bank1 17 draws  45317 primitives
+bank2 17 draws  45317 primitives
+gather0 27 draws  62221 primitives
+gather1 27 draws  62221 primitives
+gather2 27 draws  62221 primitives
+roof0 28 draws  67521 primitives
+roof1 28 draws  67521 primitives
+roof2 28 draws  67521 primitives
+hall0 29 draws  67327 primitives
+hall1 29 draws  67327 primitives
+hall2 29 draws  67327 primitives
+grove00 38 draws  145716 primitives
+grove01 38 draws  145716 primitives
+grove02 38 draws  145716 primitives
+grove10 39 draws  204172 primitives
+grove11 39 draws  204172 primitives
+grove12 39 draws  204172 primitives
+porter0 42 draws  138069 primitives
+porter1 42 draws  138069 primitives
+porter2 42 draws  138069 primitives
+course0 13 draws  48100 primitives
+course1 15 draws  48442 primitives
+course2 17 draws  48522 primitives
+course3 20 draws  54274 primitives
+finish0 21 draws  55671 primitives
+finish1 21 draws  55671 primitives
+finish2 21 draws  55671 primitives
+logs0 11 draws  43792 primitives
+logs1 11 draws  43792 primitives
+logs2 11 draws  43792 primitives
+REV_CAPTURE_OK 69 day restores=19
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+all-0 draws=27 primitives=124378
+trim-0 draws=27 primitives=105760
+Test 0 trees=151/290 identical=true
+all-1 draws=19 primitives=147794
+trim-1 draws=19 primitives=69119
+Test 1 trees=23/290 identical=true
+all-2 draws=27 primitives=124378
+trim-2 draws=27 primitives=106195
+Test 2 trees=156/290 identical=true
+all-3 draws=22 primitives=160061
+trim-3 draws=22 primitives=80610
+Test 3 trees=21/290 identical=true
+all-4 draws=27 primitives=124378
+trim-4 draws=27 primitives=104716
+Test 4 trees=147/290 identical=true
+all-5 draws=22 primitives=159386
+trim-5 draws=22 primitives=80673
+Test 5 trees=24/290 identical=true
+G4_CAPTURE_OK trim (640, 360) frames=12
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Riverside 0  96
+Riverside 1  192
+Riverside 2  288
+Riverside 3  384
+Lane  600
+Temple  816
+REV_CAPTURE_OK 816
+width=960
+height=540
+pix_fmt=yuv420p
+r_frame_rate=24/1
+duration=34.000000
+nb_frames=816
+OFFLINE_GALLERY_OK 93 distinct images in five collections, buttons, selector, divider and keyboard
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Willow Bend  ·  J  75% / 100%    K  Lighting    Tab  Other studies
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Willow Bend  ·  J  75% / 100%    K  Lighting    Tab  Other studies
+scale0 draws=31 primitives=69203
+Willow Bend  3D scale 1.0   UI (1280, 720)
+scale1 draws=31 primitives=69203
+Willow Bend  3D scale 0.75   UI (1280, 720)
+scale2 draws=31 primitives=69203
+Willow Bend  3D scale 1.0   UI (1280, 720)
+SCALE_OK
+previous-360.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    39.39    48.64    61.09    64.57    39-46   134763-140933      6
+wide     2 120    39.67    47.62    64.12    88.24    39-46   134763-140933      6
+wide  both 240    39.67    48.31    64.12    88.24    39-46   134763-140933      6
+repeat counter differences 0
+close    1 120    22.75    29.74    38.38    38.51    29-41     70774-96909      6
+close    2 120    22.90    27.64    31.79    68.78    29-41     70774-96909      6
+close both 240    22.83    29.45    38.38    68.78    29-41     70774-96909      6
+repeat counter differences 0
+revised-360.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    39.24    47.80    86.05   383.88    39-46   105500-109780      6
+wide     2 120    37.01    46.89    76.33    83.20    39-46   105500-109780      6
+wide  both 240    38.00    47.80    83.20   383.88    39-46   105500-109780      6
+repeat counter differences 0
+close    1 120    27.47    33.68    39.67    40.11    29-41     54895-89597      6
+close    2 120    28.12    41.43    63.46    91.87    29-41     54895-89597      6
+close both 240    27.83    37.76    52.30    91.87    29-41     54895-89597      6
+repeat counter differences 0
+previous-720.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    57.34    70.63    85.23   116.61    39-46   134763-140933      6
+wide     2 120    60.56    78.46   111.73   115.89    39-46   134763-140933      6
+wide  both 240    58.68    78.24   111.73   116.61    39-46   134763-140933      6
+repeat counter differences 0
+close    1 120    36.34    48.11    77.03    96.29    29-41     70774-96909      6
+close    2 120    37.91    50.01    57.77    76.28    29-41     70774-96909      6
+close both 240    37.40    49.72    76.28    96.29    29-41     70774-96909      6
+repeat counter differences 0
+revised-720.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    61.19    85.68   104.58   106.21    39-46   105500-109780      6
+wide     2 120    59.07    84.43    98.70   101.52    39-46   105500-109780      6
+wide  both 240    60.91    85.68   101.52   106.21    39-46   105500-109780      6
+repeat counter differences 0
+close    1 120    43.88    53.80    73.37    75.84    29-41     54895-89597      6
+close    2 120    44.42    58.97    75.38    82.18    29-41     54895-89597      6
+close both 240    44.26    58.18    75.38    82.18    29-41     54895-89597      6
+repeat counter differences 0
+compact-720.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    46.97    57.66    62.69    65.87    39-46   105500-109780      6
+wide     2 120    48.60    62.28   109.40   135.57    39-46   105500-109780      6
+wide  both 240    48.16    58.21   104.15   135.57    39-46   105500-109780      6
+repeat counter differences 0
+close    1 120    37.26    49.20    63.25   111.86    29-41     54895-89597      6
+close    2 120    36.33    47.86    55.89   115.53    29-41     54895-89597      6
+close both 240    37.03    48.14    63.25   115.53    29-41     54895-89597      6
+repeat counter differences 0

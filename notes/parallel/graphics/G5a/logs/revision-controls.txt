@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+{ "focus": (-10.0, 0.0, -7.0), "yaw": 0.12, "zoom": 66.0, "min_zoom": 19.2, "max_zoom": 208.0, "pan_half": (72.0, 72.0) } camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] sun=(-53.0, -28.0, 0.0) draws=1838.0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Willow Bend  ·  J  75% / 100%    K  Lighting    Tab  Other studies
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Willow Bend  ·  J  75% / 100%    K  Lighting    Tab  Other studies
+scale0 draws=31 primitives=69203
+Willow Bend  3D scale 1.0   UI (1280, 720)
+scale1 draws=31 primitives=69203
+Willow Bend  3D scale 0.75   UI (1280, 720)
+scale2 draws=31 primitives=69203
+Willow Bend  3D scale 1.0   UI (1280, 720)
+SCALE_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+all-0 draws=27 primitives=124378
+trim-0 draws=27 primitives=105760
+Test 0 trees=151/290 identical=true
+all-1 draws=19 primitives=147794
+trim-1 draws=19 primitives=69119
+Test 1 trees=23/290 identical=true
+all-2 draws=27 primitives=124378
+trim-2 draws=27 primitives=106195
+Test 2 trees=156/290 identical=true
+all-3 draws=22 primitives=160061
+trim-3 draws=22 primitives=80610
+Test 3 trees=21/290 identical=true
+all-4 draws=27 primitives=124378
+trim-4 draws=27 primitives=104716
+Test 4 trees=147/290 identical=true
+all-5 draws=22 primitives=159386
+trim-5 draws=22 primitives=80673
+Test 5 trees=24/290 identical=true
+G4_CAPTURE_OK trim (640, 360) frames=12
+REVISION_CONTROLS_OK

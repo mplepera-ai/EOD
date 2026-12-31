@@ -1,0 +1,11 @@
+MATCH: main c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3
+MATCH: develop 7156d5c8ac0216bc169156a94a5b321b247c61db
+MATCH: docs/1b-gameplay-prompts 1527d5742a5d2b94761619826c233612c98bac5c
+MATCH: fix/1e2a-villager-explanations 36ddb053698e93b224ce7e014f23e75e3357449f
+MATCH: prototype/visual-upgrade a6b572268b086b66fc91b65cf66ed0f44bd17e63
+MATCH: prototype/living-village-ai 6aac170f87b72d141ebd61ed99a39e4f45848502
+MATCH: prototype/resources-construction adecbcff1a30cb2ae6173cb767bed275b6385053
+MATCH: design/divine-economy d42823504fb9f0737d4942b4e7d57dc3818b40cd
+MATCH: prototype/divine-powers e1e153f2490752aff02026a1befeeaa60ff80b59
+MATCH: six game trees, six common ancestors and all five fixture copies.
+HOLD: matching pins are not acceptance. No write, merge or release authorized.

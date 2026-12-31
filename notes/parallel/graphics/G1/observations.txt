@@ -1,0 +1,85 @@
+G1 / Verified observations
+
+Headless checks
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G1 checks=1164 failures=0 trees=296
+
+Configured startup and direct scene launch exited 0. Direct Mobile launch
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Village Life at fixed 24 fps
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+{ "focus": (-10.0, 0.0, -7.0), "yaw": 0.12, "zoom": 66.0, "min_zoom": 19.2, "max_zoom": 208.0, "pan_half": (72.0, 72.0) } camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] sun=(-53.0, -28.0, 0.0) draws=1838.0
+49c9f60d0787f853260daf61c973b4f5ee8c32883cb8c68b7c48149134f39454  EOD-fixed.png
+49c9f60d0787f853260daf61c973b4f5ee8c32883cb8c68b7c48149134f39454  EOD-graphics-fixed.png
+
+Native captures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+A-play-720 draws=254.0 primitives=732114.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=66.0 sun=(-53.0, -28.0, 0.0)
+A-close-720 draws=92.0 primitives=377598.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=25.6000003814697 sun=(-53.0, -28.0, 0.0)
+B-play-720 draws=257.0 primitives=1427734.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=66.0 sun=(-53.0, -28.0, 0.0)
+B-close-720 draws=93.0 primitives=609158.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=25.6000003814697 sun=(-53.0, -28.0, 0.0)
+CAPTURE_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+A-play-360 draws=254.0 primitives=732114.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=66.0 sun=(-53.0, -28.0, 0.0)
+A-close-360 draws=92.0 primitives=377598.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=25.6000003814697 sun=(-53.0, -28.0, 0.0)
+B-play-360 draws=257.0 primitives=1427734.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=66.0 sun=(-53.0, -28.0, 0.0)
+B-close-360 draws=93.0 primitives=609158.0 camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] size=25.6000003814697 sun=(-53.0, -28.0, 0.0)
+CAPTURE_OK
+
+Orbit
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+ORBIT A 0
+ORBIT A 48
+ORBIT A 96
+ORBIT A 144
+ORBIT A 192
+ORBIT A 240
+ORBIT A 288
+ORBIT A 336
+ORBIT B 0
+ORBIT B 48
+ORBIT B 96
+ORBIT B 144
+ORBIT B 192
+ORBIT B 240
+ORBIT B 288
+ORBIT B 336
+CAPTURE_OK
+[STREAM]
+codec_name=h264
+width=1920
+height=604
+r_frame_rate=24/1
+duration=16.000000
+nb_frames=384
+[/STREAM]
+
+Capture tools
+Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+
+Superseded attempts, first errors only
+ERROR: Required Vulkan instance extension VK_KHR_xlib_surface not found.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "a1" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_visual/grove.gd:83)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "b1" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_visual/grove.gd:84)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "a2" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_visual/grove.gd:85)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "b2" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_visual/grove.gd:86)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "t" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_visual/grove.gd:90)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "end" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_visual/timber.gd:107)

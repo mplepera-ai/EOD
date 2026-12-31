@@ -1,0 +1,3 @@
+file,original_line,classification,original_statement
+game/prototypes/eod_visual/atelier/compare.gd,30,Renderer diagnostic,"assert(RenderingServer.get_current_rendering_method()==""mobile"")"
+game/prototypes/eod_visual/atelier/film.gd,73,Renderer diagnostic,"assert(RenderingServer.get_current_rendering_method()==""mobile"")"

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first home · Willow Bend</title>
+<style>
+:root{color-scheme:dark;--bg:#102322;--line:#38524b;--ink:#fff5df;--accent:#f7bb69;--mint:#9ce1c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1160px,94vw,calc((100svh - 262px)*16/9));min-width:min(860px,94vw);margin:0 auto;padding:20px 0 24px}
+header,.mode,.title,footer,.stage,.row,nav{display:flex;align-items:center}
+header,.row,footer{justify-content:space-between;gap:12px}
+.title{gap:16px}h1{font:normal clamp(28px,3vw,39px)/1.13 Georgia,serif;margin:3px 0}
+.badge{color:var(--accent);letter-spacing:.18em;font-weight:730;font-size:11px}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mode{border:1px solid var(--line);border-radius:6px;padding:4px;gap:2px}
+.mode button{padding:9px 15px;font-size:14px;border-radius:4px}
+.mode [aria-pressed=true]{background:var(--ink);color:#142725}
+nav{margin:17px 0 15px;gap:12px}
+.stage{flex:1;gap:12px;min-width:0;padding:9px 0 10px;text-align:left;color:#c9d9cb;border-bottom:2px solid var(--line)}
+.stage span{color:var(--mint);font:600 11px system-ui}
+.stage[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--ink)}
+.stage[aria-pressed=true] span{color:var(--accent)}
+button:hover{color:var(--accent)}.mode button[aria-pressed=true]:hover{color:var(--bg)}
+figure{position:relative;overflow:hidden;aspect-ratio:16/9;margin:0;background:#1c3432;--pos:50%;border-radius:5px}
+figure>img{width:100%;height:100%;display:block;position:absolute;inset:0;user-select:none}
+#light{clip-path:inset(0 0 0 var(--pos))}
+#guide{position:absolute;top:0;bottom:0;width:2px;left:calc(var(--pos) - 1px);background:#fff2d9;pointer-events:none;box-shadow:0 0 5px #0006}
+#guide b{position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ink);color:#122624;text-align:center;font:700 20px/39px system-ui;box-shadow:0 2px 8px #0004}
+input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:has(input:focus-visible){outline:3px solid var(--mint);outline-offset:3px}
+.caption{position:absolute;left:14px;top:14px;background:#102322ed;padding:7px 11px;font-size:13px;border-radius:3px;pointer-events:none}
+#live{left:auto;right:14px}
+.row{padding:13px 0 11px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#saving{color:var(--mint)}#current{font-weight:600}
+footer{color:#b8cac0;font-size:13px;align-items:baseline;padding-top:10px}footer p{margin:0}
+@media(max-width:740px){
+ main{width:94vw;padding:16px 0}
+ header,.row,footer{flex-direction:column;align-items:flex-start;gap:8px}
+ svg{width:44px}.title{gap:12px}
+ .mode{width:100%}.mode button{flex:1;padding:8px 0;font-size:13px}
+ nav{gap:5px;margin:8px 0 12px}.stage{font-size:clamp(11px,3.2vw,14px);display:block}
+ .stage span{display:block;margin-bottom:4px}
+ .caption{font-size:11px;left:5px;top:5px;padding:4px}#live{right:5px}
+ #guide b{width:32px;height:32px;font:700 17px/30px system-ui}
+ .row{font-size:14px}.badge{font-size:10px}
+}
+</style>
+<main>
+<header>
+<div class="title">
+<svg aria-hidden="true" width="56" height="54" viewBox="0 0 56 54" fill="none" stroke="#f7bb69" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 27 28 5 53 27M8 26 8 47H48V26M2 47H54M8 34H48M28 16V25M23.5 20.5H32.5M19 47V34M37 47V34M39 13V9H45V19"/>
+<path d="M13 29 28 16 43 29Z" fill="#9ce1c0" stroke="none"/><path d="M24 47V39A4 4 0 0 1 32 39V47" stroke="#9ce1c0"/>
+</svg>
+<div><div class="badge">WILLOW BEND &nbsp; · &nbsp; G3</div><h1>The first home</h1></div>
+</div>
+<div class="mode" role="group" aria-label="Lighting comparison">
+<button data-mode="100">Painted shade</button><button data-mode="50">Compare</button><button data-mode="0">Live shadows</button>
+</div>
+</header>
+<nav aria-label="Cottage stage"></nav>
+<figure>
+<img id="paint" alt="Cottage with painted ground shade" draggable="false">
+<img id="light" alt="Cottage with live shadows" draggable="false">
+<span class="caption" id="basic"></span><span class="caption" id="live"></span>
+<div id="guide" aria-hidden="true"><b>‹ ›</b></div>
+<input type="range" value="50" aria-label="Percentage of view in painted shade">
+</figure>
+<div class="row" aria-live="polite"><span id="current"></span><span id="saving"></span></div>
+<footer>
+<p>Choose a stage or press 1–5. Drag the divider to compare lighting.</p>
+<p>Godot Mobile &nbsp; · &nbsp; 1280 × 720 &nbsp; · &nbsp; Desktop captures</p>
+</footer>
+</main>
+<script>
+const frames=[
+ ['lean-0.png','live-0.png','Footprint',13,24,0],
+ ['lean-1.png','live-1.png','Frame',15,29,2],
+ ['lean-2.png','live-2.png','Walls',17,33,4],
+ ['lean-3.png','live-3.png','Roof',20,38,6],
+ ['lean-4.png','live-4.png','Occupied',21,40,6]
+]
+const get=sel=>document.querySelector(sel), range=get('input')
+const modes=Array.from(document.querySelectorAll('.mode button'))
+const stages=frames.map((f,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>0'+(i+1)+'</span>'+f[2]
+ b.className='stage'
+ b.onclick=()=>select(i)
+ get('nav').append(b)
+ return b
+})
+function select(i){
+ const [a,b,name,lean,live,amount]=frames[i]
+ stages.forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ get('#paint').src=a
+ get('#light').src=b
+ get('#basic').textContent='Painted · '+lean+' draws'
+ get('#live').textContent='Live · '+live+' draws'
+ get('#current').textContent=name+'   ·   '+amount+' / 6 timber installed   ·   '+i+' / 4 work'
+ get('#saving').textContent=(live-lean)+' fewer draw calls with painted shade'
+}
+function split(n){
+ range.value=n
+ get('figure').style.setProperty('--pos',n+'%')
+ get('#guide').hidden=n===0||n===100
+ get('#live').hidden=n>75
+ get('#basic').hidden=n<25
+ modes.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===50?n>0&&n<100:+b.dataset.mode===n))
+}
+for(const b of modes)b.onclick=()=>split(+b.dataset.mode)
+range.oninput=()=>split(+range.value)
+document.addEventListener('keydown',e=>{
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key))select(+e.key-1)
+})
+select(4)
+split(50)
+</script>
+</html>

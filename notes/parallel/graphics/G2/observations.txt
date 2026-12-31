@@ -1,0 +1,78 @@
+G2  |  Willow Bend
+See validation.md for commands, matching conditions and limits.
+
+Initial failures (excerpts only, superseded)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "FORWARD".
+          at: GDScript::reload (res://prototypes/eod_visual/labor/director.gd:118)
+ERROR: Failed to load script "res://prototypes/eod_visual/labor/director.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid access to property or key 'delivery' on a base object of type 'Node3D'.
+          at: run (res://prototypes/eod_visual/labor/capture.gd:31)
+ERROR: loop seam in idle
+ERROR: loop seam in carry
+ERROR: loop seam in eat
+G2 checks=75877 failures=3
+
+Read-only V1 input
+V1_PROBE_OK
+1e706325cfc2d27398f62bc7a502ffc62cec8d008dda3361bb9397bd38ae3b88  quiet.csv.gz
+c6a293f73a4f6adaff9f3a0012854c3a20f7fbb2c909f1132252193136b62273  quiet.json.gz
+G2_TRACE_OK quiet actor 15 decision 211 | 4 empty and 10 loaded intervals
+
+G1 and G2 checks (exit 0)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G1 checks=1164 failures=0 trees=296
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G2 actions=10 samples/action=501 sequence_hz=120 planted_pairs=3354
+Max metres reach=0.00000023126602 grip=0.00000006664002 support=0.00000393209984 boundary=0.00004515137334
+Loop seam under 1e-12 m=true
+G2 checks=76085 failures=0
+G2 repeat and clean archive, default startup, G1 and Village Life reference all matched.
+
+Capture receipts (exit 0)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+poses
+G2_CAPTURE_OK poses (400, 400) frames=20
+actions
+G2_CAPTURE_OK cycles (320, 320) frames=960
+small
+View 1 size=25.6000003814697 eye=(18.73093, 300.0, 231.2741) draws=135.0
+View 2 size=66.0 eye=(18.73093, 300.0, 231.2741) draws=299.0
+G2_CAPTURE_OK shots (640, 360) frames=20
+wide
+View 1 size=25.6000003814697 eye=(18.73093, 300.0, 231.2741) draws=135.0
+View 2 size=66.0 eye=(18.73093, 300.0, 231.2741) draws=299.0
+G2_CAPTURE_OK shots (1280, 720) frames=20
+repeat
+View 1 size=25.6000003814697 eye=(18.73093, 300.0, 231.2741) draws=135.0
+View 2 size=66.0 eye=(18.73093, 300.0, 231.2741) draws=299.0
+G2_CAPTURE_OK shots (640, 360) frames=20
+delivery
+G2_CAPTURE_OK film (1280, 720) frames=504
+All 20 small captures matched the clean archive.
+
+Media verification (exit 0)
+actions
+[STREAM]
+codec_name=h264
+width=1680
+height=944
+r_frame_rate=24/1
+duration=4.000000
+nb_frames=96
+[/STREAM]
+DECODE_OK
+delivery
+[STREAM]
+codec_name=h264
+width=1280
+height=720
+r_frame_rate=24/1
+duration=21.000000
+nb_frames=504
+[/STREAM]
+DECODE_OK
