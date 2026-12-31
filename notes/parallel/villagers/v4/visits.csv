@@ -1,0 +1,335 @@
+route,ward,start,end,first,second,prior_visits,shared_duties,reason
+quiet,0,38,49,Alder,Juniper,0,0,Meet a new neighbor
+quiet,0,41,55,Briar,Holly,0,0,Meet a new neighbor
+quiet,0,48,58,Dara,Elio,0,0,A familiar face
+quiet,0,267,278,Alder,Briar,0,1,Shared chores
+quiet,0,271,283,Fern,Iris,0,0,Meet a new neighbor
+quiet,0,310,322,Elio,Gale,0,2,Shared chores
+quiet,0,343,355,Fern,Juniper,0,2,Shared chores
+quiet,0,393,406,Alder,Clover,0,4,Shared chores
+quiet,0,396,410,Briar,Fern,0,4,Shared chores
+quiet,0,536,547,Iris,Juniper,0,0,A familiar face
+quiet,0,570,582,Clover,Gale,0,0,Meet a new neighbor
+quiet,0,575,585,Alder,Briar,1,1,Shared chores
+quiet,0,595,607,Fern,Holly,0,4,Shared chores
+quiet,0,652,663,Briar,Gale,0,10,Shared chores
+quiet,0,838,850,Dara,Gale,0,5,Shared chores
+quiet,0,847,859,Alder,Iris,0,0,Meet a new neighbor
+quiet,0,861,873,Fern,Juniper,1,2,Shared chores
+quiet,0,865,878,Elio,Holly,0,1,Shared chores
+quiet,0,917,931,Fern,Gale,0,5,Shared chores
+quiet,0,940,957,Elio,Juniper,0,11,Shared chores
+quiet,0,967,979,Alder,Holly,0,6,Shared chores
+quiet,0,1116,1125,Alder,Briar,2,3,Shared chores
+quiet,0,1126,1139,Dara,Juniper,0,3,Shared chores
+quiet,0,1129,1150,Clover,Fern,0,2,Shared chores
+quiet,0,1155,1171,Gale,Iris,0,5,Shared chores
+quiet,0,1198,1211,Clover,Elio,0,2,Shared chores
+quiet,0,1216,1228,Dara,Holly,0,4,Shared chores
+quiet,0,1389,1401,Alder,Juniper,1,1,Shared chores
+quiet,0,1418,1431,Dara,Iris,0,7,Shared chores
+quiet,0,1425,1438,Briar,Clover,0,5,Shared chores
+quiet,0,1440,1453,Fern,Holly,1,7,Shared chores
+quiet,0,1504,1519,Briar,Fern,1,10,Shared chores
+quiet,0,1509,1521,Holly,Iris,0,2,Shared chores
+quiet,0,1702,1714,Clover,Holly,0,7,Shared chores
+quiet,0,1719,1732,Fern,Juniper,2,5,Shared chores
+quiet,0,1725,1735,Alder,Gale,0,3,Shared chores
+quiet,0,1740,1749,Briar,Iris,0,7,Shared chores
+quiet,0,1777,1792,Elio,Holly,1,3,Shared chores
+quiet,0,1785,1797,Clover,Dara,0,10,Shared chores
+quiet,1,24,35,Pip,Sage,0,0,Meet a new neighbor
+quiet,1,35,49,Nell,Quinn,0,0,Meet a new neighbor
+quiet,1,41,55,Moss,Thyme,0,0,Meet a new neighbor
+quiet,1,97,111,Pip,Reed,0,0,Meet a new neighbor
+quiet,1,104,116,Moss,Oren,0,0,Meet a new neighbor
+quiet,1,267,278,Oren,Thyme,0,1,Shared chores
+quiet,1,272,286,Pip,Quinn,0,1,Shared chores
+quiet,1,334,347,Nell,Reed,0,1,Shared chores
+quiet,1,340,354,Kit,Sage,0,4,Shared chores
+quiet,1,346,359,Linden,Moss,0,1,Shared chores
+quiet,1,406,418,Kit,Oren,0,3,Shared chores
+quiet,1,557,575,Moss,Thyme,1,1,Shared chores
+quiet,1,604,617,Linden,Oren,0,1,Shared chores
+quiet,1,650,665,Reed,Sage,0,4,Shared chores
+quiet,1,651,663,Kit,Moss,0,1,Shared chores
+quiet,1,673,688,Quinn,Thyme,0,1,Shared chores
+quiet,1,728,738,Linden,Moss,1,1,Shared chores
+quiet,1,833,847,Oren,Reed,0,7,Shared chores
+quiet,1,849,862,Kit,Quinn,0,3,Shared chores
+quiet,1,854,868,Pip,Sage,1,0,Catch up again
+quiet,1,868,880,Moss,Thyme,2,2,Shared chores
+quiet,1,916,930,Kit,Pip,0,4,Shared chores
+quiet,1,945,958,Linden,Nell,0,6,Shared chores
+quiet,1,980,994,Oren,Sage,0,5,Shared chores
+quiet,1,1000,1016,Pip,Quinn,1,2,Shared chores
+quiet,1,1121,1138,Kit,Nell,0,2,Shared chores
+quiet,1,1133,1149,Oren,Thyme,1,4,Shared chores
+quiet,1,1155,1167,Moss,Quinn,0,4,Shared chores
+quiet,1,1176,1189,Linden,Reed,0,3,Shared chores
+quiet,1,1221,1234,Kit,Pip,1,4,Shared chores
+quiet,1,1297,1310,Pip,Quinn,2,2,Shared chores
+quiet,1,1405,1420,Reed,Sage,1,6,Shared chores
+quiet,1,1428,1442,Nell,Pip,0,4,Shared chores
+quiet,1,1439,1451,Linden,Oren,1,4,Shared chores
+quiet,1,1451,1463,Kit,Moss,1,3,Shared chores
+quiet,1,1500,1516,Quinn,Reed,0,6,Shared chores
+quiet,1,1522,1534,Kit,Linden,0,1,Shared chores
+quiet,1,1569,1581,Moss,Thyme,3,2,Shared chores
+quiet,1,1695,1707,Oren,Reed,1,18,Shared chores
+quiet,1,1709,1727,Kit,Thyme,0,6,Shared chores
+quiet,1,1721,1736,Moss,Nell,0,5,Shared chores
+quiet,1,1774,1788,Kit,Oren,1,8,Shared chores
+quiet,2,46,57,Bay,Corin,0,0,Meet a new neighbor
+quiet,2,48,58,Dawn,Elm,0,0,A familiar face
+quiet,2,49,59,Vale,Ash,0,1,Shared chores
+quiet,2,101,115,Yarrow,Zinnia,0,0,A familiar face
+quiet,2,161,173,Vale,Wren,0,1,Shared chores
+quiet,2,261,275,Vale,Corin,0,2,Shared chores
+quiet,2,270,281,Ash,Bay,0,0,A familiar face
+quiet,2,279,297,Una,Yarrow,0,0,Meet a new neighbor
+quiet,2,286,299,Wren,Elm,0,0,Meet a new neighbor
+quiet,2,313,323,Zinnia,Dawn,0,1,Shared chores
+quiet,2,333,347,Ash,Corin,0,0,Meet a new neighbor
+quiet,2,405,419,Vale,Elm,0,2,Shared chores
+quiet,2,447,459,Yarrow,Zinnia,1,1,Shared chores
+quiet,2,547,560,Bay,Corin,1,1,Shared chores
+quiet,2,565,576,Vale,Yarrow,0,6,Shared chores
+quiet,2,583,596,Wren,Zinnia,0,4,Shared chores
+quiet,2,604,618,Ash,Dawn,0,1,Shared chores
+quiet,2,644,655,Una,Bay,0,3,Shared chores
+quiet,2,657,669,Yarrow,Elm,0,7,Shared chores
+quiet,2,696,711,Una,Ash,0,10,Shared chores
+quiet,2,868,879,Corin,Elm,0,0,Meet a new neighbor
+quiet,2,887,901,Wren,Dawn,0,11,Shared chores
+quiet,2,931,943,Una,Vale,0,2,Shared chores
+quiet,2,934,947,Yarrow,Bay,0,6,Shared chores
+quiet,2,1028,1041,Wren,Bay,0,5,Shared chores
+quiet,2,1129,1142,Ash,Corin,1,3,Shared chores
+quiet,2,1145,1156,Bay,Dawn,0,4,Shared chores
+quiet,2,1149,1162,Una,Wren,0,4,Shared chores
+quiet,2,1152,1166,Yarrow,Zinnia,2,1,Shared chores
+quiet,2,1192,1203,Vale,Ash,1,5,Shared chores
+quiet,2,1234,1245,Wren,Bay,1,6,Shared chores
+quiet,2,1236,1248,Una,Elm,0,3,Shared chores
+quiet,2,1314,1329,Wren,Elm,1,1,Shared chores
+quiet,2,1407,1420,Zinnia,Corin,0,6,Shared chores
+quiet,2,1428,1446,Yarrow,Elm,1,13,Shared chores
+quiet,2,1441,1452,Vale,Wren,1,4,Shared chores
+quiet,2,1465,1479,Ash,Dawn,1,5,Shared chores
+quiet,2,1503,1517,Wren,Corin,0,8,Shared chores
+quiet,2,1506,1519,Una,Bay,1,7,Shared chores
+quiet,2,1608,1622,Ash,Bay,1,3,Shared chores
+quiet,2,1662,1673,Yarrow,Zinnia,3,1,Shared chores
+quiet,2,1701,1714,Vale,Corin,1,5,Shared chores
+quiet,2,1718,1730,Una,Ash,1,23,Shared chores
+quiet,2,1728,1741,Dawn,Elm,1,7,Shared chores
+quiet,2,1737,1749,Zinnia,Bay,0,7,Shared chores
+quiet,3,28,38,Flint,Robin,0,0,Meet a new neighbor
+quiet,3,39,52,Ivy,Jade,0,0,Meet a new neighbor
+quiet,3,46,59,Olive,Willow,0,0,Meet a new neighbor
+quiet,3,52,67,Maple,Poppy,0,0,Meet a new neighbor
+quiet,3,106,119,Flint,Ivy,0,0,Meet a new neighbor
+quiet,3,263,274,Olive,Robin,0,1,Shared chores
+quiet,3,278,292,Flint,Maple,0,3,Shared chores
+quiet,3,286,299,Ivy,Willow,0,0,Meet a new neighbor
+quiet,3,312,322,Hazel,Jade,0,1,Shared chores
+quiet,3,356,367,Maple,Olive,0,0,A familiar face
+quiet,3,389,400,Flint,Robin,1,1,Shared chores
+quiet,3,448,459,Hazel,Olive,0,1,Shared chores
+quiet,3,547,564,Ivy,Robin,0,2,Shared chores
+quiet,3,550,563,Lark,Willow,0,7,Shared chores
+quiet,3,571,583,Jade,Maple,0,0,Meet a new neighbor
+quiet,3,576,587,Flint,Hazel,0,2,Shared chores
+quiet,3,648,662,Flint,Willow,0,1,Shared chores
+quiet,3,707,717,Lark,Robin,0,2,Shared chores
+quiet,3,745,755,Jade,Poppy,0,2,Shared chores
+quiet,3,826,837,Hazel,Willow,0,3,Shared chores
+quiet,3,852,864,Ivy,Poppy,0,8,Shared chores
+quiet,3,897,909,Jade,Robin,0,3,Shared chores
+quiet,3,918,933,Ivy,Lark,0,0,Meet a new neighbor
+quiet,3,935,946,Flint,Olive,0,2,Shared chores
+quiet,3,945,957,Hazel,Maple,0,8,Shared chores
+quiet,3,1148,1160,Maple,Willow,0,6,Shared chores
+quiet,3,1158,1170,Hazel,Lark,0,2,Shared chores
+quiet,3,1162,1173,Ivy,Jade,1,13,Shared chores
+quiet,3,1234,1245,Ivy,Lark,1,0,Catch up again
+quiet,3,1307,1317,Ivy,Willow,1,2,Shared chores
+quiet,3,1407,1422,Maple,Olive,1,5,Shared chores
+quiet,3,1411,1423,Ivy,Robin,1,11,Shared chores
+quiet,3,1428,1439,Lark,Willow,1,17,Shared chores
+quiet,3,1438,1451,Jade,Poppy,1,3,Shared chores
+quiet,3,1518,1529,Hazel,Poppy,0,2,Shared chores
+quiet,3,1542,1555,Flint,Robin,2,4,Shared chores
+quiet,3,1714,1727,Jade,Lark,0,4,Shared chores
+quiet,3,1722,1734,Maple,Willow,1,9,Shared chores
+quiet,3,1745,1756,Flint,Poppy,0,13,Shared chores
+quiet,3,1775,1789,Hazel,Olive,1,8,Shared chores
+rain,0,38,49,Alder,Juniper,0,0,Meet a new neighbor
+rain,0,41,55,Briar,Holly,0,0,Meet a new neighbor
+rain,0,48,58,Dara,Elio,0,0,A familiar face
+rain,0,258,269,Briar,Clover,0,2,Shared chores
+rain,0,271,283,Fern,Iris,0,0,Meet a new neighbor
+rain,0,316,333,Clover,Dara,0,1,Shared chores
+rain,0,324,338,Fern,Juniper,0,1,Shared chores
+rain,0,329,344,Alder,Gale,0,0,Meet a new neighbor
+rain,0,354,367,Elio,Holly,0,0,Meet a new neighbor
+rain,0,523,535,Iris,Juniper,0,0,A familiar face
+rain,0,538,551,Alder,Dara,0,2,Shared chores
+rain,0,553,570,Fern,Gale,0,5,Shared chores
+rain,0,573,591,Briar,Elio,0,1,Shared chores
+rain,0,595,609,Holly,Juniper,0,1,Shared chores
+rain,0,644,655,Alder,Gale,1,0,Catch up again
+rain,0,666,677,Holly,Iris,0,2,Shared chores
+rain,0,712,726,Briar,Clover,1,2,Shared chores
+rain,0,828,839,Alder,Elio,0,2,Shared chores
+rain,0,844,858,Briar,Gale,0,5,Shared chores
+rain,0,852,865,Dara,Iris,0,2,Shared chores
+rain,0,869,883,Clover,Juniper,0,3,Shared chores
+rain,0,958,970,Alder,Juniper,1,4,Shared chores
+rain,0,995,1013,Elio,Fern,0,6,Shared chores
+rain,0,1045,1056,Clover,Dara,1,2,Shared chores
+rain,0,1129,1146,Fern,Gale,1,8,Shared chores
+rain,0,1135,1145,Alder,Iris,0,0,Meet a new neighbor
+rain,0,1161,1173,Briar,Juniper,0,1,Shared chores
+rain,0,1206,1218,Dara,Elio,1,1,Shared chores
+rain,0,1210,1222,Clover,Holly,0,3,Shared chores
+rain,0,1408,1420,Gale,Iris,0,8,Shared chores
+rain,0,1418,1428,Alder,Juniper,2,4,Shared chores
+rain,0,1435,1448,Briar,Fern,0,14,Shared chores
+rain,0,1444,1456,Clover,Elio,0,4,Shared chores
+rain,0,1502,1517,Iris,Juniper,1,1,Shared chores
+rain,0,1505,1517,Dara,Fern,0,8,Shared chores
+rain,0,1684,1696,Alder,Fern,0,3,Shared chores
+rain,0,1690,1702,Dara,Holly,0,7,Shared chores
+rain,0,1713,1727,Clover,Iris,0,18,Shared chores
+rain,0,1725,1736,Briar,Gale,1,17,Shared chores
+rain,1,24,35,Pip,Sage,0,0,Meet a new neighbor
+rain,1,35,49,Nell,Quinn,0,0,Meet a new neighbor
+rain,1,41,55,Moss,Thyme,0,0,Meet a new neighbor
+rain,1,97,111,Pip,Reed,0,0,Meet a new neighbor
+rain,1,104,116,Moss,Oren,0,0,Meet a new neighbor
+rain,1,152,167,Pip,Quinn,0,1,Shared chores
+rain,1,271,282,Quinn,Reed,0,0,Meet a new neighbor
+rain,1,285,299,Oren,Thyme,0,2,Shared chores
+rain,1,332,346,Reed,Sage,0,1,Shared chores
+rain,1,345,357,Kit,Linden,0,1,Shared chores
+rain,1,359,373,Pip,Thyme,0,0,Meet a new neighbor
+rain,1,408,420,Kit,Oren,0,2,Shared chores
+rain,1,408,419,Moss,Nell,0,0,Meet a new neighbor
+rain,1,554,569,Moss,Quinn,0,1,Shared chores
+rain,1,604,619,Linden,Reed,0,1,Shared chores
+rain,1,695,709,Kit,Reed,0,0,Meet a new neighbor
+rain,1,716,726,Quinn,Sage,0,0,Meet a new neighbor
+rain,1,730,741,Linden,Thyme,0,3,Shared chores
+rain,1,830,841,Nell,Reed,0,3,Shared chores
+rain,1,852,868,Kit,Pip,0,3,Shared chores
+rain,1,856,867,Sage,Thyme,0,2,Shared chores
+rain,1,880,891,Linden,Moss,0,5,Shared chores
+rain,1,899,913,Oren,Quinn,0,5,Shared chores
+rain,1,931,944,Kit,Thyme,0,2,Shared chores
+rain,1,975,987,Oren,Reed,0,11,Shared chores
+rain,1,996,1007,Nell,Sage,0,1,Shared chores
+rain,1,1119,1135,Kit,Linden,1,2,Shared chores
+rain,1,1131,1143,Nell,Quinn,1,6,Shared chores
+rain,1,1178,1194,Kit,Oren,1,3,Shared chores
+rain,1,1183,1196,Moss,Sage,0,9,Shared chores
+rain,1,1199,1212,Reed,Thyme,0,6,Shared chores
+rain,1,1253,1268,Linden,Oren,0,3,Shared chores
+rain,1,1304,1316,Moss,Pip,0,17,Shared chores
+rain,1,1415,1430,Kit,Quinn,0,5,Shared chores
+rain,1,1424,1437,Pip,Reed,1,1,Shared chores
+rain,1,1444,1455,Linden,Nell,0,11,Shared chores
+rain,1,1485,1496,Oren,Thyme,1,5,Shared chores
+rain,1,1494,1506,Pip,Sage,1,2,Shared chores
+rain,1,1606,1620,Linden,Quinn,0,11,Shared chores
+rain,1,1706,1718,Kit,Reed,1,3,Shared chores
+rain,1,1721,1734,Moss,Nell,1,1,Shared chores
+rain,1,1742,1753,Linden,Pip,0,1,Shared chores
+rain,1,1746,1758,Oren,Quinn,1,6,Shared chores
+rain,1,1753,1763,Sage,Thyme,1,4,Shared chores
+rain,1,1783,1799,Kit,Moss,0,1,Shared chores
+rain,2,45,56,Ash,Bay,0,0,A familiar face
+rain,2,48,59,Corin,Elm,0,0,Meet a new neighbor
+rain,2,49,58,Vale,Dawn,0,0,Meet a new neighbor
+rain,2,96,109,Yarrow,Zinnia,0,0,A familiar face
+rain,2,260,274,Zinnia,Elm,0,0,Meet a new neighbor
+rain,2,270,282,Una,Bay,0,0,Meet a new neighbor
+rain,2,327,342,Vale,Corin,0,1,Shared chores
+rain,2,331,343,Yarrow,Ash,0,0,Meet a new neighbor
+rain,2,351,364,Wren,Elm,0,0,Meet a new neighbor
+rain,2,368,380,Una,Dawn,0,2,Shared chores
+rain,2,447,459,Una,Zinnia,0,2,Shared chores
+rain,2,482,494,Ash,Corin,0,2,Shared chores
+rain,2,536,549,Ash,Bay,1,0,A familiar face
+rain,2,564,581,Dawn,Elm,0,1,Shared chores
+rain,2,573,585,Wren,Corin,0,2,Shared chores
+rain,2,583,599,Vale,Zinnia,0,1,Shared chores
+rain,2,626,640,Una,Bay,1,2,Shared chores
+rain,2,700,715,Una,Vale,0,5,Shared chores
+rain,2,837,851,Vale,Corin,1,1,Shared chores
+rain,2,863,877,Una,Yarrow,0,0,Meet a new neighbor
+rain,2,874,886,Bay,Dawn,0,3,Shared chores
+rain,2,898,912,Wren,Ash,0,2,Shared chores
+rain,2,931,944,Una,Elm,0,0,Meet a new neighbor
+rain,2,1011,1023,Yarrow,Bay,0,8,Shared chores
+rain,2,1134,1148,Una,Bay,2,4,Shared chores
+rain,2,1140,1155,Yarrow,Elm,0,10,Shared chores
+rain,2,1148,1162,Ash,Corin,1,5,Shared chores
+rain,2,1149,1161,Vale,Wren,0,6,Shared chores
+rain,2,1185,1199,Zinnia,Dawn,0,2,Shared chores
+rain,2,1218,1230,Una,Ash,0,13,Shared chores
+rain,2,1253,1264,Vale,Yarrow,0,8,Shared chores
+rain,2,1408,1420,Zinnia,Ash,0,8,Shared chores
+rain,2,1414,1427,Corin,Dawn,0,6,Shared chores
+rain,2,1435,1447,Una,Elm,1,0,Catch up again
+rain,2,1437,1448,Wren,Yarrow,0,3,Shared chores
+rain,2,1484,1497,Ash,Bay,2,3,Shared chores
+rain,2,1510,1524,Wren,Elm,1,2,Shared chores
+rain,2,1587,1598,Una,Dawn,1,5,Shared chores
+rain,2,1707,1719,Yarrow,Corin,0,4,Shared chores
+rain,2,1746,1756,Wren,Bay,0,12,Shared chores
+rain,2,1787,1798,Zinnia,Corin,0,14,Shared chores
+rain,3,28,38,Flint,Robin,0,0,Meet a new neighbor
+rain,3,39,52,Ivy,Jade,0,0,Meet a new neighbor
+rain,3,46,59,Olive,Willow,0,0,Meet a new neighbor
+rain,3,52,67,Maple,Poppy,0,0,Meet a new neighbor
+rain,3,95,110,Flint,Lark,0,0,Meet a new neighbor
+rain,3,162,175,Jade,Maple,0,0,Meet a new neighbor
+rain,3,252,264,Olive,Poppy,0,2,Shared chores
+rain,3,277,291,Flint,Ivy,0,0,Meet a new neighbor
+rain,3,283,295,Jade,Robin,0,0,Meet a new neighbor
+rain,3,292,307,Hazel,Maple,0,2,Shared chores
+rain,3,338,349,Lark,Willow,0,2,Shared chores
+rain,3,346,357,Flint,Olive,0,3,Shared chores
+rain,3,370,383,Ivy,Poppy,0,3,Shared chores
+rain,3,412,425,Hazel,Robin,0,0,Meet a new neighbor
+rain,3,441,453,Flint,Ivy,1,0,Catch up again
+rain,3,538,554,Lark,Maple,0,0,Meet a new neighbor
+rain,3,547,563,Ivy,Robin,0,7,Shared chores
+rain,3,565,578,Flint,Hazel,0,0,A familiar face
+rain,3,588,598,Jade,Poppy,0,2,Shared chores
+rain,3,598,612,Maple,Olive,0,2,Shared chores
+rain,3,623,637,Ivy,Willow,0,0,Meet a new neighbor
+rain,3,669,683,Flint,Maple,0,1,Shared chores
+rain,3,727,740,Poppy,Robin,0,3,Shared chores
+rain,3,820,831,Hazel,Olive,0,0,Meet a new neighbor
+rain,3,842,853,Jade,Maple,1,2,Shared chores
+rain,3,853,864,Flint,Ivy,2,0,Catch up again
+rain,3,870,884,Lark,Poppy,0,1,Shared chores
+rain,3,912,925,Robin,Willow,0,1,Shared chores
+rain,3,920,931,Flint,Olive,1,10,Shared chores
+rain,3,939,951,Ivy,Poppy,1,4,Shared chores
+rain,3,1113,1125,Flint,Willow,0,0,Meet a new neighbor
+rain,3,1155,1167,Hazel,Ivy,0,0,Meet a new neighbor
+rain,3,1242,1257,Flint,Lark,1,5,Shared chores
+rain,3,1378,1389,Maple,Poppy,1,3,Shared chores
+rain,3,1411,1424,Ivy,Robin,1,15,Shared chores
+rain,3,1434,1445,Lark,Willow,1,12,Shared chores
+rain,3,1448,1459,Flint,Poppy,0,8,Shared chores
+rain,3,1533,1544,Poppy,Robin,1,5,Shared chores
+rain,3,1579,1592,Flint,Maple,1,6,Shared chores
+rain,3,1703,1716,Ivy,Jade,1,14,Shared chores
+rain,3,1722,1733,Olive,Willow,1,0,Catch up again
+rain,3,1734,1745,Maple,Robin,0,7,Shared chores
+rain,3,1786,1799,Flint,Ivy,3,4,Shared chores

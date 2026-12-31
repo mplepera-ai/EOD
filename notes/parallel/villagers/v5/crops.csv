@@ -1,0 +1,25 @@
+case,ward,row,alert,carrier,start,delivered,farmer,took_over,finished,elapsed
+crops,West Ridge,1,44,Alder,44,58,Clover,61,72,28
+crops,West Ridge,2,47,Dara,58,77,Holly,79,97,50
+crops,East Orchard,1,44,Quinn,44,61,Kit,61,80,36
+crops,East Orchard,2,47,Moss,61,75,Nell,81,101,54
+crops,South Meadow,1,44,Bay,44,58,Dawn,61,80,36
+crops,South Meadow,2,47,Corin,58,77,Wren,80,99,52
+crops,River Bend,1,44,Maple,52,73,Flint,80,98,54
+crops,River Bend,2,47,Willow,81,98,Ivy,98,117,70
+combined,West Ridge,1,44,Alder,44,58,Clover,61,72,28
+combined,West Ridge,2,47,Dara,58,77,Holly,79,97,50
+combined,West Ridge,3,139,Elio,139,155,Alder,157,178,39
+combined,West Ridge,4,423,Alder,423,439,Gale,439,452,29
+combined,East Orchard,1,44,Quinn,44,61,Kit,61,80,36
+combined,East Orchard,2,47,Moss,61,75,Nell,81,101,54
+combined,East Orchard,3,472,Reed,472,490,Reed,490,503,31
+combined,East Orchard,4,742,Sage,742,756,Nell,760,771,29
+combined,South Meadow,1,44,Bay,44,58,Dawn,61,80,36
+combined,South Meadow,2,47,Corin,58,77,Wren,80,99,52
+combined,South Meadow,3,815,Zinnia,817,838,Ash,840,851,36
+combined,South Meadow,4,1069,Elm,1069,1085,Elm,1085,1098,29
+combined,River Bend,1,44,Maple,52,73,Flint,80,98,54
+combined,River Bend,2,47,Willow,81,98,Ivy,98,117,70
+combined,River Bend,3,1171,Robin,1182,1204,Olive,1209,1228,57
+combined,River Bend,4,1439,Flint,1439,1454,Jade,1454,1472,33

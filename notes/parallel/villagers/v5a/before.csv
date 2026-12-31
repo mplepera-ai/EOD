@@ -1,0 +1,4 @@
+tick,actor,name,decision,action,limit,walking_arrival,walking_detail,estimate,original_detail,receipt,actual_arrival,completed
+12,6,Alder,46,set_table,12,23,1.37 m/s    ·    Outbound   ·   Lease expired,,0.00 m/s    ·    Home,86,4,7
+12,20,Moss,58,rest,12,11,0.00 m/s    ·    At Destination   ·   Lease expired,,0.70 m/s    ·    In transit,93,5,8
+12,9,Dara,49,eat,12,12,0.00 m/s    ·    At Destination   ·   Lease expired,,0.70 m/s    ·    In transit,89,4,8

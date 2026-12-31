@@ -1,0 +1,278 @@
+case,tick,sequence,worker,event,task,decision,claim,receipt,effect,x_cm,z_cm,reason
+supply,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+supply,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+supply,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+supply,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+supply,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+supply,13,6,201,receipt,oak,1,701,802,cut,805,0,Tree 301 down. Three logs ready.
+supply,13,7,201,propose,pine,7,,,,805,0,Request a cut at tree 302 for shelter.
+supply,13,8,202,propose,oak_pair,8,,,,100,0,Request the load from tree 301.
+supply,15,9,201,accepted,pine,7,704,,,805,0,Confirmed. Walk to tree 302.
+supply,15,10,202,accepted,oak_pair,8,707,,,100,0,Confirmed for 2. Collect at tree 301.
+supply,18,11,201,arrived,pine,7,704,,,1000,195,At the cut. Work may start next tick.
+supply,20,12,201,receipt,pine,7,704,806,half,1000,195,Two strokes recorded. Two more to cut.
+supply,20,13,202,arrived,oak_pair,8,707,,,845,115,At the logs. Awaiting pickup.
+supply,21,14,202,receipt,oak_pair,8,707,809,pickup,845,115,Collected 2. Carry to the plot.
+supply,22,15,201,receipt,pine,7,704,807,cut,1000,195,Tree 302 down. Three logs ready.
+supply,22,16,201,wait,,16,,,,1000,195,Cutting is done. The carrier has the route.
+supply,27,17,202,arrived,oak_pair,8,707,,,285,365,At the plot. Waiting for the unload receipt.
+supply,28,18,202,receipt,oak_pair,8,707,810,deliver,285,365,The plot confirmed the load.
+supply,28,19,202,propose,oak_last,19,,,,285,365,Request the load from tree 301.
+supply,30,20,202,accepted,oak_last,19,709,,,285,365,Confirmed for 1. Collect at tree 301.
+supply,34,21,202,arrived,oak_last,19,709,,,845,115,At the logs. Awaiting pickup.
+supply,35,22,202,receipt,oak_last,19,709,814,pickup,845,115,Collected 1. Carry to the plot.
+supply,41,23,202,arrived,oak_last,19,709,,,285,365,At the plot. Waiting for the unload receipt.
+supply,42,24,202,receipt,oak_last,19,709,815,deliver,285,365,The plot confirmed the load.
+supply,42,25,202,propose,pine_pair,25,,,,285,365,Request the load from tree 302.
+supply,44,26,202,accepted,pine_pair,25,710,,,285,365,Confirmed for 2. Collect at tree 302.
+supply,49,27,202,arrived,pine_pair,25,710,,,945,385,At the logs. Awaiting pickup.
+supply,50,28,202,receipt,pine_pair,25,710,816,pickup,945,385,Collected 2. Carry to the plot.
+supply,56,29,202,arrived,pine_pair,25,710,,,285,365,At the plot. Waiting for the unload receipt.
+supply,57,30,202,receipt,pine_pair,25,710,817,deliver,285,365,The plot confirmed the load.
+supply,57,31,202,propose,pine_last,31,,,,285,365,Request the load from tree 302.
+supply,59,32,202,accepted,pine_last,31,711,,,285,365,Confirmed for 1. Collect at tree 302.
+supply,64,33,202,arrived,pine_last,31,711,,,945,385,At the logs. Awaiting pickup.
+supply,65,34,202,receipt,pine_last,31,711,818,pickup,945,385,Collected 1. Carry to the plot.
+supply,71,35,202,arrived,pine_last,31,711,,,285,365,At the plot. Waiting for the unload receipt.
+supply,72,36,202,receipt,pine_last,31,711,819,deliver,285,365,The plot confirmed the load.
+supply,72,37,201,wait,,37,,,,1000,195,All six logs are at the plot.
+supply,72,38,202,wait,,38,,,,285,365,All six logs are at the plot.
+last_log,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+last_log,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+last_log,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+last_log,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+last_log,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+last_log,13,6,201,receipt,oak,1,701,802,cut,805,0,Tree 301 down. Three logs ready.
+last_log,13,7,201,propose,pine,7,,,,805,0,Request a cut at tree 302 for shelter.
+last_log,13,8,202,propose,oak_pair,8,,,,100,0,Request the load from tree 301.
+last_log,15,9,201,accepted,pine,7,704,,,805,0,Confirmed. Walk to tree 302.
+last_log,15,10,202,accepted,oak_pair,8,707,,,100,0,Confirmed for 2. Collect at tree 301.
+last_log,18,11,201,arrived,pine,7,704,,,1000,195,At the cut. Work may start next tick.
+last_log,20,12,201,receipt,pine,7,704,806,half,1000,195,Two strokes recorded. Two more to cut.
+last_log,20,13,202,arrived,oak_pair,8,707,,,845,115,At the logs. Awaiting pickup.
+last_log,21,14,202,receipt,oak_pair,8,707,809,pickup,845,115,Collected 2. Carry to the plot.
+last_log,22,15,201,receipt,pine,7,704,807,cut,1000,195,Tree 302 down. Three logs ready.
+last_log,22,16,201,wait,,16,,,,1000,195,Cutting is done. The carrier has the route.
+last_log,27,17,202,arrived,oak_pair,8,707,,,285,365,At the plot. Waiting for the unload receipt.
+last_log,28,18,202,receipt,oak_pair,8,707,810,deliver,285,365,The plot confirmed the load.
+last_log,28,19,202,propose,oak_last,19,,,,285,365,Request the load from tree 301.
+last_log,30,20,202,accepted,oak_last,19,709,,,285,365,Confirmed for 1. Collect at tree 301.
+last_log,34,21,202,arrived,oak_last,19,709,,,845,115,At the logs. Awaiting pickup.
+last_log,35,22,202,receipt,oak_last,19,709,814,pickup,845,115,Collected 1. Carry to the plot.
+last_log,41,23,202,arrived,oak_last,19,709,,,285,365,At the plot. Waiting for the unload receipt.
+last_log,42,24,202,receipt,oak_last,19,709,815,deliver,285,365,The plot confirmed the load.
+last_log,42,25,202,propose,pine_pair,25,,,,285,365,Request the load from tree 302.
+last_log,44,26,202,accepted,pine_pair,25,710,,,285,365,Confirmed for 2. Collect at tree 302.
+last_log,49,27,202,arrived,pine_pair,25,710,,,945,385,At the logs. Awaiting pickup.
+last_log,50,28,202,receipt,pine_pair,25,710,816,pickup,945,385,Collected 2. Carry to the plot.
+last_log,56,29,202,arrived,pine_pair,25,710,,,285,365,At the plot. Waiting for the unload receipt.
+last_log,57,30,202,receipt,pine_pair,25,710,817,deliver,285,365,The plot confirmed the load.
+last_log,57,31,201,propose,access_a,31,,,,1000,195,"Ask to approach, without claiming the log."
+last_log,57,32,202,propose,access_b,32,,,,285,365,"Ask to approach, without claiming the log."
+last_log,59,33,201,accepted,access_a,31,712,,,1000,195,Approach only. Pickup still needs a claim.
+last_log,59,34,202,accepted,access_b,32,713,,,285,365,Approach only. Pickup still needs a claim.
+last_log,61,35,201,arrived,access_a,31,712,,,1110,300,At the stump. Wait for both approaches.
+last_log,64,36,202,arrived,access_b,32,713,,,945,385,At the stump. Wait for both approaches.
+last_log,64,37,201,propose,contender,37,,,,1110,300,At the stump. Request the one remaining log.
+last_log,64,38,202,propose,winner,38,,,,945,385,At the stump. Request the one remaining log.
+last_log,66,39,201,refused,contender,37,,,,1110,300,The carrier holds the last log. Stand down.
+last_log,66,40,202,accepted,winner,38,715,,,945,385,Confirmed for 1. Collect at tree 302.
+last_log,66,41,202,arrived,winner,38,715,,,945,385,At the logs. Awaiting pickup.
+last_log,67,42,202,receipt,winner,38,715,820,pickup,945,385,Collected 1. Carry to the plot.
+last_log,73,43,202,arrived,winner,38,715,,,285,365,At the plot. Waiting for the unload receipt.
+last_log,74,44,202,receipt,winner,38,715,821,deliver,285,365,The plot confirmed the load.
+last_log,74,45,202,wait,,45,,,,285,365,All six logs are at the plot.
+last_log,74,46,201,wait,,46,,,,1110,300,The carrier delivered the last log.
+meal,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+meal,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+meal,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+meal,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+meal,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+meal,11,6,201,interrupt,oak,1,701,,,805,0,Meal due. Release the cut first.
+meal,12,7,201,receipt,oak,1,701,803,release,805,0,Cut released. Two strokes stay recorded.
+meal,12,8,201,propose,supper,8,,,,805,0,A meal is due. Request the last portion.
+meal,14,9,201,accepted,supper,8,706,,,805,0,A place is held at the meal table.
+meal,21,10,201,arrived,supper,8,706,,,0,200,At the table. The meal comes first.
+meal,24,11,201,receipt,supper,8,706,808,meal,0,200,Meal confirmed.
+meal,24,12,201,propose,resume,12,,,,0,200,Meal finished. Reclaim the unfinished cut.
+meal,26,13,201,accepted,resume,12,702,,,0,200,Confirmed. Walk to tree 301.
+meal,33,14,201,arrived,resume,12,702,,,805,0,At the cut. Work may start next tick.
+meal,35,15,201,receipt,resume,12,702,804,cut,805,0,Tree 301 down. Three logs ready.
+meal,35,16,201,propose,pine,16,,,,805,0,Request a cut at tree 302 for shelter.
+meal,35,17,202,propose,oak_pair,17,,,,100,0,Request the load from tree 301.
+meal,37,18,201,accepted,pine,16,704,,,805,0,Confirmed. Walk to tree 302.
+meal,37,19,202,accepted,oak_pair,17,707,,,100,0,Confirmed for 2. Collect at tree 301.
+meal,40,20,201,arrived,pine,16,704,,,1000,195,At the cut. Work may start next tick.
+meal,42,21,201,receipt,pine,16,704,806,half,1000,195,Two strokes recorded. Two more to cut.
+meal,42,22,202,arrived,oak_pair,17,707,,,845,115,At the logs. Awaiting pickup.
+meal,43,23,202,receipt,oak_pair,17,707,809,pickup,845,115,Collected 2. Carry to the plot.
+meal,44,24,201,receipt,pine,16,704,807,cut,1000,195,Tree 302 down. Three logs ready.
+meal,44,25,201,wait,,25,,,,1000,195,Cutting is done. The carrier has the route.
+meal,49,26,202,arrived,oak_pair,17,707,,,285,365,At the plot. Waiting for the unload receipt.
+meal,50,27,202,receipt,oak_pair,17,707,810,deliver,285,365,The plot confirmed the load.
+meal,50,28,202,propose,oak_last,28,,,,285,365,Request the load from tree 301.
+meal,52,29,202,accepted,oak_last,28,709,,,285,365,Confirmed for 1. Collect at tree 301.
+meal,56,30,202,arrived,oak_last,28,709,,,845,115,At the logs. Awaiting pickup.
+meal,57,31,202,receipt,oak_last,28,709,814,pickup,845,115,Collected 1. Carry to the plot.
+meal,63,32,202,arrived,oak_last,28,709,,,285,365,At the plot. Waiting for the unload receipt.
+meal,64,33,202,receipt,oak_last,28,709,815,deliver,285,365,The plot confirmed the load.
+meal,64,34,202,propose,pine_pair,34,,,,285,365,Request the load from tree 302.
+meal,66,35,202,accepted,pine_pair,34,710,,,285,365,Confirmed for 2. Collect at tree 302.
+meal,71,36,202,arrived,pine_pair,34,710,,,945,385,At the logs. Awaiting pickup.
+meal,72,37,202,receipt,pine_pair,34,710,816,pickup,945,385,Collected 2. Carry to the plot.
+meal,78,38,202,arrived,pine_pair,34,710,,,285,365,At the plot. Waiting for the unload receipt.
+meal,79,39,202,receipt,pine_pair,34,710,817,deliver,285,365,The plot confirmed the load.
+meal,79,40,202,propose,pine_last,40,,,,285,365,Request the load from tree 302.
+meal,81,41,202,accepted,pine_last,40,711,,,285,365,Confirmed for 1. Collect at tree 302.
+meal,86,42,202,arrived,pine_last,40,711,,,945,385,At the logs. Awaiting pickup.
+meal,87,43,202,receipt,pine_last,40,711,818,pickup,945,385,Collected 1. Carry to the plot.
+meal,93,44,202,arrived,pine_last,40,711,,,285,365,At the plot. Waiting for the unload receipt.
+meal,94,45,202,receipt,pine_last,40,711,819,deliver,285,365,The plot confirmed the load.
+meal,94,46,201,wait,,46,,,,1000,195,All six logs are at the plot.
+meal,94,47,202,wait,,47,,,,285,365,All six logs are at the plot.
+rest,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+rest,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+rest,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+rest,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+rest,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+rest,13,6,201,receipt,oak,1,701,802,cut,805,0,Tree 301 down. Three logs ready.
+rest,13,7,201,propose,pine,7,,,,805,0,Request a cut at tree 302 for shelter.
+rest,13,8,202,propose,oak_rest,8,,,,100,0,Request the load from tree 301.
+rest,15,9,201,accepted,pine,7,704,,,805,0,Confirmed. Walk to tree 302.
+rest,15,10,202,accepted,oak_rest,8,708,,,100,0,Confirmed for 2. Collect at tree 301.
+rest,18,11,201,arrived,pine,7,704,,,1000,195,At the cut. Work may start next tick.
+rest,20,12,201,receipt,pine,7,704,806,half,1000,195,Two strokes recorded. Two more to cut.
+rest,20,13,202,arrived,oak_rest,8,708,,,845,115,At the logs. Awaiting pickup.
+rest,21,14,202,receipt,oak_rest,8,708,811,pickup,845,115,Collected 2. Carry to the plot.
+rest,21,15,202,break,oak_rest,8,708,,,845,115,Rest first. Take the load to the nearby mat.
+rest,22,16,201,receipt,pine,7,704,807,cut,1000,195,Tree 302 down. Three logs ready.
+rest,22,17,201,wait,,17,,,,1000,195,Cutting is done. The carrier has the route.
+rest,24,18,202,arrived,oak_rest,8,708,,,565,240,Rest is due. Keep both logs on the claim.
+rest,27,19,202,receipt,oak_rest,8,708,813,rest,565,240,Rest confirmed. Resume with the same load.
+rest,30,20,202,arrived,oak_rest,8,708,,,285,365,At the plot. Waiting for the unload receipt.
+rest,31,21,202,receipt,oak_rest,8,708,812,deliver,285,365,The plot confirmed the load.
+rest,31,22,202,propose,oak_last,22,,,,285,365,Request the load from tree 301.
+rest,33,23,202,accepted,oak_last,22,709,,,285,365,Confirmed for 1. Collect at tree 301.
+rest,37,24,202,arrived,oak_last,22,709,,,845,115,At the logs. Awaiting pickup.
+rest,38,25,202,receipt,oak_last,22,709,814,pickup,845,115,Collected 1. Carry to the plot.
+rest,44,26,202,arrived,oak_last,22,709,,,285,365,At the plot. Waiting for the unload receipt.
+rest,45,27,202,receipt,oak_last,22,709,815,deliver,285,365,The plot confirmed the load.
+rest,45,28,202,propose,pine_pair,28,,,,285,365,Request the load from tree 302.
+rest,47,29,202,accepted,pine_pair,28,710,,,285,365,Confirmed for 2. Collect at tree 302.
+rest,52,30,202,arrived,pine_pair,28,710,,,945,385,At the logs. Awaiting pickup.
+rest,53,31,202,receipt,pine_pair,28,710,816,pickup,945,385,Collected 2. Carry to the plot.
+rest,59,32,202,arrived,pine_pair,28,710,,,285,365,At the plot. Waiting for the unload receipt.
+rest,60,33,202,receipt,pine_pair,28,710,817,deliver,285,365,The plot confirmed the load.
+rest,60,34,202,propose,pine_last,34,,,,285,365,Request the load from tree 302.
+rest,62,35,202,accepted,pine_last,34,711,,,285,365,Confirmed for 1. Collect at tree 302.
+rest,67,36,202,arrived,pine_last,34,711,,,945,385,At the logs. Awaiting pickup.
+rest,68,37,202,receipt,pine_last,34,711,818,pickup,945,385,Collected 1. Carry to the plot.
+rest,74,38,202,arrived,pine_last,34,711,,,285,365,At the plot. Waiting for the unload receipt.
+rest,75,39,202,receipt,pine_last,34,711,819,deliver,285,365,The plot confirmed the load.
+rest,75,40,201,wait,,40,,,,1000,195,All six logs are at the plot.
+rest,75,41,202,wait,,41,,,,285,365,All six logs are at the plot.
+shortage,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+shortage,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+shortage,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+shortage,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+shortage,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+shortage,13,6,201,receipt,oak,1,701,802,cut,805,0,Tree 301 down. Three logs ready.
+shortage,13,7,201,propose,empty,7,,,,805,0,Request a cut at tree 302 for shelter.
+shortage,13,8,202,propose,oak_pair,8,,,,100,0,Request the load from tree 301.
+shortage,15,9,201,refused,empty,7,,,,805,0,Tree 302 is unavailable. No more marked wood.
+shortage,15,10,202,accepted,oak_pair,8,707,,,100,0,Confirmed for 2. Collect at tree 301.
+shortage,20,11,202,arrived,oak_pair,8,707,,,845,115,At the logs. Awaiting pickup.
+shortage,21,12,202,receipt,oak_pair,8,707,809,pickup,845,115,Collected 2. Carry to the plot.
+shortage,27,13,202,arrived,oak_pair,8,707,,,285,365,At the plot. Waiting for the unload receipt.
+shortage,28,14,202,receipt,oak_pair,8,707,810,deliver,285,365,The plot confirmed the load.
+shortage,28,15,202,propose,oak_last,15,,,,285,365,Request the load from tree 301.
+shortage,30,16,202,accepted,oak_last,15,709,,,285,365,Confirmed for 1. Collect at tree 301.
+shortage,34,17,202,arrived,oak_last,15,709,,,845,115,At the logs. Awaiting pickup.
+shortage,35,18,202,receipt,oak_last,15,709,814,pickup,845,115,Collected 1. Carry to the plot.
+shortage,41,19,202,arrived,oak_last,15,709,,,285,365,At the plot. Waiting for the unload receipt.
+shortage,42,20,202,receipt,oak_last,15,709,815,deliver,285,365,The plot confirmed the load.
+shortage,42,21,202,wait,,21,,,,285,365,No loose timber offered. Wait for supply.
+blocked,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+blocked,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+blocked,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+blocked,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+blocked,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+blocked,13,6,201,receipt,oak,1,701,802,cut,805,0,Tree 301 down. Three logs ready.
+blocked,13,7,201,propose,pine,7,,,,805,0,Request a cut at tree 302 for shelter.
+blocked,13,8,202,propose,oak_pair,8,,,,100,0,Request the load from tree 301.
+blocked,15,9,201,accepted,pine,7,704,,,805,0,Confirmed. Walk to tree 302.
+blocked,15,10,202,accepted,oak_pair,8,707,,,100,0,Confirmed for 2. Collect at tree 301.
+blocked,18,11,201,arrived,pine,7,704,,,1000,195,At the cut. Work may start next tick.
+blocked,20,12,201,receipt,pine,7,704,806,half,1000,195,Two strokes recorded. Two more to cut.
+blocked,20,13,202,arrived,oak_pair,8,707,,,845,115,At the logs. Awaiting pickup.
+blocked,21,14,202,receipt,oak_pair,8,707,809,pickup,845,115,Collected 2. Carry to the plot.
+blocked,22,15,201,receipt,pine,7,704,807,cut,1000,195,Tree 302 down. Three logs ready.
+blocked,22,16,201,wait,,16,,,,1000,195,Cutting is done. The carrier has the route.
+blocked,24,17,202,blocked,oak_pair,8,707,,,637,207,Keep the load here. The plot path is blocked.
+blocked,28,18,202,reopened,oak_pair,8,707,,,533,254,The path is clear. Resumed with both logs.
+blocked,31,19,202,arrived,oak_pair,8,707,,,285,365,At the plot. Waiting for the unload receipt.
+blocked,32,20,202,receipt,oak_pair,8,707,810,deliver,285,365,The plot confirmed the load.
+blocked,32,21,202,propose,oak_last,21,,,,285,365,Request the load from tree 301.
+blocked,34,22,202,accepted,oak_last,21,709,,,285,365,Confirmed for 1. Collect at tree 301.
+blocked,38,23,202,arrived,oak_last,21,709,,,845,115,At the logs. Awaiting pickup.
+blocked,39,24,202,receipt,oak_last,21,709,814,pickup,845,115,Collected 1. Carry to the plot.
+blocked,45,25,202,arrived,oak_last,21,709,,,285,365,At the plot. Waiting for the unload receipt.
+blocked,46,26,202,receipt,oak_last,21,709,815,deliver,285,365,The plot confirmed the load.
+blocked,46,27,202,propose,pine_pair,27,,,,285,365,Request the load from tree 302.
+blocked,48,28,202,accepted,pine_pair,27,710,,,285,365,Confirmed for 2. Collect at tree 302.
+blocked,53,29,202,arrived,pine_pair,27,710,,,945,385,At the logs. Awaiting pickup.
+blocked,54,30,202,receipt,pine_pair,27,710,816,pickup,945,385,Collected 2. Carry to the plot.
+blocked,60,31,202,arrived,pine_pair,27,710,,,285,365,At the plot. Waiting for the unload receipt.
+blocked,61,32,202,receipt,pine_pair,27,710,817,deliver,285,365,The plot confirmed the load.
+blocked,61,33,202,propose,pine_last,33,,,,285,365,Request the load from tree 302.
+blocked,63,34,202,accepted,pine_last,33,711,,,285,365,Confirmed for 1. Collect at tree 302.
+blocked,68,35,202,arrived,pine_last,33,711,,,945,385,At the logs. Awaiting pickup.
+blocked,69,36,202,receipt,pine_last,33,711,818,pickup,945,385,Collected 1. Carry to the plot.
+blocked,75,37,202,arrived,pine_last,33,711,,,285,365,At the plot. Waiting for the unload receipt.
+blocked,76,38,202,receipt,pine_last,33,711,819,deliver,285,365,The plot confirmed the load.
+blocked,76,39,201,wait,,39,,,,1000,195,All six logs are at the plot.
+blocked,76,40,202,wait,,40,,,,285,365,All six logs are at the plot.
+relief,0,1,201,propose,oak,1,,,,0,0,Request a cut at tree 301 for shelter.
+relief,0,2,202,wait,,2,,,,100,0,Waiting for cut timber from tree 301.
+relief,2,3,201,accepted,oak,1,701,,,0,0,Confirmed. Walk to tree 301.
+relief,9,4,201,arrived,oak,1,701,,,805,0,At the cut. Work may start next tick.
+relief,11,5,201,receipt,oak,1,701,801,half,805,0,Two strokes recorded. Two more to cut.
+relief,11,6,201,interrupt,oak,1,701,,,805,0,Leaving halfway. Request a relief worker.
+relief,12,7,201,receipt,oak,1,701,803,release,805,0,Cut released. Two strokes stay recorded.
+relief,12,8,202,propose,cover,8,,,,100,0,Cover the released cut. Two strokes remain.
+relief,14,9,202,accepted,cover,8,703,,,100,0,Confirmed. Walk to tree 301.
+relief,19,10,201,arrived,,1,,,,0,-145,Off shift. Waiting for cover to finish.
+relief,19,11,202,arrived,cover,8,703,,,805,0,At the cut. Work may start next tick.
+relief,21,12,202,receipt,cover,8,703,805,cut,805,0,Tree 301 down. Three logs ready.
+relief,21,13,202,propose,oak_pair,13,,,,805,0,Request the load from tree 301.
+relief,22,14,201,propose,pine,14,,,,0,-145,Request a cut at tree 302 for shelter.
+relief,23,15,202,accepted,oak_pair,13,707,,,805,0,Confirmed for 2. Collect at tree 301.
+relief,24,16,201,accepted,pine,14,704,,,0,-145,Confirmed. Walk to tree 302.
+relief,24,17,202,arrived,oak_pair,13,707,,,845,115,At the logs. Awaiting pickup.
+relief,25,18,202,receipt,oak_pair,13,707,809,pickup,845,115,Collected 2. Carry to the plot.
+relief,31,19,202,arrived,oak_pair,13,707,,,285,365,At the plot. Waiting for the unload receipt.
+relief,32,20,201,arrived,pine,14,704,,,1000,195,At the cut. Work may start next tick.
+relief,32,21,202,receipt,oak_pair,13,707,810,deliver,285,365,The plot confirmed the load.
+relief,32,22,202,propose,oak_last,22,,,,285,365,Request the load from tree 301.
+relief,34,23,201,receipt,pine,14,704,806,half,1000,195,Two strokes recorded. Two more to cut.
+relief,34,24,202,accepted,oak_last,22,709,,,285,365,Confirmed for 1. Collect at tree 301.
+relief,36,25,201,receipt,pine,14,704,807,cut,1000,195,Tree 302 down. Three logs ready.
+relief,36,26,201,wait,,26,,,,1000,195,Cutting is done. The carrier has the route.
+relief,38,27,202,arrived,oak_last,22,709,,,845,115,At the logs. Awaiting pickup.
+relief,39,28,202,receipt,oak_last,22,709,814,pickup,845,115,Collected 1. Carry to the plot.
+relief,45,29,202,arrived,oak_last,22,709,,,285,365,At the plot. Waiting for the unload receipt.
+relief,46,30,202,receipt,oak_last,22,709,815,deliver,285,365,The plot confirmed the load.
+relief,46,31,202,propose,pine_pair,31,,,,285,365,Request the load from tree 302.
+relief,48,32,202,accepted,pine_pair,31,710,,,285,365,Confirmed for 2. Collect at tree 302.
+relief,53,33,202,arrived,pine_pair,31,710,,,945,385,At the logs. Awaiting pickup.
+relief,54,34,202,receipt,pine_pair,31,710,816,pickup,945,385,Collected 2. Carry to the plot.
+relief,60,35,202,arrived,pine_pair,31,710,,,285,365,At the plot. Waiting for the unload receipt.
+relief,61,36,202,receipt,pine_pair,31,710,817,deliver,285,365,The plot confirmed the load.
+relief,61,37,202,propose,pine_last,37,,,,285,365,Request the load from tree 302.
+relief,63,38,202,accepted,pine_last,37,711,,,285,365,Confirmed for 1. Collect at tree 302.
+relief,68,39,202,arrived,pine_last,37,711,,,945,385,At the logs. Awaiting pickup.
+relief,69,40,202,receipt,pine_last,37,711,818,pickup,945,385,Collected 1. Carry to the plot.
+relief,75,41,202,arrived,pine_last,37,711,,,285,365,At the plot. Waiting for the unload receipt.
+relief,76,42,202,receipt,pine_last,37,711,819,deliver,285,365,The plot confirmed the load.
+relief,76,43,201,wait,,43,,,,1000,195,All six logs are at the plot.
+relief,76,44,202,wait,,44,,,,285,365,All six logs are at the plot.

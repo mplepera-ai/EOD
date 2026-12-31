@@ -1,0 +1,43 @@
+Godot 4.7.2.stable.official.ed1daf0bf with assertions on Linux x86_64, Python 3.12.16
+8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  godot
+Source at 8b9e45a1afb458a4ffd258de5107d405a62a8873
+f20fe1485bd6156893152b2df1c6a0e97f6500e4d23aa0c55e13bda0f224d5df  game/prototypes/eod_agents/panel.gd
+f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff  game/prototypes/eod_agents/first-home.json
+2fbd085f96789ace1293a21e277e4b0f70fd9f6116f93c3abf6ae69e3a8c840b  notes/parallel/villagers/inspect_v5a.gd
+0e8005e4c79e3d03972f4cf03daf12f81c06dc9f1a48c558f9c17197896b3926  notes/parallel/villagers/run-v5a.sh
+Only panel.gd changed under game since 5c7e46ba949e79049acea17599ab001ff9c2f716
+Unchanged V1 through V5 manifests and contents
+v1  22 checked
+v2  36 checked
+v3  30 checked
+v4  36 checked
+v5  35 checked
+46 deterministic outputs matched pinned files. See matched.sha256.
+
+Rendered HUD against headless. Both comparisons passed.
+fdb1f2dafd291adcd30e7f82ef02245240ed6dc72a6c2b52ed3cac0c51ad8784  base-final/inspection.csv
+d482ec46a54e1649005ef1a190c7d28ba669db523180ec7262d182e26c17e816  base-final/receipts.jsonl
+330c51b94ee17489e326623f502512767b162075340d23e23134403994a48fd3  base-final/original.jpg
+8c1d70250f8b56123ef97803c0c8bd3b4fbcff7a2feabc72268232f26cd37d65  final-mobile/inspection.csv
+d482ec46a54e1649005ef1a190c7d28ba669db523180ec7262d182e26c17e816  final-mobile/receipts.jsonl
+330c51b94ee17489e326623f502512767b162075340d23e23134403994a48fd3  final-mobile/original.jpg
+
+Raw V1 digests
+e0684debd18e41b3d0eb444a9339bb6c8e18c116258ebbc46efb2ae9ee81289d  quiet.csv
+446fb34765282cf7baa2d192ac3195d8cb30c18a95e8704c3e56a146c3383660  quiet.json
+8162f9f3bae82c0765f2c76783ced197576b9a0545c6fe13e61a86e33ccaca6b  rain.csv
+137d7fb92cff1ceb972b86a6bc95c31db9fac0f8efe6e781ccd9cdd9344db56e  rain.json
+Uncompressed traces. Each row matches both the pinned bytes and a fresh second run.
+422bff0a30901ae2cbadf257dfaf15c82fb6eefd842993ef27b0854f9ac161c8  v2/quiet-pairs.jsonl (replay)
+2f9afc241f7b9595bfaebff2c49b01abf99ddc3b4be9e77cf5c639c187338fcc  v2/rain-pairs.jsonl (replay)
+e8c853ed544c17c45e2c4ad860ea5ed5a29599f69e2594233fc94971be347ac1  v3/traces.jsonl (repeat)
+be3e8e0d653b05d73995d4404c2dc043525bc103fcf05b4eb5ac481e2b8267fd  v4/days.jsonl (repeat)
+9768df7b0c3d877dc4ff514fbabe16858c3da947c1bcc910b0d96277b68ca42e  v5/stress.jsonl (reverse)
+7778d8fbf2e296b76ed19542dc71962b8294a0f0be96937606355d6f7361fbce  v5/motion.csv (reverse)
+
+V5 all 32 trial digest lines, unchanged when reversing bids
+1852f6d38167bce714cfde2dab5310e16457a1fe322ee7d95ee6f19361da0f34  STRESS lines
+
+V5 independent balance replay
+BALANCES_OK 57632 boundaries, 7200 combined frames
+4495af9d0e0f0d35af746f8924e1b43ac8469365f82100a0f1b1327873314af1  balances.csv

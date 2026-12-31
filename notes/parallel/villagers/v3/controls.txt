@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CREW_UI_OK cases, click, seek, previous, next, 1x and 4x, replay, pause, return, priority

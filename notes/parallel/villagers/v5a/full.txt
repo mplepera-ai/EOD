@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INSPECT Alder @12  1.37 m/s    ·    Outbound   ·   Lease expired    receipt 86 @7
+INSPECT Moss @12  0.00 m/s    ·    At Destination   ·   Lease expired    receipt 93 @8
+INSPECT Dara @12  0.00 m/s    ·    At Destination   ·   Lease expired    receipt 89 @8
+INSPECTION_OK before · arrivals, receipts, pause, toggle, lookahead, end
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INSPECT Alder @12  1.37 m/s    ·    Outbound  Walking estimate · Late · limit 12 s  receipt 86 @7
+INSPECT Moss @12  0.00 m/s    ·    At Destination  Walking estimate · On time · 11 s  receipt 93 @8
+INSPECT Dara @12  0.00 m/s    ·    At Destination  Walking estimate · At expiry · 12 s  receipt 89 @8
+ROUTE quiet 4800 selections per view, 3124 active estimates, 2 pre-recall samples
+ROUTE rain 4800 selections per view, 3194 active estimates, 3 pre-recall samples
+INSPECTION_OK after · arrivals, receipts, pause, toggle, lookahead, end
+RECEIPTS_MATCH
+quiet.csv: OK
+quiet.json: OK
+rain.csv: OK
+rain.json: OK
+v1 MATCH 10
+v2 MATCH 12
+v3 MATCH 5
+v4 MATCH 11
+v5 MATCH 8
+9768df7b0c3d877dc4ff514fbabe16858c3da947c1bcc910b0d96277b68ca42e  v5/stress.jsonl
+9768df7b0c3d877dc4ff514fbabe16858c3da947c1bcc910b0d96277b68ca42e  reverse/stress.jsonl
+REVERSED_BIDS_MATCH
+FAIL: production gameplay shell runnable from project
+FAIL P1A3 Gameplay shell and boundaries (61 checks)
+SUMMARY groups=56 checks=5179 failures=1
+EXIT 1
+V5A_OK

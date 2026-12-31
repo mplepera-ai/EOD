@@ -1,0 +1,287 @@
+route,ward,id,name,service,due,booked,completed,duration,time_in_each_activity
+quiet,0,6,Alder,eat,0,19,27,27,Table full 19 / walk 4 / meal 4
+quiet,0,6,Alder,eat,60,83,93,33,productive 5 / walk 14 / rest 6 / Table full 4 / meal 4
+quiet,0,6,Alder,rest,432,446,458,26,walk 16 / meal 4 / rest 6
+quiet,0,6,Alder,rest,864,884,896,32,walk 13 / productive 9 / meal 4 / rest 6
+quiet,0,7,Briar,eat,0,23,29,29,Table full 23 / walk 2 / meal 4
+quiet,0,8,Clover,rest,72,80,98,26,productive 8 / walk 12 / rest 6
+quiet,0,8,Clover,rest,216,234,246,30,carry 2 / productive 3 / walk 15 / meal 4 / rest 6
+quiet,0,8,Clover,rest,444,454,469,25,productive 4 / carry 6 / walk 9 / rest 6
+quiet,0,8,Clover,rest,600,623,636,36,productive 11 / walk 15 / meal 4 / rest 6
+quiet,0,8,Clover,rest,1308,1321,1334,26,productive 1 / walk 15 / meal 4 / rest 6
+quiet,0,8,Clover,rest,1752,1773,1785,33,productive 9 / walk 13 / meal 4 / Mats full 1 / rest 6
+quiet,0,9,Dara,rest,948,968,979,31,carry 5 / productive 3 / walk 13 / meal 4 / rest 6
+quiet,0,9,Dara,rest,1320,1332,1344,24,walk 14 / meal 4 / rest 6
+quiet,0,9,Dara,rest,1512,1524,1536,24,walk 14 / meal 4 / rest 6
+quiet,0,10,Elio,eat,72,82,96,24,walk 12 / productive 8 / meal 4
+quiet,0,10,Elio,rest,972,988,999,27,productive 7 / walk 10 / meal 4 / rest 6
+quiet,0,10,Elio,rest,1752,1766,1777,25,productive 2 / walk 13 / meal 4 / rest 6
+quiet,0,11,Fern,rest,60,72,86,26,walk 16 / meal 4 / rest 6
+quiet,0,11,Fern,eat,780,791,805,25,walk 12 / productive 9 / meal 4
+quiet,0,11,Fern,rest,1476,1492,1504,28,productive 2 / walk 16 / meal 4 / rest 6
+quiet,0,12,Gale,rest,60,74,87,27,walk 17 / meal 4 / rest 6
+quiet,0,12,Gale,rest,360,372,385,25,walk 15 / meal 4 / rest 6
+quiet,0,12,Gale,rest,804,822,835,31,productive 6 / walk 15 / meal 4 / rest 6
+quiet,0,12,Gale,rest,960,971,985,25,productive 5 / carry 6 / walk 8 / rest 6
+quiet,0,12,Gale,eat,1176,1191,1203,27,walk 17 / rest 6 / meal 4
+quiet,0,12,Gale,rest,1248,1261,1272,24,walk 14 / meal 4 / rest 6
+quiet,0,12,Gale,rest,1752,1762,1779,27,walk 12 / productive 9 / rest 6
+quiet,0,13,Holly,eat,0,12,25,25,Table full 12 / walk 9 / meal 4
+quiet,0,13,Holly,eat,180,191,204,24,carry 8 / productive 3 / walk 9 / meal 4
+quiet,0,13,Holly,rest,192,204,216,24,walk 14 / meal 4 / rest 6
+quiet,0,14,Iris,eat,180,195,204,24,Table full 15 / walk 5 / meal 4
+quiet,0,14,Iris,rest,312,332,343,31,productive 7 / walk 14 / meal 4 / rest 6
+quiet,0,14,Iris,rest,576,589,602,26,productive 4 / walk 12 / meal 4 / rest 6
+quiet,0,14,Iris,rest,924,935,948,24,productive 11 / walk 7 / rest 6
+quiet,0,14,Iris,rest,1524,1543,1555,31,productive 10 / walk 11 / meal 4 / rest 6
+quiet,0,15,Juniper,eat,60,75,88,28,walk 18 / rest 6 / meal 4
+quiet,0,15,Juniper,rest,576,596,609,33,productive 8 / walk 15 / meal 4 / rest 6
+quiet,0,15,Juniper,rest,1032,1050,1065,33,productive 7 / walk 16 / meal 4 / rest 6
+quiet,0,15,Juniper,rest,1224,1236,1249,25,walk 15 / meal 4 / rest 6
+quiet,0,15,Juniper,rest,1356,1377,1389,33,carry 4 / productive 3 / walk 16 / meal 4 / rest 6
+quiet,1,19,Linden,rest,384,395,409,25,walk 9 / productive 10 / rest 6
+quiet,1,21,Nell,rest,420,435,448,28,productive 3 / walk 15 / meal 4 / rest 6
+quiet,1,21,Nell,eat,1152,1163,1176,24,productive 5 / carry 6 / walk 9 / meal 4
+quiet,1,21,Nell,rest,1248,1257,1274,26,productive 9 / walk 11 / rest 6
+quiet,1,21,Nell,rest,1608,1625,1638,30,productive 5 / walk 15 / meal 4 / rest 6
+quiet,1,22,Oren,rest,804,822,833,29,productive 7 / walk 12 / meal 4 / rest 6
+quiet,1,22,Oren,rest,1284,1295,1308,24,walk 8 / productive 10 / rest 6
+quiet,1,22,Oren,rest,1740,1755,1768,28,productive 3 / walk 15 / meal 4 / rest 6
+quiet,1,23,Pip,eat,0,11,24,24,Table full 11 / walk 9 / meal 4
+quiet,1,23,Pip,rest,888,906,916,28,productive 6 / walk 12 / meal 4 / rest 6
+quiet,1,24,Quinn,eat,120,131,144,24,carry 6 / productive 3 / Table full 2 / walk 9 / meal 4
+quiet,1,24,Quinn,rest,132,144,156,24,walk 14 / meal 4 / rest 6
+quiet,1,24,Quinn,rest,492,500,518,26,productive 8 / walk 12 / rest 6
+quiet,1,24,Quinn,eat,504,518,528,24,walk 14 / rest 6 / meal 4
+quiet,1,24,Quinn,eat,564,571,590,26,productive 7 / walk 15 / meal 4
+quiet,1,24,Quinn,rest,576,590,602,26,walk 16 / meal 4 / rest 6
+quiet,1,24,Quinn,eat,636,647,661,25,carry 8 / productive 3 / walk 10 / meal 4
+quiet,1,24,Quinn,rest,648,661,673,25,walk 15 / meal 4 / rest 6
+quiet,1,24,Quinn,rest,720,730,746,26,productive 10 / walk 10 / rest 6
+quiet,1,24,Quinn,rest,1464,1485,1500,36,productive 9 / walk 17 / meal 4 / rest 6
+quiet,1,24,Quinn,rest,1692,1702,1717,25,productive 10 / walk 9 / rest 6
+quiet,1,25,Reed,eat,120,142,151,31,productive 7 / walk 14 / rest 6 / meal 4
+quiet,1,25,Reed,eat,180,207,215,35,Table full 12 / walk 13 / rest 6 / meal 4
+quiet,1,26,Sage,eat,0,9,24,24,Table full 9 / walk 11 / meal 4
+quiet,1,26,Sage,rest,60,75,88,28,walk 16 / meal 4 / Mats full 2 / rest 6
+quiet,1,26,Sage,eat,744,758,768,24,walk 14 / rest 6 / meal 4
+quiet,1,26,Sage,rest,1440,1455,1468,28,productive 3 / walk 15 / meal 4 / rest 6
+quiet,1,27,Thyme,eat,312,323,336,24,walk 11 / productive 9 / meal 4
+quiet,1,27,Thyme,rest,612,623,636,24,walk 8 / productive 10 / rest 6
+quiet,1,27,Thyme,rest,1764,1775,1788,24,walk 8 / productive 10 / rest 6
+quiet,2,30,Una,eat,0,16,27,27,Table full 16 / walk 7 / meal 4
+quiet,2,30,Una,eat,60,76,87,27,productive 1 / walk 16 / rest 6 / meal 4
+quiet,2,30,Una,rest,600,612,626,26,productive 1 / walk 15 / meal 4 / rest 6
+quiet,2,30,Una,rest,672,683,696,24,walk 14 / meal 4 / rest 6
+quiet,2,30,Una,rest,972,984,998,26,walk 16 / meal 4 / rest 6
+quiet,2,30,Una,rest,1104,1117,1128,24,productive 1 / walk 13 / meal 4 / rest 6
+quiet,2,30,Una,rest,1464,1475,1488,24,walk 14 / meal 4 / rest 6
+quiet,2,30,Una,rest,1764,1777,1790,26,walk 16 / meal 4 / rest 6
+quiet,2,31,Vale,eat,0,24,31,31,Table full 24 / walk 3 / meal 4
+quiet,2,31,Vale,rest,1236,1253,1264,28,productive 4 / walk 14 / meal 4 / rest 6
+quiet,2,32,Wren,eat,0,20,29,29,Table full 20 / walk 5 / meal 4
+quiet,2,33,Yarrow,rest,60,72,86,26,walk 16 / meal 4 / rest 6
+quiet,2,33,Yarrow,eat,420,431,445,25,walk 12 / productive 9 / meal 4
+quiet,2,33,Yarrow,rest,468,474,493,25,productive 6 / walk 13 / rest 6
+quiet,2,33,Yarrow,eat,684,699,712,28,walk 18 / rest 6 / meal 4
+quiet,2,33,Yarrow,rest,816,834,844,28,productive 7 / walk 11 / meal 4 / rest 6
+quiet,2,33,Yarrow,rest,1200,1219,1231,31,productive 8 / walk 13 / meal 4 / rest 6
+quiet,2,34,Zinnia,rest,60,79,92,32,walk 16 / meal 4 / Mats full 6 / rest 6
+quiet,2,34,Zinnia,rest,1008,1023,1036,28,walk 18 / meal 4 / rest 6
+quiet,2,34,Zinnia,rest,1440,1453,1466,26,walk 16 / meal 4 / rest 6
+quiet,2,35,Ash,rest,372,384,396,24,walk 14 / meal 4 / rest 6
+quiet,2,35,Ash,rest,864,882,894,30,productive 7 / walk 13 / meal 4 / rest 6
+quiet,2,35,Ash,rest,1308,1326,1338,30,productive 8 / walk 12 / meal 4 / rest 6
+quiet,2,35,Ash,rest,1656,1667,1680,24,productive 11 / walk 7 / rest 6
+quiet,2,36,Bay,eat,0,14,25,25,Table full 14 / walk 7 / meal 4
+quiet,2,36,Bay,rest,288,297,312,24,productive 9 / walk 9 / rest 6
+quiet,2,37,Corin,rest,1032,1052,1064,32,carry 5 / productive 3 / walk 14 / meal 4 / rest 6
+quiet,2,37,Corin,rest,1164,1181,1193,29,productive 3 / walk 16 / meal 4 / rest 6
+quiet,2,37,Corin,rest,1464,1475,1491,27,productive 11 / walk 10 / rest 6
+quiet,2,37,Corin,rest,1548,1561,1574,26,walk 16 / meal 4 / rest 6
+quiet,2,37,Corin,rest,1620,1633,1646,26,walk 16 / meal 4 / rest 6
+quiet,2,38,Dawn,rest,396,410,421,25,walk 15 / meal 4 / rest 6
+quiet,2,38,Dawn,rest,1368,1380,1392,24,walk 14 / meal 4 / rest 6
+quiet,2,39,Elm,eat,312,324,338,26,walk 12 / productive 9 / Table full 1 / meal 4
+quiet,2,39,Elm,rest,624,633,648,24,productive 9 / walk 9 / rest 6
+quiet,2,39,Elm,rest,960,972,984,24,walk 14 / meal 4 / rest 6
+quiet,2,39,Elm,rest,1212,1224,1236,24,walk 14 / meal 4 / rest 6
+quiet,2,39,Elm,rest,1560,1569,1584,24,productive 9 / walk 9 / rest 6
+quiet,3,42,Flint,eat,0,17,26,26,Table full 17 / walk 5 / meal 4
+quiet,3,42,Flint,rest,1284,1305,1316,32,carry 7 / productive 3 / walk 12 / meal 4 / rest 6
+quiet,3,43,Hazel,eat,0,23,30,30,Table full 23 / walk 3 / meal 4
+quiet,3,43,Hazel,rest,60,73,86,26,walk 16 / meal 4 / rest 6
+quiet,3,43,Hazel,rest,396,405,420,24,productive 9 / walk 9 / rest 6
+quiet,3,43,Hazel,rest,612,631,642,30,carry 3 / productive 3 / walk 14 / meal 4 / rest 6
+quiet,3,43,Hazel,rest,1188,1210,1221,33,carry 6 / productive 3 / walk 14 / meal 4 / rest 6
+quiet,3,43,Hazel,rest,1476,1486,1501,25,productive 10 / walk 9 / rest 6
+quiet,3,44,Ivy,eat,0,17,26,26,Table full 17 / walk 5 / meal 4
+quiet,3,44,Ivy,rest,1176,1186,1202,26,walk 11 / productive 9 / rest 6
+quiet,3,44,Ivy,rest,1260,1282,1293,33,carry 7 / productive 3 / walk 13 / meal 4 / rest 6
+quiet,3,44,Ivy,rest,1752,1769,1781,29,productive 8 / walk 8 / meal 4 / Mats full 3 / rest 6
+quiet,3,45,Jade,eat,120,145,153,33,productive 2 / Table full 10 / walk 11 / rest 6 / meal 4
+quiet,3,45,Jade,rest,792,809,820,28,productive 8 / walk 10 / meal 4 / rest 6
+quiet,3,45,Jade,rest,1272,1292,1303,31,walk 12 / productive 9 / meal 4 / rest 6
+quiet,3,45,Jade,rest,1668,1679,1692,24,productive 11 / walk 7 / rest 6
+quiet,3,46,Lark,rest,60,79,92,32,productive 5 / walk 15 / meal 4 / Mats full 2 / rest 6
+quiet,3,46,Lark,rest,504,517,530,26,walk 16 / meal 4 / rest 6
+quiet,3,46,Lark,rest,648,659,672,24,walk 14 / meal 4 / rest 6
+quiet,3,46,Lark,rest,720,731,745,25,walk 9 / productive 10 / rest 6
+quiet,3,46,Lark,rest,876,888,901,25,walk 15 / meal 4 / rest 6
+quiet,3,46,Lark,rest,1188,1198,1214,26,productive 10 / walk 10 / rest 6
+quiet,3,46,Lark,eat,1200,1214,1225,25,walk 15 / rest 6 / meal 4
+quiet,3,46,Lark,rest,1272,1289,1302,30,productive 5 / walk 15 / meal 4 / rest 6
+quiet,3,46,Lark,rest,1464,1485,1498,34,productive 9 / walk 15 / meal 4 / rest 6
+quiet,3,47,Maple,rest,96,107,124,28,walk 13 / productive 9 / rest 6
+quiet,3,47,Maple,rest,516,538,550,34,productive 4 / carry 6 / walk 14 / meal 4 / rest 6
+quiet,3,47,Maple,eat,972,987,996,24,productive 1 / walk 13 / rest 6 / meal 4
+quiet,3,47,Maple,rest,1044,1058,1069,25,walk 15 / meal 4 / rest 6
+quiet,3,47,Maple,rest,1236,1248,1260,24,walk 14 / meal 4 / rest 6
+quiet,3,48,Olive,eat,852,863,876,24,walk 11 / productive 9 / meal 4
+quiet,3,48,Olive,rest,1164,1180,1192,28,productive 5 / walk 13 / meal 4 / rest 6
+quiet,3,48,Olive,rest,1236,1254,1266,30,walk 18 / meal 4 / Mats full 2 / rest 6
+quiet,3,48,Olive,eat,1428,1439,1452,24,walk 11 / productive 9 / meal 4
+quiet,3,48,Olive,rest,1428,1452,1464,36,walk 17 / productive 9 / meal 4 / rest 6
+quiet,3,49,Poppy,rest,204,220,230,26,productive 4 / walk 12 / meal 4 / rest 6
+quiet,3,50,Robin,eat,60,78,87,27,walk 17 / rest 6 / meal 4
+quiet,3,50,Robin,rest,672,683,699,27,walk 11 / productive 10 / rest 6
+quiet,3,50,Robin,rest,1236,1247,1263,27,walk 11 / productive 10 / rest 6
+quiet,3,50,Robin,eat,1248,1263,1272,24,walk 14 / rest 6 / meal 4
+quiet,3,50,Robin,eat,1440,1458,1466,26,walk 16 / rest 6 / meal 4
+rain,0,6,Alder,eat,0,19,27,27,Table full 19 / walk 4 / meal 4
+rain,0,6,Alder,eat,60,83,93,33,productive 5 / walk 14 / rest 6 / Table full 4 / meal 4
+rain,0,6,Alder,rest,360,380,392,32,walk 13 / productive 9 / meal 4 / rest 6
+rain,0,6,Alder,rest,1164,1182,1195,31,productive 7 / walk 10 / meal 4 / Mats full 4 / rest 6
+rain,0,7,Briar,eat,0,23,29,29,Table full 23 / walk 2 / meal 4
+rain,0,7,Briar,rest,1548,1566,1577,29,productive 8 / walk 11 / meal 4 / rest 6
+rain,0,8,Clover,rest,72,80,98,26,productive 8 / walk 12 / rest 6
+rain,0,8,Clover,rest,216,231,243,27,productive 2 / walk 15 / meal 4 / rest 6
+rain,0,8,Clover,rest,600,612,625,25,walk 15 / meal 4 / rest 6
+rain,0,8,Clover,rest,684,693,708,24,productive 9 / walk 9 / rest 6
+rain,0,8,Clover,rest,1092,1104,1117,25,walk 15 / meal 4 / rest 6
+rain,0,9,Dara,rest,576,594,607,31,productive 7 / walk 14 / meal 4 / rest 6
+rain,0,9,Dara,rest,1092,1112,1123,31,productive 9 / walk 12 / meal 4 / rest 6
+rain,0,9,Dara,rest,1596,1618,1629,33,carry 7 / productive 3 / walk 13 / meal 4 / rest 6
+rain,0,9,Dara,rest,1728,1740,1755,27,walk 17 / meal 4 / rest 6
+rain,0,10,Elio,eat,72,82,96,24,walk 12 / productive 8 / meal 4
+rain,0,10,Elio,rest,156,167,181,25,walk 9 / productive 10 / rest 6
+rain,0,10,Elio,rest,396,417,427,31,productive 9 / walk 12 / meal 4 / rest 6
+rain,0,10,Elio,rest,1032,1052,1063,31,productive 8 / walk 13 / meal 4 / rest 6
+rain,0,10,Elio,rest,1752,1766,1777,25,productive 5 / walk 10 / meal 4 / rest 6
+rain,0,11,Fern,rest,60,72,86,26,walk 16 / meal 4 / rest 6
+rain,0,11,Fern,eat,768,779,793,25,carry 8 / productive 3 / walk 10 / meal 4
+rain,0,11,Fern,rest,1476,1489,1503,27,walk 17 / meal 4 / rest 6
+rain,0,11,Fern,rest,1704,1712,1728,24,productive 8 / walk 10 / rest 6
+rain,0,12,Gale,rest,60,74,87,27,walk 17 / meal 4 / rest 6
+rain,0,12,Gale,rest,792,805,819,27,walk 17 / meal 4 / rest 6
+rain,0,12,Gale,rest,948,959,973,25,walk 9 / productive 10 / rest 6
+rain,0,12,Gale,rest,1248,1269,1280,32,carry 6 / productive 3 / walk 13 / meal 4 / rest 6
+rain,0,12,Gale,rest,1752,1762,1779,27,walk 12 / productive 9 / rest 6
+rain,0,12,Gale,eat,1764,1779,1788,24,walk 14 / rest 6 / meal 4
+rain,0,13,Holly,eat,0,12,25,25,Table full 12 / walk 9 / meal 4
+rain,0,13,Holly,rest,564,584,595,31,carry 5 / productive 3 / walk 13 / meal 4 / rest 6
+rain,0,13,Holly,rest,696,706,722,26,walk 11 / productive 9 / rest 6
+rain,0,13,Holly,rest,1056,1070,1081,25,productive 3 / walk 12 / meal 4 / rest 6
+rain,0,14,Iris,eat,180,195,204,24,Table full 15 / walk 5 / meal 4
+rain,0,14,Iris,rest,1380,1391,1404,24,walk 8 / productive 5 / carry 5 / rest 6
+rain,0,15,Juniper,eat,60,75,88,28,walk 18 / rest 6 / meal 4
+rain,0,15,Juniper,rest,624,646,658,34,walk 15 / productive 9 / meal 4 / rest 6
+rain,0,15,Juniper,eat,684,695,710,26,walk 13 / productive 9 / meal 4
+rain,0,15,Juniper,rest,1392,1404,1416,24,walk 14 / meal 4 / rest 6
+rain,1,18,Kit,rest,1752,1765,1777,25,walk 15 / meal 4 / rest 6
+rain,1,19,Linden,rest,384,395,409,25,walk 9 / productive 10 / rest 6
+rain,1,19,Linden,rest,912,925,938,26,productive 3 / walk 13 / meal 4 / rest 6
+rain,1,20,Moss,rest,900,914,926,26,productive 4 / walk 12 / meal 4 / rest 6
+rain,1,20,Moss,rest,1620,1634,1645,25,productive 2 / walk 13 / meal 4 / rest 6
+rain,1,20,Moss,rest,1752,1771,1781,29,productive 7 / walk 12 / meal 4 / rest 6
+rain,1,21,Nell,rest,1236,1256,1267,31,productive 10 / walk 11 / meal 4 / rest 6
+rain,1,21,Nell,rest,1752,1771,1785,33,productive 8 / walk 15 / meal 4 / rest 6
+rain,1,22,Oren,rest,444,466,477,33,walk 13 / productive 5 / carry 5 / meal 4 / rest 6
+rain,1,22,Oren,rest,1008,1020,1032,24,productive 6 / walk 8 / meal 4 / rest 6
+rain,1,23,Pip,eat,0,11,24,24,Table full 11 / walk 9 / meal 4
+rain,1,23,Pip,rest,888,907,918,30,productive 7 / walk 13 / meal 4 / rest 6
+rain,1,23,Pip,rest,1464,1483,1494,30,productive 7 / walk 13 / meal 4 / rest 6
+rain,1,24,Quinn,rest,288,298,313,25,productive 10 / walk 9 / rest 6
+rain,1,24,Quinn,eat,504,519,529,25,walk 15 / rest 6 / meal 4
+rain,1,24,Quinn,rest,576,596,609,33,walk 13 / productive 10 / meal 4 / rest 6
+rain,1,24,Quinn,eat,936,947,960,24,productive 11 / walk 9 / meal 4
+rain,1,24,Quinn,rest,948,960,973,25,walk 15 / meal 4 / rest 6
+rain,1,24,Quinn,rest,1176,1193,1206,30,productive 4 / walk 16 / meal 4 / rest 6
+rain,1,24,Quinn,rest,1248,1262,1275,27,walk 17 / meal 4 / rest 6
+rain,1,25,Reed,eat,120,142,151,31,productive 7 / walk 14 / rest 6 / meal 4
+rain,1,25,Reed,eat,180,209,219,39,Table full 14 / walk 15 / rest 6 / meal 4
+rain,1,25,Reed,rest,996,1014,1026,30,productive 8 / walk 12 / meal 4 / rest 6
+rain,1,25,Reed,rest,1368,1380,1394,26,productive 1 / walk 15 / meal 4 / rest 6
+rain,1,26,Sage,eat,0,9,24,24,Table full 9 / walk 11 / meal 4
+rain,1,26,Sage,rest,60,75,88,28,walk 16 / meal 4 / Mats full 2 / rest 6
+rain,1,26,Sage,rest,888,910,922,34,carry 6 / productive 3 / walk 15 / meal 4 / rest 6
+rain,1,26,Sage,rest,960,977,988,28,carry 2 / productive 3 / walk 13 / meal 4 / rest 6
+rain,1,26,Sage,rest,1536,1551,1564,28,productive 3 / walk 15 / meal 4 / rest 6
+rain,1,27,Thyme,rest,408,418,433,25,walk 10 / productive 9 / rest 6
+rain,1,27,Thyme,rest,1440,1451,1464,24,walk 8 / productive 10 / rest 6
+rain,2,30,Una,eat,0,16,27,27,Table full 16 / walk 7 / meal 4
+rain,2,30,Una,rest,60,80,93,33,productive 9 / walk 14 / meal 4 / rest 6
+rain,2,30,Una,rest,240,252,265,25,walk 15 / meal 4 / rest 6
+rain,2,30,Una,rest,600,612,625,25,productive 1 / walk 14 / meal 4 / rest 6
+rain,2,30,Una,rest,1104,1120,1133,29,productive 4 / walk 15 / meal 4 / rest 6
+rain,2,30,Una,rest,1476,1488,1501,25,walk 15 / meal 4 / rest 6
+rain,2,31,Vale,eat,0,24,31,31,Table full 24 / walk 3 / meal 4
+rain,2,31,Vale,rest,672,688,700,28,productive 5 / walk 13 / meal 4 / rest 6
+rain,2,32,Wren,eat,0,20,29,29,Table full 20 / walk 5 / meal 4
+rain,2,33,Yarrow,rest,420,425,444,24,productive 5 / walk 13 / rest 6
+rain,2,33,Yarrow,eat,768,778,796,28,walk 16 / productive 8 / meal 4
+rain,2,33,Yarrow,rest,960,973,988,28,walk 18 / meal 4 / rest 6
+rain,2,33,Yarrow,rest,1272,1281,1298,26,productive 9 / walk 11 / rest 6
+rain,2,33,Yarrow,eat,1476,1488,1500,24,walk 14 / rest 6 / meal 4
+rain,2,33,Yarrow,rest,1548,1560,1574,26,walk 16 / meal 4 / rest 6
+rain,2,34,Zinnia,rest,60,74,87,27,walk 17 / meal 4 / rest 6
+rain,2,34,Zinnia,rest,936,949,960,24,productive 1 / walk 13 / meal 4 / rest 6
+rain,2,34,Zinnia,rest,1452,1466,1479,27,productive 2 / walk 15 / meal 4 / rest 6
+rain,2,34,Zinnia,rest,1524,1536,1549,25,walk 15 / meal 4 / rest 6
+rain,2,35,Ash,rest,504,523,535,31,productive 8 / walk 13 / meal 4 / rest 6
+rain,2,35,Ash,rest,1452,1468,1480,28,productive 6 / walk 12 / meal 4 / rest 6
+rain,2,36,Bay,eat,0,14,25,25,Table full 14 / walk 7 / meal 4
+rain,2,36,Bay,eat,60,74,84,24,walk 12 / rest 6 / Table full 2 / meal 4
+rain,2,36,Bay,rest,288,297,312,24,productive 9 / walk 9 / rest 6
+rain,2,36,Bay,rest,1596,1613,1624,28,walk 8 / productive 10 / meal 4 / rest 6
+rain,2,37,Corin,rest,528,541,554,26,walk 16 / meal 4 / rest 6
+rain,2,37,Corin,rest,1236,1252,1265,29,productive 4 / walk 15 / meal 4 / rest 6
+rain,2,37,Corin,rest,1368,1380,1392,24,walk 14 / meal 4 / rest 6
+rain,2,38,Dawn,rest,960,974,987,27,walk 17 / meal 4 / rest 6
+rain,2,39,Elm,rest,456,472,484,28,carry 1 / productive 3 / walk 14 / meal 4 / rest 6
+rain,2,39,Elm,rest,624,633,648,24,productive 9 / walk 9 / rest 6
+rain,2,39,Elm,rest,900,921,931,31,productive 9 / walk 12 / meal 4 / rest 6
+rain,3,42,Flint,eat,0,17,26,26,Table full 17 / walk 5 / meal 4
+rain,3,43,Hazel,eat,0,23,30,30,Table full 23 / walk 3 / meal 4
+rain,3,43,Hazel,rest,612,628,639,27,productive 3 / walk 14 / meal 4 / rest 6
+rain,3,43,Hazel,rest,984,1002,1015,31,productive 7 / walk 14 / meal 4 / rest 6
+rain,3,43,Hazel,rest,1476,1489,1500,24,walk 14 / meal 4 / rest 6
+rain,3,44,Ivy,eat,0,17,26,26,Table full 17 / walk 5 / meal 4
+rain,3,44,Ivy,rest,1176,1185,1201,25,productive 9 / walk 10 / rest 6
+rain,3,44,Ivy,rest,1260,1275,1287,27,productive 4 / walk 13 / meal 4 / rest 6
+rain,3,45,Jade,eat,120,137,145,25,productive 2 / walk 11 / rest 6 / Table full 2 / meal 4
+rain,3,45,Jade,rest,1476,1492,1504,28,productive 4 / walk 12 / meal 4 / Mats full 2 / rest 6
+rain,3,45,Jade,rest,1668,1680,1692,24,productive 2 / walk 12 / meal 4 / rest 6
+rain,3,46,Lark,rest,60,71,85,25,walk 9 / productive 10 / rest 6
+rain,3,46,Lark,eat,60,85,95,35,walk 15 / productive 10 / rest 6 / meal 4
+rain,3,46,Lark,rest,144,155,171,27,walk 11 / productive 10 / rest 6
+rain,3,46,Lark,eat,180,199,205,25,productive 6 / Table full 13 / walk 2 / meal 4
+rain,3,46,Lark,rest,504,526,538,34,productive 10 / walk 14 / meal 4 / rest 6
+rain,3,46,Lark,rest,888,909,921,33,productive 10 / walk 13 / meal 4 / rest 6
+rain,3,46,Lark,rest,960,975,987,27,productive 4 / walk 13 / meal 4 / rest 6
+rain,3,46,Lark,rest,1260,1270,1285,25,productive 10 / walk 9 / rest 6
+rain,3,47,Maple,rest,96,103,120,24,productive 7 / walk 11 / rest 6
+rain,3,47,Maple,rest,384,397,409,25,walk 15 / meal 4 / rest 6
+rain,3,47,Maple,rest,1188,1197,1212,24,productive 9 / walk 9 / rest 6
+rain,3,47,Maple,rest,1464,1476,1488,24,walk 14 / meal 4 / rest 6
+rain,3,48,Olive,rest,1152,1165,1177,25,walk 15 / meal 4 / rest 6
+rain,3,49,Poppy,rest,276,296,306,30,productive 9 / walk 11 / meal 4 / rest 6
+rain,3,49,Poppy,rest,1032,1051,1061,29,productive 10 / walk 9 / meal 4 / rest 6
+rain,3,50,Robin,rest,60,73,87,27,walk 16 / meal 4 / Mats full 1 / rest 6
+rain,3,50,Robin,rest,672,683,699,27,walk 11 / productive 10 / rest 6
+rain,3,50,Robin,rest,888,894,912,24,productive 6 / walk 12 / rest 6
+rain,3,50,Robin,rest,1272,1283,1296,24,walk 14 / meal 4 / rest 6
+rain,3,50,Robin,rest,1428,1439,1457,29,walk 14 / productive 9 / rest 6
+rain,3,51,Willow,eat,312,327,338,26,walk 15 / rest 6 / Table full 1 / meal 4
+rain,3,51,Willow,rest,384,400,415,31,productive 5 / walk 16 / meal 4 / rest 6
+rain,3,51,Willow,rest,672,683,697,25,productive 11 / walk 8 / rest 6

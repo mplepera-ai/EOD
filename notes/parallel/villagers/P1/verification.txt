@@ -1,0 +1,346 @@
+P1 on 89278aa549dfec27b8ba89a89d0ba88dd37f68a5
+ASSERTIONS_OK 190 scripts
+
+[scope]
+v game/prototypes/eod_agents/choice_cases.gd 1 2 2 450ffeebc78b7f3ee7a9c3a4a0066b78ffe0ba3ddcc5317206075954f1bef150
+v game/prototypes/eod_agents/choice_probe.gd 14 40 40 a73abc23bc6f2dd23f577021d8eb61a7b1950723a91d98919af29ac9028cbfdc
+v game/prototypes/eod_agents/crew_probe.gd 30 39 39 8dfba95a9dc2a71d4471cd0dcb653187ab8ac30dee0b310d80e777d940ac4b99
+v game/prototypes/eod_agents/crisis_probe.gd 23 27 27 2ab0450780de3cc103d5fbcd4a8c1742c4f64a9f5b96aa40f093c7e39757c5cd
+v game/prototypes/eod_agents/crisis_run.gd 1 2 2 efa48d80634827f42117910dd68198ea8a465a2c1fa35d631f8b799754bfb1af
+v game/prototypes/eod_agents/crisis_yard.gd 3 6 6 91edc4e8414d2f84b0ca9e52c5a934c8e489ba9a84c8eea7b6b2b07de0eef42f
+v game/prototypes/eod_agents/day_probe.gd 12 13 13 309fd0c304316d35b456b500766b46a644a3ce4db65db14fcd2aba547a611a48
+v game/prototypes/eod_agents/day_run.gd 1 2 2 442596769df549f580973d679a8459cae6cef3c63d16bea743ddddfd12533fb0
+v game/prototypes/eod_agents/day_yard.gd 2 4 4 67232c9e7672009a47e069e368acdfb66a7918adaa291206207793384a43bd27
+v game/prototypes/eod_agents/inspector.gd 1 1 1 0632080fa8a0be697bd83436886c38e6450c93d6ebe52e611ddb75534a4466e1
+v game/prototypes/eod_agents/probe.gd 20 34 34 de239903e88a5d064e97694f07c89c7ac0d48f4bdc2409cff08ca5ed9e3d9ff3
+v game/prototypes/eod_agents/walker.gd 1 3 3 7f8d528618c1348a6fe2dd9e68e4bec3aaa36eca16fc3c82672e26c8dabd55dd
+
+[manifests]
+v 7b96eb8b3472c5b00e53ca0d7a4bf6a14c26632e 22 notes/parallel/villagers/v1/SHA256SUMS
+v 78acea6970698661c3a3b020ad3d356456bd2454 36 notes/parallel/villagers/v2/SHA256SUMS
+v 8181ccd179838ace8eb3191a9859ccf4a791ca7e 30 notes/parallel/villagers/v3/SHA256SUMS
+v cf31e93574df7321c06ffa6b7903e46204deb0c3 36 notes/parallel/villagers/v4/SHA256SUMS
+v 5c7e46ba949e79049acea17599ab001ff9c2f716 35 notes/parallel/villagers/v5/SHA256SUMS
+v 6aac170f87b72d141ebd61ed99a39e4f45848502 25 notes/parallel/villagers/v5a/SHA256SUMS
+
+[startups]
+v normal 3 41192d7af8d443a74308f0d2d1e76484a32d15d5c8674ea0d25e75692613e692
+v village 9 9c8c8155dbfa22682fdd368a7a3a488a1c11e86606d84712c41fef15fb4db0bd
+
+[startup.log]
+ASSERTIONS_OK 190 scripts
+working exit 0 STARTUP_OK profiles=8 fallback=1
+h1-working exit 0 H1_DONE
+failure-working exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+clean exit 0 STARTUP_OK profiles=8 fallback=1
+h1-clean exit 0 H1_DONE
+failure-clean exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+suppressed exit 0 STARTUP_OK profiles=8 fallback=1
+h1-suppressed exit 0 H1_DONE
+failure-suppressed exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+allocator exit 0 ALLOCATOR_OK profiles=8
+cards exit 0 CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory
+placement exit 0 PLACEMENT_OK services=5 probes=20 forged=4
+h3 exit 0 H3_DONE
+CORRECTION_OK
+
+[d1.log]
+scenario-write SCENARIO_OK
+scenario-read RESTART_OK drought
+forgeries FORGERIES_OK
+readback READBACK_OK
+clock CLOCK_OK
+faults FAULTS_OK
+storage-write STORAGE_OK
+storage-read RECOVERY_OK
+decision_commit checks=32 failures=0
+drought checks=160 failures=0
+drought_boundaries checks=134 failures=0
+dry_spell checks=115 failures=0
+power_input checks=9 failures=0
+powers checks=372 failures=0
+sacred_focus checks=122 failures=0
+settlement checks=157 failures=0
+stories checks=91 failures=0
+witnesses checks=149 failures=0
+test_miracle checks=26 failures=0
+benchmark SUMMARY groups=56 checks=5179 failures=1
+history SUMMARY groups=56 checks=5179 failures=0
+focus_rain20-write MATRIX_OK focus_rain20 write
+focus_rain20-read MATRIX_OK focus_rain20 read
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence-write MATRIX_OK focus_silence write
+focus_silence-read MATRIX_OK focus_silence read
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20-write MATRIX_OK drought_rain20 write
+drought_rain20-read MATRIX_OK drought_rain20 read
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence-write MATRIX_OK drought_silence write
+drought_silence-read MATRIX_OK drought_silence read
+drought_silence 7 parent hashes and 6 continuation pairs matched
+limit-write HORIZON_OK write
+limit-read HORIZON_OK read
+D1_VERIFIED 4.7.2.stable.official.ed1daf0bf
+
+[restart-1c1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1c2.log]
+expiry exit 0 matches uninterrupted run
+
+[restart-1d1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d2.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d3.log]
+built exit 0 matches uninterrupted run
+
+[v1.txt]
+CONTROLS_OK 40, pause, 4x, compare, follow, cycle, Rain, end, replay
+MATCH quiet [1, 32] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH quiet [1, 144] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH quiet [4, 32] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH quiet [4, 144] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH rain [1, 32] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+MATCH rain [1, 144] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+MATCH rain [4, 32] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+MATCH rain [4, 144] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+V1_PROBE_OK
+ANALYSIS_OK 1108 trip records 480 interval groups
+
+[v2.txt]
+REFERENCE quiet [1404, 4060, 0] 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+REFERENCE rain [1396, 4113, 1] 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+LEGACY_OK
+CHOICE_UI_OK 3 scenarios, reset, hold, idle, tie, neighbor, no lookahead, freeze, resume
+SWEEP_OK 30003 inputs, one change per pair
+CHOICES_OK 40 cases
+SURVEY quiet eligible service records 2068 paired choices 766 changed 744 mutual participants 732 ties 13 state 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+SURVEY rain eligible service records 2070 paired choices 708 changed 677 mutual participants 658 ties 18 state 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+VISITS_OK
+SWEEP_OK 30003 inputs, one change per pair
+CHOICES_OK 40 cases
+SURVEY quiet eligible service records 2068 paired choices 766 changed 744 mutual participants 732 ties 13 state 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+SURVEY rain eligible service records 2070 paired choices 708 changed 677 mutual participants 658 ties 18 state 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+VISITS_OK
+COMPARISON_OK
+V2_REPLAY_OK
+
+[v3.txt]
+CREW_UI_OK cases, click, seek, previous, next, 1x and 4x, replay, pause, return, priority
+CREW supply through 72 events 38 receipts 12 delivered 6
+CREW last_log through 74 events 46 receipts 12 delivered 6
+CREW meal through 94 events 47 receipts 14 delivered 6
+CREW rest through 75 events 41 receipts 13 delivered 6
+CREW shortage through 42 events 21 receipts 6 delivered 3
+CREW blocked through 76 events 40 receipts 12 delivered 6
+CREW relief through 76 events 44 receipts 13 delivered 6
+BREAKS_OK hunger 999 vs 1000, fatigue 799 vs 800, missing mat holds both logs
+CARE_OK both thresholds, pending service, repeat, one-sided, willing pair and return to company
+GRANTS_OK delayed, wrong worker, outdated, wrong task, expired, empty, missing, cargo held after expiry
+RECEIPTS_OK early actions, same tick, wrong point, wrong claim, duplicate work and delivery, stale handoff, approach only
+CREW_OK
+PRIORITY_OK
+AUDIT_OK all observed changes match fixed responses and every receipt follows arrival
+CREW supply through 72 events 38 receipts 12 delivered 6
+CREW last_log through 74 events 46 receipts 12 delivered 6
+CREW meal through 94 events 47 receipts 14 delivered 6
+CREW rest through 75 events 41 receipts 13 delivered 6
+CREW shortage through 42 events 21 receipts 6 delivered 3
+CREW blocked through 76 events 40 receipts 12 delivered 6
+CREW relief through 76 events 44 receipts 13 delivered 6
+BREAKS_OK hunger 999 vs 1000, fatigue 799 vs 800, missing mat holds both logs
+CARE_OK both thresholds, pending service, repeat, one-sided, willing pair and return to company
+GRANTS_OK delayed, wrong worker, outdated, wrong task, expired, empty, missing, cargo held after expiry
+RECEIPTS_OK early actions, same tick, wrong point, wrong claim, duplicate work and delivery, stale handoff, approach only
+CREW_OK
+PRIORITY_OK
+AUDIT_OK all observed changes match fixed responses and every receipt follows arrival
+V3_REPLAY_OK
+
+[v4.txt]
+DAYS_UI_OK both routes, all 40 people, map, roster, visits, ribbon, days, replay, original village intact
+VISIT_GUARDS_OK either participant, both thresholds, future pulse, off shift, helping, immediate repeat
+DAY quiet West Ridge through 1800 home 319 delivered water 38 work 325 visits 39
+DAY quiet East Orchard through 1800 home 695 delivered water 38 work 329 visits 42
+DAY quiet South Meadow through 1800 home 1008 delivered water 38 work 332 visits 45
+DAY quiet River Bend through 1800 home 1338 delivered water 38 work 332 visits 40
+DAY rain West Ridge through 1800 home 297 delivered water 28 work 316 visits 39
+DAY rain East Orchard through 1800 home 672 delivered water 28 work 318 visits 45
+DAY rain South Meadow through 1800 home 1069 delivered water 27 work 322 visits 41
+DAY rain River Bend through 1800 home 1342 delivered water 27 work 322 visits 43
+DAYS_OK two routes, four households, 40 villagers, source state intact
+DAY_AUDIT_OK 144000 person-ticks, no visit crossed a need threshold, no double booking.
+VISIT_GUARDS_OK either participant, both thresholds, future pulse, off shift, helping, immediate repeat
+DAY quiet West Ridge through 1800 home 319 delivered water 38 work 325 visits 39
+DAY quiet East Orchard through 1800 home 695 delivered water 38 work 329 visits 42
+DAY quiet South Meadow through 1800 home 1008 delivered water 38 work 332 visits 45
+DAY quiet River Bend through 1800 home 1338 delivered water 38 work 332 visits 40
+DAY rain West Ridge through 1800 home 297 delivered water 28 work 316 visits 39
+DAY rain East Orchard through 1800 home 672 delivered water 28 work 318 visits 45
+DAY rain South Meadow through 1800 home 1069 delivered water 27 work 322 visits 41
+DAY rain River Bend through 1800 home 1342 delivered water 27 work 322 visits 43
+DAYS_OK two routes, four households, 40 villagers, source state intact
+DAY_AUDIT_OK 144000 person-ticks, no visit crossed a need threshold, no double booking.
+V4_REPLAY_OK
+
+[v5.txt]
+TRIALS_UI_OK 8 cases, 40 villagers, map, event jumps, timeline, replay, source and clock preserved
+VISIT_GUARDS_OK either participant, both thresholds, future pulse, off shift, helping, immediate repeat
+STAGING_GUARD_OK shortage, emergency, unsafe site and separate three-unit supply
+AWARDS_OK emergency before aged job before routine water, early/late/wrong/duplicate rejected
+STRESS quiet 0 1800 f7d5a543d2734fed1351bc439507706421da2f2c68ef5038e4ad153fa2100e54
+STRESS quiet 1 1800 54357dfdbc86f9e6e18094206352c87edad1c69cf0c768f5005afceef125b668
+STRESS quiet 2 1800 b040654108f354f24b5415e2df8789152e0cb2b41a980497b828fefb448df2af
+STRESS quiet 3 1800 95f20f76a3ad1bc7abaa3cfdc5e8fac9a0d91f9a99cfc8fbe4e2fdc077993fcf
+STRESS shortage 0 1800 f4fb79d5de22ccec168cc869f25083c3d2ca92aa6e877adfd8442cf9ee101a22
+STRESS shortage 1 1800 f4d22ab84df19a2f69a53c0352214a23599b3c332c64b7731be51f608623ca4a
+STRESS shortage 2 1800 58b59d459ae595e4f2f3c231cbcab42d8b65442f690af5e74252537c43761132
+STRESS shortage 3 1800 c97181600fa6356eb67da05714e4ea33e8ef20da8bfda5b609466971a7a42b51
+STRESS bridge 0 1800 a9f1bc913282529b958ec99d3285b30729d7e36164a90a87e8f0ffdfe8ec9b69
+STRESS bridge 1 1800 46a0213c2c42e9403ca2b8ce4b291c46218f94cd66302d949ca1d299c904253f
+STRESS bridge 2 1800 6e96d4713e2f09bb55abacc7ebb78b56d3e107e9b30320fb9652205b29473221
+STRESS bridge 3 1800 c340e20b9f146540c05ab7308a3818b4e63eb3f10d514d16a864e6fe4e0ceb2a
+STRESS relief 0 1800 e95a2417894b99b51c5aba363d6dc230f5509fe232738ff64ed39af4f4f06e65
+STRESS relief 1 1800 cac0b33296d73d432a32516b2a0a5e170cd60842d749d2770703f3ac23db19a3
+STRESS relief 2 1800 6dcb5af3cdd1486a1d8a7f097209b01e45fa9dbae071e43758cb7542be402b43
+STRESS relief 3 1800 c511989108b5432c4c067883995249407d171e569242735e0bdd53c8987722c6
+STRESS crops 0 1800 a07f04da077570c152f399cf930844d37cc8e2fcd9a44ecdd91f45f08ab781be
+STRESS crops 1 1800 abe85c05f6188751e6e9931dab633caa735a26157eb8b488eaee883bc25308e7
+STRESS crops 2 1800 d006e556ddb539fc02623a43c2c8a18b04fd4302c2455bf9dbd45ae1e689a747
+STRESS crops 3 1800 b0c10f47f28d21817cb0b24d6ee177d172de6603621152ef88ce87cc3516f215
+STRESS shrine 0 1800 3eb00a3ec0fecd5b72e8dcebc0d56870d8e8141fa4306ea68b6a2795025bd5ba
+STRESS shrine 1 1800 e914dfcc08b3c9efcfd348abe9f9e66413a8dd5339bf19e5dec8cd0de4f78cd9
+STRESS shrine 2 1800 4d41c73ce6b7edbc7688de740a49715b221110474350ff112e619bfa389a5462
+STRESS shrine 3 1800 8add4e0ab16dbe31559794d324b6bd9faca480870f5d4c5297bc044fcb7b2552
+STRESS surplus 0 1800 5ffc3d9b8ff0a1ead4375e40c4fd9210f9519caf10db57ca0545b157dbdede89
+STRESS surplus 1 1800 d210cb1c9a569bbfb13d1d8a6dad31770558d5c85f4795ac5f5167775442eaf7
+STRESS surplus 2 1800 37f9704491003056606302afdc564c3d49f51c1cef3dc1843542ba2b40aae67d
+STRESS surplus 3 1800 c19169743b7071145dc1a8211425e20c21afee32f5e304738f4c8be057e0a448
+STRESS combined 0 1800 a7dd16efc3051a3f135fdb0351b7c839802e8c879eec6dff6a1a41adef78d627
+STRESS combined 1 1800 7d397b8fb02c39a8d29c72ae46451c193e821bbf1f137d1ebf7e526682822b17
+STRESS combined 2 1800 cfb306aa0071cef0b92a0800679709dc4ea61d9b12bf2985abddd813ff8d4a42
+STRESS combined 3 1800 475da39f98ba077c1d221fee428c7ac03bfe0fe1de2bb64fbd02b900553ca417
+CRISIS_OK all cases, receipt guards and immutable source
+AUDIT_OK 32 household runs, 576000 person-ticks, 24 crop calls, 72000 public samples, 6 negative controls
+VISIT_GUARDS_OK either participant, both thresholds, future pulse, off shift, helping, immediate repeat
+STAGING_GUARD_OK shortage, emergency, unsafe site and separate three-unit supply
+AWARDS_OK emergency before aged job before routine water, early/late/wrong/duplicate rejected
+STRESS quiet 0 1800 f7d5a543d2734fed1351bc439507706421da2f2c68ef5038e4ad153fa2100e54
+STRESS quiet 1 1800 54357dfdbc86f9e6e18094206352c87edad1c69cf0c768f5005afceef125b668
+STRESS quiet 2 1800 b040654108f354f24b5415e2df8789152e0cb2b41a980497b828fefb448df2af
+STRESS quiet 3 1800 95f20f76a3ad1bc7abaa3cfdc5e8fac9a0d91f9a99cfc8fbe4e2fdc077993fcf
+STRESS shortage 0 1800 f4fb79d5de22ccec168cc869f25083c3d2ca92aa6e877adfd8442cf9ee101a22
+STRESS shortage 1 1800 f4d22ab84df19a2f69a53c0352214a23599b3c332c64b7731be51f608623ca4a
+STRESS shortage 2 1800 58b59d459ae595e4f2f3c231cbcab42d8b65442f690af5e74252537c43761132
+STRESS shortage 3 1800 c97181600fa6356eb67da05714e4ea33e8ef20da8bfda5b609466971a7a42b51
+STRESS bridge 0 1800 a9f1bc913282529b958ec99d3285b30729d7e36164a90a87e8f0ffdfe8ec9b69
+STRESS bridge 1 1800 46a0213c2c42e9403ca2b8ce4b291c46218f94cd66302d949ca1d299c904253f
+STRESS bridge 2 1800 6e96d4713e2f09bb55abacc7ebb78b56d3e107e9b30320fb9652205b29473221
+STRESS bridge 3 1800 c340e20b9f146540c05ab7308a3818b4e63eb3f10d514d16a864e6fe4e0ceb2a
+STRESS relief 0 1800 e95a2417894b99b51c5aba363d6dc230f5509fe232738ff64ed39af4f4f06e65
+STRESS relief 1 1800 cac0b33296d73d432a32516b2a0a5e170cd60842d749d2770703f3ac23db19a3
+STRESS relief 2 1800 6dcb5af3cdd1486a1d8a7f097209b01e45fa9dbae071e43758cb7542be402b43
+STRESS relief 3 1800 c511989108b5432c4c067883995249407d171e569242735e0bdd53c8987722c6
+STRESS crops 0 1800 a07f04da077570c152f399cf930844d37cc8e2fcd9a44ecdd91f45f08ab781be
+STRESS crops 1 1800 abe85c05f6188751e6e9931dab633caa735a26157eb8b488eaee883bc25308e7
+STRESS crops 2 1800 d006e556ddb539fc02623a43c2c8a18b04fd4302c2455bf9dbd45ae1e689a747
+STRESS crops 3 1800 b0c10f47f28d21817cb0b24d6ee177d172de6603621152ef88ce87cc3516f215
+STRESS shrine 0 1800 3eb00a3ec0fecd5b72e8dcebc0d56870d8e8141fa4306ea68b6a2795025bd5ba
+STRESS shrine 1 1800 e914dfcc08b3c9efcfd348abe9f9e66413a8dd5339bf19e5dec8cd0de4f78cd9
+STRESS shrine 2 1800 4d41c73ce6b7edbc7688de740a49715b221110474350ff112e619bfa389a5462
+STRESS shrine 3 1800 8add4e0ab16dbe31559794d324b6bd9faca480870f5d4c5297bc044fcb7b2552
+STRESS surplus 0 1800 5ffc3d9b8ff0a1ead4375e40c4fd9210f9519caf10db57ca0545b157dbdede89
+STRESS surplus 1 1800 d210cb1c9a569bbfb13d1d8a6dad31770558d5c85f4795ac5f5167775442eaf7
+STRESS surplus 2 1800 37f9704491003056606302afdc564c3d49f51c1cef3dc1843542ba2b40aae67d
+STRESS surplus 3 1800 c19169743b7071145dc1a8211425e20c21afee32f5e304738f4c8be057e0a448
+STRESS combined 0 1800 a7dd16efc3051a3f135fdb0351b7c839802e8c879eec6dff6a1a41adef78d627
+STRESS combined 1 1800 7d397b8fb02c39a8d29c72ae46451c193e821bbf1f137d1ebf7e526682822b17
+STRESS combined 2 1800 cfb306aa0071cef0b92a0800679709dc4ea61d9b12bf2985abddd813ff8d4a42
+STRESS combined 3 1800 475da39f98ba077c1d221fee428c7ac03bfe0fe1de2bb64fbd02b900553ca417
+CRISIS_OK all cases, receipt guards and immutable source
+AUDIT_OK 32 household runs, 576000 person-ticks, 24 crop calls, 72000 public samples, 6 negative controls
+V5_REPLAY_OK
+
+[probe.txt]
+INSPECT Alder @12  1.37 m/s    ·    Outbound  Walking estimate · Late · limit 12 s  receipt 86 @7
+INSPECT Moss @12  0.00 m/s    ·    At Destination  Walking estimate · On time · 11 s  receipt 93 @8
+INSPECT Dara @12  0.00 m/s    ·    At Destination  Walking estimate · At expiry · 12 s  receipt 89 @8
+ROUTE quiet 4800 selections per view, 3124 active estimates, 2 pre-recall samples
+ROUTE rain 4800 selections per view, 3194 active estimates, 3 pre-recall samples
+INSPECTION_OK after · arrivals, receipts, pause, toggle, lookahead, end
+
+[vextra]
+INSPECTION_OK before · arrivals, receipts, pause, toggle, lookahead, end
+INSPECTION_OK after · arrivals, receipts, pause, toggle, lookahead, end
+OFFERS_OK 113 claims=32 homes={ 4: true, 16: true, 28: true, 40: true } delays=[0, 2, 1]
+INTERRUPTS_OK 129
+TRANSACTIONS_OK 173 consumed={ 86: true, 94: true, 95: true, 87: true }
+ENVIRONMENT_OK 209
+STORAGE_OK 258 12 signed mutations x 2 formats
+LOGIC_OK 258
+WHY_OK 127
+OFFERS_OK 12 write
+OFFERS_OK 12 read
+OFFERS_OK 24 write
+OFFERS_OK 24 read
+OFFERS_OK 96 write
+OFFERS_OK 96 read
+BALANCES_OK 57632 boundaries, 7200 combined frames
+
+[vnegative]
+SCRIPT ERROR: Assertion failed.
+          at: check ($WORK/v/notes/parallel/villagers/inspect_v5a.gd:79)
+EXIT 0
+EXPECTED_NEGATIVE_OK
+
+[vcompare]
+bytes archive/v1/quiet.json.gz 446fb34765282cf7baa2d192ac3195d8cb30c18a95e8704c3e56a146c3383660
+bytes archive/v1/quiet.csv.gz e0684debd18e41b3d0eb444a9339bb6c8e18c116258ebbc46efb2ae9ee81289d
+bytes archive/v1/rain.json.gz 137d7fb92cff1ceb972b86a6bc95c31db9fac0f8efe6e781ccd9cdd9344db56e
+bytes archive/v1/rain.csv.gz 8162f9f3bae82c0765f2c76783ced197576b9a0545c6fe13e61a86e33ccaca6b
+bytes archive/v1/expiry.csv 5d56c3b9c2f2c1b4f9783837278e5e62e2916abf46ac2eb93cdeef663812c726
+bytes archive/v1/histograms.csv b1801a4e18d65f443d5a67236f76314b86ec7633786caa78132e4d11aa920843
+bytes archive/v1/summary.csv 08b16bfab9c6836083c2be273e6290336ed6d1e3a741d5d55d3aa3126c27e1b6
+bytes archive/v1/ticks.csv 9fd68939a3ec0c969316f0255b234112afbf7c5d203740e95540f9960c28e7f1
+bytes archive/v1/trips.csv 8cfac802c132d7928e8d51a0646d182392438b502cbf27133e87257d217aa5c9
+bytes archive/v1/probe.txt f18f076a424b013437bb6d0e5c567ddabebdd667b73d9896740d4278a91c7c34
+bytes archive/v2/comparison.csv 590dd8891949aed9c537eae013b65517482eabba95854702ba318b8388e96936
+bytes archive/v2/drivers.csv 179acd9cd2043d4f417a20afd815e2f0a70a03557dcc4b5a649139938e95c948
+bytes archive/v2/sensitivity.csv c7bcca2cb3d293b85b741fa1e65e58dc9fd6eb2cdc9362a70610d9c16e2ba8c5
+bytes archive/v2/scenarios.jsonl bc68544b10ebb21ce7f281402101ed77bdb5e18b1d261d839fbf9ac7eecbc1fe
+bytes archive/v2/quiet-controls.json fd6e22de462d700a5d62e8312580e127f78661c49e8ee2887dd2dda4a9fcdb7a
+bytes archive/v2/quiet-legacy.csv bbe43cf4477044928a7a177967842bff5707e7daccfe5f1dacea31e5598af79a
+bytes archive/v2/quiet-pairs.jsonl.gz 422bff0a30901ae2cbadf257dfaf15c82fb6eefd842993ef27b0854f9ac161c8
+bytes archive/v2/quiet-visits.csv 1d9e6d8689f2feb11731eec0efc418b1b49c28fdebbe73b44d634c902010afb8
+bytes archive/v2/rain-controls.json 5c5db6747dea8a8fc936d7d41d47311ee3c09c8901fdd30f8353017d581b6da4
+bytes archive/v2/rain-legacy.csv 3a5a7dc62ea828975fce4ced567dcf83f105f3e7bd8d9cce5753439ad96d3b98
+bytes archive/v2/rain-pairs.jsonl.gz 2f9afc241f7b9595bfaebff2c49b01abf99ddc3b4be9e77cf5c639c187338fcc
+bytes archive/v2/rain-visits.csv 9129ba4ee40132acbefe80e5655a6e7e70a503f9ac3e719afe550f3adf7f695a
+bytes archive/v3/summary.csv db307b9e447b81222009e286a897192f892b90cff04bed3e24b215595fc0e8cc
+bytes archive/v3/workers.csv 4d74e632299f946ac22a930671b7191d98ea5ebe9e2151b4924bc2daee6e0c3d
+bytes archive/v3/receipts.csv 380f5b7d7120ecffa8902cd8a13cf97e99fffcacf942b6893d33364fd5dfaf52
+bytes archive/v3/priority.csv 2c4870e05f0d2e3018b09612f77b2977efb9eb193a1768cf686188aa3bbebaa9
+bytes archive/v3/traces.jsonl.gz e8c853ed544c17c45e2c4ad860ea5ed5a29599f69e2594233fc94971be347ac1
+bytes archive/v4/access_delays.csv e08cd7caaf90cc6a0f93d0ecbe9a4328fa2979f3cabbe7be68a4e1df5fa0a2cf
+bytes archive/v4/calendar.csv ab1c253c4c4aa1756941eebdfdd4e237b4c48a7a458cd19035ae3a75b28798fc
+bytes archive/v4/controls.csv ea2d57f8d25250ab6aa3d8a141eab6d11e1aeccc4bcf746c5c7be2b3048c210a
+bytes archive/v4/homes.csv 6a5b245306f92cbcbd7c2b927648e86c1adf3175462692c607fe3c21db18b35a
+bytes archive/v4/people.csv 2fe0ac71936a99c2b0e67d81bc4a487a8e739f39017ebe44d8de9bb60dc6cfa5
+bytes archive/v4/roles.csv c855480d65a868366b0f0eab3db07f4e108ceb5cca6de7e049a082b3ad20407d
+bytes archive/v4/unfinished.csv 8a2efb0e44568d02941528a65f7810b32ab53a1e1f83c332ef71e0d2717e79a5
+bytes archive/v4/visits.csv 40468d55c75ad04a02bfcea9d63537be846691dc4ed90db62b0cbfec4fad0757
+bytes archive/v4/waits.csv 51264bc2eeb19d2e1427e89e1f7228e7011d89003bd21f6abc6e8f21ffc9d8ac
+bytes archive/v4/yards.csv e48a0c7a0ec0b9480142f09718eeeaeb3b8d1b9e6f1ddfc63d2927d672b7fc45
+bytes archive/v4/days.jsonl.gz be3e8e0d653b05d73995d4404c2dc043525bc103fcf05b4eb5ac481e2b8267fd
+bytes archive/v5/controls.csv 831d99c9e4abe279aaf0319f98e4286a0d0b7a6abdc4fb105aa0613b26c4af41
+bytes archive/v5/crops.csv 6fbe24f93d6b0feb15df4d107b08763adb01276dda270e726858a436479e0a15
+bytes archive/v5/decisions.csv 7d3982ca78bde470aa28013596e15cff81290e5f223f8155b38a625a21b66c2b
+bytes archive/v5/people.csv 11c29e7fd7d8a8a4c562649c90444e5643ae76a1d62f9b87c44584f4e98c8d4f
+bytes archive/v5/queue.csv 2beb4ce82bfdc089a6e906b39cb16c98a9d322fe6a47ff5ca061995afd514ed5
+bytes archive/v5/results.csv c13b03459ce7b0c634efc78ca092d3461cfa2ef06200cfa6d302cb16757f3ed3
+bytes archive/v5/stress.jsonl.gz 9768df7b0c3d877dc4ff514fbabe16858c3da947c1bcc910b0d96277b68ca42e
+bytes archive/v5/motion.csv.gz 7778d8fbf2e296b76ed19542dc71962b8294a0f0be96937606355d6f7361fbce
+V_CHECKS_OK

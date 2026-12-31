@@ -1,0 +1,9 @@
+route,ward,requests,complete,open,water_requests,water_delivered,rain_supplied,max_water_delay,home_tick,lost_bids,future_need_vetoes,extra_places
+quiet,0,331,325,6,39,38,0,33,319,99,364,49
+quiet,1,333,329,4,38,38,0,29,695,65,336,49
+quiet,2,338,332,6,38,38,0,30,1008,89,164,49
+quiet,3,336,332,4,38,38,0,27,1338,97,314,48
+rain,0,321,316,5,29,28,10,30,297,80,377,51
+rain,1,323,318,5,28,28,10,27,672,98,444,49
+rain,2,327,322,5,27,27,11,32,1069,77,286,56
+rain,3,325,322,3,27,27,11,23,1342,82,282,51

@@ -1,0 +1,561 @@
+route,ward,id,name,day,ticks,walk,carry,productive,meal,rest,sleep,visit,wait,meals,rests,partners,jobs
+quiet,0,6,Alder,1,288,101,5,38,20,12,48,12,52,5,2,15 7,tools fell water build
+quiet,0,6,Alder,2,288,102,5,40,20,18,53,7,43,5,3,8,tools tools mill path water
+quiet,0,6,Alder,3,288,82,0,39,16,18,45,12,76,4,3,7 14,tools tools mill tools
+quiet,0,6,Alder,4,288,72,0,38,20,18,44,13,83,5,3,13 7,mill table tools tend
+quiet,0,6,Alder,5,288,96,5,48,20,12,57,6,44,5,2,15,mill water tools path mats
+quiet,0,6,Alder,6,288,99,0,53,20,18,54,0,44,5,3,,tools tools mill tend tools mill
+quiet,0,6,Alder,7,72,22,0,19,4,6,0,6,15,1,1,12,tools mill
+quiet,0,7,Briar,1,288,67,0,55,20,12,65,13,56,5,2,13 6,table mill table mats table mats
+quiet,0,7,Briar,2,288,77,0,69,20,18,60,8,36,5,3,11,table mats reap mats table tend mats mats
+quiet,0,7,Briar,3,288,78,0,60,16,18,59,13,44,4,3,6 12,table table mats tools mats table table
+quiet,0,7,Briar,4,288,62,11,41,20,18,69,6,61,5,3,6,linen mats mats mats mats
+quiet,0,7,Briar,5,288,71,5,51,20,12,59,8,62,5,2,8,mats table table tend reap water
+quiet,0,7,Briar,6,288,70,5,57,16,18,65,8,49,4,3,11,mats table table tools table mats water
+quiet,0,7,Briar,7,72,29,0,10,8,6,0,6,13,2,1,14,mats
+quiet,0,8,Clover,1,288,105,10,68,16,24,43,0,22,4,4,,tools tend mill tend haul tend tend
+quiet,0,8,Clover,2,288,110,6,47,20,18,53,8,26,5,3,6,tend reap reap water tend
+quiet,0,8,Clover,3,288,97,6,64,16,12,51,6,36,4,2,12,tend tend reap tend water tend
+quiet,0,8,Clover,4,288,95,0,52,20,12,55,8,46,5,2,11,reap reap tools table tend table
+quiet,0,8,Clover,5,288,98,6,56,16,18,61,16,17,4,3,10 7,tend tend reap water tend table
+quiet,0,8,Clover,6,288,109,22,40,20,18,40,8,31,5,3,13,mill tend water reap linen
+quiet,0,8,Clover,7,72,28,0,21,4,6,0,7,6,1,1,9,tend thatch
+quiet,0,9,Dara,1,288,111,24,35,24,12,50,7,25,6,2,10,water linen reap tools water
+quiet,0,9,Dara,2,288,97,42,51,16,18,40,0,24,4,3,,linen mill linen mill tools table linen
+quiet,0,9,Dara,3,288,94,19,22,20,18,61,6,48,5,3,12,linen water thatch
+quiet,0,9,Dara,4,288,100,34,23,20,18,46,7,40,5,3,15,water water linen water water
+quiet,0,9,Dara,5,288,84,19,29,16,18,33,13,76,4,3,13 14,tools water linen mats
+quiet,0,9,Dara,6,288,89,14,21,20,18,62,0,64,5,3,,water mill water
+quiet,0,9,Dara,7,72,26,15,8,4,6,0,7,6,1,1,8,linen water
+quiet,0,10,Elio,1,288,105,13,27,22,18,50,7,46,5,3,9,path fell water haul
+quiet,0,10,Elio,2,288,98,17,48,18,18,52,7,30,5,3,12,water path thatch tools linen path
+quiet,0,10,Elio,3,288,95,10,57,20,18,50,0,38,5,3,,thatch thatch path water table water thatch
+quiet,0,10,Elio,4,288,101,5,49,16,18,40,15,44,4,3,13 15,thatch thatch thatch water path
+quiet,0,10,Elio,5,288,110,0,61,17,18,52,8,22,4,3,8,thatch path path thatch path mill thatch
+quiet,0,10,Elio,6,288,92,0,64,19,18,41,0,54,5,3,,thatch path thatch path mill path table
+quiet,0,10,Elio,7,72,29,0,9,4,6,0,8,16,1,1,13,path
+quiet,0,11,Fern,1,288,134,7,48,20,12,43,7,17,5,2,14,water mats table mill table path
+quiet,0,11,Fern,2,288,108,0,28,16,18,42,16,60,4,3,15 7,thatch table mats
+quiet,0,11,Fern,3,288,105,17,32,20,12,42,8,52,5,2,13,tools linen mats mats
+quiet,0,11,Fern,4,288,128,0,35,16,18,42,24,25,4,3,15 12 8,table tools mats table
+quiet,0,11,Fern,5,288,78,0,25,20,18,48,0,99,5,3,,table mats table
+quiet,0,11,Fern,6,288,125,17,42,16,12,39,20,17,4,2,13 7,linen table mill mats tend
+quiet,0,11,Fern,7,72,26,14,10,4,6,0,4,8,1,1,15,table
+quiet,0,12,Gale,1,288,93,35,27,20,12,40,0,61,5,2,,linen haul build haul
+quiet,0,12,Gale,2,288,110,12,38,20,18,51,8,31,5,3,10,thatch water water thatch table
+quiet,0,12,Gale,3,288,90,0,40,16,18,42,19,63,4,3,8 7 9,path tools thatch tend
+quiet,0,12,Gale,4,288,92,21,26,20,18,42,8,61,5,3,11,mats water reap
+quiet,0,12,Gale,5,288,107,21,32,16,18,37,6,51,4,3,14,linen linen thatch mats water
+quiet,0,12,Gale,6,288,108,0,47,20,18,50,0,45,5,3,,mats thatch tend table mats
+quiet,0,12,Gale,7,72,30,0,14,4,6,0,6,12,1,1,6,mill
+quiet,0,13,Holly,1,288,106,18,50,20,18,36,7,33,5,3,7,mill thatch tools tend water linen
+quiet,0,13,Holly,2,288,84,0,63,20,18,43,0,60,5,3,,build build mill tools mats tend
+quiet,0,13,Holly,3,288,101,18,37,19,18,38,8,49,4,3,11,water mill mill linen mill
+quiet,0,13,Holly,4,288,118,13,42,17,18,39,15,26,5,3,10 6,tools mill mill linen mill
+quiet,0,13,Holly,5,288,93,0,48,20,18,41,7,61,5,3,9,reap mill tools tools mill
+quiet,0,13,Holly,6,288,100,10,29,16,12,59,23,39,4,2,11 14 8,water tools water
+quiet,0,13,Holly,7,72,16,0,1,4,6,0,8,37,1,1,10,tools
+quiet,0,14,Iris,1,288,107,0,68,20,18,30,7,38,5,3,11,path reap reap mats path mats reap
+quiet,0,14,Iris,2,288,85,0,63,16,18,25,7,74,4,3,15,reap path tend reap tend table
+quiet,0,14,Iris,3,288,87,5,60,20,18,40,6,52,5,3,6,reap reap water thatch reap reap tend
+quiet,0,14,Iris,4,288,97,0,63,19,18,58,0,33,4,3,,tend reap tend tend mill tend
+quiet,0,14,Iris,5,288,85,5,51,17,12,58,12,48,5,2,12 9,reap reap tend table water
+quiet,0,14,Iris,6,288,87,0,71,16,18,55,7,34,4,3,13,reap tend reap reap mats tend reap
+quiet,0,14,Iris,7,72,24,0,13,8,6,0,6,15,2,1,7,reap reap
+quiet,0,15,Juniper,1,288,130,0,45,20,12,39,6,36,5,2,6,thatch tend thatch thatch
+quiet,0,15,Juniper,2,288,113,6,21,16,18,31,15,68,4,3,11 14,mill thatch water
+quiet,0,15,Juniper,3,288,135,0,43,20,18,37,0,35,5,3,,mill mats path path table
+quiet,0,15,Juniper,4,288,133,5,49,16,18,15,22,30,4,3,11 10 9,path path path thatch reap
+quiet,0,15,Juniper,5,288,116,17,38,20,18,34,6,39,5,3,6,water thatch mill linen tend
+quiet,0,15,Juniper,6,288,118,16,44,16,18,33,4,39,4,3,,path thatch linen thatch thatch
+quiet,0,15,Juniper,7,72,17,0,11,4,6,0,4,30,1,1,11,tend
+quiet,1,18,Kit,1,288,92,12,38,24,12,64,0,46,6,2,,reap water mats mats water
+quiet,1,18,Kit,2,288,75,42,22,16,18,65,15,35,4,3,26 22,tools linen linen
+quiet,1,18,Kit,3,288,103,0,44,20,18,52,16,35,5,3,20 24,linen build tend path mill
+quiet,1,18,Kit,4,288,97,12,38,20,18,36,16,51,5,3,23 21,water tend water table mats
+quiet,1,18,Kit,5,288,72,14,33,16,18,57,9,69,4,3,23,table linen mats tend
+quiet,1,18,Kit,6,288,78,0,20,20,18,53,24,75,5,3,20 19 27,tend mats
+quiet,1,18,Kit,7,72,22,0,11,4,6,0,8,21,1,1,22,tend
+quiet,1,19,Linden,1,288,81,0,57,24,12,72,0,42,6,2,,mill tools reap tend tend
+quiet,1,19,Linden,2,288,92,5,57,16,18,71,7,22,4,3,20,mill reap mill tools reap tools water
+quiet,1,19,Linden,3,288,83,5,64,20,18,59,14,25,5,3,22 20,tools reap reap water mats reap tools
+quiet,1,19,Linden,4,288,75,0,46,20,12,68,6,61,5,2,21,mill tools reap mats table
+quiet,1,19,Linden,5,288,76,0,59,16,18,79,7,33,4,3,25,reap reap tools tools mill tools
+quiet,1,19,Linden,6,288,85,5,45,20,18,56,15,44,5,3,22 18,reap tools tools reap water
+quiet,1,19,Linden,7,72,29,0,20,4,6,0,0,13,1,1,,reap reap
+quiet,1,20,Moss,1,288,75,0,46,20,24,63,16,44,5,4,27 22,path path thatch reap table
+quiet,1,20,Moss,2,288,71,11,40,16,18,62,15,55,4,3,19 27,thatch water thatch thatch haul
+quiet,1,20,Moss,3,288,75,4,68,20,18,48,15,40,5,3,18 19,water thatch build build thatch path thatch
+quiet,1,20,Moss,4,288,82,19,54,20,18,48,8,39,5,3,27,water thatch linen mill tend water path
+quiet,1,20,Moss,5,288,86,4,51,16,18,65,7,41,4,3,24,path path thatch path water path
+quiet,1,20,Moss,6,288,82,15,59,20,18,50,16,28,5,3,18 27,linen thatch water thatch thatch path thatch
+quiet,1,20,Moss,7,72,16,0,17,4,6,0,7,22,1,1,21,thatch
+quiet,1,21,Nell,1,288,112,0,46,20,12,39,6,53,5,2,24,mats reap mill mill path
+quiet,1,21,Nell,2,288,98,6,54,20,18,44,7,41,5,3,25,tend reap water tend table path
+quiet,1,21,Nell,3,288,109,6,65,20,18,43,0,27,5,3,,thatch mill tend table tend water tend
+quiet,1,21,Nell,4,288,116,6,35,16,18,50,13,34,4,3,19 18,tend mill water reap
+quiet,1,21,Nell,5,288,118,6,57,20,12,47,5,23,5,2,,water thatch tend mill tend tend
+quiet,1,21,Nell,6,288,108,0,71,16,18,38,2,35,4,3,23,tend tend reap reap mill tend mill
+quiet,1,21,Nell,7,72,26,6,19,4,6,0,7,4,1,1,20,water tend
+quiet,1,22,Oren,1,288,113,5,41,20,12,48,15,34,5,2,20 27,water table mats table mats
+quiet,1,22,Oren,2,288,114,5,48,20,18,37,8,38,5,3,18,tend mats table table mats water
+quiet,1,22,Oren,3,288,114,5,58,16,18,41,15,21,4,3,19 25,mats mats table mats water mats mats
+quiet,1,22,Oren,4,288,84,0,16,20,18,47,14,89,5,3,26 27,table table
+quiet,1,22,Oren,5,288,99,0,45,20,18,43,0,63,5,3,,mats mats mats reap table
+quiet,1,22,Oren,6,288,95,0,41,16,18,42,15,61,4,3,19 25,table mats table table table
+quiet,1,22,Oren,7,72,27,0,9,4,6,0,8,18,1,1,18,mats
+quiet,1,23,Pip,1,288,91,12,45,20,12,41,23,44,5,2,26 25 24,tend thatch path thatch linen
+quiet,1,23,Pip,2,288,108,12,53,20,18,49,0,28,5,3,,linen thatch path tend path path
+quiet,1,23,Pip,3,288,92,12,49,16,18,42,3,56,4,3,,mill path path linen table path
+quiet,1,23,Pip,4,288,111,0,47,16,18,47,21,28,4,3,26 18 24,path path thatch path thatch
+quiet,1,23,Pip,5,288,104,5,44,20,18,39,22,36,5,3,18 24,thatch tools water thatch path
+quiet,1,23,Pip,6,288,95,0,74,16,18,43,2,40,4,3,21,thatch path path mats thatch mill mats path
+quiet,1,23,Pip,7,72,25,0,19,8,6,0,0,14,2,1,,tools path
+quiet,1,24,Quinn,1,288,91,7,16,20,12,42,14,86,5,2,21 23,tend water
+quiet,1,24,Quinn,2,288,118,0,59,16,18,34,0,43,4,3,,reap reap tend mill tend fell
+quiet,1,24,Quinn,3,288,117,16,36,20,18,38,15,28,5,3,27 18,tend linen thatch tools
+quiet,1,24,Quinn,4,288,108,0,52,17,18,43,8,42,4,3,23,reap reap tend reap tend
+quiet,1,24,Quinn,5,288,108,0,48,19,18,46,15,34,5,3,20 23,tend reap table reap mats
+quiet,1,24,Quinn,6,288,107,7,46,16,18,41,7,46,4,3,25,reap mill tend water tend
+quiet,1,24,Quinn,7,72,16,0,0,8,6,0,0,42,2,1,,
+quiet,1,25,Reed,1,288,103,0,48,20,18,28,8,63,5,3,23,thatch mill tools tools mats
+quiet,1,25,Reed,2,288,112,15,47,20,18,28,7,41,5,3,21,table water build mats haul table
+quiet,1,25,Reed,3,288,96,0,55,16,18,39,15,49,4,3,26 22,reap table mill table reap tools
+quiet,1,25,Reed,4,288,80,0,47,20,18,41,0,82,5,3,,mats mats table tools tend
+quiet,1,25,Reed,5,288,110,20,37,20,18,48,14,21,5,3,19 26,water table thatch linen mats
+quiet,1,25,Reed,6,288,91,12,35,16,18,40,15,61,4,3,24 22,mats table table water water
+quiet,1,25,Reed,7,72,27,0,17,4,6,0,0,18,1,1,,table mats
+quiet,1,26,Sage,1,288,103,31,26,20,12,42,7,47,5,2,23,linen linen tend water
+quiet,1,26,Sage,2,288,110,5,42,20,18,49,7,37,5,3,18,mill thatch water table mats
+quiet,1,26,Sage,3,288,111,18,46,16,18,50,10,19,4,3,25,tend haul water tools tend water
+quiet,1,26,Sage,4,288,85,16,35,20,18,37,11,66,5,3,23 22,thatch linen mats path
+quiet,1,26,Sage,5,288,74,28,30,16,18,37,7,78,4,3,25,linen linen mill tend
+quiet,1,26,Sage,6,288,102,32,29,20,18,50,0,37,5,3,,water water linen path linen
+quiet,1,26,Sage,7,72,14,20,5,4,6,0,0,23,1,1,,linen
+quiet,1,27,Thyme,1,288,102,5,40,20,12,47,15,47,5,2,20 22,tools path table water table
+quiet,1,27,Thyme,2,288,112,0,45,16,18,45,8,44,4,3,20,path tools mats mill fell
+quiet,1,27,Thyme,3,288,95,18,33,20,12,42,7,61,5,2,24,tools haul linen mill
+quiet,1,27,Thyme,4,288,107,16,52,16,18,37,15,27,4,3,20 22,table linen tools mill mill water tools
+quiet,1,27,Thyme,5,288,119,10,53,20,12,47,0,27,5,2,,mill mill table water table water mill
+quiet,1,27,Thyme,6,288,99,0,38,16,18,45,16,56,4,3,20 18,tools tools mill mill
+quiet,1,27,Thyme,7,72,28,0,19,8,6,0,0,11,2,1,,mill tools
+quiet,2,30,Una,1,288,85,15,46,20,12,64,0,46,5,2,,tend tend linen mats reap
+quiet,2,30,Una,2,288,89,6,55,20,18,44,7,49,5,3,33,tend reap reap water tend table
+quiet,2,30,Una,3,288,106,0,53,20,18,57,15,19,5,3,36 35,tend reap reap tend tend
+quiet,2,30,Una,4,288,121,10,65,16,18,33,8,17,4,3,31,fell haul tend tend table tend tend
+quiet,2,30,Una,5,288,99,6,42,20,18,41,16,46,5,3,32 39,tend reap water tend
+quiet,2,30,Una,6,288,106,0,55,20,18,44,13,32,5,3,36,mats reap reap reap reap tend
+quiet,2,30,Una,7,72,29,15,5,4,6,0,2,11,1,1,35,linen
+quiet,2,31,Vale,1,288,78,0,40,20,12,59,21,58,5,2,35 32 37,thatch path tend thatch
+quiet,2,31,Vale,2,288,89,13,55,20,18,48,13,32,5,3,39 33,thatch thatch linen reap tools thatch
+quiet,2,31,Vale,3,288,104,0,48,16,18,63,0,39,4,3,,tools path path mill tend
+quiet,2,31,Vale,4,288,94,10,46,20,12,71,8,27,5,2,30,water thatch path water table path
+quiet,2,31,Vale,5,288,85,0,38,19,18,66,7,55,4,3,35,thatch path path thatch
+quiet,2,31,Vale,6,288,88,0,68,17,18,59,14,24,5,3,32 37,path thatch path thatch tend thatch
+quiet,2,31,Vale,7,72,12,0,9,4,6,0,0,41,1,1,,thatch
+quiet,2,32,Wren,1,288,76,5,40,20,12,61,7,67,5,2,31,table tools table water mats
+quiet,2,32,Wren,2,288,75,17,44,20,18,56,7,51,5,3,39,water table mats table mill linen
+quiet,2,32,Wren,3,288,76,25,49,16,12,55,7,48,4,2,34,table mats mats table water linen haul
+quiet,2,32,Wren,4,288,82,0,56,20,18,70,14,28,5,3,38 36,tools table thatch table tools tools
+quiet,2,32,Wren,5,288,74,12,39,20,18,60,22,43,5,3,30 36 39,table table table linen reap
+quiet,2,32,Wren,6,288,71,0,45,20,18,62,15,57,5,3,31 37,table table path mats reap
+quiet,2,32,Wren,7,72,22,0,25,4,6,0,0,15,1,1,,table mats path
+quiet,2,33,Yarrow,1,288,122,0,48,20,12,57,7,22,5,2,34,tools mill thatch mill tools
+quiet,2,33,Yarrow,2,288,119,17,32,20,18,36,20,26,5,3,30 34 31,linen mill path mill
+quiet,2,33,Yarrow,3,288,132,0,66,16,18,33,6,17,4,3,39,mill thatch thatch mill tools reap table
+quiet,2,33,Yarrow,4,288,101,0,55,20,18,62,6,26,5,3,36,mats build build build thatch
+quiet,2,33,Yarrow,5,288,111,0,50,16,12,56,7,36,4,2,34,reap thatch thatch tools tools
+quiet,2,33,Yarrow,6,288,96,0,28,20,12,58,13,61,5,2,39 34,mill table mats
+quiet,2,33,Yarrow,7,72,25,0,16,4,6,0,0,21,1,1,,tools table
+quiet,2,34,Zinnia,1,288,99,21,37,20,12,42,7,50,5,2,33,reap linen mats table water
+quiet,2,34,Zinnia,2,288,130,6,34,16,18,37,13,34,4,3,38 33,mats thatch tools water
+quiet,2,34,Zinnia,3,288,131,16,38,20,12,36,7,28,5,2,32,tend water haul tend
+quiet,2,34,Zinnia,4,288,121,21,41,20,18,42,0,25,5,3,,tools path water linen path mats
+quiet,2,34,Zinnia,5,288,102,21,30,16,18,39,14,48,4,3,33 37,linen water tend path
+quiet,2,34,Zinnia,6,288,115,36,26,20,24,25,7,35,5,4,33,linen linen mats water
+quiet,2,34,Zinnia,7,72,25,6,5,4,6,0,7,19,1,1,36,water
+quiet,2,35,Ash,1,288,100,5,44,20,12,44,14,49,5,2,31 36,path water reap reap table
+quiet,2,35,Ash,2,288,97,5,83,16,18,36,8,25,4,3,37,tend reap water table reap tend tend reap path
+quiet,2,35,Ash,3,288,94,5,51,20,18,41,15,44,5,3,38 30,water reap reap build reap
+quiet,2,35,Ash,4,288,89,0,67,20,18,34,8,52,5,3,37,tend tend reap reap tend reap table
+quiet,2,35,Ash,5,288,110,5,73,16,18,30,7,29,4,3,31,water reap tools mats reap mill mats tend
+quiet,2,35,Ash,6,288,119,10,51,20,18,38,20,12,5,3,38 36,water tend water tend table tend
+quiet,2,35,Ash,7,72,23,0,20,4,6,0,7,12,1,1,30,reap reap
+quiet,2,36,Bay,1,288,90,10,40,20,12,51,14,51,5,2,37 35,water mill tools tend water
+quiet,2,36,Bay,2,288,95,5,55,20,18,46,7,42,5,3,37,mill mill tools path thatch water
+quiet,2,36,Bay,3,288,90,11,40,16,18,55,7,51,4,3,30,tools path linen tools path
+quiet,2,36,Bay,4,288,93,21,42,20,18,46,15,33,5,3,33 32,mill linen mill water mill water
+quiet,2,36,Bay,5,288,89,0,56,20,12,57,11,43,5,2,38 32,tools mill table mill tend mill
+quiet,2,36,Bay,6,288,81,0,47,16,18,57,14,55,4,3,30 35,tools tools tools table mill
+quiet,2,36,Bay,7,72,23,0,9,8,6,0,7,19,2,1,34,mill
+quiet,2,37,Corin,1,288,103,16,23,16,24,44,14,48,4,4,36 31,mats linen path
+quiet,2,37,Corin,2,288,98,10,29,20,18,38,15,60,5,3,35 36,tools mats table
+quiet,2,37,Corin,3,288,131,28,31,17,18,41,0,22,4,3,,linen linen water mats mats
+quiet,2,37,Corin,4,288,109,30,32,19,18,29,15,36,5,3,39 35,reap haul thatch linen
+quiet,2,37,Corin,5,288,123,18,36,20,18,25,7,41,5,3,34,linen water tend path table
+quiet,2,37,Corin,6,288,101,18,26,16,18,24,15,70,4,3,32 31,water tend water water
+quiet,2,37,Corin,7,72,25,6,5,4,6,0,5,21,1,1,,water
+quiet,2,38,Dawn,1,288,110,0,55,20,18,41,6,38,5,3,39,mats mill path table tend mats
+quiet,2,38,Dawn,2,288,90,0,35,20,18,38,6,81,5,3,34,table path mats mats
+quiet,2,38,Dawn,3,288,102,6,39,20,16,42,7,56,5,2,35,mats table mill table water
+quiet,2,38,Dawn,4,288,107,0,55,20,14,48,9,35,5,3,32,table mats tools mats mats tools
+quiet,2,38,Dawn,5,288,100,12,45,16,18,39,4,54,4,3,36,mats mats mats water water table
+quiet,2,38,Dawn,6,288,97,14,24,20,18,48,7,60,5,3,35,linen tools path
+quiet,2,38,Dawn,7,72,28,0,10,4,6,0,6,18,1,1,39,tools
+quiet,2,39,Elm,1,288,120,5,44,24,12,40,6,37,6,2,38,reap thatch reap water path
+quiet,2,39,Elm,2,288,112,5,35,16,18,45,14,43,4,3,32 31,path tend thatch water
+quiet,2,39,Elm,3,288,107,5,67,20,18,25,6,40,5,3,33,water mill tools thatch thatch path fell
+quiet,2,39,Elm,4,288,114,5,64,16,21,27,7,34,4,3,37,thatch mill path mill reap mats water mill
+quiet,2,39,Elm,5,288,128,0,47,20,15,33,15,30,5,3,30 32,mill path mill thatch thatch
+quiet,2,39,Elm,6,288,124,0,64,20,12,36,6,26,5,2,33,thatch mats mill mats mill mill path
+quiet,2,39,Elm,7,72,26,0,21,4,6,0,6,9,1,1,38,tend thatch
+quiet,3,42,Flint,1,288,86,19,35,20,12,54,19,43,5,2,50 44,thatch water water linen thatch
+quiet,3,42,Flint,2,288,72,8,29,20,18,47,11,83,5,3,47 50,mill water thatch water
+quiet,3,42,Flint,3,288,81,19,35,16,18,59,15,45,4,3,43 51,water linen mats tend water
+quiet,3,42,Flint,4,288,83,7,64,20,12,66,7,29,5,2,48,reap thatch thatch path mats tend haul
+quiet,3,42,Flint,5,288,99,11,50,20,18,58,0,32,5,3,,path thatch path water haul build
+quiet,3,42,Flint,6,288,95,0,58,16,18,45,7,49,4,3,50,mats thatch path path thatch path
+quiet,3,42,Flint,7,72,23,0,18,8,6,0,8,9,2,1,49,thatch thatch
+quiet,3,43,Hazel,1,288,88,27,23,20,12,66,0,52,5,2,,water linen mill
+quiet,3,43,Hazel,2,288,97,15,36,20,12,65,12,31,5,2,45 48,water linen tend path reap
+quiet,3,43,Hazel,3,288,96,27,24,16,18,56,14,37,4,3,42 51,linen water path water
+quiet,3,43,Hazel,4,288,86,6,32,20,18,42,7,77,5,3,47,tools mill water table
+quiet,3,43,Hazel,5,288,96,10,57,16,18,59,7,25,4,3,46,haul mats build path build reap
+quiet,3,43,Hazel,6,288,84,6,34,20,12,66,7,59,5,2,49,tend reap water table
+quiet,3,43,Hazel,7,72,27,6,5,4,6,0,6,18,1,1,48,water
+quiet,3,44,Ivy,1,288,71,0,39,20,12,53,15,78,5,2,45 42,tools tools mats tools
+quiet,3,44,Ivy,2,288,91,13,36,20,18,44,14,52,5,3,51 50,tools mill linen tools
+quiet,3,44,Ivy,3,288,77,0,50,20,18,58,8,57,5,3,49,table tools table mill table mats
+quiet,3,44,Ivy,4,288,89,0,55,16,18,62,7,41,4,3,46,mill tools table tools mill mill
+quiet,3,44,Ivy,5,288,84,13,41,20,12,66,28,24,5,2,45 46 51 50,mill mill linen table thatch
+quiet,3,44,Ivy,6,288,88,13,40,20,18,56,0,53,5,3,,table mill reap table linen
+quiet,3,44,Ivy,7,72,28,0,24,4,6,0,0,10,1,1,,tools table
+quiet,3,45,Jade,1,288,90,0,49,20,12,59,7,51,5,2,44,mats mats tend reap table
+quiet,3,45,Jade,2,288,79,0,57,20,18,42,6,66,5,3,43,mats table table mats table mats table
+quiet,3,45,Jade,3,288,83,0,56,20,12,54,14,49,5,2,47 49,mats mats mats tend reap table
+quiet,3,45,Jade,4,288,67,12,48,16,18,61,6,60,4,3,50,mats table table thatch linen table
+quiet,3,45,Jade,5,288,103,0,62,20,12,58,7,26,5,2,44,mats table table thatch mats mill mats
+quiet,3,45,Jade,6,288,88,0,49,20,12,50,13,56,5,2,49 46,mats tend mats tend mats
+quiet,3,45,Jade,7,72,25,5,18,4,6,0,0,14,1,1,,mats water
+quiet,3,46,Lark,1,288,113,0,51,20,12,44,0,48,5,2,,reap tend path reap tend
+quiet,3,46,Lark,2,288,105,0,41,16,18,36,7,65,4,3,51,reap mill tend tend
+quiet,3,46,Lark,3,288,108,0,45,20,18,40,6,51,5,3,50,reap mill reap reap
+quiet,3,46,Lark,4,288,103,0,36,16,18,51,7,57,4,3,44,tend reap tend reap
+quiet,3,46,Lark,5,288,113,7,56,20,18,33,21,20,5,3,43 44 51,reap tend reap mill water tend
+quiet,3,46,Lark,6,288,117,21,35,16,18,35,6,40,4,3,45,water reap reap water water
+quiet,3,46,Lark,7,72,28,0,10,8,6,0,0,20,2,1,,reap
+quiet,3,47,Maple,1,288,116,0,39,24,12,53,12,32,6,2,49,reap mill tools thatch
+quiet,3,47,Maple,2,288,104,32,31,16,18,27,11,49,4,3,42 48,tend water linen water water
+quiet,3,47,Maple,3,288,108,22,22,20,18,42,7,49,5,3,45,reap water linen
+quiet,3,47,Maple,4,288,113,24,43,16,18,22,7,45,4,3,43,linen water water tend path reap
+quiet,3,47,Maple,5,288,118,29,34,20,18,38,15,16,5,3,51 48,linen haul reap water mats
+quiet,3,47,Maple,6,288,87,48,30,16,18,38,2,49,4,3,,linen linen water linen reap
+quiet,3,47,Maple,7,72,16,14,5,4,6,0,6,21,1,1,51,linen
+quiet,3,48,Olive,1,288,89,0,43,22,12,50,13,59,5,2,51 50,table thatch table path table
+quiet,3,48,Olive,2,288,93,0,62,18,12,53,13,37,5,2,47 43,path mats path mats table mats path
+quiet,3,48,Olive,3,288,88,5,61,16,18,50,0,50,4,3,,path path table thatch tend water path
+quiet,3,48,Olive,4,288,98,10,46,20,18,42,7,47,5,3,42,path mats mats water water path
+quiet,3,48,Olive,5,288,101,12,59,16,18,20,7,55,4,3,47,build fell linen path table table path
+quiet,3,48,Olive,6,288,82,0,54,20,18,41,0,73,5,3,,path mats table mats table tend
+quiet,3,48,Olive,7,72,31,0,10,4,6,0,6,15,1,1,43,path
+quiet,3,49,Poppy,1,288,102,5,69,16,24,41,8,23,4,4,47,path tools water path table mats thatch path
+quiet,3,49,Poppy,2,288,87,5,64,20,18,51,0,43,5,3,,thatch thatch path thatch water reap thatch
+quiet,3,49,Poppy,3,288,99,0,48,20,18,46,15,42,5,3,45 44,thatch thatch mill path thatch
+quiet,3,49,Poppy,4,288,78,11,53,16,18,51,0,61,4,3,,thatch linen path thatch mats tools
+quiet,3,49,Poppy,5,288,98,5,56,20,18,51,0,40,5,3,,thatch tools tools thatch tend water
+quiet,3,49,Poppy,6,288,78,0,59,16,12,50,14,59,4,2,45 43,tools thatch tools reap tools path
+quiet,3,49,Poppy,7,72,24,0,0,6,6,0,8,28,1,1,42,
+quiet,3,50,Robin,1,288,131,9,37,20,12,37,13,29,5,2,42 48,table mill mill mats
+quiet,3,50,Robin,2,288,127,6,41,16,18,34,14,32,4,3,42 44,linen mill tools tools mill
+quiet,3,50,Robin,3,288,118,0,58,20,18,31,6,37,5,3,46,mill tools tools mill table mill
+quiet,3,50,Robin,4,288,135,6,39,20,18,37,6,27,5,3,45,tools mill tools water fell
+quiet,3,50,Robin,5,288,111,6,55,16,18,35,7,40,4,3,44,tend water tools tools thatch mill
+quiet,3,50,Robin,6,288,123,0,37,20,18,41,7,42,5,3,42,mill tools mill mill
+quiet,3,50,Robin,7,72,27,0,19,4,6,0,0,16,1,1,,mill tools
+quiet,3,51,Willow,1,288,131,18,42,20,12,32,7,26,5,2,48,linen tend water tend reap
+quiet,3,51,Willow,2,288,91,0,42,20,18,26,14,77,5,3,44 46,tend reap reap tend
+quiet,3,51,Willow,3,288,92,0,53,16,18,38,15,56,4,3,42 43,tend tend tend tools reap
+quiet,3,51,Willow,4,288,115,0,59,20,18,36,0,40,5,3,,tend reap tend reap table mats
+quiet,3,51,Willow,5,288,105,5,58,16,18,38,22,26,4,3,47 44 46,water reap tend tend reap tend
+quiet,3,51,Willow,6,288,113,5,45,20,18,38,2,47,5,3,,table water tend thatch tend
+quiet,3,51,Willow,7,72,24,0,20,4,6,0,6,12,1,1,47,tend mill
+rain,0,6,Alder,1,288,85,10,51,20,12,48,6,56,5,2,15,tools water tend tend water mill
+rain,0,6,Alder,2,288,115,0,47,20,18,52,12,24,5,3,12 9,mill mill mill thatch tools
+rain,0,6,Alder,3,288,85,0,60,16,18,45,13,51,4,3,12 10,tools thatch tools tools thatch tools
+rain,0,6,Alder,4,288,76,5,35,20,18,46,12,76,5,3,15 14,tools tools tools water
+rain,0,6,Alder,5,288,94,13,55,20,12,56,6,32,5,2,15,tools mill tend linen table mats
+rain,0,6,Alder,6,288,94,0,64,16,18,50,7,39,4,3,11,tools mill tools mats tools mill tools
+rain,0,6,Alder,7,72,28,0,19,4,6,0,0,15,1,1,,tools mill
+rain,0,7,Briar,1,288,57,8,30,20,18,65,15,75,5,3,13 8,table table mats haul
+rain,0,7,Briar,2,288,67,0,55,20,12,60,0,74,5,2,,mats reap tools table mill mats
+rain,0,7,Briar,3,288,68,0,33,16,18,64,22,67,4,3,10 8 12,table mats table table
+rain,0,7,Briar,4,288,69,16,65,20,16,69,0,33,5,2,,reap linen mats tend table water table mats
+rain,0,7,Briar,5,288,80,0,64,20,14,64,7,39,5,3,15,mats tools mats path mats table thatch
+rain,0,7,Briar,6,288,63,0,53,16,12,69,8,67,4,2,11,table mats table tend mats table
+rain,0,7,Briar,7,72,12,0,8,4,6,0,7,35,1,1,12,table
+rain,0,8,Clover,1,288,105,10,66,16,24,43,8,16,4,4,7,tools tend mill haul build table tend
+rain,0,8,Clover,2,288,102,6,43,20,18,54,7,38,5,3,9,water tend tools tend
+rain,0,8,Clover,3,288,94,0,48,16,12,61,8,49,4,2,7,reap tend tend tend tend
+rain,0,8,Clover,4,288,88,6,36,20,18,41,15,64,5,3,15 9,tend tend tend
+rain,0,8,Clover,5,288,85,0,37,20,18,56,8,64,5,3,13,water reap tend table
+rain,0,8,Clover,6,288,89,0,46,20,18,63,15,37,5,3,10 14,reap tend reap reap tend
+rain,0,8,Clover,7,72,23,0,11,4,6,0,0,28,1,1,,tend
+rain,0,9,Dara,1,288,94,28,27,24,12,55,7,41,6,2,10,water linen haul build
+rain,0,9,Dara,2,288,75,14,25,16,18,46,13,81,4,3,8 6,linen table reap
+rain,0,9,Dara,3,288,90,28,17,20,18,55,5,55,5,3,,mill linen linen
+rain,0,9,Dara,4,288,71,14,21,16,18,42,8,98,4,3,14 8,thatch mats
+rain,0,9,Dara,5,288,104,5,39,20,18,56,7,39,5,3,10,linen water tools reap tend
+rain,0,9,Dara,6,288,87,29,30,16,18,35,14,59,4,3,11 13,thatch water water linen water
+rain,0,9,Dara,7,72,28,14,12,4,6,0,0,8,1,1,,reap
+rain,0,10,Elio,1,288,107,0,52,24,18,44,7,36,6,3,9,path fell path reap tools
+rain,0,10,Elio,2,288,93,24,62,16,18,36,8,31,4,3,13,thatch linen thatch thatch path linen path thatch
+rain,0,10,Elio,3,288,103,5,54,20,18,40,14,34,5,3,7 6,path path mill tend tend water
+rain,0,10,Elio,4,288,102,12,47,16,18,46,8,39,4,3,11,path path linen thatch path
+rain,0,10,Elio,5,288,105,0,51,18,18,53,7,36,4,3,9,thatch path path thatch mill path
+rain,0,10,Elio,6,288,96,13,63,18,18,38,8,34,5,3,8,linen path thatch path mill path thatch
+rain,0,10,Elio,7,72,19,11,23,4,6,0,0,9,1,1,,linen thatch thatch
+rain,0,11,Fern,1,288,132,7,50,20,12,43,7,17,5,2,14,water mats table mill table path
+rain,0,11,Fern,2,288,109,0,32,16,18,43,16,54,4,3,15 12,table table mats mats
+rain,0,11,Fern,3,288,100,17,38,20,12,43,0,58,5,2,,table linen table mats table
+rain,0,11,Fern,4,288,114,0,25,16,18,42,16,57,4,3,10 12,table table path
+rain,0,11,Fern,5,288,95,0,34,20,18,44,0,77,5,3,,table table table tools
+rain,0,11,Fern,6,288,106,0,39,16,18,38,22,49,4,3,7 9 6,mill tools mats tend
+rain,0,11,Fern,7,72,17,0,9,4,6,0,0,36,1,1,,mats
+rain,0,12,Gale,1,288,94,25,41,20,12,40,0,56,5,2,,linen haul build thatch mats
+rain,0,12,Gale,2,288,94,6,24,20,18,54,14,58,5,3,6 11,path reap water
+rain,0,12,Gale,3,288,90,6,24,16,18,28,13,93,4,3,6 7,water thatch mats
+rain,0,12,Gale,4,288,106,21,38,20,18,45,8,32,5,3,11,mats water reap mats linen
+rain,0,12,Gale,5,288,110,33,30,16,18,27,6,48,4,3,14,linen water water reap water
+rain,0,12,Gale,6,288,120,0,55,20,18,37,0,38,5,3,,mats tools table tend table mats
+rain,0,12,Gale,7,72,27,0,9,4,6,0,7,19,1,1,7,mill
+rain,0,13,Holly,1,288,112,13,43,20,18,39,7,36,5,3,7,mill thatch tools mill linen
+rain,0,13,Holly,2,288,89,18,59,16,12,38,8,48,4,2,10,tools tools reap tools mats water linen
+rain,0,13,Holly,3,288,117,5,43,20,18,55,15,15,5,3,15 14,mill mill mill water tools
+rain,0,13,Holly,4,288,95,5,59,20,18,39,0,52,5,3,,mill mill mill mill tools mill water
+rain,0,13,Holly,5,288,99,13,32,16,18,50,8,52,4,3,8,mill mill linen mill
+rain,0,13,Holly,6,288,104,15,24,20,12,54,7,52,5,2,9,water water mill water
+rain,0,13,Holly,7,72,20,0,21,4,6,0,0,21,1,1,,reap tend
+rain,0,14,Iris,1,288,107,0,71,20,18,29,7,36,5,3,11,path reap reap mats tend mats reap
+rain,0,14,Iris,2,288,74,0,67,20,18,31,7,71,5,3,15,reap tend tend tend tend table table
+rain,0,14,Iris,3,288,92,0,49,16,18,55,12,46,4,3,13,reap reap reap mats reap
+rain,0,14,Iris,4,288,91,0,73,20,18,42,7,37,5,3,9 6,tend reap tend reap table reap mats
+rain,0,14,Iris,5,288,95,10,59,20,12,50,6,36,5,2,12,reap tend tend reap water tend water
+rain,0,14,Iris,6,288,85,11,44,16,18,51,14,49,4,3,15 8,tend reap linen table reap
+rain,0,14,Iris,7,72,16,5,5,4,6,0,0,36,1,1,,water
+rain,0,15,Juniper,1,288,144,0,42,20,12,34,6,30,5,2,6,thatch tend thatch fell
+rain,0,15,Juniper,2,288,109,0,27,20,24,29,15,64,5,4,11 14,build path mats
+rain,0,15,Juniper,3,288,122,0,57,16,16,31,8,38,4,2,13,thatch mats thatch path path thatch
+rain,0,15,Juniper,4,288,118,0,20,16,14,31,14,75,4,3,8 6,thatch thatch
+rain,0,15,Juniper,5,288,106,0,29,20,18,35,13,67,5,3,7 6,thatch thatch mats
+rain,0,15,Juniper,6,288,132,0,48,16,12,34,7,39,4,2,14,thatch path mill thatch thatch
+rain,0,15,Juniper,7,72,32,0,13,8,6,0,0,13,2,1,,path
+rain,1,18,Kit,1,288,91,26,34,24,12,64,0,37,6,2,,reap water linen mats water
+rain,1,18,Kit,2,288,78,42,22,16,18,63,16,33,4,3,19 22,tools linen linen
+rain,1,18,Kit,3,288,101,14,27,20,18,59,13,36,5,3,25,linen linen mill tools
+rain,1,18,Kit,4,288,99,6,42,20,18,36,20,47,5,3,23 27 19,tend water mill table mats
+rain,1,18,Kit,5,288,92,20,28,16,18,52,16,46,4,3,22 24,water mill linen mats
+rain,1,18,Kit,6,288,88,9,16,20,18,53,8,76,5,3,25,water mill
+rain,1,18,Kit,7,72,23,11,3,4,6,0,8,17,1,1,20,linen
+rain,1,19,Linden,1,288,82,0,47,24,12,72,0,51,6,2,,mill tools tend tend
+rain,1,19,Linden,2,288,86,0,48,16,18,73,8,39,4,3,18,mill reap mill tools fell table
+rain,1,19,Linden,3,288,75,12,45,20,18,52,14,52,5,3,25 27,reap reap linen reap tools
+rain,1,19,Linden,4,288,78,10,47,16,12,65,15,45,4,2,20 18,mill reap tools water tend
+rain,1,19,Linden,5,288,82,12,47,20,18,78,7,24,5,3,22,linen reap path tools water reap
+rain,1,19,Linden,6,288,87,0,58,20,18,49,13,43,5,3,21 24,mill tools reap tools tools mill
+rain,1,19,Linden,7,72,25,0,20,4,6,0,8,9,1,1,23,reap tools
+rain,1,20,Moss,1,288,78,4,43,20,24,60,16,43,5,4,27 22,path path thatch reap water
+rain,1,20,Moss,2,288,81,7,54,16,18,61,14,37,4,3,21 24,thatch path path tend thatch haul
+rain,1,20,Moss,3,288,77,0,70,20,18,59,0,44,5,3,,build table build path reap path thatch
+rain,1,20,Moss,4,288,76,4,52,20,12,62,7,55,5,2,19,thatch thatch path mats water path
+rain,1,20,Moss,5,288,71,0,55,16,18,65,15,48,4,3,26 23,mill thatch table thatch thatch table
+rain,1,20,Moss,6,288,85,4,75,20,18,44,1,41,5,3,,tend thatch mats thatch water tend path thatch
+rain,1,20,Moss,7,72,24,0,9,4,6,0,14,15,1,1,21 18,path
+rain,1,21,Nell,1,288,110,0,46,20,12,39,6,55,5,2,24,mats reap mill mill path
+rain,1,21,Nell,2,288,103,0,48,20,18,39,7,53,5,3,20,mill reap tend mill path
+rain,1,21,Nell,3,288,113,0,60,16,18,46,7,28,4,3,25,tend mill tend table tend tools
+rain,1,21,Nell,4,288,103,0,40,20,18,39,12,56,5,3,26 24,mill reap tend reap
+rain,1,21,Nell,5,288,108,0,58,16,18,56,0,32,4,3,,reap mill reap tend mill mill
+rain,1,21,Nell,6,288,110,0,58,20,18,45,7,30,5,3,19,reap mill tend mill reap mill
+rain,1,21,Nell,7,72,30,0,15,4,6,0,6,11,1,1,20,mill
+rain,1,22,Oren,1,288,115,5,48,20,12,48,8,32,5,2,20,water table mats table mats mats
+rain,1,22,Oren,2,288,115,10,51,16,18,26,15,37,4,3,27 18,mats table table reap water water
+rain,1,22,Oren,3,288,106,14,50,20,18,46,0,34,5,3,,tend haul mats mats mats water table
+rain,1,22,Oren,4,288,92,0,26,20,18,47,15,70,5,3,24 25,tools table table
+rain,1,22,Oren,5,288,103,0,46,16,18,48,15,42,4,3,18 19,mats thatch mats mats mats
+rain,1,22,Oren,6,288,79,10,35,16,18,42,7,81,4,3,27,table table mats water water
+rain,1,22,Oren,7,72,22,0,8,8,6,0,7,21,2,1,24,table
+rain,1,23,Pip,1,288,96,0,39,20,12,45,23,53,5,2,26 25 24,tend thatch path path
+rain,1,23,Pip,2,288,107,12,52,20,18,49,8,22,5,3,27,linen thatch thatch path mats path
+rain,1,23,Pip,3,288,95,12,62,16,18,43,5,37,4,3,,mill path thatch build linen table path
+rain,1,23,Pip,4,288,91,0,46,16,18,50,4,63,4,3,18,path path path mats thatch
+rain,1,23,Pip,5,288,92,5,42,20,18,42,16,53,5,3,20 25,thatch path water path path
+rain,1,23,Pip,6,288,91,0,56,16,24,27,7,67,4,4,26,thatch path path thatch mats path
+rain,1,23,Pip,7,72,25,0,10,8,6,0,8,15,2,1,19,thatch
+rain,1,24,Quinn,1,288,103,0,33,20,12,46,21,53,5,2,21 23 25,tend tend reap
+rain,1,24,Quinn,2,288,108,0,61,16,18,38,7,40,4,3,20,tend reap tend reap tend mats
+rain,1,24,Quinn,3,288,118,0,54,20,18,38,6,34,5,3,26,tools reap tend tend tend
+rain,1,24,Quinn,4,288,111,7,46,20,18,39,13,34,5,3,22 21,reap tend thatch water tend
+rain,1,24,Quinn,5,288,120,23,44,16,18,31,8,28,4,3,18,water tend linen reap tend
+rain,1,24,Quinn,6,288,119,7,54,20,12,38,7,31,5,2,19,reap tend water tend table tend
+rain,1,24,Quinn,7,72,31,7,5,4,6,0,7,12,1,1,22,water
+rain,1,25,Reed,1,288,103,0,39,20,18,23,15,70,5,3,23 24,thatch mill tools tools
+rain,1,25,Reed,2,288,100,0,53,20,12,48,7,48,5,2,26,table build mats table fell table
+rain,1,25,Reed,3,288,90,0,44,16,18,37,22,61,4,3,19 18 21,mats table table thatch mats
+rain,1,25,Reed,4,288,103,0,55,20,18,49,8,35,5,3,22,mats table mats table reap tend
+rain,1,25,Reed,5,288,92,6,49,16,18,33,16,58,4,3,27 23,table table table water mill tend
+rain,1,25,Reed,6,288,106,28,34,20,18,48,8,26,5,3,18,mats linen linen table
+rain,1,25,Reed,7,72,33,0,19,4,6,0,0,10,1,1,,table mats mats
+rain,1,26,Sage,1,288,88,26,28,20,12,43,7,64,5,2,23,linen linen table thatch
+rain,1,26,Sage,2,288,105,21,25,16,18,50,7,46,4,3,25,water thatch haul haul
+rain,1,26,Sage,3,288,88,5,43,20,18,47,10,57,5,3,24,tools path thatch mats water
+rain,1,26,Sage,4,288,87,39,15,16,18,52,9,52,4,3,27 21,linen linen linen
+rain,1,26,Sage,5,288,112,20,41,20,12,49,7,27,5,2,20,tools tend linen table water
+rain,1,26,Sage,6,288,100,21,33,16,18,45,7,48,4,3,23,water water reap thatch linen
+rain,1,26,Sage,7,72,26,0,20,4,6,0,7,9,1,1,27,tools reap
+rain,1,27,Thyme,1,288,99,0,35,20,18,47,8,61,5,3,20,tools mats table table
+rain,1,27,Thyme,2,288,95,0,49,16,12,47,15,54,4,2,22 23,tend tools mats mill tools
+rain,1,27,Thyme,3,288,111,5,43,20,18,48,11,32,5,3,19,thatch water tools mill mill
+rain,1,27,Thyme,4,288,90,0,38,16,18,40,11,75,4,3,26 18,tools mill mill tools
+rain,1,27,Thyme,5,288,109,0,49,20,12,45,8,45,5,2,25,tools tools tend mats path
+rain,1,27,Thyme,6,288,93,0,36,16,18,48,7,70,4,3,22,tools table path mats
+rain,1,27,Thyme,7,72,18,0,11,8,6,0,7,22,2,1,26,tend
+rain,2,30,Una,1,288,86,0,42,20,12,58,7,63,5,2,36,reap tend reap tend
+rain,2,30,Una,2,288,91,0,40,20,18,43,15,61,5,3,38 34,tend tend reap table
+rain,2,30,Una,3,288,91,0,38,20,18,59,15,47,5,3,36 31,tend reap mats table
+rain,2,30,Una,4,288,108,0,53,16,18,38,22,33,4,3,33 39 36,tend tend reap tools tend
+rain,2,30,Una,5,288,92,0,57,20,18,44,9,48,5,3,35,reap reap mats reap tools table
+rain,2,30,Una,6,288,87,0,42,16,18,54,14,57,4,3,39 38,tend tend reap reap
+rain,2,30,Una,7,72,27,0,11,8,6,0,0,20,2,1,,tend
+rain,2,31,Vale,1,288,81,0,59,20,12,58,6,52,5,2,38,thatch path tend thatch thatch path
+rain,2,31,Vale,2,288,90,5,30,20,18,66,7,52,5,3,37,water table thatch
+rain,2,31,Vale,3,288,78,0,33,20,12,72,22,51,5,2,34 30 37,path thatch tend tools
+rain,2,31,Vale,4,288,104,5,72,16,12,62,0,17,4,2,,build thatch reap path water mats table path
+rain,2,31,Vale,5,288,71,0,27,20,18,74,13,65,5,3,32 33,thatch path
+rain,2,31,Vale,6,288,87,0,58,16,18,56,0,53,4,3,,path path reap path tend mats path
+rain,2,31,Vale,7,72,33,5,5,8,6,0,0,15,2,1,,water
+rain,2,32,Wren,1,288,77,0,45,20,12,62,0,72,5,2,,path table tools mats mats
+rain,2,32,Wren,2,288,91,5,61,20,18,52,7,34,5,3,39,table mats mats tools tools water thatch
+rain,2,32,Wren,3,288,94,17,63,16,12,54,8,24,4,2,37,mats table water mats table mill linen reap
+rain,2,32,Wren,4,288,75,5,52,20,18,72,8,38,5,3,35,table mats table tend water tend
+rain,2,32,Wren,5,288,74,12,47,20,18,64,7,46,5,3,31,table mats path table linen table
+rain,2,32,Wren,6,288,69,0,51,16,18,64,14,56,4,3,33 39,table table tools table mill table
+rain,2,32,Wren,7,72,21,0,19,4,6,0,7,15,1,1,36,thatch mats
+rain,2,33,Yarrow,1,288,99,0,39,20,12,49,7,62,5,2,34,tools thatch tools mill
+rain,2,33,Yarrow,2,288,131,0,37,19,18,50,7,26,4,3,35,tools mill mill mill
+rain,2,33,Yarrow,3,288,107,0,56,17,12,58,0,38,5,2,,tools thatch fell tools table tools
+rain,2,33,Yarrow,4,288,129,0,49,16,18,51,16,9,4,3,30 36,reap mill thatch tools thatch
+rain,2,33,Yarrow,5,288,114,7,44,20,18,39,9,37,5,3,39 31,thatch mill thatch tools water
+rain,2,33,Yarrow,6,288,94,7,38,16,18,29,14,72,4,3,32 37,thatch mill water tend
+rain,2,33,Yarrow,7,72,30,0,17,4,6,0,0,15,1,1,,thatch tools
+rain,2,34,Zinnia,1,288,95,15,26,20,12,41,14,65,5,2,33 39,reap linen tend
+rain,2,34,Zinnia,2,288,121,6,36,16,18,37,8,46,4,3,30,thatch reap tend water
+rain,2,34,Zinnia,3,288,104,10,46,20,12,39,7,50,5,2,31,reap tend tend mats haul
+rain,2,34,Zinnia,4,288,121,31,34,20,18,42,0,22,5,3,,haul water linen path table
+rain,2,34,Zinnia,5,288,101,36,33,16,18,46,14,24,4,3,38 35,linen linen water thatch thatch
+rain,2,34,Zinnia,6,288,103,33,38,20,24,29,0,41,5,4,,water water linen mats water mats
+rain,2,34,Zinnia,7,72,20,15,5,4,6,0,7,15,1,1,37,linen
+rain,2,35,Ash,1,288,100,5,51,20,12,50,7,43,5,2,36,tend water reap reap reap
+rain,2,35,Ash,2,288,87,0,65,16,18,41,22,39,4,3,33 37 36,tend reap reap table reap tend reap
+rain,2,35,Ash,3,288,99,5,67,20,18,35,0,44,5,3,,path reap reap tend reap thatch water
+rain,2,35,Ash,4,288,108,5,63,20,18,45,8,21,5,3,32,mats fell reap build reap water tend
+rain,2,35,Ash,5,288,86,0,43,16,18,49,24,52,4,3,37 30 34,tend reap tend tend
+rain,2,35,Ash,6,288,93,0,39,20,18,29,7,82,5,3,36,reap reap table tend
+rain,2,35,Ash,7,72,24,0,20,4,10,0,0,14,1,1,,reap reap
+rain,2,36,Bay,1,288,91,0,53,20,12,47,14,51,5,2,35 30,mill mill table mill table tools
+rain,2,36,Bay,2,288,103,5,58,20,18,50,7,27,5,3,35,mill mill tools path tend table
+rain,2,36,Bay,3,288,86,22,44,16,18,55,7,40,4,3,30,linen tend mill linen water tend
+rain,2,36,Bay,4,288,98,22,38,20,18,41,19,32,5,3,38 33 30,linen tools mill mill linen
+rain,2,36,Bay,5,288,102,10,65,20,12,55,0,24,5,2,,water tools tools mats water tend table
+rain,2,36,Bay,6,288,90,5,56,16,18,49,7,47,4,3,35,mill tools tools mill water tools mill
+rain,2,36,Bay,7,72,26,0,18,8,6,0,7,7,2,1,32,tools mill
+rain,2,37,Corin,1,288,99,22,28,16,24,46,7,46,4,4,39,mats linen path water
+rain,2,37,Corin,2,288,101,0,19,20,18,38,15,77,5,3,31 35,mats thatch
+rain,2,37,Corin,3,288,119,16,24,20,18,32,15,44,5,3,32 31,linen tools mill
+rain,2,37,Corin,4,288,116,20,50,16,18,28,0,40,4,3,,table tools haul haul build tools
+rain,2,37,Corin,5,288,107,12,42,16,18,32,15,46,4,3,35 38,water tend reap tend water
+rain,2,37,Corin,6,288,113,24,33,20,18,45,7,28,5,3,33,linen water thatch tend
+rain,2,37,Corin,7,72,25,4,3,4,6,0,7,23,1,1,34,water
+rain,2,38,Dawn,1,288,102,6,48,20,18,44,6,44,5,3,31,mats water table mats table mats
+rain,2,38,Dawn,2,288,94,28,36,20,18,29,8,55,5,3,30,linen table linen mats mats
+rain,2,38,Dawn,3,288,98,0,36,20,18,47,5,64,5,3,39,tools table mats path
+rain,2,38,Dawn,4,288,111,0,46,20,12,45,6,48,5,2,36,mats path thatch mats mats
+rain,2,38,Dawn,5,288,101,0,54,16,18,37,13,49,4,3,34 37,mats table thatch mill mats mats
+rain,2,38,Dawn,6,288,97,14,25,20,18,47,7,60,5,3,30,mats mats linen
+rain,2,38,Dawn,7,72,25,0,25,4,6,0,0,12,1,1,,table mats table
+rain,2,39,Elm,1,288,91,12,14,24,18,40,14,75,6,3,37 34,path linen
+rain,2,39,Elm,2,288,116,12,52,16,18,43,8,23,4,3,32,thatch path path thatch path linen
+rain,2,39,Elm,3,288,112,0,56,20,18,36,5,41,5,3,38,mill mill path thatch path path
+rain,2,39,Elm,4,288,127,0,65,16,12,36,11,21,4,2,30,thatch mill path build mill table mill
+rain,2,39,Elm,5,288,111,0,45,20,18,35,4,55,5,3,33,path mill mill mill path
+rain,2,39,Elm,6,288,100,0,47,16,18,48,14,45,4,3,30 32,mill thatch path thatch path
+rain,2,39,Elm,7,72,21,0,9,7,6,0,0,29,1,1,,path
+rain,3,42,Flint,1,288,80,0,49,20,12,65,20,42,5,2,50 46,thatch path thatch reap thatch
+rain,3,42,Flint,2,288,95,4,41,20,18,60,23,27,5,3,44 48 44,path path mill path water
+rain,3,42,Flint,3,288,79,0,47,20,18,45,18,61,5,3,43 47 44,path thatch path thatch path
+rain,3,42,Flint,4,288,70,0,37,20,12,54,15,80,5,2,48 51,thatch path reap table
+rain,3,42,Flint,5,288,93,26,39,16,18,63,8,25,4,3,46,water linen path haul water thatch
+rain,3,42,Flint,6,288,96,4,55,20,18,57,16,22,5,3,49 47,thatch path path water thatch tools
+rain,3,42,Flint,7,72,21,0,18,4,6,0,8,15,1,1,44,thatch thatch
+rain,3,43,Hazel,1,288,70,36,14,20,12,62,0,74,5,2,,linen linen
+rain,3,43,Hazel,2,288,67,0,10,20,18,64,18,91,5,3,47 50,water mats
+rain,3,43,Hazel,3,288,81,42,30,16,18,57,8,36,4,3,42 48,linen water linen reap water
+rain,3,43,Hazel,4,288,112,6,50,20,18,36,0,46,5,3,,tend thatch path mill water
+rain,3,43,Hazel,5,288,97,6,47,20,18,56,7,37,5,3,44,mill water thatch tools thatch
+rain,3,43,Hazel,6,288,83,55,18,16,12,72,0,32,4,2,,thatch linen linen linen
+rain,3,43,Hazel,7,72,32,5,13,8,6,0,0,8,2,1,,linen reap
+rain,3,44,Ivy,1,288,90,0,49,20,12,54,12,51,5,2,45,tools tools reap mill tools
+rain,3,44,Ivy,2,288,98,0,38,20,18,54,26,34,5,3,42 49 42 50,mill mill tools mill
+rain,3,44,Ivy,3,288,91,0,45,20,18,56,15,43,5,3,51 42,table mill mill tend mats
+rain,3,44,Ivy,4,288,84,0,53,20,18,60,8,45,5,3,49,table mill table tools mill mats
+rain,3,44,Ivy,5,288,92,9,51,16,12,66,14,28,4,2,43 50,mill fell haul build table mill
+rain,3,44,Ivy,6,288,89,0,50,20,18,45,7,59,5,3,45,mats table mill path table
+rain,3,44,Ivy,7,72,28,0,11,4,6,0,8,15,1,1,42,mill mill
+rain,3,45,Jade,1,288,103,5,43,20,18,51,14,34,5,3,44 47,mats mats tend mats water
+rain,3,45,Jade,2,288,78,0,45,20,18,59,6,62,5,3,50,thatch table mats table thatch
+rain,3,45,Jade,3,288,82,0,58,16,12,66,14,40,4,2,49 47,mats mats mats tend table table
+rain,3,45,Jade,4,288,72,0,41,20,18,61,0,76,5,3,,mats mats mats reap table
+rain,3,45,Jade,5,288,79,12,69,20,18,45,0,45,5,3,,mats table mats table linen mats build mats
+rain,3,45,Jade,6,288,80,5,55,16,12,64,7,49,4,2,44,table tend tend water tend mats
+rain,3,45,Jade,7,72,22,17,10,4,6,0,0,13,1,1,,water linen
+rain,3,46,Lark,1,288,100,0,49,20,12,33,8,66,5,2,42,reap tend reap tools table
+rain,3,46,Lark,2,288,108,0,61,16,18,40,15,30,4,3,51 47,reap reap mill tend tend reap
+rain,3,46,Lark,3,288,116,0,58,20,18,36,0,40,5,3,,tend reap reap tend reap
+rain,3,46,Lark,4,288,122,16,40,16,18,47,7,22,4,3,49,tend reap reap thatch linen
+rain,3,46,Lark,5,288,127,16,53,20,12,40,10,10,5,2,42,table reap reap reap reap linen
+rain,3,46,Lark,6,288,93,0,50,16,18,31,5,75,4,3,51,reap tools reap mats tend
+rain,3,46,Lark,7,72,37,7,13,4,6,0,0,5,1,1,,table water
+rain,3,47,Maple,1,288,109,13,22,24,12,44,15,49,6,2,49 45,mill tend
+rain,3,47,Maple,2,288,84,29,22,16,18,21,15,83,4,3,43 46,linen linen linen mats
+rain,3,47,Maple,3,288,92,6,20,20,18,40,22,70,5,3,48 42 45,mill mill
+rain,3,47,Maple,4,288,96,24,31,16,18,55,0,48,4,3,,linen tools linen tend
+rain,3,47,Maple,5,288,99,7,53,20,12,58,8,31,5,2,49,haul tools mill tend reap
+rain,3,47,Maple,6,288,114,12,49,16,18,42,8,29,4,3,42,tend water water tend mill table reap
+rain,3,47,Maple,7,72,26,0,11,8,6,0,7,14,2,1,50,tend
+rain,3,48,Olive,1,288,98,0,43,24,12,50,14,47,6,2,51 49,table thatch table path table
+rain,3,48,Olive,2,288,100,0,69,16,18,45,7,33,4,3,42,mats table mats path table table mats path
+rain,3,48,Olive,3,288,92,0,43,20,18,49,13,53,5,3,47 43,table path table thatch table
+rain,3,48,Olive,4,288,93,0,62,16,18,42,7,50,4,3,42,tools path table path mats fell path
+rain,3,48,Olive,5,288,97,13,57,20,18,41,0,42,5,3,,path haul build water mats table path
+rain,3,48,Olive,6,288,90,5,48,20,18,50,2,55,5,3,,mats mats table path water table
+rain,3,48,Olive,7,72,25,0,14,4,6,0,5,18,1,1,51,path
+rain,3,49,Poppy,1,288,96,0,55,16,24,37,15,45,4,4,47 48,path tools path mats mats path
+rain,3,49,Poppy,2,288,87,11,55,20,18,51,8,38,5,3,44,tools thatch thatch linen tools thatch
+rain,3,49,Poppy,3,288,85,16,42,20,18,38,14,55,5,3,45 50,thatch tools linen mats water
+rain,3,49,Poppy,4,288,88,0,56,16,18,44,15,51,4,3,46 44,path tools thatch reap thatch tools
+rain,3,49,Poppy,5,288,86,5,63,20,18,42,8,46,5,3,47,thatch thatch tools path table tend water
+rain,3,49,Poppy,6,288,86,5,53,16,12,52,15,49,4,2,42 50,tools thatch thatch water mats path
+rain,3,49,Poppy,7,72,29,0,20,4,6,0,0,13,1,1,,tools tools
+rain,3,50,Robin,1,288,129,0,44,20,12,40,7,36,5,2,42,table mill mill table thatch
+rain,3,50,Robin,2,288,113,0,31,20,18,40,19,47,5,3,45 43 44,tend tools reap
+rain,3,50,Robin,3,288,99,0,38,16,18,36,7,74,4,3,49,tools tools mill mill
+rain,3,50,Robin,4,288,127,6,44,20,12,38,6,35,5,2,51,mill tools mats tend water
+rain,3,50,Robin,5,288,110,0,49,16,18,47,7,41,4,3,44,build tools mill path mill
+rain,3,50,Robin,6,288,125,0,28,16,18,37,7,57,4,3,49,mill tools mill
+rain,3,50,Robin,7,72,21,0,9,8,6,0,7,21,2,1,47,mats
+rain,3,51,Willow,1,288,126,18,42,20,12,37,7,26,5,2,48,linen water tend tend reap
+rain,3,51,Willow,2,288,105,10,57,16,18,35,7,40,4,3,46,tend water tend tend reap water
+rain,3,51,Willow,3,288,120,0,48,20,12,32,7,49,5,2,44,tend reap tend tools reap
+rain,3,51,Willow,4,288,100,10,53,16,18,28,14,49,4,3,50 42,water tend tend water reap tend
+rain,3,51,Willow,5,288,105,5,48,20,18,36,2,54,5,3,,tend tend water tend reap
+rain,3,51,Willow,6,288,115,0,41,20,18,35,7,52,5,3,46,reap reap tend reap
+rain,3,51,Willow,7,72,23,0,11,4,6,0,5,23,1,1,48,reap

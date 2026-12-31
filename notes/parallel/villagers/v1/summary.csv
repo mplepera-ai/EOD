@@ -1,0 +1,5 @@
+route,mode,trips,peak_departures,first_three,moving_seconds,path_m,p50,p90,p95,p99,max_mps,peak_start,peak_actor,near,same,table_crossings,blocked_trips,arrivals,late,at_expiry,home_late
+quiet,original,276,16,276,1700,5704.5,3.0,6.9,9.4,9.962,15.5,38,24,66,15,30,0,276,0,0,0
+quiet,walking,117,5,28,2040,2478.79,1.26,1.54,1.552,1.58,1.59,93,42,81,0,0,3,117,69,5,110
+rain,original,278,15,278,1736,5998.16,3.0,6.9,9.4,9.962,20.9,58,14,64,12,30,0,278,0,0,0
+rain,walking,121,5,31,2101,2550.27,1.25,1.54,1.552,1.58,1.59,93,42,66,0,0,3,120,71,9,113

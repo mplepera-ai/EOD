@@ -1,0 +1,161 @@
+[
+  {
+    "actors": [
+      11
+    ],
+    "event_id": 751,
+    "event_type": "human.decision",
+    "facts": {
+      "candidates": [
+        {
+          "action_key": "idle",
+          "base_desire": 5,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 5,
+          "modifiers": [
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "trait",
+              "output": 5
+            },
+            {
+              "bps": 10000,
+              "input": 5,
+              "key": "context",
+              "output": 5
+            }
+          ],
+          "need_bps": 0,
+          "pressure_key": "",
+          "target_id": 0,
+          "trait_contributions": []
+        },
+        {
+          "action_key": "pray",
+          "base_desire": 18,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 18,
+          "modifiers": [
+            {
+              "bps": 10000,
+              "input": 18,
+              "key": "trait",
+              "output": 18
+            },
+            {
+              "bps": 10000,
+              "input": 18,
+              "key": "context",
+              "output": 18
+            }
+          ],
+          "need_bps": 1880,
+          "pressure_key": "social_bps",
+          "target_id": 65,
+          "trait_contributions": []
+        },
+        {
+          "action_key": "socialize",
+          "base_desire": 18,
+          "bounded_adjustment": 0,
+          "continuation_component": 0,
+          "final_score": 20,
+          "modifiers": [
+            {
+              "bps": 10856,
+              "input": 18,
+              "key": "trait",
+              "output": 20
+            },
+            {
+              "bps": 10000,
+              "input": 20,
+              "key": "context",
+              "output": 20
+            }
+          ],
+          "need_bps": 1880,
+          "pressure_key": "social_bps",
+          "target_id": 12,
+          "trait_contributions": [
+            {
+              "centered_bps": 2854,
+              "contribution_bps": 856,
+              "trait_key": "sociability",
+              "weight_bps": 3000
+            }
+          ]
+        }
+      ],
+      "input": {
+        "context": {
+          "care_available": false,
+          "field": {
+            "action": "pray",
+            "evidence": 216,
+            "site": 65
+          },
+          "food_available": false,
+          "rest_available": false,
+          "safety_destination_available": false,
+          "social_partner_id": 12
+        },
+        "needs": {
+          "energy_bps": 280,
+          "health_bps": 0,
+          "hunger_bps": 1860,
+          "safety_bps": 0,
+          "social_bps": 1880
+        },
+        "previous_intent": {
+          "action_key": "rest",
+          "decision_event_id": 671,
+          "planned_end_tick": 96,
+          "start_tick": 84,
+          "status": "active",
+          "target_id": 0
+        },
+        "traits": {
+          "ambition": 5000,
+          "boldness": 5000,
+          "caution": 3644,
+          "compassion": 5000,
+          "curiosity": 5000,
+          "skepticism": 5000,
+          "sociability": 7854
+        }
+      },
+      "selected_action": "socialize",
+      "selected_target": 12,
+      "tie_break": {}
+    },
+    "importance": "notable",
+    "initiating_command": "human_update",
+    "location": {},
+    "parent_event_ids": [],
+    "retention_policy": "full",
+    "source_system": "human.utility",
+    "state_deltas": {
+      "action_key": "socialize",
+      "previous_intent": {
+        "action_key": "rest",
+        "decision_event_id": 671,
+        "planned_end_tick": 96,
+        "start_tick": 84,
+        "status": "active",
+        "target_id": 0
+      },
+      "target_id": 12
+    },
+    "tags": [
+      "human"
+    ],
+    "targets": [
+      12
+    ],
+    "tick": 96
+  }
+]

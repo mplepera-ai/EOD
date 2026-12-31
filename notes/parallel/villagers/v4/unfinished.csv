@@ -1,0 +1,39 @@
+route,ward,order,posted,task,lead,worker,stage
+quiet,0,325,1778,linen,Fern,Fern,carry
+quiet,0,327,1782,thatch,Juniper,Gale,productive
+quiet,0,328,1784,path,Elio,Briar,productive
+quiet,0,329,1797,reap,Iris,Iris,walk
+quiet,0,330,1798,water,Dara,Clover,walk
+quiet,0,331,1799,tools,Alder,open,awaiting worker
+quiet,1,330,1785,linen,Kit,Sage,carry
+quiet,1,331,1787,mill,Nell,Nell,productive
+quiet,1,332,1789,thatch,Moss,Moss,productive
+quiet,1,333,1791,path,Pip,Pip,walk
+quiet,2,333,1783,mats,Dawn,Vale,productive
+quiet,2,334,1784,tend,Una,Una,walk
+quiet,2,335,1792,linen,Corin,Zinnia,productive
+quiet,2,336,1794,mill,Elm,Elm,walk
+quiet,2,337,1796,thatch,Yarrow,Yarrow,walk
+quiet,2,338,1798,path,Vale,open,awaiting worker
+quiet,3,333,1781,reap,Lark,Ivy,productive
+quiet,3,334,1789,tend,Willow,Robin,walk
+quiet,3,335,1790,mats,Jade,Jade,productive
+quiet,3,336,1796,table,Ivy,Olive,productive
+rain,0,315,1778,linen,Fern,Dara,carry
+rain,0,318,1784,path,Elio,Juniper,productive
+rain,0,319,1797,reap,Iris,Clover,walk
+rain,0,320,1798,water,Dara,Gale,walk
+rain,0,321,1799,tools,Alder,open,awaiting worker
+rain,1,319,1778,tend,Quinn,Nell,productive
+rain,1,320,1785,linen,Kit,Reed,walk
+rain,1,321,1787,mill,Nell,Linden,walk
+rain,1,322,1789,thatch,Moss,Sage,walk
+rain,1,323,1791,path,Pip,Pip,walk
+rain,2,323,1785,tend,Una,Dawn,productive
+rain,2,324,1792,linen,Corin,Corin,walk
+rain,2,325,1794,mill,Elm,Yarrow,walk
+rain,2,326,1796,thatch,Yarrow,open,awaiting worker
+rain,2,327,1798,path,Vale,open,awaiting worker
+rain,3,323,1790,mats,Jade,Olive,productive
+rain,3,324,1791,tend,Willow,Willow,productive
+rain,3,325,1796,table,Ivy,Ivy,walk

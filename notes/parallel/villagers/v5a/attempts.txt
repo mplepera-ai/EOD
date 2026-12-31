@@ -1,0 +1,38 @@
+V5a development and controls
+
+1. Reproduced on 5c7e46ba949e79049acea17599ab001ff9c2f716.
+Quiet, tick 12. Alder was outbound at 1.37 m/s. The panel appended
+"Lease expired" to that movement. It gave the same message for Moss
+and Dara, who had already arrived in the study. See before.csv.
+The first underlying task completed at tick 7, five ticks earlier.
+
+2. Rejected a first implementation that read the latest walker record.
+Playback prepares the next sample. The next decision can replace the
+walker's record while the inspector still shows the prior interval.
+Five missing estimates were observed in a scratch sweep.
+
+route  tick  actor  displayed decision  next decision
+quiet    35     24                 217            334
+quiet    47     27                 220            425
+rain     35     24                 257            386
+rain     47     27                 260            465
+rain     71     14                 455            599
+
+The fix uses the displayed actor, decision and tick. The permanent sweep
+compares all visible estimates to v1/trips.csv and counts these five cases.
+
+3. 07f94db259828d8fff2acc354cc71d606adb768c passed the first full
+functional run. The first Mobile comparison found extra space at the
+right of the bottom bar after returning to Original. The image SHA-256
+was 23626f5f0fc3ccc60756f26cc256c097170e553530f3ed5f77eb1aa36dc88792.
+The final layout resets the bar to its contents when its minimum changes.
+The test now asserts the Original bar fits those contents. The final
+Original frame matches the baseline byte for byte. See checks.txt.
+
+4. Negative control. Ran the final probe in "after" mode against the V5
+archive in a fresh profile with --headless --quit-after 10. The expected
+first failure was Alder at tick 11, where the old display lacks an
+explicit walking estimate. Godot exited 0 after the frame limit despite
+the failed assertion. INSPECTION_OK after was absent. The runner checks
+diagnostics and the success marker in addition to the process exit.
+The explicit "before" run tests the inherited text at tick 12.

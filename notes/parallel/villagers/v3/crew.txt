@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CREW supply through 72 events 38 receipts 12 delivered 6
+CREW last_log through 74 events 46 receipts 12 delivered 6
+CREW meal through 94 events 47 receipts 14 delivered 6
+CREW rest through 75 events 41 receipts 13 delivered 6
+CREW shortage through 42 events 21 receipts 6 delivered 3
+CREW blocked through 76 events 40 receipts 12 delivered 6
+CREW relief through 76 events 44 receipts 13 delivered 6
+BREAKS_OK hunger 999 vs 1000, fatigue 799 vs 800, missing mat holds both logs
+CARE_OK both thresholds, pending service, repeat, one-sided, willing pair and return to company
+GRANTS_OK delayed, wrong worker, outdated, wrong task, expired, empty, missing, cargo held after expiry
+RECEIPTS_OK early actions, same tick, wrong point, wrong claim, duplicate work and delivery, stale handoff, approach only
+CREW_OK

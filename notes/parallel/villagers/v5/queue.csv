@@ -1,0 +1,502 @@
+case,ward,order,job,alarm,posted,assigned,worker,end,status,wait,cause
+quiet,West Ridge,47,tend,,217,246,8,266,done,29,217–246 No free worker after care and other assignments
+quiet,West Ridge,96,tend,,454,478,14,491,done,24,454–461 Specialist window / 461–478 Insufficient time before care or no eligible relief
+quiet,West Ridge,325,linen,,1778,1779,11,,active,1,1778–1779 Specialist window
+quiet,West Ridge,327,thatch,,1782,1789,12,,active,7,1782–1783 No free worker after care and other assignments / 1783–1789 Specialist window
+quiet,West Ridge,328,path,,1784,1791,7,,active,7,1784–1791 Specialist window
+quiet,West Ridge,329,reap,,1797,1797,14,,active,0,
+quiet,West Ridge,330,water,,1798,1798,8,,active,0,
+quiet,West Ridge,331,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+quiet,East Orchard,86,mill,,443,485,24,500,done,42,443–444 Specialist window / 444–448 No free worker after care and other assignments / 448–449 Insufficient time before care or no eligible relief / 449–453 No free worker after care and other assignments / 453–456 Insufficient time before care or no eligible relief / 456–459 No free worker after care and other assignments / 459–479 Insufficient time before care or no eligible relief / 479–485 No free worker after care and other assignments
+quiet,East Orchard,93,haul,,485,520,25,549,done,35,485–492 Insufficient time before care or no eligible relief / 492–520 No free worker after care and other assignments
+quiet,East Orchard,95,table,,493,518,26,532,done,25,493–518 No free worker after care and other assignments
+quiet,East Orchard,137,mill,,695,723,18,739,done,28,695–697 Specialist window / 697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–723 No free worker after care and other assignments
+quiet,East Orchard,139,reap,,697,721,25,739,done,24,697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–721 No free worker after care and other assignments
+quiet,East Orchard,256,mats,,1360,1394,25,1405,done,34,1360–1361 Specialist window / 1361–1364 No free worker after care and other assignments / 1364–1367 Specialist window / 1367–1379 No free worker after care and other assignments / 1379–1380 Insufficient time before care or no eligible relief / 1380–1394 No free worker after care and other assignments
+quiet,East Orchard,301,table,,1615,1639,22,1654,done,24,1615–1622 Specialist window / 1622–1632 Insufficient time before care or no eligible relief / 1632–1639 No free worker after care and other assignments
+quiet,East Orchard,304,mill,,1619,1647,23,1665,done,28,1619–1620 Specialist window / 1620–1623 Insufficient time before care or no eligible relief / 1623–1626 Specialist window / 1626–1632 Insufficient time before care or no eligible relief / 1632–1647 No free worker after care and other assignments
+quiet,East Orchard,330,linen,,1785,1785,26,,active,0,
+quiet,East Orchard,331,mill,,1787,1791,21,,active,4,1787–1791 Specialist window
+quiet,East Orchard,332,thatch,,1789,1789,20,,active,0,
+quiet,East Orchard,333,path,,1791,1798,23,,active,7,1791–1798 Specialist window
+quiet,South Meadow,26,thatch,,119,146,31,161,done,27,119–120 Specialist window / 120–142 No free worker after care and other assignments / 142–144 Insufficient time before care or no eligible relief / 144–146 No free worker after care and other assignments
+quiet,South Meadow,34,path,,166,198,38,213,done,32,166–167 Specialist window / 167–169 No free worker after care and other assignments / 169–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–198 No free worker after care and other assignments
+quiet,South Meadow,36,linen,,167,208,30,232,done,41,167–169 No free worker after care and other assignments / 169–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–208 No free worker after care and other assignments
+quiet,South Meadow,38,reap,,175,202,39,218,done,27,175–180 Specialist window / 180–202 No free worker after care and other assignments
+quiet,South Meadow,40,table,,194,227,38,237,done,33,194–227 No free worker after care and other assignments
+quiet,South Meadow,139,mill,,744,769,33,787,done,25,744–746 Specialist window / 746–755 No free worker after care and other assignments / 755–766 Insufficient time before care or no eligible relief / 766–769 No free worker after care and other assignments
+quiet,South Meadow,140,reap,,749,804,33,823,done,55,749–755 No free worker after care and other assignments / 755–756 Specialist window / 756–766 Insufficient time before care or no eligible relief / 766–804 No free worker after care and other assignments
+quiet,South Meadow,141,linen,,752,820,32,845,done,68,752–755 No free worker after care and other assignments / 755–759 Specialist window / 759–766 Insufficient time before care or no eligible relief / 766–820 No free worker after care and other assignments
+quiet,South Meadow,142,tools,,755,787,33,804,done,32,755–760 Specialist window / 760–766 Insufficient time before care or no eligible relief / 766–787 No free worker after care and other assignments
+quiet,South Meadow,145,tend,,761,815,34,834,done,54,761–766 Specialist window / 766–815 No free worker after care and other assignments
+quiet,South Meadow,148,mats,,795,837,37,855,done,42,795–837 No free worker after care and other assignments
+quiet,South Meadow,149,tend,,796,837,31,857,done,41,796–815 No free worker after care and other assignments / 815–834 Station in use / 834–837 No free worker after care and other assignments
+quiet,South Meadow,151,table,,806,844,33,859,done,38,806–844 No free worker after care and other assignments
+quiet,South Meadow,201,tend,,1028,1053,30,1072,done,25,1028–1034 Specialist window / 1034–1036 No free worker after care and other assignments / 1036–1044 Insufficient time before care or no eligible relief / 1044–1050 No free worker after care and other assignments / 1050–1051 Insufficient time before care or no eligible relief / 1051–1053 No free worker after care and other assignments
+quiet,South Meadow,262,mats,,1367,1398,35,1415,done,31,1367–1370 Specialist window / 1370–1398 No free worker after care and other assignments
+quiet,South Meadow,333,mats,,1783,1790,31,,active,7,1783–1790 Specialist window
+quiet,South Meadow,334,tend,,1784,1790,30,,active,6,1784–1790 Specialist window
+quiet,South Meadow,335,linen,,1792,1792,34,,active,0,
+quiet,South Meadow,336,mill,,1794,1794,39,,active,0,
+quiet,South Meadow,337,thatch,,1796,1796,33,,active,0,
+quiet,South Meadow,338,path,,1798,,,,waiting,2,1798–1800 Specialist window
+quiet,River Bend,27,thatch,,126,151,47,168,done,25,126–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–151 No free worker after care and other assignments
+quiet,River Bend,32,mill,,163,197,50,214,done,34,163–166 Specialist window / 166–167 Insufficient time before care or no eligible relief / 167–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–197 No free worker after care and other assignments
+quiet,River Bend,38,mats,,178,214,50,236,done,36,178–180 Specialist window / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–214 No free worker after care and other assignments
+quiet,River Bend,142,reap,,756,788,45,800,done,32,756–778 No free worker after care and other assignments / 778–780 Insufficient time before care or no eligible relief / 780–788 No free worker after care and other assignments
+quiet,River Bend,333,reap,,1781,1788,44,,active,7,1781–1788 Specialist window
+quiet,River Bend,334,tend,,1789,1796,50,,active,7,1789–1796 Specialist window
+quiet,River Bend,335,mats,,1790,1790,45,,active,0,
+quiet,River Bend,336,table,,1796,1796,48,,active,0,
+shortage,West Ridge,36,fell,,148,,,,waiting,1652,148–1800 Tree unavailable
+shortage,West Ridge,142,tools,,741,791,10,805,done,50,741–748 Specialist window / 748–751 Insufficient time before care or no eligible relief / 751–763 No free worker after care and other assignments / 763–771 Insufficient time before care or no eligible relief / 771–776 No free worker after care and other assignments / 776–780 Insufficient time before care or no eligible relief / 780–791 No free worker after care and other assignments
+shortage,West Ridge,191,tend,,1018,1045,9,1063,done,27,1018–1020 Specialist window / 1020–1022 No free worker after care and other assignments / 1022–1025 Specialist window / 1025–1030 Insufficient time before care or no eligible relief / 1030–1037 No free worker after care and other assignments / 1037–1045 Insufficient time before care or no eligible relief
+shortage,West Ridge,295,mill,,1612,1639,12,1657,done,27,1612–1615 No free worker after care and other assignments / 1615–1619 Specialist window / 1619–1632 Insufficient time before care or no eligible relief / 1632–1639 No free worker after care and other assignments
+shortage,West Ridge,296,tools,,1615,1641,13,1656,done,26,1615–1622 Specialist window / 1622–1632 Insufficient time before care or no eligible relief / 1632–1641 No free worker after care and other assignments
+shortage,West Ridge,297,tend,,1635,1670,13,1688,done,35,1635–1670 No free worker after care and other assignments
+shortage,West Ridge,320,linen,,1778,1785,7,,active,7,1778–1785 Specialist window
+shortage,West Ridge,323,path,,1784,1786,15,,active,2,1784–1786 Specialist window
+shortage,West Ridge,324,reap,,1797,1797,14,,active,0,
+shortage,West Ridge,325,water,,1798,1798,12,,active,0,
+shortage,West Ridge,326,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+shortage,East Orchard,86,mill,,443,485,24,500,done,42,443–444 Specialist window / 444–448 No free worker after care and other assignments / 448–449 Insufficient time before care or no eligible relief / 449–453 No free worker after care and other assignments / 453–456 Insufficient time before care or no eligible relief / 456–459 No free worker after care and other assignments / 459–479 Insufficient time before care or no eligible relief / 479–485 No free worker after care and other assignments
+shortage,East Orchard,93,haul,,485,520,25,549,done,35,485–492 Insufficient time before care or no eligible relief / 492–520 No free worker after care and other assignments
+shortage,East Orchard,95,table,,493,518,26,532,done,25,493–518 No free worker after care and other assignments
+shortage,East Orchard,101,fell,,549,,,,waiting,1251,549–1800 Tree unavailable
+shortage,East Orchard,325,linen,,1785,1785,26,,active,0,
+shortage,East Orchard,326,mill,,1787,1787,21,,active,0,
+shortage,East Orchard,327,thatch,,1789,1789,20,,active,0,
+shortage,East Orchard,328,path,,1791,1794,23,,active,3,1791–1794 Specialist window
+shortage,South Meadow,26,thatch,,119,146,31,161,done,27,119–120 Specialist window / 120–142 No free worker after care and other assignments / 142–144 Insufficient time before care or no eligible relief / 144–146 No free worker after care and other assignments
+shortage,South Meadow,34,path,,166,198,38,213,done,32,166–167 Specialist window / 167–169 No free worker after care and other assignments / 169–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–198 No free worker after care and other assignments
+shortage,South Meadow,36,linen,,167,208,30,232,done,41,167–169 No free worker after care and other assignments / 169–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–208 No free worker after care and other assignments
+shortage,South Meadow,38,reap,,175,202,39,218,done,27,175–180 Specialist window / 180–202 No free worker after care and other assignments
+shortage,South Meadow,40,table,,194,227,38,237,done,33,194–227 No free worker after care and other assignments
+shortage,South Meadow,139,mill,,744,769,33,787,done,25,744–746 Specialist window / 746–755 No free worker after care and other assignments / 755–766 Insufficient time before care or no eligible relief / 766–769 No free worker after care and other assignments
+shortage,South Meadow,140,reap,,749,804,33,823,done,55,749–755 No free worker after care and other assignments / 755–756 Specialist window / 756–766 Insufficient time before care or no eligible relief / 766–804 No free worker after care and other assignments
+shortage,South Meadow,141,linen,,752,820,32,845,done,68,752–755 No free worker after care and other assignments / 755–759 Specialist window / 759–766 Insufficient time before care or no eligible relief / 766–820 No free worker after care and other assignments
+shortage,South Meadow,142,tools,,755,787,33,804,done,32,755–760 Specialist window / 760–766 Insufficient time before care or no eligible relief / 766–787 No free worker after care and other assignments
+shortage,South Meadow,145,tend,,761,815,34,834,done,54,761–766 Specialist window / 766–815 No free worker after care and other assignments
+shortage,South Meadow,148,mats,,795,837,37,855,done,42,795–837 No free worker after care and other assignments
+shortage,South Meadow,149,tend,,796,837,31,857,done,41,796–815 No free worker after care and other assignments / 815–834 Station in use / 834–837 No free worker after care and other assignments
+shortage,South Meadow,151,table,,806,844,33,859,done,38,806–844 No free worker after care and other assignments
+shortage,South Meadow,161,fell,,863,,,,waiting,937,863–1800 Tree unavailable
+shortage,South Meadow,257,mats,,1367,1398,35,1420,done,31,1367–1371 Specialist window / 1371–1391 No free worker after care and other assignments / 1391–1392 Insufficient time before care or no eligible relief / 1392–1398 No free worker after care and other assignments
+shortage,South Meadow,330,linen,,1792,1799,38,,active,7,1792–1799 Specialist window
+shortage,South Meadow,331,mill,,1794,1794,36,,active,0,
+shortage,South Meadow,332,thatch,,1796,1798,39,,active,2,1796–1798 Specialist window
+shortage,South Meadow,333,path,,1798,,,,waiting,2,1798–1800 Specialist window
+shortage,River Bend,27,thatch,,126,151,47,168,done,25,126–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–151 No free worker after care and other assignments
+shortage,River Bend,32,mill,,163,197,50,214,done,34,163–166 Specialist window / 166–167 Insufficient time before care or no eligible relief / 167–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–197 No free worker after care and other assignments
+shortage,River Bend,38,mats,,178,214,50,236,done,36,178–180 Specialist window / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–214 No free worker after care and other assignments
+shortage,River Bend,142,reap,,756,788,45,800,done,32,756–778 No free worker after care and other assignments / 778–780 Insufficient time before care or no eligible relief / 780–788 No free worker after care and other assignments
+shortage,River Bend,221,fell,,1197,,,,waiting,603,1197–1800 Tree unavailable
+shortage,River Bend,250,reap,,1330,1362,49,1377,done,32,1330–1335 Specialist window / 1335–1337 No free worker after care and other assignments / 1337–1344 Insufficient time before care or no eligible relief / 1344–1362 No free worker after care and other assignments
+shortage,River Bend,328,reap,,1781,1785,51,,active,4,1781–1785 Specialist window
+shortage,River Bend,329,mats,,1790,1790,48,,active,0,
+shortage,River Bend,330,tend,,1791,1798,47,,active,7,1791–1798 Specialist window
+shortage,River Bend,331,table,,1796,1796,45,,active,0,
+bridge,West Ridge,49,table,,231,257,6,267,done,26,231–257 No free worker after care and other assignments
+bridge,West Ridge,147,tools,,741,769,12,782,done,28,741–748 Specialist window / 748–769 Insufficient time before care or no eligible relief
+bridge,West Ridge,149,thatch,,750,782,12,801,done,32,750–757 Specialist window / 757–771 Insufficient time before care or no eligible relief / 771–782 No free worker after care and other assignments
+bridge,West Ridge,151,mats,,766,793,11,810,done,27,766–771 Specialist window / 771–793 No free worker after care and other assignments
+bridge,West Ridge,194,path,,1016,1045,9,1065,done,29,1016–1023 Specialist window / 1023–1032 Insufficient time before care or no eligible relief / 1032–1039 No free worker after care and other assignments / 1039–1045 Insufficient time before care or no eligible relief
+bridge,West Ridge,199,mats,,1026,1056,8,1074,done,30,1026–1031 Insufficient time before care or no eligible relief / 1031–1032 Specialist window / 1032–1039 No free worker after care and other assignments / 1039–1056 Insufficient time before care or no eligible relief
+bridge,West Ridge,203,mats,,1078,1106,8,1118,done,28,1078–1080 Specialist window / 1080–1106 No free worker after care and other assignments
+bridge,West Ridge,249,linen,,1323,1348,6,1371,done,25,1323–1330 Specialist window / 1330–1344 Insufficient time before care or no eligible relief / 1344–1348 No free worker after care and other assignments
+bridge,West Ridge,300,mill,,1612,1638,13,1653,done,26,1612–1618 No free worker after care and other assignments / 1618–1619 Specialist window / 1619–1632 Insufficient time before care or no eligible relief / 1632–1638 No free worker after care and other assignments
+bridge,West Ridge,301,tools,,1615,1647,11,1668,done,32,1615–1618 No free worker after care and other assignments / 1618–1622 Specialist window / 1622–1632 Insufficient time before care or no eligible relief / 1632–1640 No free worker after care and other assignments / 1640–1644 Insufficient time before care or no eligible relief / 1644–1647 No free worker after care and other assignments
+bridge,West Ridge,302,tend,,1638,1670,12,1689,done,32,1638–1640 No free worker after care and other assignments / 1640–1644 Specialist window / 1644–1653 No free worker after care and other assignments / 1653–1656 Insufficient time before care or no eligible relief / 1656–1670 No free worker after care and other assignments
+bridge,West Ridge,325,linen,,1778,1779,9,,active,1,1778–1779 Specialist window
+bridge,West Ridge,327,thatch,,1782,1789,12,,active,7,1782–1789 Specialist window
+bridge,West Ridge,328,path,,1784,1787,10,,active,3,1784–1787 Specialist window
+bridge,West Ridge,329,reap,,1797,1799,14,,active,2,1797–1799 Specialist window
+bridge,West Ridge,330,water,,1798,1798,7,,active,0,
+bridge,West Ridge,331,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+bridge,East Orchard,93,haul,,487,530,25,558,done,43,487–492 Insufficient time before care or no eligible relief / 492–520 No free worker after care and other assignments / 520–528 Insufficient time before care or no eligible relief / 528–530 No free worker after care and other assignments
+bridge,East Orchard,95,table,,493,520,25,530,done,27,493–520 No free worker after care and other assignments
+bridge,East Orchard,251,mill,,1325,1349,25,1365,done,24,1325–1327 Specialist window / 1327–1330 Insufficient time before care or no eligible relief / 1330–1337 No free worker after care and other assignments / 1337–1349 Insufficient time before care or no eligible relief
+bridge,East Orchard,298,linen,,1590,1614,19,1634,done,24,1590–1596 Specialist window / 1596–1599 No free worker after care and other assignments / 1599–1614 Insufficient time before care or no eligible relief
+bridge,East Orchard,304,mill,,1619,1646,23,1661,done,27,1619–1626 Specialist window / 1626–1632 Insufficient time before care or no eligible relief / 1632–1646 No free worker after care and other assignments
+bridge,East Orchard,330,linen,,1785,1789,18,,active,4,1785–1789 Specialist window
+bridge,East Orchard,331,mill,,1787,1794,19,,active,7,1787–1794 Specialist window
+bridge,East Orchard,332,thatch,,1789,1789,20,,active,0,
+bridge,East Orchard,333,path,,1791,1791,23,,active,0,
+bridge,South Meadow,26,thatch,,119,146,31,161,done,27,119–120 Specialist window / 120–142 No free worker after care and other assignments / 142–144 Insufficient time before care or no eligible relief / 144–146 No free worker after care and other assignments
+bridge,South Meadow,34,path,,166,198,38,213,done,32,166–167 Specialist window / 167–169 No free worker after care and other assignments / 169–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–198 No free worker after care and other assignments
+bridge,South Meadow,36,linen,,167,208,30,232,done,41,167–169 No free worker after care and other assignments / 169–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–208 No free worker after care and other assignments
+bridge,South Meadow,38,reap,,175,202,39,218,done,27,175–180 Specialist window / 180–202 No free worker after care and other assignments
+bridge,South Meadow,40,table,,194,227,38,237,done,33,194–227 No free worker after care and other assignments
+bridge,South Meadow,139,mill,,744,769,33,787,done,25,744–746 Specialist window / 746–755 No free worker after care and other assignments / 755–766 Insufficient time before care or no eligible relief / 766–769 No free worker after care and other assignments
+bridge,South Meadow,140,reap,,749,804,33,823,done,55,749–755 No free worker after care and other assignments / 755–756 Specialist window / 756–766 Insufficient time before care or no eligible relief / 766–804 No free worker after care and other assignments
+bridge,South Meadow,141,linen,,752,820,32,845,done,68,752–755 No free worker after care and other assignments / 755–759 Specialist window / 759–766 Insufficient time before care or no eligible relief / 766–820 No free worker after care and other assignments
+bridge,South Meadow,142,tools,,755,787,33,804,done,32,755–760 Specialist window / 760–766 Insufficient time before care or no eligible relief / 766–787 No free worker after care and other assignments
+bridge,South Meadow,145,tend,,761,817,34,836,done,56,761–766 Specialist window / 766–817 No free worker after care and other assignments
+bridge,South Meadow,148,mats,,795,837,37,855,done,42,795–837 No free worker after care and other assignments
+bridge,South Meadow,149,tend,,796,837,31,857,done,41,796–817 No free worker after care and other assignments / 817–836 Station in use / 836–837 No free worker after care and other assignments
+bridge,South Meadow,151,table,,806,844,33,859,done,38,806–844 No free worker after care and other assignments
+bridge,South Meadow,182,linen,,947,975,34,1001,done,28,947–953 Specialist window / 953–959 No free worker after care and other assignments / 959–961 Insufficient time before care or no eligible relief / 961–967 No free worker after care and other assignments / 967–972 Insufficient time before care or no eligible relief / 972–975 No free worker after care and other assignments
+bridge,South Meadow,201,tend,,1028,1053,30,1072,done,25,1028–1034 Specialist window / 1034–1042 No free worker after care and other assignments / 1042–1044 Insufficient time before care or no eligible relief / 1044–1053 No free worker after care and other assignments
+bridge,South Meadow,333,mats,,1783,1785,38,,active,2,1783–1785 No free worker after care and other assignments
+bridge,South Meadow,334,tend,,1785,1789,30,,active,4,1785–1788 Specialist window / 1788–1789 No free worker after care and other assignments
+bridge,South Meadow,335,linen,,1792,1792,34,,active,0,
+bridge,South Meadow,336,mill,,1794,1795,36,,active,1,1794–1795 No free worker after care and other assignments
+bridge,South Meadow,337,thatch,,1796,1796,39,,active,0,
+bridge,South Meadow,338,path,,1798,,,,waiting,2,1798–1800 Specialist window
+bridge,River Bend,27,thatch,,126,151,47,168,done,25,126–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–151 No free worker after care and other assignments
+bridge,River Bend,32,mill,,163,197,50,214,done,34,163–166 Specialist window / 166–167 Insufficient time before care or no eligible relief / 167–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–197 No free worker after care and other assignments
+bridge,River Bend,38,mats,,178,214,50,236,done,36,178–180 Specialist window / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–214 No free worker after care and other assignments
+bridge,River Bend,142,reap,,756,788,45,800,done,32,756–778 No free worker after care and other assignments / 778–780 Insufficient time before care or no eligible relief / 780–788 No free worker after care and other assignments
+bridge,River Bend,232,linen,,1242,1270,51,1294,done,28,1242–1249 Specialist window / 1249–1255 Insufficient time before care or no eligible relief / 1255–1264 No free worker after care and other assignments / 1264–1270 Insufficient time before care or no eligible relief
+bridge,River Bend,241,path,,1277,1306,44,1324,done,29,1277–1306 No free worker after care and other assignments
+bridge,River Bend,256,thatch,,1330,1375,48,1390,done,45,1330–1332 No free worker after care and other assignments / 1332–1335 Specialist window / 1335–1336 No free worker after care and other assignments / 1336–1337 Specialist window / 1337–1342 No free worker after care and other assignments / 1342–1344 Insufficient time before care or no eligible relief / 1344–1355 No free worker after care and other assignments / 1355–1356 Insufficient time before care or no eligible relief / 1356–1366 No free worker after care and other assignments / 1366–1368 Insufficient time before care or no eligible relief / 1368–1375 No free worker after care and other assignments
+bridge,River Bend,306,path,,1613,1664,44,1682,done,51,1613–1614 No free worker after care and other assignments / 1614–1620 Specialist window / 1620–1623 No free worker after care and other assignments / 1623–1629 Insufficient time before care or no eligible relief / 1629–1631 No free worker after care and other assignments / 1631–1633 Insufficient time before care or no eligible relief / 1633–1664 No free worker after care and other assignments
+bridge,River Bend,333,reap,,1781,1788,47,,active,7,1781–1788 Specialist window
+bridge,River Bend,334,tend,,1786,1786,51,,active,0,
+bridge,River Bend,335,mats,,1790,1797,50,,active,7,1790–1797 Specialist window
+bridge,River Bend,336,table,,1796,,,,waiting,4,1796–1797 Specialist window / 1797–1800 No free worker after care and other assignments
+relief,West Ridge,28,build,,111,111,12,118,cancelled,0,
+relief,West Ridge,61,linen,,283,311,10,333,done,28,283–284 Insufficient time before care or no eligible relief / 284–288 Specialist window / 288–296 No free worker after care and other assignments / 296–300 Insufficient time before care or no eligible relief / 300–301 No free worker after care and other assignments / 301–303 Insufficient time before care or no eligible relief / 303–306 No free worker after care and other assignments / 306–311 Insufficient time before care or no eligible relief
+relief,West Ridge,150,thatch,,750,785,10,800,done,35,750–751 Insufficient time before care or no eligible relief / 751–754 No free worker after care and other assignments / 754–756 Specialist window / 756–767 No free worker after care and other assignments / 767–768 Insufficient time before care or no eligible relief / 768–785 No free worker after care and other assignments
+relief,West Ridge,326,linen,,1778,1785,7,,active,7,1778–1785 Specialist window
+relief,West Ridge,328,thatch,,1782,1789,14,,active,7,1782–1789 Specialist window
+relief,West Ridge,329,path,,1784,1789,10,,active,5,1784–1789 Specialist window
+relief,West Ridge,330,reap,,1797,1797,8,,active,0,
+relief,West Ridge,331,water,,1798,1798,12,,active,0,
+relief,West Ridge,332,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+relief,East Orchard,86,mill,,443,478,25,496,done,35,443–444 Specialist window / 444–448 No free worker after care and other assignments / 448–449 Insufficient time before care or no eligible relief / 449–453 No free worker after care and other assignments / 453–456 Insufficient time before care or no eligible relief / 456–459 No free worker after care and other assignments / 459–478 Insufficient time before care or no eligible relief
+relief,East Orchard,90,build,,457,462,25,478,cancelled,5,457–459 No free worker after care and other assignments / 459–462 Insufficient time before care or no eligible relief
+relief,East Orchard,95,table,,493,523,25,533,done,30,493–523 No free worker after care and other assignments
+relief,East Orchard,96,haul,,497,524,24,557,done,27,497–524 No free worker after care and other assignments
+relief,East Orchard,255,tend,,1354,1391,26,1409,done,37,1354–1357 No free worker after care and other assignments / 1357–1360 Specialist window / 1360–1364 No free worker after care and other assignments / 1364–1368 Insufficient time before care or no eligible relief / 1368–1391 No free worker after care and other assignments
+relief,East Orchard,330,mats,,1776,1781,25,,active,5,1776–1777 No free worker after care and other assignments / 1777–1781 Specialist window
+relief,East Orchard,331,linen,,1785,1785,18,,active,0,
+relief,East Orchard,332,mill,,1787,1789,19,,active,2,1787–1789 Specialist window
+relief,East Orchard,333,thatch,,1789,1789,20,,active,0,
+relief,East Orchard,334,path,,1791,1791,23,,active,0,
+relief,South Meadow,26,thatch,,119,146,31,161,done,27,119–120 Specialist window / 120–142 No free worker after care and other assignments / 142–144 Insufficient time before care or no eligible relief / 144–146 No free worker after care and other assignments
+relief,South Meadow,34,path,,166,198,38,213,done,32,166–167 Specialist window / 167–169 No free worker after care and other assignments / 169–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–198 No free worker after care and other assignments
+relief,South Meadow,36,linen,,167,208,30,232,done,41,167–169 No free worker after care and other assignments / 169–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–208 No free worker after care and other assignments
+relief,South Meadow,38,reap,,175,202,39,218,done,27,175–180 Specialist window / 180–202 No free worker after care and other assignments
+relief,South Meadow,40,table,,194,227,38,237,done,33,194–227 No free worker after care and other assignments
+relief,South Meadow,139,mill,,744,769,33,787,done,25,744–746 Specialist window / 746–755 No free worker after care and other assignments / 755–766 Insufficient time before care or no eligible relief / 766–769 No free worker after care and other assignments
+relief,South Meadow,140,reap,,749,804,33,823,done,55,749–755 No free worker after care and other assignments / 755–756 Specialist window / 756–766 Insufficient time before care or no eligible relief / 766–804 No free worker after care and other assignments
+relief,South Meadow,141,linen,,752,820,32,845,done,68,752–755 No free worker after care and other assignments / 755–759 Specialist window / 759–766 Insufficient time before care or no eligible relief / 766–820 No free worker after care and other assignments
+relief,South Meadow,142,tools,,755,787,33,804,done,32,755–760 Specialist window / 760–766 Insufficient time before care or no eligible relief / 766–787 No free worker after care and other assignments
+relief,South Meadow,145,tend,,761,815,34,834,done,54,761–766 Specialist window / 766–815 No free worker after care and other assignments
+relief,South Meadow,148,mats,,795,837,37,855,done,42,795–837 No free worker after care and other assignments
+relief,South Meadow,149,tend,,796,837,35,852,done,41,796–815 No free worker after care and other assignments / 815–834 Station in use / 834–837 No free worker after care and other assignments
+relief,South Meadow,150,build,,802,822,35,837,cancelled,20,802–822 No free worker after care and other assignments
+relief,South Meadow,151,table,,806,837,31,849,done,31,806–837 No free worker after care and other assignments
+relief,South Meadow,262,table,,1367,1398,35,1414,done,31,1367–1368 Specialist window / 1368–1390 No free worker after care and other assignments / 1390–1392 Insufficient time before care or no eligible relief / 1392–1398 No free worker after care and other assignments
+relief,South Meadow,335,mats,,1783,1787,38,,active,4,1783–1787 Specialist window
+relief,South Meadow,336,linen,,1792,1799,37,,active,7,1792–1796 No free worker after care and other assignments / 1796–1799 Specialist window
+relief,South Meadow,337,mill,,1794,1796,39,,active,2,1794–1796 No free worker after care and other assignments
+relief,South Meadow,338,thatch,,1796,1797,33,,active,1,1796–1797 Specialist window
+relief,South Meadow,339,path,,1798,,,,waiting,2,1798–1800 Specialist window
+relief,River Bend,27,thatch,,126,151,47,168,done,25,126–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–151 No free worker after care and other assignments
+relief,River Bend,32,mill,,163,197,50,214,done,34,163–166 Specialist window / 166–167 Insufficient time before care or no eligible relief / 167–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–197 No free worker after care and other assignments
+relief,River Bend,38,mats,,178,214,50,236,done,36,178–180 Specialist window / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–214 No free worker after care and other assignments
+relief,River Bend,142,reap,,756,788,45,800,done,32,756–778 No free worker after care and other assignments / 778–780 Insufficient time before care or no eligible relief / 780–788 No free worker after care and other assignments
+relief,River Bend,209,build,,1150,1150,48,1162,cancelled,0,
+relief,River Bend,254,reap,,1330,1376,48,1391,done,46,1330–1331 Specialist window / 1331–1332 No free worker after care and other assignments / 1332–1335 Specialist window / 1335–1336 No free worker after care and other assignments / 1336–1337 Specialist window / 1337–1341 No free worker after care and other assignments / 1341–1345 Insufficient time before care or no eligible relief / 1345–1353 No free worker after care and other assignments / 1353–1356 Insufficient time before care or no eligible relief / 1356–1367 No free worker after care and other assignments / 1367–1368 Insufficient time before care or no eligible relief / 1368–1376 No free worker after care and other assignments
+relief,River Bend,255,thatch,,1330,1367,49,1382,done,37,1330–1331 Specialist window / 1331–1332 No free worker after care and other assignments / 1332–1335 Specialist window / 1335–1336 No free worker after care and other assignments / 1336–1337 Specialist window / 1337–1341 No free worker after care and other assignments / 1341–1345 Insufficient time before care or no eligible relief / 1345–1353 No free worker after care and other assignments / 1353–1356 Insufficient time before care or no eligible relief / 1356–1367 No free worker after care and other assignments
+relief,River Bend,335,tend,,1789,1789,51,,active,0,
+relief,River Bend,336,mats,,1790,1790,45,,active,0,
+relief,River Bend,337,table,,1796,1796,44,,active,0,
+crops,West Ridge,11,water,1,44,44,6,58,done,0,
+crops,West Ridge,12,water,2,47,58,9,77,done,11,47–58 Station in use
+crops,West Ridge,13,tools,,51,85,15,100,done,34,51–58 Specialist window / 58–60 Insufficient time before care or no eligible relief / 60–78 No free worker after care and other assignments / 78–85 Insufficient time before care or no eligible relief
+crops,West Ridge,15,tend,1,58,61,8,72,done,3,58–61 Station in use
+crops,West Ridge,16,mill,,58,89,9,105,done,31,58–60 Specialist window / 60–78 No free worker after care and other assignments / 78–86 Insufficient time before care or no eligible relief / 86–88 No free worker after care and other assignments / 88–89 Insufficient time before care or no eligible relief
+crops,West Ridge,21,tend,2,77,79,13,97,done,2,77–78 No free worker after care and other assignments / 78–79 Insufficient time before care or no eligible relief
+crops,West Ridge,27,mill,,100,133,9,152,done,33,100–105 Station in use / 105–106 Specialist window / 106–116 No free worker after care and other assignments / 116–120 Insufficient time before care or no eligible relief / 120–130 No free worker after care and other assignments / 130–132 Insufficient time before care or no eligible relief / 132–133 No free worker after care and other assignments
+crops,West Ridge,32,reap,,116,142,14,158,done,26,116–120 Insufficient time before care or no eligible relief / 120–130 No free worker after care and other assignments / 130–132 Insufficient time before care or no eligible relief / 132–142 No free worker after care and other assignments
+crops,West Ridge,33,tend,,119,157,10,174,done,38,119–131 Station in use / 131–132 Insufficient time before care or no eligible relief / 132–157 No free worker after care and other assignments
+crops,West Ridge,51,haul,,216,246,8,273,done,30,216–229 No free worker after care and other assignments / 229–240 Insufficient time before care or no eligible relief / 240–246 No free worker after care and other assignments
+crops,West Ridge,253,linen,,1323,1353,15,1381,done,30,1323–1324 Insufficient time before care or no eligible relief / 1324–1327 No free worker after care and other assignments / 1327–1328 Specialist window / 1328–1331 No free worker after care and other assignments / 1331–1344 Insufficient time before care or no eligible relief / 1344–1353 No free worker after care and other assignments
+crops,West Ridge,309,table,,1659,1684,6,1697,done,25,1659–1666 No free worker after care and other assignments / 1666–1668 Insufficient time before care or no eligible relief / 1668–1684 No free worker after care and other assignments
+crops,West Ridge,329,linen,,1778,1778,9,,active,0,
+crops,West Ridge,332,path,,1784,1789,15,,active,5,1784–1789 Specialist window
+crops,West Ridge,333,reap,,1797,,,,waiting,3,1797–1800 Specialist window
+crops,West Ridge,334,water,,1798,1798,6,,active,0,
+crops,West Ridge,335,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+crops,East Orchard,11,water,1,44,44,24,61,done,0,
+crops,East Orchard,12,water,2,47,61,20,75,done,14,47–61 Station in use
+crops,East Orchard,14,mats,,60,87,24,98,done,27,60–61 Specialist window / 61–78 No free worker after care and other assignments / 78–82 Insufficient time before care or no eligible relief / 82–83 No free worker after care and other assignments / 83–87 Insufficient time before care or no eligible relief
+crops,East Orchard,15,tend,1,61,61,18,80,done,0,
+crops,East Orchard,17,mill,,65,90,20,107,done,25,65–78 No free worker after care and other assignments / 78–82 Insufficient time before care or no eligible relief / 82–83 No free worker after care and other assignments / 83–90 Insufficient time before care or no eligible relief
+crops,East Orchard,20,tend,2,75,81,21,101,done,6,75–80 Station in use / 80–81 Insufficient time before care or no eligible relief
+crops,East Orchard,31,reap,,123,147,26,163,done,24,123–142 No free worker after care and other assignments / 142–143 Insufficient time before care or no eligible relief / 143–147 No free worker after care and other assignments
+crops,East Orchard,100,fell,,502,527,25,546,done,25,502–515 No free worker after care and other assignments / 515–516 Insufficient time before care or no eligible relief / 516–527 No free worker after care and other assignments
+crops,East Orchard,140,mill,,695,723,27,737,done,28,695–696 Specialist window / 696–700 No free worker after care and other assignments / 700–702 Specialist window / 702–708 Insufficient time before care or no eligible relief / 708–715 No free worker after care and other assignments / 715–720 Insufficient time before care or no eligible relief / 720–723 No free worker after care and other assignments
+crops,East Orchard,334,linen,,1785,1792,18,,active,7,1785–1792 Specialist window
+crops,East Orchard,335,mill,,1787,1787,27,,active,0,
+crops,East Orchard,336,thatch,,1789,1789,20,,active,0,
+crops,East Orchard,337,path,,1791,1791,23,,active,0,
+crops,South Meadow,11,water,1,44,44,36,58,done,0,
+crops,South Meadow,12,water,2,47,58,37,77,done,11,47–58 Station in use
+crops,South Meadow,14,tend,1,58,61,38,80,done,3,58–61 Station in use
+crops,South Meadow,21,tend,2,77,80,32,99,done,3,77–80 Station in use
+crops,South Meadow,27,mill,,114,138,34,154,done,24,114–120 Specialist window / 120–130 No free worker after care and other assignments / 130–132 Insufficient time before care or no eligible relief / 132–138 No free worker after care and other assignments
+crops,South Meadow,38,path,,166,192,39,206,done,26,166–167 Specialist window / 167–170 No free worker after care and other assignments / 170–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–189 No free worker after care and other assignments / 189–192 Insufficient time before care or no eligible relief
+crops,South Meadow,40,linen,,167,218,39,240,done,51,167–170 No free worker after care and other assignments / 170–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–189 No free worker after care and other assignments / 189–197 Insufficient time before care or no eligible relief / 197–218 No free worker after care and other assignments
+crops,South Meadow,41,mats,,171,199,38,211,done,28,171–178 Specialist window / 178–180 Insufficient time before care or no eligible relief / 180–189 No free worker after care and other assignments / 189–197 Insufficient time before care or no eligible relief / 197–199 No free worker after care and other assignments
+crops,South Meadow,42,reap,,175,208,30,220,done,33,175–180 Specialist window / 180–189 No free worker after care and other assignments / 189–197 Insufficient time before care or no eligible relief / 197–208 No free worker after care and other assignments
+crops,South Meadow,44,table,,194,222,38,232,done,28,194–197 Insufficient time before care or no eligible relief / 197–222 No free worker after care and other assignments
+crops,South Meadow,144,reap,,749,789,32,805,done,40,749–756 Specialist window / 756–760 Insufficient time before care or no eligible relief / 760–761 No free worker after care and other assignments / 761–766 Insufficient time before care or no eligible relief / 766–789 No free worker after care and other assignments
+crops,South Meadow,145,linen,,752,818,32,843,done,66,752–759 Specialist window / 759–760 Insufficient time before care or no eligible relief / 760–761 No free worker after care and other assignments / 761–766 Insufficient time before care or no eligible relief / 766–818 No free worker after care and other assignments
+crops,South Meadow,149,tend,,761,815,34,834,done,54,761–766 Specialist window / 766–815 No free worker after care and other assignments
+crops,South Meadow,152,mats,,795,822,35,839,done,27,795–822 No free worker after care and other assignments
+crops,South Meadow,154,tend,,805,837,31,857,done,32,805–815 No free worker after care and other assignments / 815–834 Station in use / 834–837 No free worker after care and other assignments
+crops,South Meadow,155,table,,806,846,30,861,done,40,806–846 No free worker after care and other assignments
+crops,South Meadow,202,linen,,1012,1064,39,1084,done,52,1012–1016 No free worker after care and other assignments / 1016–1019 Specialist window / 1019–1020 Insufficient time before care or no eligible relief / 1020–1028 No free worker after care and other assignments / 1028–1034 Insufficient time before care or no eligible relief / 1034–1036 No free worker after care and other assignments / 1036–1041 Insufficient time before care or no eligible relief / 1041–1047 No free worker after care and other assignments / 1047–1054 Insufficient time before care or no eligible relief / 1054–1055 No free worker after care and other assignments / 1055–1061 Insufficient time before care or no eligible relief / 1061–1064 No free worker after care and other assignments
+crops,South Meadow,208,reap,,1036,1072,30,1084,done,36,1036–1041 Specialist window / 1041–1047 No free worker after care and other assignments / 1047–1054 Insufficient time before care or no eligible relief / 1054–1055 No free worker after care and other assignments / 1055–1061 Insufficient time before care or no eligible relief / 1061–1072 No free worker after care and other assignments
+crops,South Meadow,210,mats,,1055,1082,31,1098,done,27,1055–1061 Insufficient time before care or no eligible relief / 1061–1082 No free worker after care and other assignments
+crops,South Meadow,266,mats,,1367,1398,35,1420,done,31,1367–1374 Specialist window / 1374–1398 No free worker after care and other assignments
+crops,South Meadow,337,mats,,1783,1790,30,,active,7,1783–1786 No free worker after care and other assignments / 1786–1790 Specialist window
+crops,South Meadow,338,tend,,1789,1789,35,,active,0,
+crops,South Meadow,339,linen,,1792,1792,34,,active,0,
+crops,South Meadow,340,mill,,1794,1794,33,,active,0,
+crops,South Meadow,341,thatch,,1796,1796,39,,active,0,
+crops,South Meadow,342,path,,1798,,,,waiting,2,1798–1800 Specialist window
+crops,River Bend,10,water,1,44,52,47,73,done,8,44–52 Station in use
+crops,River Bend,11,water,2,47,81,51,98,done,34,47–73 Station in use / 73–81 No free worker after care and other assignments
+crops,River Bend,17,tend,1,73,80,42,98,done,7,73–80 No free worker after care and other assignments
+crops,River Bend,23,tend,2,98,98,44,117,done,0,
+crops,River Bend,28,mill,,121,145,44,165,done,24,121–131 No free worker after care and other assignments / 131–132 Insufficient time before care or no eligible relief / 132–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–145 No free worker after care and other assignments
+crops,River Bend,30,mats,,126,150,45,161,done,24,126–131 No free worker after care and other assignments / 131–132 Specialist window / 132–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–150 No free worker after care and other assignments
+crops,River Bend,31,thatch,,126,152,42,167,done,26,126–131 No free worker after care and other assignments / 131–132 Specialist window / 132–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–152 No free worker after care and other assignments
+crops,River Bend,33,linen,,137,167,42,188,done,30,137–141 No free worker after care and other assignments / 141–144 Specialist window / 144–160 No free worker after care and other assignments / 160–167 Insufficient time before care or no eligible relief
+crops,River Bend,36,mill,,163,197,50,214,done,34,163–165 Station in use / 165–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–197 No free worker after care and other assignments
+crops,River Bend,38,table,,164,214,50,228,done,50,164–171 Specialist window / 171–180 Insufficient time before care or no eligible relief / 180–214 No free worker after care and other assignments
+crops,River Bend,39,thatch,,169,193,49,206,done,24,169–176 Specialist window / 176–180 Insufficient time before care or no eligible relief / 180–193 No free worker after care and other assignments
+crops,River Bend,40,path,,173,217,51,234,done,44,173–180 Specialist window / 180–217 No free worker after care and other assignments
+crops,River Bend,42,mats,,178,234,51,247,done,56,178–180 Specialist window / 180–234 No free worker after care and other assignments
+crops,River Bend,44,table,,215,241,49,255,done,26,215–228 Station in use / 228–241 No free worker after care and other assignments
+crops,River Bend,259,reap,,1330,1354,47,1366,done,24,1330–1340 No free worker after care and other assignments / 1340–1345 Insufficient time before care or no eligible relief / 1345–1354 No free worker after care and other assignments
+crops,River Bend,261,table,,1337,1373,48,1386,done,36,1337–1340 No free worker after care and other assignments / 1340–1341 Insufficient time before care or no eligible relief / 1341–1344 Specialist window / 1344–1345 Insufficient time before care or no eligible relief / 1345–1373 No free worker after care and other assignments
+crops,River Bend,338,mats,,1790,1790,48,,active,0,
+crops,River Bend,339,tend,,1794,1794,46,,active,0,
+crops,River Bend,340,table,,1796,1796,44,,active,0,
+shrine,West Ridge,47,tend,,217,246,8,266,done,29,217–246 No free worker after care and other assignments
+shrine,West Ridge,96,tend,,454,478,14,491,done,24,454–461 Specialist window / 461–478 Insufficient time before care or no eligible relief
+shrine,West Ridge,325,linen,,1778,1779,11,,active,1,1778–1779 Specialist window
+shrine,West Ridge,327,thatch,,1782,1789,12,,active,7,1782–1783 No free worker after care and other assignments / 1783–1789 Specialist window
+shrine,West Ridge,328,path,,1784,1791,7,,active,7,1784–1791 Specialist window
+shrine,West Ridge,329,reap,,1797,1797,14,,active,0,
+shrine,West Ridge,330,water,,1798,1798,8,,active,0,
+shrine,West Ridge,331,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+shrine,East Orchard,86,mill,,443,485,24,500,done,42,443–444 Specialist window / 444–448 No free worker after care and other assignments / 448–449 Insufficient time before care or no eligible relief / 449–453 No free worker after care and other assignments / 453–456 Insufficient time before care or no eligible relief / 456–459 No free worker after care and other assignments / 459–479 Insufficient time before care or no eligible relief / 479–485 No free worker after care and other assignments
+shrine,East Orchard,93,haul,,485,520,25,549,done,35,485–492 Insufficient time before care or no eligible relief / 492–520 No free worker after care and other assignments
+shrine,East Orchard,95,table,,493,518,26,532,done,25,493–518 No free worker after care and other assignments
+shrine,East Orchard,137,mill,,695,723,18,739,done,28,695–697 Specialist window / 697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–723 No free worker after care and other assignments
+shrine,East Orchard,139,reap,,697,721,25,739,done,24,697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–721 No free worker after care and other assignments
+shrine,East Orchard,256,mats,,1360,1394,25,1405,done,34,1360–1361 Specialist window / 1361–1364 No free worker after care and other assignments / 1364–1367 Specialist window / 1367–1379 No free worker after care and other assignments / 1379–1380 Insufficient time before care or no eligible relief / 1380–1394 No free worker after care and other assignments
+shrine,East Orchard,301,table,,1615,1639,22,1654,done,24,1615–1622 Specialist window / 1622–1632 Insufficient time before care or no eligible relief / 1632–1639 No free worker after care and other assignments
+shrine,East Orchard,304,mill,,1619,1647,23,1665,done,28,1619–1620 Specialist window / 1620–1623 Insufficient time before care or no eligible relief / 1623–1626 Specialist window / 1626–1632 Insufficient time before care or no eligible relief / 1632–1647 No free worker after care and other assignments
+shrine,East Orchard,330,linen,,1785,1785,26,,active,0,
+shrine,East Orchard,331,mill,,1787,1791,21,,active,4,1787–1791 Specialist window
+shrine,East Orchard,332,thatch,,1789,1789,20,,active,0,
+shrine,East Orchard,333,path,,1791,1798,23,,active,7,1791–1798 Specialist window
+shrine,South Meadow,26,thatch,,119,146,31,161,done,27,119–120 Specialist window / 120–142 No free worker after care and other assignments / 142–144 Insufficient time before care or no eligible relief / 144–146 No free worker after care and other assignments
+shrine,South Meadow,34,path,,166,198,38,213,done,32,166–167 Specialist window / 167–169 No free worker after care and other assignments / 169–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–198 No free worker after care and other assignments
+shrine,South Meadow,36,linen,,167,208,30,232,done,41,167–169 No free worker after care and other assignments / 169–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–208 No free worker after care and other assignments
+shrine,South Meadow,38,reap,,175,202,39,218,done,27,175–180 Specialist window / 180–202 No free worker after care and other assignments
+shrine,South Meadow,40,table,,194,227,38,237,done,33,194–227 No free worker after care and other assignments
+shrine,South Meadow,139,mill,,744,769,33,787,done,25,744–746 Specialist window / 746–755 No free worker after care and other assignments / 755–766 Insufficient time before care or no eligible relief / 766–769 No free worker after care and other assignments
+shrine,South Meadow,140,reap,,749,804,33,823,done,55,749–755 No free worker after care and other assignments / 755–756 Specialist window / 756–766 Insufficient time before care or no eligible relief / 766–804 No free worker after care and other assignments
+shrine,South Meadow,141,linen,,752,820,32,845,done,68,752–755 No free worker after care and other assignments / 755–759 Specialist window / 759–766 Insufficient time before care or no eligible relief / 766–820 No free worker after care and other assignments
+shrine,South Meadow,142,tools,,755,787,33,804,done,32,755–760 Specialist window / 760–766 Insufficient time before care or no eligible relief / 766–787 No free worker after care and other assignments
+shrine,South Meadow,145,tend,,761,815,34,834,done,54,761–766 Specialist window / 766–815 No free worker after care and other assignments
+shrine,South Meadow,148,mats,,795,837,37,855,done,42,795–837 No free worker after care and other assignments
+shrine,South Meadow,149,tend,,796,837,31,857,done,41,796–815 No free worker after care and other assignments / 815–834 Station in use / 834–837 No free worker after care and other assignments
+shrine,South Meadow,151,table,,806,844,33,859,done,38,806–844 No free worker after care and other assignments
+shrine,South Meadow,201,tend,,1028,1053,30,1072,done,25,1028–1034 Specialist window / 1034–1036 No free worker after care and other assignments / 1036–1044 Insufficient time before care or no eligible relief / 1044–1050 No free worker after care and other assignments / 1050–1051 Insufficient time before care or no eligible relief / 1051–1053 No free worker after care and other assignments
+shrine,South Meadow,262,mats,,1367,1398,35,1415,done,31,1367–1370 Specialist window / 1370–1398 No free worker after care and other assignments
+shrine,South Meadow,333,mats,,1783,1790,31,,active,7,1783–1790 Specialist window
+shrine,South Meadow,334,tend,,1784,1790,30,,active,6,1784–1790 Specialist window
+shrine,South Meadow,335,linen,,1792,1792,34,,active,0,
+shrine,South Meadow,336,mill,,1794,1794,39,,active,0,
+shrine,South Meadow,337,thatch,,1796,1796,33,,active,0,
+shrine,South Meadow,338,path,,1798,,,,waiting,2,1798–1800 Specialist window
+shrine,River Bend,27,thatch,,126,151,47,168,done,25,126–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–151 No free worker after care and other assignments
+shrine,River Bend,32,mill,,163,197,50,214,done,34,163–166 Specialist window / 166–167 Insufficient time before care or no eligible relief / 167–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–197 No free worker after care and other assignments
+shrine,River Bend,38,mats,,178,214,50,236,done,36,178–180 Specialist window / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–214 No free worker after care and other assignments
+shrine,River Bend,142,reap,,756,788,45,800,done,32,756–778 No free worker after care and other assignments / 778–780 Insufficient time before care or no eligible relief / 780–788 No free worker after care and other assignments
+shrine,River Bend,333,reap,,1781,1788,44,,active,7,1781–1788 Specialist window
+shrine,River Bend,334,tend,,1789,1796,50,,active,7,1789–1796 Specialist window
+shrine,River Bend,335,mats,,1790,1790,45,,active,0,
+shrine,River Bend,336,table,,1796,1796,48,,active,0,
+surplus,West Ridge,47,tend,,217,246,8,266,done,29,217–246 No free worker after care and other assignments
+surplus,West Ridge,137,path,,680,708,7,725,done,28,680–684 Specialist window / 684–693 No free worker after care and other assignments / 693–696 Insufficient time before care or no eligible relief / 696–708 No free worker after care and other assignments
+surplus,West Ridge,151,tools,,741,773,10,791,done,32,741–748 Specialist window / 748–768 Insufficient time before care or no eligible relief / 768–773 No free worker after care and other assignments
+surplus,West Ridge,304,mill,,1612,1644,11,1663,done,32,1612–1615 Specialist window / 1615–1623 No free worker after care and other assignments / 1623–1632 Insufficient time before care or no eligible relief / 1632–1640 No free worker after care and other assignments / 1640–1644 Insufficient time before care or no eligible relief
+surplus,West Ridge,305,tools,,1615,1646,13,1659,done,31,1615–1623 No free worker after care and other assignments / 1623–1632 Insufficient time before care or no eligible relief / 1632–1640 No free worker after care and other assignments / 1640–1644 Insufficient time before care or no eligible relief / 1644–1646 No free worker after care and other assignments
+surplus,West Ridge,306,tend,,1631,1673,13,1691,done,42,1631–1632 Specialist window / 1632–1640 No free worker after care and other assignments / 1640–1644 Insufficient time before care or no eligible relief / 1644–1673 No free worker after care and other assignments
+surplus,West Ridge,329,linen,,1778,1778,9,,active,0,
+surplus,West Ridge,332,path,,1784,1790,15,,active,6,1784–1790 Specialist window
+surplus,West Ridge,333,reap,,1797,,,,waiting,3,1797–1800 Specialist window
+surplus,West Ridge,334,water,,1798,1798,12,,active,0,
+surplus,West Ridge,335,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+surplus,East Orchard,86,mill,,443,485,24,500,done,42,443–444 Specialist window / 444–448 No free worker after care and other assignments / 448–449 Insufficient time before care or no eligible relief / 449–453 No free worker after care and other assignments / 453–456 Insufficient time before care or no eligible relief / 456–459 No free worker after care and other assignments / 459–479 Insufficient time before care or no eligible relief / 479–485 No free worker after care and other assignments
+surplus,East Orchard,93,haul,,485,520,25,549,done,35,485–492 Insufficient time before care or no eligible relief / 492–520 No free worker after care and other assignments
+surplus,East Orchard,95,table,,493,518,26,532,done,25,493–518 No free worker after care and other assignments
+surplus,East Orchard,136,tend,,690,721,25,741,done,31,690–691 Specialist window / 691–693 No free worker after care and other assignments / 693–694 Specialist window / 694–695 No free worker after care and other assignments / 695–697 Specialist window / 697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–721 No free worker after care and other assignments
+surplus,East Orchard,137,mill,,695,723,18,739,done,28,695–697 Specialist window / 697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–723 No free worker after care and other assignments
+surplus,East Orchard,140,reap,,697,727,27,742,done,30,697–707 No free worker after care and other assignments / 707–708 Insufficient time before care or no eligible relief / 708–727 No free worker after care and other assignments
+surplus,East Orchard,150,linen,,745,769,22,791,done,24,745–746 No free worker after care and other assignments / 746–752 Specialist window / 752–757 Insufficient time before care or no eligible relief / 757–758 No free worker after care and other assignments / 758–760 Insufficient time before care or no eligible relief / 760–766 No free worker after care and other assignments / 766–769 Insufficient time before care or no eligible relief
+surplus,East Orchard,157,table,,799,830,25,840,done,31,799–802 No free worker after care and other assignments / 802–804 Insufficient time before care or no eligible relief / 804–830 No free worker after care and other assignments
+surplus,East Orchard,258,tend,,1353,1387,27,1404,done,34,1353–1360 Specialist window / 1360–1362 No free worker after care and other assignments / 1362–1367 Insufficient time before care or no eligible relief / 1367–1375 No free worker after care and other assignments / 1375–1380 Insufficient time before care or no eligible relief / 1380–1387 No free worker after care and other assignments
+surplus,East Orchard,334,linen,,1785,1795,18,,active,10,1785–1792 Specialist window / 1792–1795 Insufficient time before care or no eligible relief
+surplus,East Orchard,335,mill,,1787,1788,19,,active,1,1787–1788 Specialist window
+surplus,East Orchard,336,thatch,,1789,1796,26,,active,7,1789–1796 Specialist window
+surplus,East Orchard,337,path,,1791,1798,27,,active,7,1791–1798 Specialist window
+surplus,South Meadow,26,thatch,,119,146,31,161,done,27,119–120 Specialist window / 120–142 No free worker after care and other assignments / 142–144 Insufficient time before care or no eligible relief / 144–146 No free worker after care and other assignments
+surplus,South Meadow,34,path,,166,198,38,213,done,32,166–167 Specialist window / 167–169 No free worker after care and other assignments / 169–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–198 No free worker after care and other assignments
+surplus,South Meadow,36,linen,,167,208,30,232,done,41,167–169 No free worker after care and other assignments / 169–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–208 No free worker after care and other assignments
+surplus,South Meadow,38,reap,,175,202,39,218,done,27,175–180 Specialist window / 180–202 No free worker after care and other assignments
+surplus,South Meadow,40,table,,194,227,38,237,done,33,194–227 No free worker after care and other assignments
+surplus,South Meadow,139,mill,,744,769,33,787,done,25,744–746 Specialist window / 746–755 No free worker after care and other assignments / 755–766 Insufficient time before care or no eligible relief / 766–769 No free worker after care and other assignments
+surplus,South Meadow,140,reap,,749,804,33,823,done,55,749–755 No free worker after care and other assignments / 755–756 Specialist window / 756–766 Insufficient time before care or no eligible relief / 766–804 No free worker after care and other assignments
+surplus,South Meadow,141,linen,,752,820,32,845,done,68,752–755 No free worker after care and other assignments / 755–759 Specialist window / 759–766 Insufficient time before care or no eligible relief / 766–820 No free worker after care and other assignments
+surplus,South Meadow,142,tools,,755,787,33,804,done,32,755–760 Specialist window / 760–766 Insufficient time before care or no eligible relief / 766–787 No free worker after care and other assignments
+surplus,South Meadow,145,tend,,761,815,34,834,done,54,761–766 Specialist window / 766–815 No free worker after care and other assignments
+surplus,South Meadow,148,mats,,795,837,37,855,done,42,795–837 No free worker after care and other assignments
+surplus,South Meadow,149,tend,,796,837,31,857,done,41,796–815 No free worker after care and other assignments / 815–834 Station in use / 834–837 No free worker after care and other assignments
+surplus,South Meadow,151,table,,806,844,33,859,done,38,806–844 No free worker after care and other assignments
+surplus,South Meadow,202,tend,,1028,1053,30,1072,done,25,1028–1034 Specialist window / 1034–1036 No free worker after care and other assignments / 1036–1041 Insufficient time before care or no eligible relief / 1041–1043 No free worker after care and other assignments / 1043–1044 Insufficient time before care or no eligible relief / 1044–1050 No free worker after care and other assignments / 1050–1051 Insufficient time before care or no eligible relief / 1051–1053 No free worker after care and other assignments
+surplus,South Meadow,207,haul,,1041,1099,39,1125,done,58,1041–1043 No free worker after care and other assignments / 1043–1044 Specialist window / 1044–1050 No free worker after care and other assignments / 1050–1051 Insufficient time before care or no eligible relief / 1051–1055 No free worker after care and other assignments / 1055–1061 Insufficient time before care or no eligible relief / 1061–1082 No free worker after care and other assignments / 1082–1092 Insufficient time before care or no eligible relief / 1092–1099 No free worker after care and other assignments
+surplus,South Meadow,337,tend,,1780,1789,30,,active,9,1780–1786 Specialist window / 1786–1789 No free worker after care and other assignments
+surplus,South Meadow,339,linen,,1792,1798,37,,active,6,1792–1798 No free worker after care and other assignments
+surplus,South Meadow,340,mill,,1794,1794,36,,active,0,
+surplus,South Meadow,341,thatch,,1796,1798,33,,active,2,1796–1798 No free worker after care and other assignments
+surplus,South Meadow,342,path,,1798,,,,waiting,2,1798–1799 Insufficient time before care or no eligible relief / 1799–1800 Specialist window
+surplus,River Bend,27,thatch,,126,151,47,168,done,25,126–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–151 No free worker after care and other assignments
+surplus,River Bend,32,mill,,163,197,50,214,done,34,163–166 Specialist window / 166–167 Insufficient time before care or no eligible relief / 167–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–197 No free worker after care and other assignments
+surplus,River Bend,38,mats,,178,214,50,236,done,36,178–180 Specialist window / 180–186 No free worker after care and other assignments / 186–196 Insufficient time before care or no eligible relief / 196–214 No free worker after care and other assignments
+surplus,River Bend,142,reap,,756,788,45,800,done,32,756–778 No free worker after care and other assignments / 778–780 Insufficient time before care or no eligible relief / 780–788 No free worker after care and other assignments
+surplus,River Bend,258,haul,,1338,1379,49,1407,done,41,1338–1344 Specialist window / 1344–1362 No free worker after care and other assignments / 1362–1368 Insufficient time before care or no eligible relief / 1368–1379 No free worker after care and other assignments
+surplus,River Bend,338,tend,,1786,1793,50,,active,7,1786–1793 Specialist window
+surplus,River Bend,339,mats,,1790,1790,48,,active,0,
+surplus,River Bend,340,table,,1796,1797,45,,active,1,1796–1797 Specialist window
+combined,West Ridge,11,water,1,44,44,6,58,done,0,
+combined,West Ridge,12,water,2,47,58,9,77,done,11,47–58 Station in use
+combined,West Ridge,13,tools,,51,85,15,100,done,34,51–58 Specialist window / 58–60 Insufficient time before care or no eligible relief / 60–78 No free worker after care and other assignments / 78–85 Insufficient time before care or no eligible relief
+combined,West Ridge,15,tend,1,58,61,8,72,done,3,58–61 Station in use
+combined,West Ridge,16,mill,,58,89,9,105,done,31,58–60 Specialist window / 60–78 No free worker after care and other assignments / 78–86 Insufficient time before care or no eligible relief / 86–88 No free worker after care and other assignments / 88–89 Insufficient time before care or no eligible relief
+combined,West Ridge,21,tend,2,77,79,13,97,done,2,77–78 No free worker after care and other assignments / 78–79 Insufficient time before care or no eligible relief
+combined,West Ridge,27,mill,,100,133,9,152,done,33,100–105 Station in use / 105–106 Specialist window / 106–116 No free worker after care and other assignments / 116–120 Insufficient time before care or no eligible relief / 120–130 No free worker after care and other assignments / 130–132 Insufficient time before care or no eligible relief / 132–133 No free worker after care and other assignments
+combined,West Ridge,32,reap,,116,142,14,158,done,26,116–120 Insufficient time before care or no eligible relief / 120–130 No free worker after care and other assignments / 130–132 Insufficient time before care or no eligible relief / 132–142 No free worker after care and other assignments
+combined,West Ridge,33,tend,,119,178,6,189,done,59,119–131 Station in use / 131–132 Insufficient time before care or no eligible relief / 132–157 No free worker after care and other assignments / 157–178 Station in use
+combined,West Ridge,34,build,,127,127,10,139,cancelled,0,
+combined,West Ridge,37,water,3,139,139,10,155,done,0,
+combined,West Ridge,44,linen,,153,241,8,271,done,88,153–163 No free worker after care and other assignments / 163–192 Insufficient time before care or no eligible relief / 192–211 No free worker after care and other assignments / 211–216 Insufficient time before care or no eligible relief / 216–241 No free worker after care and other assignments
+combined,West Ridge,45,tend,3,155,157,6,178,done,2,155–157 No free worker after care and other assignments
+combined,West Ridge,47,haul,,165,196,7,221,done,31,165–192 Insufficient time before care or no eligible relief / 192–196 No free worker after care and other assignments
+combined,West Ridge,50,mats,,194,230,6,241,done,36,194–211 No free worker after care and other assignments / 211–216 Insufficient time before care or no eligible relief / 216–230 No free worker after care and other assignments
+combined,West Ridge,52,tend,,217,252,6,270,done,35,217–252 No free worker after care and other assignments
+combined,West Ridge,53,fell,,221,285,9,309,done,64,221–281 Tree unavailable / 281–282 No free worker after care and other assignments / 282–285 Insufficient time before care or no eligible relief
+combined,West Ridge,97,water,4,423,423,6,439,done,0,
+combined,West Ridge,101,tend,4,439,439,12,452,done,0,
+combined,West Ridge,105,haul,,452,502,14,525,done,50,452–455 No free worker after care and other assignments / 455–459 Specialist window / 459–470 Insufficient time before care or no eligible relief / 470–476 No free worker after care and other assignments / 476–477 Insufficient time before care or no eligible relief / 477–488 No free worker after care and other assignments / 488–492 Insufficient time before care or no eligible relief / 492–502 No free worker after care and other assignments
+combined,West Ridge,110,table,,486,515,15,525,done,29,486–488 No free worker after care and other assignments / 488–492 Specialist window / 492–503 No free worker after care and other assignments / 503–504 Insufficient time before care or no eligible relief / 504–515 No free worker after care and other assignments
+combined,West Ridge,157,tend,,731,758,12,772,done,27,731–732 Specialist window / 732–742 No free worker after care and other assignments / 742–758 Insufficient time before care or no eligible relief
+combined,West Ridge,159,linen,,738,784,12,810,done,46,738–742 No free worker after care and other assignments / 742–745 Specialist window / 745–761 Insufficient time before care or no eligible relief / 761–763 No free worker after care and other assignments / 763–764 Insufficient time before care or no eligible relief / 764–765 No free worker after care and other assignments / 765–771 Insufficient time before care or no eligible relief / 771–784 No free worker after care and other assignments
+combined,West Ridge,164,mats,,766,792,10,807,done,26,766–771 Specialist window / 771–792 No free worker after care and other assignments
+combined,West Ridge,165,tend,,779,807,10,825,done,28,779–803 No free worker after care and other assignments / 803–804 Insufficient time before care or no eligible relief / 804–807 No free worker after care and other assignments
+combined,West Ridge,316,mats,,1650,1686,11,1703,done,36,1650–1656 Specialist window / 1656–1686 No free worker after care and other assignments
+combined,West Ridge,318,table,,1659,1684,6,1697,done,25,1659–1684 No free worker after care and other assignments
+combined,West Ridge,338,linen,,1778,1778,11,,active,0,
+combined,West Ridge,341,path,,1784,1791,6,,active,7,1784–1791 Specialist window
+combined,West Ridge,342,reap,,1797,1799,8,,active,2,1797–1799 Specialist window
+combined,West Ridge,343,water,,1798,1798,9,,active,0,
+combined,West Ridge,344,tools,,1799,,,,waiting,1,1799–1800 Specialist window
+combined,East Orchard,11,water,1,44,44,24,61,done,0,
+combined,East Orchard,12,water,2,47,61,20,75,done,14,47–61 Station in use
+combined,East Orchard,14,mats,,60,87,24,98,done,27,60–61 Specialist window / 61–78 No free worker after care and other assignments / 78–82 Insufficient time before care or no eligible relief / 82–83 No free worker after care and other assignments / 83–87 Insufficient time before care or no eligible relief
+combined,East Orchard,15,tend,1,61,61,18,80,done,0,
+combined,East Orchard,17,mill,,65,90,20,107,done,25,65–78 No free worker after care and other assignments / 78–82 Insufficient time before care or no eligible relief / 82–83 No free worker after care and other assignments / 83–90 Insufficient time before care or no eligible relief
+combined,East Orchard,20,tend,2,75,81,21,101,done,6,75–80 Station in use / 80–81 Insufficient time before care or no eligible relief
+combined,East Orchard,31,reap,,123,147,26,163,done,24,123–142 No free worker after care and other assignments / 142–143 Insufficient time before care or no eligible relief / 143–147 No free worker after care and other assignments
+combined,East Orchard,93,build,,452,462,25,472,cancelled,10,452–462 Insufficient time before care or no eligible relief
+combined,East Orchard,97,water,3,472,472,25,490,done,0,
+combined,East Orchard,99,water,,489,523,24,544,done,34,489–490 Station in use / 490–499 No free worker after care and other assignments / 499–500 Insufficient time before care or no eligible relief / 500–503 No free worker after care and other assignments / 503–504 Insufficient time before care or no eligible relief / 504–515 No free worker after care and other assignments / 515–516 Insufficient time before care or no eligible relief / 516–523 No free worker after care and other assignments
+combined,East Orchard,100,tend,3,490,490,25,503,done,0,
+combined,East Orchard,102,haul,,499,528,25,550,done,29,499–500 Insufficient time before care or no eligible relief / 500–503 No free worker after care and other assignments / 503–504 Insufficient time before care or no eligible relief / 504–515 No free worker after care and other assignments / 515–516 Insufficient time before care or no eligible relief / 516–528 No free worker after care and other assignments
+combined,East Orchard,108,fell,,550,610,23,623,done,60,550–610 Tree unavailable
+combined,East Orchard,155,water,4,742,742,26,756,done,0,
+combined,East Orchard,159,tend,4,756,760,21,771,done,4,756–760 Station in use
+combined,East Orchard,247,tools,,1254,1278,21,1297,done,24,1254–1260 Specialist window / 1260–1278 No free worker after care and other assignments
+combined,East Orchard,343,linen,,1785,1785,18,,active,0,
+combined,East Orchard,344,mill,,1787,1787,21,,active,0,
+combined,East Orchard,345,thatch,,1789,1789,20,,active,0,
+combined,East Orchard,346,path,,1791,1795,23,,active,4,1791–1795 Specialist window
+combined,South Meadow,11,water,1,44,44,36,58,done,0,
+combined,South Meadow,12,water,2,47,58,37,77,done,11,47–58 Station in use
+combined,South Meadow,14,tend,1,58,61,38,80,done,3,58–61 Station in use
+combined,South Meadow,21,tend,2,77,80,32,99,done,3,77–80 Station in use
+combined,South Meadow,27,mill,,114,138,34,154,done,24,114–120 Specialist window / 120–130 No free worker after care and other assignments / 130–132 Insufficient time before care or no eligible relief / 132–138 No free worker after care and other assignments
+combined,South Meadow,38,path,,166,192,39,206,done,26,166–167 Specialist window / 167–170 No free worker after care and other assignments / 170–173 Specialist window / 173–180 Insufficient time before care or no eligible relief / 180–189 No free worker after care and other assignments / 189–192 Insufficient time before care or no eligible relief
+combined,South Meadow,40,linen,,167,218,39,240,done,51,167–170 No free worker after care and other assignments / 170–173 Insufficient time before care or no eligible relief / 173–174 Specialist window / 174–180 Insufficient time before care or no eligible relief / 180–189 No free worker after care and other assignments / 189–197 Insufficient time before care or no eligible relief / 197–218 No free worker after care and other assignments
+combined,South Meadow,41,mats,,171,199,38,211,done,28,171–178 Specialist window / 178–180 Insufficient time before care or no eligible relief / 180–189 No free worker after care and other assignments / 189–197 Insufficient time before care or no eligible relief / 197–199 No free worker after care and other assignments
+combined,South Meadow,42,reap,,175,208,30,220,done,33,175–180 Specialist window / 180–189 No free worker after care and other assignments / 189–197 Insufficient time before care or no eligible relief / 197–208 No free worker after care and other assignments
+combined,South Meadow,44,table,,194,222,38,232,done,28,194–197 Insufficient time before care or no eligible relief / 197–222 No free worker after care and other assignments
+combined,South Meadow,144,reap,,749,789,32,805,done,40,749–756 Specialist window / 756–760 Insufficient time before care or no eligible relief / 760–761 No free worker after care and other assignments / 761–766 Insufficient time before care or no eligible relief / 766–789 No free worker after care and other assignments
+combined,South Meadow,145,linen,,752,818,32,843,done,66,752–759 Specialist window / 759–760 Insufficient time before care or no eligible relief / 760–761 No free worker after care and other assignments / 761–766 Insufficient time before care or no eligible relief / 766–815 No free worker after care and other assignments / 815–816 Insufficient time before care or no eligible relief / 816–818 No free worker after care and other assignments
+combined,South Meadow,149,tend,,761,822,35,840,done,61,761–766 Specialist window / 766–815 No free worker after care and other assignments / 815–816 Insufficient time before care or no eligible relief / 816–822 No free worker after care and other assignments
+combined,South Meadow,152,mats,,795,831,38,847,done,36,795–815 No free worker after care and other assignments / 815–816 Insufficient time before care or no eligible relief / 816–831 No free worker after care and other assignments
+combined,South Meadow,153,build,,804,805,33,815,cancelled,1,804–805 No free worker after care and other assignments
+combined,South Meadow,154,tend,,805,851,35,862,done,46,805–815 No free worker after care and other assignments / 815–816 Insufficient time before care or no eligible relief / 816–822 No free worker after care and other assignments / 822–851 Station in use
+combined,South Meadow,155,table,,806,837,37,855,done,31,806–815 No free worker after care and other assignments / 815–816 Insufficient time before care or no eligible relief / 816–837 No free worker after care and other assignments
+combined,South Meadow,157,water,3,815,817,34,838,done,2,815–816 Insufficient time before care or no eligible relief / 816–817 No free worker after care and other assignments
+combined,South Meadow,160,tend,3,838,840,35,851,done,2,838–840 Station in use
+combined,South Meadow,171,fell,,877,937,36,958,done,60,877–937 Tree unavailable
+combined,South Meadow,187,mats,,951,979,33,991,done,28,951–958 Specialist window / 958–961 Insufficient time before care or no eligible relief / 961–979 No free worker after care and other assignments
+combined,South Meadow,207,tend,,1028,1053,30,1072,done,25,1028–1035 Specialist window / 1035–1044 Insufficient time before care or no eligible relief / 1044–1053 No free worker after care and other assignments
+combined,South Meadow,209,tools,,1031,1072,30,1091,done,41,1031–1038 Specialist window / 1038–1044 Insufficient time before care or no eligible relief / 1044–1055 No free worker after care and other assignments / 1055–1061 Insufficient time before care or no eligible relief / 1061–1072 No free worker after care and other assignments
+combined,South Meadow,212,mill,,1038,1076,31,1090,done,38,1038–1044 Specialist window / 1044–1055 No free worker after care and other assignments / 1055–1061 Insufficient time before care or no eligible relief / 1061–1076 No free worker after care and other assignments
+combined,South Meadow,213,mats,,1055,1116,38,1133,done,61,1055–1061 Insufficient time before care or no eligible relief / 1061–1103 No free worker after care and other assignments / 1103–1104 Insufficient time before care or no eligible relief / 1104–1116 No free worker after care and other assignments
+combined,South Meadow,214,water,,1060,1090,31,1103,done,30,1060–1061 Insufficient time before care or no eligible relief / 1061–1069 No free worker after care and other assignments / 1069–1085 Station in use / 1085–1090 No free worker after care and other assignments
+combined,South Meadow,215,table,,1061,1091,30,1103,done,30,1061–1091 No free worker after care and other assignments
+combined,South Meadow,216,water,4,1069,1069,39,1085,done,0,
+combined,South Meadow,217,tend,4,1085,1085,39,1098,done,0,
+combined,South Meadow,218,haul,,1098,1123,30,1157,done,25,1098–1103 No free worker after care and other assignments / 1103–1104 Specialist window / 1104–1123 No free worker after care and other assignments
+combined,South Meadow,220,mats,,1107,1133,38,1142,done,26,1107–1116 No free worker after care and other assignments / 1116–1133 Station in use
+combined,South Meadow,269,reap,,1323,1354,38,1372,done,31,1323–1328 No free worker after care and other assignments / 1328–1330 Specialist window / 1330–1349 Insufficient time before care or no eligible relief / 1349–1354 No free worker after care and other assignments
+combined,South Meadow,270,thatch,,1323,1351,37,1366,done,28,1323–1328 No free worker after care and other assignments / 1328–1330 Specialist window / 1330–1349 Insufficient time before care or no eligible relief / 1349–1351 No free worker after care and other assignments
+combined,South Meadow,273,tend,,1364,1398,35,1416,done,34,1364–1385 No free worker after care and other assignments / 1385–1392 Insufficient time before care or no eligible relief / 1392–1398 No free worker after care and other assignments
+combined,South Meadow,346,mats,,1783,1790,37,,active,7,1783–1790 Specialist window
+combined,South Meadow,347,tend,,1786,1793,39,,active,7,1786–1793 Specialist window
+combined,South Meadow,348,linen,,1792,1799,38,,active,7,1792–1799 Specialist window
+combined,South Meadow,349,mill,,1794,1797,36,,active,3,1794–1797 Specialist window
+combined,South Meadow,350,thatch,,1796,1796,33,,active,0,
+combined,South Meadow,351,path,,1798,,,,waiting,2,1798–1800 Specialist window
+combined,River Bend,10,water,1,44,52,47,73,done,8,44–52 Station in use
+combined,River Bend,11,water,2,47,81,51,98,done,34,47–73 Station in use / 73–81 No free worker after care and other assignments
+combined,River Bend,17,tend,1,73,80,42,98,done,7,73–80 No free worker after care and other assignments
+combined,River Bend,23,tend,2,98,98,44,117,done,0,
+combined,River Bend,28,mill,,121,145,44,165,done,24,121–131 No free worker after care and other assignments / 131–132 Insufficient time before care or no eligible relief / 132–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–145 No free worker after care and other assignments
+combined,River Bend,30,mats,,126,150,45,161,done,24,126–131 No free worker after care and other assignments / 131–132 Specialist window / 132–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–150 No free worker after care and other assignments
+combined,River Bend,31,thatch,,126,152,42,167,done,26,126–131 No free worker after care and other assignments / 131–132 Specialist window / 132–141 No free worker after care and other assignments / 141–144 Insufficient time before care or no eligible relief / 144–152 No free worker after care and other assignments
+combined,River Bend,33,linen,,137,167,42,188,done,30,137–141 No free worker after care and other assignments / 141–144 Specialist window / 144–160 No free worker after care and other assignments / 160–167 Insufficient time before care or no eligible relief
+combined,River Bend,36,mill,,163,197,50,214,done,34,163–165 Station in use / 165–170 Specialist window / 170–180 Insufficient time before care or no eligible relief / 180–197 No free worker after care and other assignments
+combined,River Bend,38,table,,164,214,50,228,done,50,164–171 Specialist window / 171–180 Insufficient time before care or no eligible relief / 180–214 No free worker after care and other assignments
+combined,River Bend,39,thatch,,169,193,49,206,done,24,169–176 Specialist window / 176–180 Insufficient time before care or no eligible relief / 180–193 No free worker after care and other assignments
+combined,River Bend,40,path,,173,217,51,234,done,44,173–180 Specialist window / 180–217 No free worker after care and other assignments
+combined,River Bend,42,mats,,178,234,51,247,done,56,178–180 Specialist window / 180–234 No free worker after care and other assignments
+combined,River Bend,44,table,,215,241,49,255,done,26,215–228 Station in use / 228–241 No free worker after care and other assignments
+combined,River Bend,213,build,,1156,1156,46,1171,cancelled,0,
+combined,River Bend,220,water,3,1171,1182,50,1204,done,11,1171–1182 Station in use
+combined,River Bend,228,tend,3,1204,1209,48,1228,done,5,1204–1209 Station in use
+combined,River Bend,232,fell,,1218,1279,44,1303,done,61,1218–1278 Tree unavailable / 1278–1279 Insufficient time before care or no eligible relief
+combined,River Bend,257,mats,,1322,1373,48,1389,done,51,1322–1323 No free worker after care and other assignments / 1323–1329 Specialist window / 1329–1332 Insufficient time before care or no eligible relief / 1332–1336 No free worker after care and other assignments / 1336–1337 Insufficient time before care or no eligible relief / 1337–1338 No free worker after care and other assignments / 1338–1345 Insufficient time before care or no eligible relief / 1345–1373 No free worker after care and other assignments
+combined,River Bend,261,table,,1337,1385,49,1398,done,48,1337–1338 No free worker after care and other assignments / 1338–1344 Specialist window / 1344–1345 Insufficient time before care or no eligible relief / 1345–1385 No free worker after care and other assignments
+combined,River Bend,262,haul,,1338,1365,47,1394,done,27,1338–1345 Insufficient time before care or no eligible relief / 1345–1365 No free worker after care and other assignments
+combined,River Bend,264,tend,,1373,1407,47,1426,done,34,1373–1407 No free worker after care and other assignments
+combined,River Bend,277,water,4,1439,1439,42,1454,done,0,
+combined,River Bend,282,tend,4,1454,1454,45,1472,done,0,
+combined,River Bend,319,path,,1613,1638,46,1658,done,25,1613–1616 No free worker after care and other assignments / 1616–1620 Specialist window / 1620–1629 Insufficient time before care or no eligible relief / 1629–1638 No free worker after care and other assignments
+combined,River Bend,347,tend,,1785,1792,50,,active,7,1785–1792 Specialist window
+combined,River Bend,348,mats,,1790,1790,45,,active,0,
+combined,River Bend,349,table,,1796,1796,48,,active,0,
