@@ -27,7 +27,9 @@ func save_frame(label: String) -> void:
 
 func run() -> void:
 	folder = OS.get_cmdline_user_args()[0]
-	assert(RenderingServer.get_current_rendering_method()=="mobile")
+	if OS.is_debug_build():
+		var rendering_method := RenderingServer.get_current_rendering_method()
+		assert(rendering_method=="mobile")
 	swap("showcase")
 	stage.set_look(1)
 	stage.home(25.6)
