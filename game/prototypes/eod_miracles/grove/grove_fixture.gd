@@ -217,7 +217,9 @@ func advance() -> void:
 			else: continue
 			used += 1
 	if tick in DEADLINES: readings.append([soil[1],soil[3]])
-	assert(balanced())
+	if OS.is_debug_build():
+		var water_balanced := balanced()
+		assert(water_balanced)
 
 func snapshot() -> Dictionary:
 	return {"tick":tick,"revision":revision,"opened":opened,"spring_left":spring_left,

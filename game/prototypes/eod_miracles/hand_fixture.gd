@@ -75,7 +75,9 @@ func _record(kind: String, command_id: int, source: Vector2i) -> void:
 	history.append({"id":history.size() + 1, "parent":history.size(), "tick":tick,
 		"kind":kind, "piece":PIECE, "from":source, "to":position, "custody":custody,
 		"command_id":command_id, "revision":revision})
-	assert(conserved())
+	if OS.is_debug_build():
+		var timber_conserved := conserved()
+		assert(timber_conserved)
 
 func source_error(piece: String) -> String:
 	if piece != PIECE: return "No such timber"
