@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+M2_GROVE detached water, reserve and B harvest fixtures
+M2_WATER tick=3 left=35 surface=[2, 1, 0] transit=[3, 0] soil=[3, 1, 0, 0] used=2 escaped=0 growth=[2, 0] spring_only=[2, 0]
+M2_WATER tick=6 left=23 surface=[2, 3, 0] transit=[4, 1] soil=[4, 4, 0, 0] used=6 escaped=0 growth=[8, 0] spring_only=[5, 0]
+M2_WATER tick=11 left=3 surface=[2, 3, 2] transit=[4, 3] soil=[4, 8, 3, 0] used=13 escaped=2 growth=[12, 0] spring_only=[10, 0]
+M2_WATER tick=12 left=0 surface=[1, 3, 1] transit=[3, 3] soil=[4, 8, 3, 0] used=16 escaped=5 growth=[12, 0] spring_only=[11, 0]
+M2_WATER tick=36 left=0 surface=[0, 0, 0] transit=[0, 0] soil=[0, 0, 0, 0] used=38 escaped=9 growth=[12, 0] spring_only=[12, 0]
+M2_MATURE spring_only=13 accelerated=10
+M2_TRIPS estimate only, ticks=[4, 8, 12, 16, 20, 24] wet/dry L=[[2, 0], [6, 0], [8, 0], [8, 0], [4, 0], [0, 0]] unmet=[1, 6] no spring=[6, 6]
+M2_HARVEST owned=["prior-101-A", "prior-101-B"] loose=["304-1", "304-2", "304-3"] stage=Stump
+M2_GROVE checks=712 failures=0
+exit=0

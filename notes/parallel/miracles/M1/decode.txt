@@ -1,0 +1,6 @@
+  Duration: 00:00:15.67, start: 0.000000, bitrate: 389 kb/s
+  Stream #0:0: Video: vp9 (libvpx-vp9) (Profile 0), yuv420p(tv, progressive), 1440x810, SAR 1:1 DAR 16:9, 12 fps, 12 tbr, 1k tbn
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 1440x810 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 12 fps, 12 tbn
+frame=  188 fps=123 q=-0.0 Lsize=N/A time=00:00:15.66 bitrate=N/A speed=10.2x
+decode exit=0 frames=188
+encode exit=0 input=188 JPEG frames @12fps

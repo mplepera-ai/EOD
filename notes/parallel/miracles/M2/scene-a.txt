@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+M2_SEASON detached grove, trial reserve, mock household and B harvest
+M2_WINDOW (64, 64)
+M2_SEASON_SHA256 a072b2a26bc55b06bf1c3b7146b5d8c060d3bc3e76fb8d9ed5fd3b3cfc3ad9ec
+M2_SEASON checks=190 failures=0
+exit=0

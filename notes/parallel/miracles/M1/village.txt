@@ -1,0 +1,128 @@
+----- village -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OFFERS_OK 113 claims=32 homes={ 4: true, 16: true, 28: true, 40: true } delays=[0, 2, 1]
+INTERRUPTS_OK 129
+TRANSACTIONS_OK 173 consumed={ 86: true, 94: true, 95: true, 87: true }
+WATER 25 cancelled 2 0
+WATER 29 cancelled 2 0
+WATER -1 completed 1 1
+ENVIRONMENT_OK 209
+STORAGE_OK 258 12 signed mutations x 2 formats
+LOGIC_OK 258
+exit=0
+
+----- book -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TABLE {"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nHungry. No meal was offered.\nSet a place at 7 s. Holly used it at 20 s. No meal for setting it.\nHunger then · low.","links":{"follow":["why",13,117]},"title":"Alder"}
+POND 0 {"chapter":"Earlier · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Watered 3 beds at 34 s. Back home at 36 s.\nHunger then · low.","links":{"older":["why",15,119]},"title":"Juniper"}
+POND 25 {"chapter":"Earlier · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nStopped at 28 s. No dry beds left. Released before pickup. No water delivered. Back home at 36 s.\nHunger then · low.","links":{"older":["why",15,119]},"title":"Juniper"}
+POND 29 {"chapter":"Earlier · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Stopped at 34 s. No beds still qualified. Returned the load after pickup. No water delivered. Back home at 36 s.\nHunger then · low.","links":{"older":["why",15,119]},"title":"Juniper"}
+MEETING {"chapter":"Earlier · 12 s","copy":"Only task offered · Talk with Clover\nThere was a chance for company.\nMet Clover at 22 s. Both had company. No story passed.\nNeed for company then · low.","links":{"older":["why",7,47]},"title":"Briar"}
+MEETING {"chapter":"Earlier · 12 s","copy":"Only task offered · Talk with Briar\nThere was a chance for company.\nMet Briar at 22 s. Both had company. No story passed.\nNeed for company then · low.","links":{"older":["why",8,48]},"title":"Clover"}
+CONFLICT [{"chapter":"Memory · 20 s","copy":"Saw rain at West Ridge.\nUnsure what caused it.\nClarity weighed against this reading. Caution added weight.\nNo linked belief change.","links":{"newer":["memory",9,87]},"title":"Dara"},{"chapter":"Memory · 24 s","copy":"Heard from Clover · rain at West Ridge.\nPerhaps the valley keeper.\nView Clover’s own account.\nClarity favored this reading.\nKeeper · change in basis points\nRecognition   0 → 260\nReverence   0 → 130","links":{"follow":["beliefs",8,0],"older":["memory",9,79]},"title":"Dara"}]
+RAIN [{"chapter":"Beliefs","copy":"Heard from Briar · rain at West Ridge.\nPerhaps the valley keeper.\nBelief changed at 24 s.","links":{"account":["memory",6,86],"values":["values",6,0]},"title":"Alder"},{"chapter":"Beliefs","copy":"Saw rain at West Ridge. Told Alder.\nUnsure what caused it.\nNo settled belief about the keeper.","links":{"account":["memory",7,77]},"title":"Briar"},{"chapter":"Belief levels","copy":"The valley keeper\nCurrent levels in basis points.\nAttitudes, not odds of a miracle.\nLast change · 24 s\nRecognition   210  (+210)\nTrust   0\nDevotion   0\nReverence   105  (+105)\nFear   0\nDependence   0","links":{},"title":"Alder"},{"chapter":"Public history","copy":"48 s · Agreed to build\n54 s · Reached the clearing\n56 s · Built the cairn together\nAlder, Fern, Iris","links":{"builders":["builders",104,0]},"title":"Stone clearing"}]
+LATER {"chapter":"Public history","copy":"48 s · Agreed to build\n54 s · Reached the clearing\n56 s · Built the cairn together\nAlder, Fern, Iris","links":{"builders":["builders",104,0],"visits":["visits",104,655]},"title":"Stone clearing"}
+WHY_OK 127
+exit=0
+
+----- offers-12-write -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 12 ["why", 6, 46] {"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nHungry. No meal was offered.\nSet a place at 7 s. Still available. Nobody has used it yet. No meal for setting it.\nHunger then · low.","links":{},"title":"Alder"}
+GAPS ["why", 6, 46] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+DENIED 12 {"22":"eat","23":"eat","27":"eat","42":"eat","43":"eat","51":"eat","6":"eat"}
+PAGE 12 ["why", 6, 110] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",6,46]},"title":"Alder"}
+GAPS ["why", 6, 110] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 23, 124] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",23,61]},"title":"Pip"}
+GAPS ["why", 23, 124] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 39, 137] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",39,75]},"title":"Elm"}
+GAPS ["why", 39, 137] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 42, 138] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",42,76]},"title":"Flint"}
+GAPS ["why", 42, 138] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 43, 139] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",43,77]},"title":"Hazel"}
+GAPS ["why", 43, 139] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 51, 147] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",51,85]},"title":"Willow"}
+GAPS ["why", 51, 147] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 12 write
+exit=0
+
+----- offers-12-read -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 12 ["why", 6, 46] {"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nHungry. No meal was offered.\nSet a place at 7 s. Still available. Nobody has used it yet. No meal for setting it.\nHunger then · low.","links":{},"title":"Alder"}
+GAPS ["why", 6, 46] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+DENIED 12 {"22":"eat","23":"eat","27":"eat","42":"eat","43":"eat","51":"eat","6":"eat"}
+PAGE 12 ["why", 6, 110] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",6,46]},"title":"Alder"}
+GAPS ["why", 6, 110] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 23, 124] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",23,61]},"title":"Pip"}
+GAPS ["why", 23, 124] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 39, 137] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · At home · free time","links":{"older":["why",39,75]},"title":"Elm"}
+GAPS ["why", 39, 137] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 42, 138] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",42,76]},"title":"Flint"}
+GAPS ["why", 42, 138] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 43, 139] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",43,77]},"title":"Hazel"}
+GAPS ["why", 43, 139] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 12 ["why", 51, 147] {"chapter":"Why · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.\nNow · Missed a table place","links":{"older":["why",51,85]},"title":"Willow"}
+GAPS ["why", 51, 147] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 12 read
+exit=0
+
+----- offers-24-write -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 24 ["why", 6, 46] {"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nHungry. No meal was offered.\nSet a place at 7 s. Holly used it at 20 s. No meal for setting it.\nHunger then · low.","links":{"follow":["why",13,117]},"title":"Alder"}
+GAPS ["why", 6, 46] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+DENIED 24 {"10":"eat","18":"eat","19":"eat","23":"eat","36":"eat","47":"eat","48":"eat"}
+PAGE 24 ["why", 6, 110] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",6,46]},"title":"Alder"}
+GAPS ["why", 6, 110] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 23, 124] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",23,61]},"title":"Pip"}
+GAPS ["why", 23, 124] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 39, 137] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",39,75]},"title":"Elm"}
+GAPS ["why", 39, 137] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 42, 138] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",42,76]},"title":"Flint"}
+GAPS ["why", 42, 138] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 43, 139] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",43,77]},"title":"Hazel"}
+GAPS ["why", 43, 139] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 51, 147] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",51,85]},"title":"Willow"}
+GAPS ["why", 51, 147] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 24 write
+exit=0
+
+----- offers-24-read -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 24 ["why", 6, 46] {"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nHungry. No meal was offered.\nSet a place at 7 s. Holly used it at 20 s. No meal for setting it.\nHunger then · low.","links":{"follow":["why",13,117]},"title":"Alder"}
+GAPS ["why", 6, 46] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+DENIED 24 {"10":"eat","18":"eat","19":"eat","23":"eat","36":"eat","47":"eat","48":"eat"}
+PAGE 24 ["why", 6, 110] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",6,46]},"title":"Alder"}
+GAPS ["why", 6, 110] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 23, 124] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",23,61]},"title":"Pip"}
+GAPS ["why", 23, 124] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 39, 137] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",39,75]},"title":"Elm"}
+GAPS ["why", 39, 137] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 42, 138] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",42,76]},"title":"Flint"}
+GAPS ["why", 42, 138] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 43, 139] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",43,77]},"title":"Hazel"}
+GAPS ["why", 43, 139] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+PAGE 24 ["why", 51, 147] {"chapter":"Earlier · 12 s","copy":"At home\nNo task was offered. Hungry, with no meal offered. No recorded cause.","links":{"older":["why",51,85]},"title":"Willow"}
+GAPS ["why", 51, 147] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 24 read
+exit=0
+
+----- offers-96-write -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 96 ["why", 11, 751] {"chapter":"Why · 96 s","copy":"Talk with Gale\nThere was a chance for company.\nTold Gale about wilting crops.\nNow · Telling Gale\nTask scores · Pray 18, Talk with Gale 20. Sociability lifted conversation from 18 to 20.\nNeed for company then · low.","links":{"follow":["beliefs",11,0],"older":["why",11,671]},"title":"Fern"}
+GAPS ["why", 11, 751] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 96 write
+exit=0
+
+----- offers-96-read -----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAGE 96 ["why", 11, 751] {"chapter":"Why · 96 s","copy":"Talk with Gale\nThere was a chance for company.\nTold Gale about wilting crops.\nNow · Telling Gale\nTask scores · Pray 18, Talk with Gale 20. Sociability lifted conversation from 18 to 20.\nNeed for company then · low.","links":{"follow":["beliefs",11,0],"older":["why",11,671]},"title":"Fern"}
+GAPS ["why", 11, 751] The original decision is missing or incomplete. Available tasks are unknown. / The list of available tasks is incomplete.
+OFFERS_OK 96 read
+exit=0

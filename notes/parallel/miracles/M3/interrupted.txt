@@ -1,0 +1,27 @@
+Discarded runs while the temporary volume had zero bytes free.
+M3 first 1440x810 capture interrupted at image write. Only 245 of 331 numbered files found.
+verify.ps1 failed to allocate 36977 bytes for film.txt. PowerShell exited 1.
+M1 first capture also failed. Log excerpt follows.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward Mobile - Using Device #0: AMD - AMD Radeon (TM) Graphics
+
+M1_LAB detached transfer fixture | one 300-1 | mock carrier, rack and reserve
+ERROR: Failed writing jpg to file
+   at: _jpeg_turbo_save_func (modules/jpg/image_loader_libjpeg_turbo.cpp:189)
+   GDScript backtrace (most recent call first):
+       [0] frames (res://prototypes/eod_miracles/test_lab.gd:163)
+FAIL film frame
+M1_FILM 12fps frames=188
+M1_LAB checks=198 failures=170
+exit=1
+Candidate archive attempt during the same disk exhaustion.
+Log write failed (0-byte file). Captured console excerpts follow.
+FAIL: spatial continuation full authoritative equality
+FAIL: spatial queries stable after reload
+FAIL P1A1 Spatial save and continuation (32 checks)
+FAIL: production gameplay shell runnable from project
+FAIL P1A3 Gameplay shell and boundaries (61 checks)
+SCRIPT ERROR: Invalid type in function 'restore_candidate' in base 'RefCounted (world_session.gd)'. Cannot convert argument 1 from Nil to Dictionary.
+SUMMARY groups=56 checks=5126 failures=12
+exit=1
+Excluded all three attempts. Reclaimed temporary numbered image intermediates. Repeated with fresh profiles and new capture directories.

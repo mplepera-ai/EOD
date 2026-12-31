@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+M2_REPLAY detached water, reserve and B harvest fixtures | trusted test tape only
+M2_ROUTE dry commands=0 stage=Sapling logs=0 left=47 in_flight=[0, 0]
+M2_ROUTE spring_only commands=1 stage=Mature logs=0 left=0 in_flight=[0, 0]
+M2_ROUTE accelerated commands=3 stage=Stump logs=3 left=0 in_flight=[0, 0]
+M2_ROUTE repeated commands=4 stage=Stump logs=3 left=0 in_flight=[0, 0]
+M2_ROUTE last_release commands=1 stage=Young logs=0 left=0 in_flight=[3, 3]
+M2_ROUTE late_open commands=1 stage=Sapling logs=0 left=43 in_flight=[1, 0]
+M2_TAPE routes=6 boundaries=235 continued_steps=0 sha256=32a23c3d153231796f74960450bca442b7b29fc52c4dca19d2cf743fcbd63b56
+M2_REPLAY write checks=251 failures=0
+exit=0

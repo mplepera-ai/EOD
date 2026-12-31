@@ -1,0 +1,17 @@
+MATCH write transcript A/B
+MATCH read transcript A/B
+MATCH scene transcript A/B
+MATCH 37 boundaries 0..36
+MATCH 37/37 source + surface + transit + soil + used + escaped = 47 L, cumulative release and terminal spill, control dry, no premature harvest, two stored
+MATCH 1/6 wet-bed watering shortfalls
+MATCH direct commands at ticks 0, 3, 10
+MATCH 3 command, receipt and event links, 5 distinct pieces across physical locations
+MATCH M1 before hand = archived transcript
+MATCH M1 before lab = archived transcript
+MATCH M1 before lab-repeat = archived transcript
+MATCH M1 before stone = archived transcript
+MATCH M1 after hand = archived transcript
+MATCH M1 after lab = archived transcript
+MATCH M1 after lab-repeat = archived transcript
+MATCH M1 after stone = archived transcript
+MATCH historical M1 manifest 30/30 against c3de054

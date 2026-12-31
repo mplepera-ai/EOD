@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Move stone=54 event=46 tick=0 reserve=4 ready=2 witnesses=[42, 43]
+M1_STONE production control checks=18 failures=0
+exit=0
