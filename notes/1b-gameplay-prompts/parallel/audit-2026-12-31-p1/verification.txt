@@ -1,0 +1,116 @@
+P1 review record, 31 December 2026
+Selected results checked before the test host disconnected. The incomplete I3 run has no archived log directory here.
+
+Final preflight
+COMMIT 17cc7ebff3da7a36b0c3be278fc1bc1d2fb16060
+GAME_TREE ad707e8e5f97c2621aeb526efb5f31f46ff09e05
+ASSERTIONS_OK 279 scripts
+PREFLIGHT_OK
+
+Post-publication GitHub checks
+prototype/visual-upgrade  +2 commits, 2 corrected scripts and 4 evidence files matched candidate
+prototype/living-village-ai  +2 commits, 12 corrected scripts and 3 evidence files matched candidate
+prototype/resources-construction  +2 commits, 2 corrected scripts and 4 evidence files matched candidate
+prototype/divine-powers  +2 commits, 2 corrected scripts and 4 evidence files matched candidate
+b3195f9a8b195e919d0801a25b5b0bbc54824d7c  game/project.godot  identical to develop
+99611049cfd1a7aef388318a711a735a81691be2  notes/1d3-1/assertions.py  identical to develop
+c6b5fac2f6244de9f786d2651a8c64f264b23a4f  first-home.json in four prototype trees and planning
+18 scripts, 116 findings, +299 -119 under game. 35 paths against old candidate.
+
+Live branch pins
+7156d5c8ac0216bc169156a94a5b321b247c61db  develop
+1527d5742a5d2b94761619826c233612c98bac5c  docs/1b-gameplay-prompts
+340fc72723a1998ed83f7101782ff086976d102b  fix/1e2a-villager-explanations
+90c515011fea1503a53c7693b05ef0111ef53eb1  prototype/visual-upgrade
+4c9de831d83469695514447629cf122ad11e29b5  prototype/living-village-ai
+1a0142e0b76cc1a98d83f210ba73bce51a2b350f  prototype/resources-construction
+d42823504fb9f0737d4942b4e7d57dc3818b40cd  design/divine-economy
+35e61a1020ec716546d989ac956531ed4ab04d9b  prototype/divine-powers
+c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3  main
+461f592050804447f663355b6a37eaa788d889d8  audit/parallel-2026-12-30
+17cc7ebff3da7a36b0c3be278fc1bc1d2fb16060  integration/1b-parallel-consolidation-p1
+
+Original assertion gate controls
+The original four pins and original six-track tree failed the unchanged gate. All 18 rejected paths were present, even with python3 -O launching the wrapper. The four corrected and two unchanged tracks passed.
+
+Ordered merge checks
+8ac1710cae8a05757543dba8683a37f462975456  ASSERTIONS_OK 159 scripts
+199066b40c1d32605875c48fc4c9a07a2ec4dc4d  ASSERTIONS_OK 202 scripts
+1832311fda763444c49d898c4f20f38083be0a00  ASSERTIONS_OK 233 scripts
+459cb0173e2aec6d69c5cd425981b7ffb325c47c  ASSERTIONS_OK 267 scripts
+9cad8d379e9c821a1b3ff773354dc6e216f5bfdc  ASSERTIONS_OK 267 scripts
+c6e3645d76420962a46324450d28d8f17d28d574  ASSERTIONS_OK 279 scripts
+
+Candidate checks
+Launched all 27 first-party .tscn files on Forward Mobile/Vulkan. Parsed all 18 P1 scripts using --check-only.
+Startup resources matched the prior candidate. The default launcher loaded three records and Village Life loaded nine including the engine header.
+41192d7af8d443a74308f0d2d1e76484a32d15d5c8674ea0d25e75692613e692  default
+9c8c8155dbfa22682fdd368a7a3a488a1c11e86606d84712c41fef15fb4db0bd  Village Life
+2,109 entries across 24 historical manifests at their original revisions. Foundation 1E.2a manifest 838 entries on candidate.
+
+Confirmed graphics outputs from the track and combined rerun
+G1 checks=1164 failures=0 trees=296
+G2 checks=76085 failures=0
+G3 checks=24955 failures=0
+G4 checks=26114 failures=0
+G5 checks=7486 failures=0
+Revision checks=4685 failures=0
+INPUT 640x360-100 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 640x360-75 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 1280x720-100 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 1280x720-75 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 2400x1080-100 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+INPUT 2400x1080-75 ids=[38, 36, 39, 37, 38] visible_nearby=["4", "4", "4", "4", "4"]
+COUNTERS_OK revised-360 480
+COUNTERS_OK previous-360 480
+COUNTERS_OK previous-720 480
+COUNTERS_OK revised-720 480
+COUNTERS_OK compact-720 480
+G5A_RENDERED presses=30 releases=30 failures=0
+G5A_DRAFT_OK 39
+REVISION_ASSEMBLE_OK
+ee4dd439878a1b33011ba2c262fe656c56a2a1d89a8e90d2f188cd569ea0e6ae  SHA-256 of 816 consecutive PNG files in order, isolated repeat and candidate
+f52979b1af46fe7b7da49cff1f0c1b25652f7817ac561bdf07dce130c9a54eb9  riverbank.mp4, archive and candidate
+
+Compared lane and candidate results, SHA-256 where shown
+V5A_OK
+9768df7b0c3d877dc4ff514fbabe16858c3da947c1bcc910b0d96277b68ca42e  normal and reversed V5 stress JSONL
+BALANCES_OK 57632 boundaries, 7200 combined frames
+B_CHECKS_OK 253
+9914a779dacb6f6b6c7ef8c4079cd781020d1ff5e394a9fa0e454bd6b9e37dc3  B4 late.jsonl
+a465a52079646a5461bc779ec0fe28e2a2e4d2f448a48f6a77b66d3c47d2c178  B5a restart.json
+2495ea991ca9a43aee99c7ba389e0138fb5e453ac938a6e4f1e8c431a4ae1d45  historical B4 Village Book transcript
+ff3d73cc5455c862115ab83bf616198bf4d4247ff222f813ac56c952741a7b2e  Foundation, previous consolidation and candidate Village Book transcript
+38f3f158d71bfab4c2dd41b359fd2727cee98add91de84a193e88f63fdd0c619  R5 home excerpt and pinned home
+M_CHECKS_OK
+bytes tape-a/grove.tape 32a23c3d153231796f74960450bca442b7b29fc52c4dca19d2cf743fcbd63b56
+bytes archive/export-a/exposure.json 0f443fc89074a50cd94095c268cea0e0f9d4d12f88e6e84257985aacde753a67
+bytes archive/export-a/routes.csv a1562220cfce177b3f7be5a1260d39f729ffb30534cfea7d73aab535373db531
+bytes archive/export-a/trace.json a3daf4a6f80b11acc29995e77cd9262810592a439292afcde0bc07deb4753a12
+bytes tape-b/grove.tape 32a23c3d153231796f74960450bca442b7b29fc52c4dca19d2cf743fcbd63b56
+
+I3 fresh run milestones (UTC). Only completed portions are listed.
+2026-12-31T14:43:39Z HEAD 17cc7ebff3da7a36b0c3be278fc1bc1d2fb16060 game ad707e8e5f97c2621aeb526efb5f31f46ff09e05
+2026-12-31T15:30:18Z fit exit 0 FIT_OK 439531 pages 2481
+2026-12-31T15:30:33Z navigation exit 0 NAV_OK 9153
+2026-12-31T16:27:18Z film exit 0 TOUR_OK film checks=34108 frames=356
+14 marks x 2 views x 2 speeds x 2 routes. All 112 route rows matched their parent.
+Marks 0 7 20 24 28 34 56 108 109 110 111 300 600 1800
+Desktop
+DEADLINE 4809 1800245360 1799 0.966539
+END 1800 1800412517 1800768428 4810 2026-12-31T16:58:01
+LIVE_OK 1x 1800
+EXIT 0
+Fast
+DEADLINE 51 27019877 106 0.171681
+END 108 27214805 27700765 52 2026-12-31T16:59:21
+LIVE_OK Fast 108
+EXIT 0
+The live endpoint checks in notes/1e-2/verify.py passed for desktop and Fast. The deadline samples preceded their accepted endpoints.
+Inherited parent
+END 1800 1800483742 1800851386 5903 2026-12-31T17:50:00
+LIVE_OK 1x 1800
+EXIT 0
+INHERITED_OK
+PORT_VERIFIED
+Candidate-side inherited run started. The test environment went offline. No full I3 pass or fresh combined 1E.2a supplemental pass is claimed.
