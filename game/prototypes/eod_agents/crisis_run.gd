@@ -52,8 +52,9 @@ func _cancel_visit(a: Dictionary, b: Dictionary) -> void:
 	assert(a.current.partner==b.id and b.current.partner==a.id)
 	for w: Dictionary in [a,b]:
 		var e: Dictionary = w.current
-		assert(e.legs.back()[0]=="visit" and e.legs.back()[1]<tick and e.end>tick)
-		e.legs.back()[2] = tick
+		var visit_leg: Array = e.legs.back()
+		assert(visit_leg[0]=="visit" and visit_leg[1]<tick and e.end>tick)
+		visit_leg[2] = tick
 		e.end = tick
 		e.cancelled = true
 		w.pos = e.point

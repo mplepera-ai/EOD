@@ -50,7 +50,9 @@ func begin(r: Dictionary, refused: String) -> Dictionary:
 		record.result = "recalled for " + r.action
 		record.interrupt = r.start
 		approach = _way_home()
-	assert((pos if approach.is_empty() else approach.back()) == r.home)
+	if OS.is_debug_build():
+		var approach_end = (pos if approach.is_empty() else approach.back())
+		assert(approach_end == r.home)
 	job = r
 	record = row
 	record.result = "in progress"

@@ -42,7 +42,9 @@ func _init(src: RefCounted, ward: int, wet: bool) -> void:
 			"slot":slot,"ward":ward,"night":78+(v.name_seed*13)%12,
 			"last_friend":0,"free":true,"current":{},"events":[],"due":{},"last_work":0,"last_job":"",
 			"care_log":[],"peak":[0,0],"streak":0,"denied":""}
-	assert(people.size()==10 and yard.leads.size()==10)
+	if OS.is_debug_build():
+		var roster_complete: bool = people.size()==10 and yard.leads.size()==10
+		assert(roster_complete)
 
 static func distance(a: Array, b: Array, pace: int) -> int:
 	var length := Walker.length_cm(Vector2i(a[0]-b[0],a[1]-b[1]))

@@ -13,8 +13,9 @@ static func _typed(value: Variant) -> Variant:
 		for k in (value.keys() if value is Dictionary else range(value.size())):
 			value[k] = _typed(value[k])
 	elif value is float:
-		assert(value==int(value))
-		return int(value)
+		var whole_number := int(value)
+		assert(value==whole_number)
+		return whole_number
 	return value
 
 static func read(path: String) -> Dictionary:

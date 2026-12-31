@@ -18,21 +18,30 @@ func _bounds(src: RefCounted) -> void:
 	assert(ok.score>0)
 	for w in [a,b]:
 		w.person.needs.hunger_bps = 780
-		assert(r.social.invite(a,b,6,12).is_empty())
-		assert(not r.social.invite(a,b,6,11).is_empty())
+		var hunger_at_pulse = r.social.invite(a,b,6,12)
+		assert(hunger_at_pulse.is_empty())
+		var before_pulse = r.social.invite(a,b,6,11)
+		assert(not before_pulse.is_empty())
 		w.person.needs.hunger_bps = 779
 		w.person.needs.energy_bps = 640
-		assert(r.social.invite(a,b,6,12).is_empty())
+		var fatigue_at_pulse = r.social.invite(a,b,6,12)
+		assert(fatigue_at_pulse.is_empty())
 		w.person.needs.energy_bps = 639
 		w.free = false
-		assert(r.social.invite(a,b,6,11).is_empty())
+		var off_shift = r.social.invite(a,b,6,11)
+		assert(off_shift.is_empty())
 		w.free = true
 	r.social.record(4,6,7,"cover")
-	assert(r.social.invite(a,b,6,13).score>ok.score)
+	var after_help = r.social.invite(a,b,6,13)
+	assert(after_help.score>ok.score)
 	a.last_friend = b.id
-	assert(r.social.invite(a,b,6,13).is_empty())
-	assert(not r.crosses_bedtime(a,Run.bedtime(a,0)))
-	assert(r.crosses_bedtime(a,Run.bedtime(a,0)+1))
+	var repeat_invitation = r.social.invite(a,b,6,13)
+	assert(repeat_invitation.is_empty())
+	if OS.is_debug_build():
+		var at_bedtime = r.crosses_bedtime(a,Run.bedtime(a,0))
+		assert(not at_bedtime)
+		var past_bedtime = r.crosses_bedtime(a,Run.bedtime(a,0)+1)
+		assert(past_bedtime)
 	print("VISIT_GUARDS_OK either participant, both thresholds, future pulse, off shift, helping, immediate repeat")
 
 func _record(r: RefCounted) -> Dictionary:
@@ -63,7 +72,8 @@ func _measure(r: RefCounted) -> Array:
 	return [work,primary,duties,pairs.size(),JSON.stringify(pairs).sha256_text()]
 
 func _initialize() -> void:
-	assert(OS.is_debug_build() and Yard.DAY*360==Run.Config.TICKS_PER_YEAR)
+	var debug_build = OS.is_debug_build()
+	assert(debug_build and Yard.DAY*360==Run.Config.TICKS_PER_YEAR)
 	var src := Run.Source.new(false)
 	var state: Dictionary = src.session.snapshot()
 	var initial := JSON.stringify(src.initial)
@@ -84,15 +94,21 @@ func _initialize() -> void:
 				var counts := _measure(r)
 				controls.store_csv_line(PackedStringArray([route,h,mode]+counts))
 				if mode!="full": continue
-				assert(r.tick==1800 and r.yard.stages.back()[3]==4)
+				if OS.is_debug_build():
+					var home_complete_at_end: bool = r.tick==1800 and r.yard.stages.back()[3]==4
+					assert(home_complete_at_end)
 				var row := JSON.stringify(_record(r))
 				r.advance()
-				assert(row==JSON.stringify(_record(r)))
+				if OS.is_debug_build():
+					var after_end = JSON.stringify(_record(r))
+					assert(row==after_end)
 				evidence.store_line(row)
 				print("DAY ",route," ",Yard.NAMES[h]," through ",r.tick," home ",r.yard.stages.back()[0],
 					" delivered water ",r.yard.deliveries.size()," work ",counts[0]," visits ",counts[3])
 	evidence.close()
 	controls.close()
-	assert(src.session.snapshot()==state and JSON.stringify(src.initial)==initial)
+	if OS.is_debug_build():
+		var source_unchanged: bool = src.session.snapshot()==state and JSON.stringify(src.initial)==initial
+		assert(source_unchanged)
 	print("DAYS_OK two routes, four households, 40 villagers, source state intact")
 	quit()

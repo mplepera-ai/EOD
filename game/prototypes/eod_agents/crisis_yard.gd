@@ -125,9 +125,10 @@ func interrupt(w: Dictionary, now: int) -> void:
 	var e: Dictionary = w.current
 	var task: Dictionary = offers[e.order-1]
 	assert(stopped<0 and task.step==2 and task.worker==w.id and task.end==e.end)
-	assert(e.legs.back()[0]=="work" and now-e.legs.back()[1]==PARTIAL)
+	var work_leg: Array = e.legs.back()
+	assert(work_leg[0]=="work" and now-work_leg[1]==PARTIAL)
 	stopped = now
-	e.legs.back()[2] = now
+	work_leg[2] = now
 	e.end = now
 	e.cancelled = true
 	w.pos = e.point
@@ -157,7 +158,9 @@ func complete(id: int, worker: int, now: int) -> void:
 	if task.has("alarm"):
 		var row: Dictionary = alarms[task.alarm-1]
 		if task.key=="water":
-			assert(row.water==id and offers.back().parent==id)
+			if OS.is_debug_build():
+				var tending_follows_water: bool = row.water==id and offers.back().parent==id
+				assert(tending_follows_water)
 			row.tend = offers.back().id
 			offers.back().alarm = task.alarm
 			note(now,"water","Water delivered. A field worker can now tend the row.",worker,id)
@@ -174,7 +177,9 @@ func complete(id: int, worker: int, now: int) -> void:
 		if task.step==9 and scenario=="combined": emergency(now)
 	if task.has("roof"):
 		var line: Array = SHRINE_RUN[task.roof]
-		assert(shrine.size()==task.roof+1)
+		if OS.is_debug_build():
+			var shrine_stage_count = shrine.size()
+			assert(shrine_stage_count==task.roof+1)
 		shrine.append([now,line[2],line[3],line[4],id])
 		note(now,"shrine",["Two spare logs unloaded.","The third spare log arrived.",
 			"Two posts fitted.","The roof is in place. The stone clearing stays open."][task.roof],worker,id)

@@ -68,5 +68,7 @@ func _box(x: int, y: int, w: float, h: int, color: String, radius := 10) -> void
 
 func _line(x: int, baseline: int, text: String, pixels: int, tint: String, strong := false, limit := 0) -> void:
 	var face: Font = bold if strong else font
-	if limit: assert(face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x<=limit,text)
+	if limit and OS.is_debug_build():
+		var text_width := face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x
+		assert(text_width<=limit,text)
 	page.draw_string(face,Vector2(x,baseline),text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels,Color(tint))

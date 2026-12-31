@@ -114,7 +114,9 @@ func available(order: Dictionary, now: int) -> bool:
 	return occupied.get(order.key,0)<=now
 
 func book(order: Dictionary, worker: int, until: int) -> void:
-	assert(pending.has(order.id))
+	if OS.is_debug_build():
+		var awaiting_booking = pending.has(order.id)
+		assert(awaiting_booking)
 	pending.erase(order.id)
 	order.worker = worker
 	order.end = until
@@ -131,7 +133,9 @@ func complete(id: int, worker: int, now: int) -> void:
 		extras[service] = id
 		prepared[service] += 1
 	if o.step<0: return
-	assert(o.step==stages.size()-1)
+	if OS.is_debug_build():
+		var last_stage = stages.size()-1
+		assert(o.step==last_stage)
 	var r: Array = HOME_RUN[o.step]
 	stages.append([now,r[3],r[4],r[5],id])
 	if o.step+1<HOME_RUN.size():

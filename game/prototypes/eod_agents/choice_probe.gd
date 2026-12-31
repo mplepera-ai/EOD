@@ -10,7 +10,8 @@ var count := 0
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	assert(OS.is_debug_build() and args.size()==1 and FileAccess.get_sha256(Cases.HOME)==FIXTURE)
+	var valid_fixture_args: bool = OS.is_debug_build() and args.size()==1 and FileAccess.get_sha256(Cases.HOME)==FIXTURE
+	assert(valid_fixture_args)
 	trace = FileAccess.open(args[0].path_join("scenarios.jsonl"),FileAccess.WRITE)
 	var reference := fern_reference()
 	for key in Cases.KEYS:
@@ -24,8 +25,10 @@ func _initialize() -> void:
 
 func fern_reference() -> Dictionary:
 	var s = Island.create(true,true,true,true,true,true)
-	assert(s.awaken("village") and s.advance_time(20) and s.cast_power(s.preview_power("rain",0)).ok)
-	assert(s.advance_time(76))
+	var rain_started: bool = s.awaken("village") and s.advance_time(20) and s.cast_power(s.preview_power("rain",0)).ok
+	assert(rain_started)
+	var reached_fern_event = s.advance_time(76)
+	assert(reached_fern_event)
 	var f := Cases.read(Cases.FERN)
 	var event: Dictionary = s.event(f.event)
 	assert(event.tick==f.tick and event.actors==[f.worker] and event.facts.input==f.input)
@@ -35,19 +38,28 @@ func fern_reference() -> Dictionary:
 	var w: Dictionary = s.display_state().world
 	var person: Dictionary = w.villagers.filter(func(v):return v.id==f.worker).front()
 	assert(w.spell.sacred.object==f.focus_object and f.belief in person.beliefs)
-	assert(s.event(f.input.context.field.evidence).actors==[person.id])
+	if OS.is_debug_build():
+		var field_evidence = s.event(f.input.context.field.evidence)
+		assert(field_evidence.actors==[person.id])
 	return event.facts
 
 func check(tag: String, d: Dictionary, expected: String, jobs: int, held := false) -> Dictionary:
 	var before := d.duplicate(true)
 	var r := Model.evaluate(d,held)
-	assert(r==Model.evaluate(d,held) and d==before)
+	if OS.is_debug_build():
+		var repeated_choice = Model.evaluate(d,held)
+		assert(r==repeated_choice and d==before)
 	var shuffled := d.duplicate(true)
 	shuffled.tasks.reverse()
-	assert(Model.evaluate(shuffled,held)==r)
+	if OS.is_debug_build():
+		var shuffled_choice = Model.evaluate(shuffled,held)
+		assert(shuffled_choice==r)
 	assert(r.preference.action==expected and not r.household.awarded,tag)
-	assert(r.considered.size()==jobs and r.scores.size()==jobs+1)
-	assert(r.excluded.size()+jobs==d.tasks.size())
+	if OS.is_debug_build():
+		var all_jobs_scored: bool = r.considered.size()==jobs and r.scores.size()==jobs+1
+		assert(all_jobs_scored)
+		var all_tasks_accounted_for: bool = r.excluded.size()+jobs==d.tasks.size()
+		assert(all_tasks_accounted_for)
 	var idle := 0
 	var best := 0
 	var top := []
@@ -66,7 +78,9 @@ func check(tag: String, d: Dictionary, expected: String, jobs: int, held := fals
 		if row.final_score==best: top.append(row.action_key)
 	assert(idle==1 and expected in top)
 	if top.size()>1:
-		assert(top==r.tie_break.action_keys and top[r.tie_break.draw%top.size()]==expected)
+		if OS.is_debug_build():
+			var tie_resolved_as_expected: bool = top==r.tie_break.action_keys and top[r.tie_break.draw%top.size()]==expected
+			assert(tie_resolved_as_expected)
 	else: assert(r.tie_break.is_empty())
 	if expected=="idle": assert(r.preference.task=="idle" and r.household.status=="No request")
 	else: assert(r.preference.task==r.eligible[expected])
@@ -84,8 +98,11 @@ func experiment(key: String, reference: Dictionary) -> void:
 		assert(first.preference.action==reference.selected_action and first.preference.target==reference.selected_target)
 	else:
 		var job: Dictionary = first.scores.filter(func(row):return row.action_key==start).front()
-		assert(job.units==(3 if key=="forester" else 2))
-		assert(job.walking_ticks==(7 if key=="forester" else 14) and job.final_score==(43 if key=="forester" else 24))
+		if OS.is_debug_build():
+			var expected_units = (3 if key=="forester" else 2)
+			assert(job.units==expected_units)
+			var travel_and_score_match: bool = job.walking_ticks==(7 if key=="forester" else 14) and job.final_score==(43 if key=="forester" else 24)
+			assert(travel_and_score_match)
 	var changed := d.duplicate(true)
 	match key:
 		"forester": changed.person.needs.hunger_bps = 8200
@@ -184,13 +201,19 @@ func controls() -> void:
 	d.tasks.clear()
 	check("known empty",d,"idle",0)
 	d.erase("tasks")
-	assert(Model.evaluate(d).error=="Unknown offer list")
+	if OS.is_debug_build():
+		var missing_offers = Model.evaluate(d)
+		assert(missing_offers.error=="Unknown offer list")
 	d = Cases.make("carrier")
 	d.tasks.append(d.tasks.front())
-	assert(Model.evaluate(d).error=="Ambiguous task")
+	if OS.is_debug_build():
+		var ambiguous_offer = Model.evaluate(d)
+		assert(ambiguous_offer.error=="Ambiguous task")
 	d = Cases.make("forester")
 	d.tasks[0].erase("expires")
-	assert(Model.evaluate(d).error=="Incomplete task")
+	if OS.is_debug_build():
+		var incomplete_offer = Model.evaluate(d)
+		assert(incomplete_offer.error=="Incomplete task")
 	print("CONTROLS missing, duplicate and incomplete inputs remain unknown")
 
 # One basis point at a time. For each independent case the growing score
