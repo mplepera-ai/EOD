@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+M3_ROUTES detached trial | synthetic wind, fire, walls and cottage | no work or belief
+dry heat=3 spent=54 reserve=4 events=76 draws=28 digest=09bafa643f1e2850fe9ee4d1054e867ec67545dddc868e2318174b0fae594c16
+wet heat=0 spent=0 reserve=5 events=0 draws=0 digest=81b35716a61c7c871e3e12f1f77342afbd30fac8b888b1cbab61e0507b422140
+crosswind heat=3 spent=51 reserve=3 events=74 draws=29 digest=e15b32149041be525d26292225b0accdfb1941a1c3f3a3e862a2690d58cdaefb
+no_fuel heat=0 spent=0 reserve=5 events=0 draws=0 digest=d95cb332f95f767667c95629fbf461df591bf5c6c819527d4e9ad8a21019976a
+rain_after heat=0 spent=1 reserve=2 events=13 draws=1 digest=945c1b8bccc18798c2f9951dd32057e0a14505c379cec3660d19291850af36ea
+failed_cast heat=0 spent=0 reserve=5 events=0 draws=0 digest=d95cb332f95f767667c95629fbf461df591bf5c6c819527d4e9ad8a21019976a
+lightning heat=3 spent=54 reserve=3 events=76 draws=28 digest=05e98a281e66311e530c09820dae2366a7b9ca8d6d00c0de4fdc2e6e69e0f5b7
+suppression heat=0 spent=1 reserve=3 events=9 draws=1 digest=c3cd1900bf13161179ad2c80dd5632cf24a31deef80b015415ae5b2446390454
+damp heat=3 spent=33 reserve=4 events=48 draws=18 digest=59e35c4681d81822ad0d252c9fb2a959cbe4b2e5ed817a7ca2b0d8b5bb12ec81
+damp_bolt heat=3 spent=33 reserve=3 events=48 draws=18 digest=1bdde01c6dbcece3f589d24d63b02609d4db448f3b0dbe0897d88f1b2b290d1d
+edge heat=0 spent=3 reserve=4 events=5 draws=0 digest=d214d3a5b7b97733225f3144fbf30358ea4b79af01ce9d71693b92cfe7a194bf
+quiet heat=0 spent=0 reserve=5 events=0 draws=0 digest=d95cb332f95f767667c95629fbf461df591bf5c6c819527d4e9ad8a21019976a
+M3_ROUTES checks=4044 failures=0
+exit=0

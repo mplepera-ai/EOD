@@ -1,0 +1,5 @@
+quiet excluded {'No eligible match': 1230, 'Visit limit reached': 72}
+quiet service -> talk {('rest', False): 1, ('eat', False): 21, ('rest', True): 305, ('eat', True): 439}
+rain excluded {'No eligible match': 1308, 'Visit limit reached': 54}
+rain service -> talk {('rest', False): 1, ('eat', False): 30, ('rest', True): 282, ('eat', True): 395}
+COMPARISON_OK

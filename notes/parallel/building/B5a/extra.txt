@@ -1,0 +1,135 @@
+Supplementary independent probes, same scripts on B5 and B5a.
+Branch and geometry outputs match byte for byte.
+All 13 additional captures match except home 34, withdrawn 14 and inspection 80.
+
+---- B5 ----
+reconcile exit=1
+branches exit=0
+receipts exit=0
+clearances exit=0
+touch-640x360 exit=1
+touch-1280x720 exit=1
+live-input exit=1
+screens exit=0
+
+reconcile
+hall ticks 81 yard 0 carried 0 installed 12 work 8 places 6 home 0
+inspection ticks 81 yard 0 carried 0 installed 12 work 7 places 0 home 0
+home ticks 35 yard 6 carried 0 installed 6 work 4 places 0 home 1
+skeptical ticks 1 yard 12 carried 0 installed 0 work 0 places 0 home 0
+quiet ticks 1 yard 12 carried 0 installed 0 work 0 places 0 home 0
+divided ticks 1 yard 12 carried 0 installed 0 work 0 places 0 home 0
+shortage ticks 2 yard 10 carried 0 installed 0 work 0 places 0 home 0
+blocked ticks 2 yard 12 carried 0 installed 0 work 0 places 0 home 0
+declined ticks 3 yard 12 carried 0 installed 0 work 0 places 0 home 0
+interrupted ticks 8 yard 10 carried 2 installed 0 work 0 places 0 home 0
+withdrawn ticks 15 yard 10 carried 0 installed 2 work 1 places 0 home 0
+CONSERVATION_OK 230 events 16 pair deliveries
+RECEIPT_DIFFERENCE case=home id=14 saved=['shelter', 'timber'] expected=['shelter', 'timber', 'labor']
+HOLD_DIFFERENCES 1
+
+receipts
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HOME_CHECK id=14 hours_left=7 need_hall=8 live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"] receipt=["shelter", "timber"] after_labor=1
+HOME_CHECK id=24 hours_left=6 need_hall=8 live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"] receipt=["shelter", "timber", "labor"] after_labor=2
+HOME_CHECK id=34 hours_left=5 need_hall=8 live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"] receipt=["shelter", "timber", "labor"] after_labor=3
+CAPTION case=home receipt=34 next=work staged=0 remaining_logs=0 caption=["Roof in place", "Alder returns for the next load. 6 logs remain in the store."]
+HOME_CHECK id=35 hours_left=4 need_hall=8 live=["timber", "labor"] restored=["timber", "labor"] receipt=["timber", "labor"] after_labor=4
+END case=home receipt=35 occupied=1 places=0 total_work=4 caption=["A family has a home", "The temple still needs six more logs and four more work units."]
+CAPTION case=hall receipt=80 next=work staged=0 remaining_logs=0 caption=["Checking both exits", "The hall stays closed until inspection is complete."]
+END case=hall receipt=81 occupied=0 places=6 total_work=8 caption=["The temple is open", "Six places, two open exits. The path to the stones is clear."]
+CAPTION case=withdrawn receipt=14 next=pause staged=0 remaining_logs=10 caption=["Sills in place", "Alder returns for the next load. 10 logs remain in the store."]
+END case=withdrawn receipt=15 occupied=0 places=0 total_work=1 caption=["Elio withdrew his support", "Five backers remain. The sills stay in place and ten logs are free."]
+CAPTION case=inspection receipt=80 next=pause staged=0 remaining_logs=0 caption=["Checking both exits", "The hall stays closed until inspection is complete."]
+END case=inspection receipt=81 occupied=0 places=0 total_work=7 caption=["Roof secured, hall closed", "The last shift was declined. Both exits still need inspection."]
+END case=interrupted receipt=8 occupied=0 places=0 total_work=0 caption=["The carrier has stopped", "Alder keeps both logs. The other ten are free in the store."]
+END case=declined receipt=3 occupied=0 places=0 total_work=0 caption=["No one took the shift", "Alder supports the plan but declined the work. No timber was claimed."]
+END case=shortage receipt=2 occupied=0 places=0 total_work=0 caption=["Two logs short", "Ten logs are available. The crew will wait for twelve."]
+END case=blocked receipt=2 occupied=0 places=0 total_work=0 caption=["The east exit is blocked", "No plot reserved. The original path to the cairn stays open."]
+END case=divided receipt=1 occupied=0 places=0 total_work=0 caption=["The village is divided", "Six back the hall and four object. The plan needs twice as many backers."]
+END case=quiet receipt=1 occupied=0 places=0 total_work=0 caption=["A quiet clearing", "No Rain and no petition. The village keeps its timber."]
+END case=skeptical receipt=1 occupied=0 places=0 total_work=0 caption=["Rain fell. No one asked to build.", "The stones stand as before. All twelve logs remain in the store."]
+OBSERVED receipt_mismatches=1 transitions=230
+
+---- B5a ----
+reconcile exit=0
+branches exit=0
+receipts exit=0
+clearances exit=0
+touch-640x360 exit=0
+touch-1280x720 exit=0
+live-input exit=0
+screens exit=0
+
+reconcile
+hall ticks 81 yard 0 carried 0 installed 12 work 8 places 6 home 0
+inspection ticks 81 yard 0 carried 0 installed 12 work 7 places 0 home 0
+home ticks 35 yard 6 carried 0 installed 6 work 4 places 0 home 1
+skeptical ticks 1 yard 12 carried 0 installed 0 work 0 places 0 home 0
+quiet ticks 1 yard 12 carried 0 installed 0 work 0 places 0 home 0
+divided ticks 1 yard 12 carried 0 installed 0 work 0 places 0 home 0
+shortage ticks 2 yard 10 carried 0 installed 0 work 0 places 0 home 0
+blocked ticks 2 yard 12 carried 0 installed 0 work 0 places 0 home 0
+declined ticks 3 yard 12 carried 0 installed 0 work 0 places 0 home 0
+interrupted ticks 8 yard 10 carried 2 installed 0 work 0 places 0 home 0
+withdrawn ticks 15 yard 10 carried 0 installed 2 work 1 places 0 home 0
+CONSERVATION_OK 230 events 16 pair deliveries
+HOLD_DIFFERENCES 0
+
+receipts
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HOME_CHECK id=14 hours_left=7 need_hall=8 live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"] receipt=["shelter", "timber", "labor"] after_labor=1
+HOME_CHECK id=24 hours_left=6 need_hall=8 live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"] receipt=["shelter", "timber", "labor"] after_labor=2
+HOME_CHECK id=34 hours_left=5 need_hall=8 live=["shelter", "timber", "labor"] restored=["shelter", "timber", "labor"] receipt=["shelter", "timber", "labor"] after_labor=3
+HOME_CHECK id=35 hours_left=4 need_hall=8 live=["timber", "labor"] restored=["timber", "labor"] receipt=["timber", "labor"] after_labor=4
+END case=home receipt=35 occupied=1 places=0 total_work=4 caption=["A family has a home", "The temple still needs six more logs and four more work units."]
+CAPTION case=hall receipt=80 next=work staged=0 remaining_logs=0 caption=["Checking both exits", "The hall stays closed until inspection is complete."]
+END case=hall receipt=81 occupied=0 places=6 total_work=8 caption=["The temple is open", "Six places, two open exits. The path to the stones is clear."]
+END case=withdrawn receipt=15 occupied=0 places=0 total_work=1 caption=["Elio withdrew his support", "Five backers remain. The sills stay in place and ten logs are free."]
+END case=inspection receipt=81 occupied=0 places=0 total_work=7 caption=["Roof secured, hall closed", "The last shift was declined. Both exits still need inspection."]
+END case=interrupted receipt=8 occupied=0 places=0 total_work=0 caption=["The carrier has stopped", "Alder keeps both logs. The other ten are free in the store."]
+END case=declined receipt=3 occupied=0 places=0 total_work=0 caption=["No one took the shift", "Alder supports the plan but declined the work. No timber was claimed."]
+END case=shortage receipt=2 occupied=0 places=0 total_work=0 caption=["Two logs short", "Ten logs are available. The crew will wait for twelve."]
+END case=blocked receipt=2 occupied=0 places=0 total_work=0 caption=["The east exit is blocked", "No plot reserved. The original path to the cairn stays open."]
+END case=divided receipt=1 occupied=0 places=0 total_work=0 caption=["The village is divided", "Six back the hall and four object. The plan needs twice as many backers."]
+END case=quiet receipt=1 occupied=0 places=0 total_work=0 caption=["A quiet clearing", "No Rain and no petition. The village keeps its timber."]
+END case=skeptical receipt=1 occupied=0 places=0 total_work=0 caption=["Rain fell. No one asked to build.", "The stones stand as before. All twelve logs remain in the store."]
+OBSERVED receipt_mismatches=0 transitions=230
+
+branches
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CASE hall ticks=81 retries=3321 faults=0
+CASE skeptical ticks=1 retries=3322 faults=0
+ALTERNATE home from=1 propose on 91050 end=35 capacity=0 shelter=1
+ALTERNATE home from=2 propose on 91050 end=35 capacity=0 shelter=1
+CASE home ticks=35 retries=3952 faults=0
+CASE divided ticks=1 retries=3953 faults=0
+CASE shortage ticks=2 retries=3956 faults=0
+CASE declined ticks=3 retries=3962 faults=0
+CASE blocked ticks=2 retries=3965 faults=0
+ALTERNATE interrupted from=8 resume on 91000 end=83 capacity=6 shelter=0
+CASE interrupted ticks=8 retries=4001 faults=0
+CASE withdrawn ticks=15 retries=4121 faults=0
+CASE inspection ticks=81 retries=7442 faults=0
+CASE quiet ticks=1 retries=7443 faults=0
+SUMMARY states=241 alternatives=13507 denied=13504 accepted=3 rejected_mutations=41211 prior_replays=7443 changed=0 checks=54916 faults=0
+REASONS { "review_required": 396, "wrong_review": 471, "unknown_site": 4579, "no_proposal": 3553, "no_need": 195, "existing_proposal": 250, "no_food_report": 250, "wrong_choice": 6, "no_volunteer": 119, "no_route_hold": 219, "already_offered": 404, "no_footprint": 5, "wrong_job": 488, "outside_example": 1400, "existing_site": 195, "crew_busy": 190, "expected_pickup": 51, "expected_move": 411, "expected_deliver": 48, "expected_work": 60, "no_request": 2, "food": 15, "shelter": 60, "timber": 30, "insufficient_support": 32, "access": 15, "route_closed": 30, "inspector_declined": 30 }
+
+clearances
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CASE hall end=81 errors=0
+CASE skeptical end=1 errors=0
+CASE home end=35 errors=0
+CASE divided end=1 errors=0
+CASE shortage end=2 errors=0
+CASE declined end=3 errors=0
+CASE blocked end=2 errors=0
+CASE interrupted end=8 errors=0
+CASE withdrawn end=15 errors=0
+CASE inspection end=81 errors=0
+CASE quiet end=1 errors=0
+SAMPLE states=241 samples=1205 meshes=393 visible_boxes=138090 min_cairn_distance_m=5.20499992370605 min_aisle_overhead_m=3.28000020980835 cairn_parts=8 log_visibility_checks=14460 errors={  }

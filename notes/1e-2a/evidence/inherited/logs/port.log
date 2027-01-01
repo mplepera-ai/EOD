@@ -1,0 +1,36 @@
+scenario-write SCENARIO_OK
+scenario-read RESTART_OK drought
+forgeries FORGERIES_OK
+readback READBACK_OK
+clock CLOCK_OK
+faults FAULTS_OK
+storage-write STORAGE_OK
+storage-read RECOVERY_OK
+decision_commit checks=32 failures=0
+drought checks=160 failures=0
+drought_boundaries checks=134 failures=0
+dry_spell checks=115 failures=0
+power_input checks=9 failures=0
+powers checks=372 failures=0
+sacred_focus checks=122 failures=0
+settlement checks=157 failures=0
+stories checks=91 failures=0
+witnesses checks=149 failures=0
+test_miracle checks=26 failures=0
+benchmark SUMMARY groups=56 checks=5179 failures=1
+history SUMMARY groups=56 checks=5179 failures=0
+focus_rain20-write MATRIX_OK focus_rain20 write
+focus_rain20-read MATRIX_OK focus_rain20 read
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence-write MATRIX_OK focus_silence write
+focus_silence-read MATRIX_OK focus_silence read
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20-write MATRIX_OK drought_rain20 write
+drought_rain20-read MATRIX_OK drought_rain20 read
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence-write MATRIX_OK drought_silence write
+drought_silence-read MATRIX_OK drought_silence read
+drought_silence 7 parent hashes and 6 continuation pairs matched
+limit-write HORIZON_OK write
+limit-read HORIZON_OK read
+D1_VERIFIED 4.7.2.stable.official.ed1daf0bf

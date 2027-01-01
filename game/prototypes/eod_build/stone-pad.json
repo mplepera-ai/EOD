@@ -1,0 +1,9 @@
+{
+  "fixture": "eod.b4.stone-pad.v1",
+  "scope": "isolated_example",
+  "site": 502,
+  "stage": "posts",
+  "material": "stone",
+  "unit": "stone-1",
+  "origin": "pre_staged_at_site"
+}

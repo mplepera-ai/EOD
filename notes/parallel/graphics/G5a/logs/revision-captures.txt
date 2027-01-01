@@ -1,0 +1,106 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+grove 93 draws  609158 primitives
+face 30 draws  7936 primitives
+work 96 draws  392846 primitives
+carry 88 draws  371242 primitives
+cottage 21 draws  49241 primitives
+timber 11 draws  36690 primitives
+wide 27 draws  135491 primitives
+lane 19 draws  85052 primitives
+water 22 draws  93409 primitives
+homes 15 draws  68765 primitives
+temple 29 draws  68989 primitives
+gathering 29 draws  69435 primitives
+REV_CAPTURE_OK matched 12
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+grove 39 draws  204172 primitives
+face 16 draws  7162 primitives
+work 51 draws  143529 primitives
+carry 42 draws  138069 primitives
+cottage 21 draws  55671 primitives
+timber 11 draws  43792 primitives
+wide 27 draws  105760 primitives
+lane 19 draws  69119 primitives
+water 22 draws  78284 primitives
+homes 15 draws  49457 primitives
+temple 29 draws  70593 primitives
+gathering 29 draws  70923 primitives
+REV_CAPTURE_OK matched 12
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+portrait00 25 draws  47982 primitives
+portrait01 25 draws  47982 primitives
+portrait02 25 draws  47982 primitives
+standing0 29 draws  48418 primitives
+tools0 31 draws  49445 primitives
+portrait10 25 draws  48055 primitives
+portrait11 25 draws  48055 primitives
+portrait12 25 draws  48055 primitives
+standing1 29 draws  48491 primitives
+tools1 32 draws  49214 primitives
+portrait20 25 draws  48298 primitives
+portrait21 25 draws  48298 primitives
+portrait22 25 draws  48298 primitives
+standing2 29 draws  48734 primitives
+tools2 32 draws  48821 primitives
+portrait30 25 draws  47910 primitives
+portrait31 25 draws  47910 primitives
+portrait32 25 draws  47910 primitives
+standing3 29 draws  48346 primitives
+tools3 31 draws  48349 primitives
+wide0 27 draws  105760 primitives
+wide1 27 draws  105760 primitives
+wide2 27 draws  105760 primitives
+lane0 19 draws  68812 primitives
+lane1 19 draws  68812 primitives
+lane2 19 draws  68812 primitives
+water0 22 draws  78284 primitives
+water1 22 draws  78284 primitives
+water2 22 draws  78284 primitives
+temple0 29 draws  70593 primitives
+temple1 29 draws  70593 primitives
+temple2 29 draws  70593 primitives
+homes0 16 draws  39489 primitives
+homes1 16 draws  39489 primitives
+homes2 16 draws  39489 primitives
+bridge0 21 draws  51846 primitives
+bridge1 21 draws  51846 primitives
+bridge2 21 draws  51846 primitives
+bank0 17 draws  45317 primitives
+bank1 17 draws  45317 primitives
+bank2 17 draws  45317 primitives
+gather0 27 draws  62221 primitives
+gather1 27 draws  62221 primitives
+gather2 27 draws  62221 primitives
+roof0 28 draws  67521 primitives
+roof1 28 draws  67521 primitives
+roof2 28 draws  67521 primitives
+hall0 29 draws  67327 primitives
+hall1 29 draws  67327 primitives
+hall2 29 draws  67327 primitives
+grove00 38 draws  145716 primitives
+grove01 38 draws  145716 primitives
+grove02 38 draws  145716 primitives
+grove10 39 draws  204172 primitives
+grove11 39 draws  204172 primitives
+grove12 39 draws  204172 primitives
+porter0 42 draws  138069 primitives
+porter1 42 draws  138069 primitives
+porter2 42 draws  138069 primitives
+course0 13 draws  48100 primitives
+course1 15 draws  48442 primitives
+course2 17 draws  48522 primitives
+course3 20 draws  54274 primitives
+finish0 21 draws  55671 primitives
+finish1 21 draws  55671 primitives
+finish2 21 draws  55671 primitives
+logs0 11 draws  43792 primitives
+logs1 11 draws  43792 primitives
+logs2 11 draws  43792 primitives
+REV_CAPTURE_OK 69 day restores=19
+REVISION_CAPTURES_OK

@@ -1,0 +1,125 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PAIR quiet 0.0
+PAIR quiet 1.0
+PAIR quiet 3.0
+PAIR quiet 5.0
+PAIR quiet 8.0
+PAIR quiet 12.0
+PAIR quiet 13.0
+PAIR quiet 16.0
+PAIR quiet 20.0
+PAIR quiet 23.0
+PAIR quiet 25.0
+PAIR quiet 28.0
+PAIR quiet 32.0
+PAIR quiet 36.0
+PAIR quiet 39.0
+PAIR quiet 42.0
+PAIR quiet 48.0
+PAIR quiet 52.0
+PAIR quiet 54.0
+PAIR quiet 58.0
+PAIR quiet 59.0
+PAIR quiet 60.0
+CAPTURE_OK quiet 22
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PAIR rain 0.0
+PAIR rain 1.0
+PAIR rain 3.0
+PAIR rain 5.0
+PAIR rain 8.0
+PAIR rain 12.0
+PAIR rain 13.0
+PAIR rain 16.0
+PAIR rain 20.0
+PAIR rain 23.0
+PAIR rain 25.0
+PAIR rain 28.0
+PAIR rain 32.0
+PAIR rain 36.0
+PAIR rain 39.0
+PAIR rain 42.0
+PAIR rain 48.0
+PAIR rain 52.0
+PAIR rain 54.0
+PAIR rain 58.0
+PAIR rain 59.0
+PAIR rain 60.0
+CAPTURE_OK rain 22
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PAIR rain 0.0
+PAIR rain 1.0
+PAIR rain 2.0
+PAIR rain 3.0
+PAIR rain 4.0
+PAIR rain 5.0
+PAIR rain 6.0
+PAIR rain 7.0
+PAIR rain 8.0
+PAIR rain 9.0
+PAIR rain 10.0
+PAIR rain 11.0
+PAIR rain 12.0
+PAIR rain 13.0
+PAIR rain 14.0
+PAIR rain 15.0
+PAIR rain 16.0
+PAIR rain 17.0
+PAIR rain 18.0
+PAIR rain 19.0
+PAIR rain 20.0
+PAIR rain 21.0
+PAIR rain 22.0
+PAIR rain 23.0
+PAIR rain 24.0
+PAIR rain 25.0
+PAIR rain 26.0
+PAIR rain 27.0
+PAIR rain 28.0
+PAIR rain 29.0
+PAIR rain 30.0
+PAIR rain 31.0
+PAIR rain 32.0
+PAIR rain 33.0
+PAIR rain 34.0
+PAIR rain 35.0
+PAIR rain 36.0
+PAIR rain 37.0
+PAIR rain 38.0
+PAIR rain 39.0
+PAIR rain 40.0
+PAIR rain 41.0
+PAIR rain 42.0
+PAIR rain 43.0
+PAIR rain 44.0
+PAIR rain 45.0
+PAIR rain 46.0
+PAIR rain 47.0
+PAIR rain 48.0
+PAIR rain 49.0
+PAIR rain 50.0
+PAIR rain 51.0
+PAIR rain 52.0
+PAIR rain 53.0
+PAIR rain 54.0
+PAIR rain 55.0
+PAIR rain 56.0
+PAIR rain 57.0
+PAIR rain 58.0
+PAIR rain 59.0
+CAPTURE_OK rain 720
+[STREAM]
+codec_name=h264
+width=1600
+height=450
+r_frame_rate=12/1
+duration=60.000000
+nb_frames=720
+[/STREAM]
+42 of 42 source frames at matching still and video times byte-identical.

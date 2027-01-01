@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAIR forester fell -> eat | curiosity -> fell | late hold -> fell unawarded
+PAIR carrier haul -> rest | curiosity -> haul | late hold -> haul unawarded
+PAIR fern socialize -> pray | curiosity -> socialize | late hold -> socialize unawarded
+CONTROLS missing, duplicate and incomplete inputs remain unknown
+SWEEP_OK 30003 inputs, one change per pair
+CHOICES_OK 40 cases

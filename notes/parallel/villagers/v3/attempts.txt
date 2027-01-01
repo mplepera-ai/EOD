@@ -1,0 +1,23 @@
+V3 development checks before 0eeb7731fe3475bfc8c21efd768fedbf1afbe926
+
+1. Taking a straight line to the cut passed through the waiting carrier.
+   The first moving interval (ending at tick 3) had a minimum gap of 0 cm.
+   Added a separate approach lane, clearance on relief and distinct final
+   access points. The audit now measures the closest point over every
+   movement interval. Minimum across each of the seven final cases is 100 cm.
+
+2. The independent event audit caught a reopening at the old position in
+   Blocked path. At tick 28, the event showed (637, 207) cm but the committed
+   frame showed (533, 254) cm. Recorded the event at the resumed position.
+   All 277 events now match their worker's position at the committed tick.
+
+3. The first panel run failed to parse crew_panel.gd. Godot reported
+   Cannot infer the type of "tag" variable because the value doesn't have a set type.
+   Annotated the tag as a String. Both controls runs now pass, including
+   replay, seeking, closing and returning to the same village snapshot.
+
+Inherited failure still present
+   res://tests/run.gd exits 1 on P1A3, production gameplay shell runnable
+   from project. The benchmark remains the configured main scene. The full
+   PASS/FAIL, SUMMARY and EXIT markers match V2. Changing project settings
+   or the inherited test belongs outside the villager prototype.

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+six withdrew=501 at=1 other=open yard=0
+six withdrew=501 at=2 other=open yard=0
+six withdrew=502 at=3 other=occupied yard=0
+six withdrew=502 at=4 other=occupied yard=0
+late withdrew=501 at=1 other=open yard=0
+late withdrew=501 at=2 other=open yard=0
+late withdrew=502 at=3 other=occupied yard=0
+late withdrew=502 at=4 other=occupied yard=0
+PASS prior control branches=68 script end=fd2184cec9ac918edc317d5586c14cdb21cad1f83a26a62c8c8295f8bc90732d

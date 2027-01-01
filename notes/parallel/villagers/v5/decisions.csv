@@ -1,0 +1,578 @@
+case,ward,tick,seq,event,worker,other,order,reason
+quiet,West Ridge,82,1,home,Elio,,16,Tree cut. Three logs can be collected.
+quiet,West Ridge,111,2,home,Gale,,20,Load delivered to the home.
+quiet,West Ridge,125,3,home,Gale,,28,Home work confirmed.
+quiet,West Ridge,148,4,home,Elio,,31,Load delivered to the home.
+quiet,West Ridge,184,5,home,Alder,,36,Tree cut. Three logs can be collected.
+quiet,West Ridge,221,6,home,Clover,,44,Load delivered to the home.
+quiet,West Ridge,250,7,home,Alder,,48,Home work confirmed.
+quiet,West Ridge,288,8,home,Gale,,52,Load delivered to the home.
+quiet,West Ridge,305,9,home,Holly,,60,Home work confirmed.
+quiet,West Ridge,319,10,home,Holly,,64,The home has six logs and all four units of work.
+quiet,East Orchard,438,1,home,Thyme,,78,Tree cut. Three logs can be collected.
+quiet,East Orchard,457,2,home,Moss,,83,Load delivered to the home.
+quiet,East Orchard,485,3,home,Reed,,90,Home work confirmed.
+quiet,East Orchard,549,4,home,Reed,,93,Load delivered to the home.
+quiet,East Orchard,571,5,home,Quinn,,101,Tree cut. Three logs can be collected.
+quiet,East Orchard,611,6,home,Sage,,106,Load delivered to the home.
+quiet,East Orchard,633,7,home,Kit,,115,Home work confirmed.
+quiet,East Orchard,657,8,home,Thyme,,122,Load delivered to the home.
+quiet,East Orchard,681,9,home,Moss,,129,Home work confirmed.
+quiet,East Orchard,695,10,home,Moss,,133,The home has six logs and all four units of work.
+quiet,South Meadow,769,1,home,Elm,,144,Tree cut. Three logs can be collected.
+quiet,South Meadow,802,2,home,Zinnia,,146,Load delivered to the home.
+quiet,South Meadow,844,3,home,Ash,,150,Home work confirmed.
+quiet,South Meadow,863,4,home,Wren,,155,Load delivered to the home.
+quiet,South Meadow,889,5,home,Una,,161,Tree cut. Three logs can be collected.
+quiet,South Meadow,906,6,home,Una,,167,Load delivered to the home.
+quiet,South Meadow,932,7,home,Yarrow,,172,Home work confirmed.
+quiet,South Meadow,964,8,home,Corin,,177,Load delivered to the home.
+quiet,South Meadow,994,9,home,Yarrow,,187,Home work confirmed.
+quiet,South Meadow,1008,10,home,Yarrow,,193,The home has six logs and all four units of work.
+quiet,River Bend,1127,1,home,Robin,,199,Tree cut. Three logs can be collected.
+quiet,River Bend,1150,2,home,Flint,,203,Load delivered to the home.
+quiet,River Bend,1169,3,home,Olive,,209,Home work confirmed.
+quiet,River Bend,1197,4,home,Hazel,,214,Load delivered to the home.
+quiet,River Bend,1214,5,home,Olive,,221,Tree cut. Three logs can be collected.
+quiet,River Bend,1236,6,home,Maple,,226,Load delivered to the home.
+quiet,River Bend,1257,7,home,Hazel,,232,Home work confirmed.
+quiet,River Bend,1294,8,home,Flint,,238,Load delivered to the home.
+quiet,River Bend,1319,9,home,Hazel,,246,Home work confirmed.
+quiet,River Bend,1338,10,home,Flint,,251,The home has six logs and all four units of work.
+shortage,West Ridge,82,1,home,Elio,,16,Tree cut. Three logs can be collected.
+shortage,West Ridge,111,2,home,Gale,,20,Load delivered to the home.
+shortage,West Ridge,125,3,home,Gale,,28,Home work confirmed.
+shortage,West Ridge,148,4,home,Elio,,31,Load delivered to the home.
+shortage,West Ridge,148,5,lost,,,36,Tree 302 is gone. Finish other work and leave tree 303 standing.
+shortage,East Orchard,438,1,home,Thyme,,78,Tree cut. Three logs can be collected.
+shortage,East Orchard,457,2,home,Moss,,83,Load delivered to the home.
+shortage,East Orchard,485,3,home,Reed,,90,Home work confirmed.
+shortage,East Orchard,549,4,home,Reed,,93,Load delivered to the home.
+shortage,East Orchard,549,5,lost,,,101,Tree 302 is gone. Finish other work and leave tree 303 standing.
+shortage,South Meadow,769,1,home,Elm,,144,Tree cut. Three logs can be collected.
+shortage,South Meadow,802,2,home,Zinnia,,146,Load delivered to the home.
+shortage,South Meadow,844,3,home,Ash,,150,Home work confirmed.
+shortage,South Meadow,863,4,home,Wren,,155,Load delivered to the home.
+shortage,South Meadow,863,5,lost,,,161,Tree 302 is gone. Finish other work and leave tree 303 standing.
+shortage,River Bend,1127,1,home,Robin,,199,Tree cut. Three logs can be collected.
+shortage,River Bend,1150,2,home,Flint,,203,Load delivered to the home.
+shortage,River Bend,1169,3,home,Olive,,209,Home work confirmed.
+shortage,River Bend,1197,4,home,Hazel,,214,Load delivered to the home.
+shortage,River Bend,1197,5,lost,,,221,Tree 302 is gone. Finish other work and leave tree 303 standing.
+bridge,West Ridge,82,1,home,Elio,,16,Tree cut. Three logs can be collected.
+bridge,West Ridge,98,2,bridge,Gale,,20,Bridge closed at pickup. Keep both logs and take the upper ford.
+bridge,West Ridge,113,3,home,Gale,,20,Load delivered to the home.
+bridge,West Ridge,127,4,home,Gale,,28,Home work confirmed.
+bridge,West Ridge,134,5,reopen,,,,The crossing is clear. Later loads can use the short route.
+bridge,West Ridge,161,6,home,Holly,,31,Load delivered to the home.
+bridge,West Ridge,187,7,home,Briar,,41,Tree cut. Three logs can be collected.
+bridge,West Ridge,224,8,home,Clover,,44,Load delivered to the home.
+bridge,West Ridge,245,9,home,Alder,,48,Home work confirmed.
+bridge,West Ridge,275,10,home,Dara,,50,Load delivered to the home.
+bridge,West Ridge,294,11,home,Briar,,55,Home work confirmed.
+bridge,West Ridge,321,12,home,Juniper,,61,The home has six logs and all four units of work.
+bridge,East Orchard,438,1,home,Thyme,,78,Tree cut. Three logs can be collected.
+bridge,East Orchard,447,2,bridge,Moss,,83,Bridge closed at pickup. Keep both logs and take the upper ford.
+bridge,East Orchard,458,3,home,Moss,,83,Load delivered to the home.
+bridge,East Orchard,483,4,reopen,,,,The crossing is clear. Later loads can use the short route.
+bridge,East Orchard,487,5,home,Sage,,90,Home work confirmed.
+bridge,East Orchard,558,6,home,Reed,,93,Load delivered to the home.
+bridge,East Orchard,575,7,home,Reed,,102,Tree cut. Three logs can be collected.
+bridge,East Orchard,599,8,home,Moss,,107,Load delivered to the home.
+bridge,East Orchard,615,9,home,Thyme,,113,Home work confirmed.
+bridge,East Orchard,640,10,home,Kit,,117,Load delivered to the home.
+bridge,East Orchard,659,11,home,Moss,,124,Home work confirmed.
+bridge,East Orchard,682,12,home,Quinn,,130,The home has six logs and all four units of work.
+bridge,South Meadow,769,1,home,Elm,,144,Tree cut. Three logs can be collected.
+bridge,South Meadow,789,2,bridge,Zinnia,,146,Bridge closed at pickup. Keep both logs and take the upper ford.
+bridge,South Meadow,804,3,home,Zinnia,,146,Load delivered to the home.
+bridge,South Meadow,825,4,reopen,,,,The crossing is clear. Later loads can use the short route.
+bridge,South Meadow,844,5,home,Ash,,150,Home work confirmed.
+bridge,South Meadow,863,6,home,Wren,,155,Load delivered to the home.
+bridge,South Meadow,889,7,home,Una,,161,Tree cut. Three logs can be collected.
+bridge,South Meadow,906,8,home,Una,,167,Load delivered to the home.
+bridge,South Meadow,929,9,home,Elm,,172,Home work confirmed.
+bridge,South Meadow,961,10,home,Corin,,177,Load delivered to the home.
+bridge,South Meadow,994,11,home,Ash,,187,Home work confirmed.
+bridge,South Meadow,1017,12,home,Yarrow,,193,The home has six logs and all four units of work.
+bridge,River Bend,1127,1,home,Robin,,199,Tree cut. Three logs can be collected.
+bridge,River Bend,1140,2,bridge,Flint,,203,Bridge closed at pickup. Keep both logs and take the upper ford.
+bridge,River Bend,1151,3,home,Flint,,203,Load delivered to the home.
+bridge,River Bend,1174,4,home,Poppy,,209,Home work confirmed.
+bridge,River Bend,1176,5,reopen,,,,The crossing is clear. Later loads can use the short route.
+bridge,River Bend,1199,6,home,Flint,,215,Load delivered to the home.
+bridge,River Bend,1223,7,home,Robin,,221,Tree cut. Three logs can be collected.
+bridge,River Bend,1250,8,home,Hazel,,228,Load delivered to the home.
+bridge,River Bend,1268,9,home,Flint,,235,Home work confirmed.
+bridge,River Bend,1312,10,home,Hazel,,238,Load delivered to the home.
+bridge,River Bend,1328,11,home,Flint,,249,Home work confirmed.
+bridge,River Bend,1342,12,home,Flint,,254,The home has six logs and all four units of work.
+relief,West Ridge,82,1,home,Elio,,16,Tree cut. Three logs can be collected.
+relief,West Ridge,111,2,home,Gale,,20,Load delivered to the home.
+relief,West Ridge,118,3,stop,Gale,,28,A support slips. Five ticks of work are saved and the site closes.
+relief,West Ridge,124,4,safe,,,,The site is safe again. Seven ticks of frame work remain.
+relief,West Ridge,124,5,cover,Elio,Gale,30,A new worker takes the unfinished frame.
+relief,West Ridge,136,6,home,Elio,,30,The relief worker finished the remaining seven ticks.
+relief,West Ridge,171,7,home,Juniper,,33,Load delivered to the home.
+relief,West Ridge,188,8,home,Elio,,42,Tree cut. Three logs can be collected.
+relief,West Ridge,224,9,home,Clover,,45,Load delivered to the home.
+relief,West Ridge,249,10,home,Alder,,49,Home work confirmed.
+relief,West Ridge,275,11,home,Dara,,53,Load delivered to the home.
+relief,West Ridge,296,12,home,Alder,,56,Home work confirmed.
+relief,West Ridge,320,13,home,Juniper,,63,The home has six logs and all four units of work.
+relief,East Orchard,438,1,home,Thyme,,78,Tree cut. Three logs can be collected.
+relief,East Orchard,457,2,home,Moss,,83,Load delivered to the home.
+relief,East Orchard,478,3,stop,Reed,,90,A support slips. Five ticks of work are saved and the site closes.
+relief,East Orchard,484,4,safe,,,,The site is safe again. Seven ticks of frame work remain.
+relief,East Orchard,485,5,cover,Sage,Reed,93,A new worker takes the unfinished frame.
+relief,East Orchard,497,6,home,Sage,,93,The relief worker finished the remaining seven ticks.
+relief,East Orchard,557,7,home,Quinn,,96,Load delivered to the home.
+relief,East Orchard,570,8,home,Thyme,,103,Tree cut. Three logs can be collected.
+relief,East Orchard,584,9,home,Thyme,,107,Load delivered to the home.
+relief,East Orchard,605,10,home,Sage,,111,Home work confirmed.
+relief,East Orchard,631,11,home,Reed,,116,Load delivered to the home.
+relief,East Orchard,657,12,home,Sage,,123,Home work confirmed.
+relief,East Orchard,671,13,home,Sage,,131,The home has six logs and all four units of work.
+relief,South Meadow,769,1,home,Elm,,144,Tree cut. Three logs can be collected.
+relief,South Meadow,802,2,home,Zinnia,,146,Load delivered to the home.
+relief,South Meadow,837,3,stop,Ash,,150,A support slips. Five ticks of work are saved and the site closes.
+relief,South Meadow,843,4,safe,,,,The site is safe again. Seven ticks of frame work remain.
+relief,South Meadow,844,5,cover,Yarrow,Ash,154,A new worker takes the unfinished frame.
+relief,South Meadow,861,6,home,Yarrow,,154,The relief worker finished the remaining seven ticks.
+relief,South Meadow,892,7,home,Una,,161,Load delivered to the home.
+relief,South Meadow,915,8,home,Dawn,,167,Tree cut. Three logs can be collected.
+relief,South Meadow,931,9,home,Dawn,,175,Load delivered to the home.
+relief,South Meadow,953,10,home,Yarrow,,177,Home work confirmed.
+relief,South Meadow,990,11,home,Zinnia,,184,Load delivered to the home.
+relief,South Meadow,1004,12,home,Zinnia,,193,Home work confirmed.
+relief,South Meadow,1018,13,home,Zinnia,,197,The home has six logs and all four units of work.
+relief,River Bend,1127,1,home,Robin,,199,Tree cut. Three logs can be collected.
+relief,River Bend,1150,2,home,Flint,,203,Load delivered to the home.
+relief,River Bend,1162,3,stop,Olive,,209,A support slips. Five ticks of work are saved and the site closes.
+relief,River Bend,1168,4,safe,,,,The site is safe again. Seven ticks of frame work remain.
+relief,River Bend,1170,5,cover,Hazel,Olive,212,A new worker takes the unfinished frame.
+relief,River Bend,1185,6,home,Hazel,,212,The relief worker finished the remaining seven ticks.
+relief,River Bend,1216,7,home,Maple,,221,Load delivered to the home.
+relief,River Bend,1233,8,home,Poppy,,226,Tree cut. Three logs can be collected.
+relief,River Bend,1259,9,home,Jade,,231,Load delivered to the home.
+relief,River Bend,1293,10,home,Willow,,238,Home work confirmed.
+relief,River Bend,1335,11,home,Lark,,246,Load delivered to the home.
+relief,River Bend,1361,12,home,Maple,,256,Home work confirmed.
+relief,River Bend,1398,13,home,Poppy,,259,The home has six logs and all four units of work.
+crops,West Ridge,44,1,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+crops,West Ridge,44,2,return,Alder,Juniper,,Both neighbors leave the conversation. No visit is credited.
+crops,West Ridge,44,3,respond,Alder,,11,Emergency delivery
+crops,West Ridge,47,4,wilt,,,12,A crop row needs water and a follow-up visit to the field.
+crops,West Ridge,58,5,water,Alder,,11,Water delivered. A field worker can now tend the row.
+crops,West Ridge,58,6,respond,Dara,,12,Emergency delivery
+crops,West Ridge,61,7,respond,Clover,,15,Tend the watered row
+crops,West Ridge,72,8,tended,Clover,Alder,15,The row has been watered and tended.
+crops,West Ridge,77,9,water,Dara,,12,Water delivered. A field worker can now tend the row.
+crops,West Ridge,79,10,respond,Holly,,21,Tend the watered row
+crops,West Ridge,97,11,tended,Holly,Dara,21,The row has been watered and tended.
+crops,West Ridge,107,12,home,Fern,,19,Tree cut. Three logs can be collected.
+crops,West Ridge,125,13,home,Fern,,31,Load delivered to the home.
+crops,West Ridge,146,14,home,Elio,,34,Home work confirmed.
+crops,West Ridge,191,15,home,Briar,,39,Load delivered to the home.
+crops,West Ridge,216,16,home,Clover,,47,Tree cut. Three logs can be collected.
+crops,West Ridge,273,17,home,Clover,,51,Load delivered to the home.
+crops,West Ridge,297,18,home,Juniper,,57,Home work confirmed.
+crops,West Ridge,322,19,home,Holly,,65,Load delivered to the home.
+crops,West Ridge,349,20,home,Juniper,,71,Home work confirmed.
+crops,West Ridge,363,21,home,Juniper,,77,The home has six logs and all four units of work.
+crops,East Orchard,44,1,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+crops,East Orchard,44,2,return,Nell,Quinn,,Both neighbors leave the conversation. No visit is credited.
+crops,East Orchard,44,3,respond,Quinn,,11,Emergency delivery
+crops,East Orchard,47,4,wilt,,,12,A crop row needs water and a follow-up visit to the field.
+crops,East Orchard,61,5,water,Quinn,,11,Water delivered. A field worker can now tend the row.
+crops,East Orchard,61,6,respond,Kit,,15,Tend the watered row
+crops,East Orchard,61,7,respond,Moss,,12,Emergency delivery
+crops,East Orchard,75,8,water,Moss,,12,Water delivered. A field worker can now tend the row.
+crops,East Orchard,80,9,tended,Kit,Quinn,15,The row has been watered and tended.
+crops,East Orchard,81,10,respond,Nell,,20,Tend the watered row
+crops,East Orchard,101,11,tended,Nell,Moss,20,The row has been watered and tended.
+crops,East Orchard,435,12,home,Kit,,82,Tree cut. Three logs can be collected.
+crops,East Orchard,451,13,home,Kit,,87,Load delivered to the home.
+crops,East Orchard,472,14,home,Thyme,,92,Home work confirmed.
+crops,East Orchard,502,15,home,Quinn,,96,Load delivered to the home.
+crops,East Orchard,546,16,home,Reed,,100,Tree cut. Three logs can be collected.
+crops,East Orchard,572,17,home,Sage,,106,Load delivered to the home.
+crops,East Orchard,586,18,home,Sage,,111,Home work confirmed.
+crops,East Orchard,614,19,home,Thyme,,116,Load delivered to the home.
+crops,East Orchard,633,20,home,Oren,,122,Home work confirmed.
+crops,East Orchard,647,21,home,Oren,,128,The home has six logs and all four units of work.
+crops,South Meadow,44,1,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+crops,South Meadow,44,2,respond,Bay,,11,Emergency delivery
+crops,South Meadow,47,3,wilt,,,12,A crop row needs water and a follow-up visit to the field.
+crops,South Meadow,58,4,water,Bay,,11,Water delivered. A field worker can now tend the row.
+crops,South Meadow,58,5,respond,Corin,,12,Emergency delivery
+crops,South Meadow,61,6,respond,Dawn,,14,Tend the watered row
+crops,South Meadow,77,7,water,Corin,,12,Water delivered. A field worker can now tend the row.
+crops,South Meadow,80,8,tended,Dawn,Bay,14,The row has been watered and tended.
+crops,South Meadow,80,9,respond,Wren,,21,Tend the watered row
+crops,South Meadow,99,10,tended,Wren,Corin,21,The row has been watered and tended.
+crops,South Meadow,769,11,home,Elm,,148,Tree cut. Three logs can be collected.
+crops,South Meadow,802,12,home,Zinnia,,150,Load delivered to the home.
+crops,South Meadow,822,13,home,Yarrow,,153,Home work confirmed.
+crops,South Meadow,865,14,home,Corin,,156,Load delivered to the home.
+crops,South Meadow,887,15,home,Bay,,165,Tree cut. Three logs can be collected.
+crops,South Meadow,902,16,home,Bay,,172,Load delivered to the home.
+crops,South Meadow,925,17,home,Corin,,176,Home work confirmed.
+crops,South Meadow,952,18,home,Bay,,181,Load delivered to the home.
+crops,South Meadow,966,19,home,Bay,,188,Home work confirmed.
+crops,South Meadow,992,20,home,Ash,,192,The home has six logs and all four units of work.
+crops,River Bend,44,1,wilt,,,10,A crop row needs water and a follow-up visit to the field.
+crops,River Bend,47,2,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+crops,River Bend,52,3,respond,Maple,,10,Emergency delivery
+crops,River Bend,73,4,water,Maple,,10,Water delivered. A field worker can now tend the row.
+crops,River Bend,80,5,respond,Flint,,17,Tend the watered row
+crops,River Bend,81,6,respond,Willow,,11,Emergency delivery
+crops,River Bend,98,7,tended,Flint,Maple,17,The row has been watered and tended.
+crops,River Bend,98,8,water,Willow,,11,Water delivered. A field worker can now tend the row.
+crops,River Bend,98,9,respond,Ivy,,23,Tend the watered row
+crops,River Bend,117,10,tended,Ivy,Willow,23,The row has been watered and tended.
+crops,River Bend,1129,11,home,Robin,,203,Tree cut. Three logs can be collected.
+crops,River Bend,1154,12,home,Olive,,207,Load delivered to the home.
+crops,River Bend,1174,13,home,Maple,,213,Home work confirmed.
+crops,River Bend,1194,14,home,Poppy,,219,Load delivered to the home.
+crops,River Bend,1208,15,home,Olive,,225,Tree cut. Three logs can be collected.
+crops,River Bend,1223,16,home,Olive,,228,Load delivered to the home.
+crops,River Bend,1245,17,home,Willow,,233,Home work confirmed.
+crops,River Bend,1289,18,home,Ivy,,239,Load delivered to the home.
+crops,River Bend,1315,19,home,Jade,,249,Home work confirmed.
+crops,River Bend,1334,20,home,Poppy,,255,The home has six logs and all four units of work.
+shrine,West Ridge,65,1,request,,,,An open shrine needs three spare logs and two work units.
+shrine,West Ridge,65,2,defer,,,,Shelter comes first. Keep the house crew available.
+shrine,West Ridge,82,3,home,Elio,,16,Tree cut. Three logs can be collected.
+shrine,West Ridge,111,4,home,Gale,,20,Load delivered to the home.
+shrine,West Ridge,125,5,home,Gale,,28,Home work confirmed.
+shrine,West Ridge,148,6,home,Elio,,31,Load delivered to the home.
+shrine,West Ridge,184,7,home,Alder,,36,Tree cut. Three logs can be collected.
+shrine,West Ridge,221,8,home,Clover,,44,Load delivered to the home.
+shrine,West Ridge,250,9,home,Alder,,48,Home work confirmed.
+shrine,West Ridge,288,10,home,Gale,,52,Load delivered to the home.
+shrine,West Ridge,305,11,home,Holly,,60,Home work confirmed.
+shrine,West Ridge,319,12,home,Holly,,64,The home has six logs and all four units of work.
+shrine,West Ridge,319,13,defer,,,,No spare timber. Leave the stones open and keep the request on hold.
+shrine,East Orchard,411,1,request,,,,An open shrine needs three spare logs and two work units.
+shrine,East Orchard,411,2,defer,,,,Shelter comes first. Keep the house crew available.
+shrine,East Orchard,438,3,home,Thyme,,78,Tree cut. Three logs can be collected.
+shrine,East Orchard,457,4,home,Moss,,83,Load delivered to the home.
+shrine,East Orchard,485,5,home,Reed,,90,Home work confirmed.
+shrine,East Orchard,549,6,home,Reed,,93,Load delivered to the home.
+shrine,East Orchard,571,7,home,Quinn,,101,Tree cut. Three logs can be collected.
+shrine,East Orchard,611,8,home,Sage,,106,Load delivered to the home.
+shrine,East Orchard,633,9,home,Kit,,115,Home work confirmed.
+shrine,East Orchard,657,10,home,Thyme,,122,Load delivered to the home.
+shrine,East Orchard,681,11,home,Moss,,129,Home work confirmed.
+shrine,East Orchard,695,12,home,Moss,,133,The home has six logs and all four units of work.
+shrine,East Orchard,695,13,defer,,,,No spare timber. Leave the stones open and keep the request on hold.
+shrine,South Meadow,757,1,request,,,,An open shrine needs three spare logs and two work units.
+shrine,South Meadow,757,2,defer,,,,Shelter comes first. Keep the house crew available.
+shrine,South Meadow,769,3,home,Elm,,144,Tree cut. Three logs can be collected.
+shrine,South Meadow,802,4,home,Zinnia,,146,Load delivered to the home.
+shrine,South Meadow,844,5,home,Ash,,150,Home work confirmed.
+shrine,South Meadow,863,6,home,Wren,,155,Load delivered to the home.
+shrine,South Meadow,889,7,home,Una,,161,Tree cut. Three logs can be collected.
+shrine,South Meadow,906,8,home,Una,,167,Load delivered to the home.
+shrine,South Meadow,932,9,home,Yarrow,,172,Home work confirmed.
+shrine,South Meadow,964,10,home,Corin,,177,Load delivered to the home.
+shrine,South Meadow,994,11,home,Yarrow,,187,Home work confirmed.
+shrine,South Meadow,1008,12,home,Yarrow,,193,The home has six logs and all four units of work.
+shrine,South Meadow,1008,13,defer,,,,No spare timber. Leave the stones open and keep the request on hold.
+shrine,River Bend,1103,1,request,,,,An open shrine needs three spare logs and two work units.
+shrine,River Bend,1103,2,defer,,,,Shelter comes first. Keep the house crew available.
+shrine,River Bend,1127,3,home,Robin,,199,Tree cut. Three logs can be collected.
+shrine,River Bend,1150,4,home,Flint,,203,Load delivered to the home.
+shrine,River Bend,1169,5,home,Olive,,209,Home work confirmed.
+shrine,River Bend,1197,6,home,Hazel,,214,Load delivered to the home.
+shrine,River Bend,1214,7,home,Olive,,221,Tree cut. Three logs can be collected.
+shrine,River Bend,1236,8,home,Maple,,226,Load delivered to the home.
+shrine,River Bend,1257,9,home,Hazel,,232,Home work confirmed.
+shrine,River Bend,1294,10,home,Flint,,238,Load delivered to the home.
+shrine,River Bend,1319,11,home,Hazel,,246,Home work confirmed.
+shrine,River Bend,1338,12,home,Flint,,251,The home has six logs and all four units of work.
+shrine,River Bend,1338,13,defer,,,,No spare timber. Leave the stones open and keep the request on hold.
+surplus,West Ridge,65,1,request,,,,An open shrine needs three spare logs and two work units.
+surplus,West Ridge,65,2,defer,,,,Shelter comes first. Keep the house crew available.
+surplus,West Ridge,82,3,home,Elio,,16,Tree cut. Three logs can be collected.
+surplus,West Ridge,111,4,home,Gale,,20,Load delivered to the home.
+surplus,West Ridge,125,5,home,Gale,,28,Home work confirmed.
+surplus,West Ridge,148,6,home,Elio,,31,Load delivered to the home.
+surplus,West Ridge,184,7,home,Alder,,36,Tree cut. Three logs can be collected.
+surplus,West Ridge,221,8,home,Clover,,44,Load delivered to the home.
+surplus,West Ridge,250,9,home,Alder,,48,Home work confirmed.
+surplus,West Ridge,288,10,home,Gale,,52,Load delivered to the home.
+surplus,West Ridge,305,11,home,Holly,,60,Home work confirmed.
+surplus,West Ridge,319,12,home,Holly,,64,The home has six logs and all four units of work.
+surplus,West Ridge,319,13,spare,,,,Home and crops are secure. Three separate logs are available.
+surplus,West Ridge,322,14,volunteer,Gale,,67,Spare supplies for the shrine
+surplus,West Ridge,350,15,shrine,Gale,,67,Two spare logs unloaded.
+surplus,West Ridge,350,16,volunteer,Dara,,75,Spare supplies for the shrine
+surplus,West Ridge,376,17,shrine,Dara,,75,The third spare log arrived.
+surplus,West Ridge,384,18,volunteer,Clover,,82,Spare supplies for the shrine
+surplus,West Ridge,405,19,shrine,Clover,,82,Two posts fitted.
+surplus,West Ridge,414,20,volunteer,Briar,,89,Spare supplies for the shrine
+surplus,West Ridge,431,21,shrine,Briar,,89,The roof is in place. The stone clearing stays open.
+surplus,East Orchard,411,1,request,,,,An open shrine needs three spare logs and two work units.
+surplus,East Orchard,411,2,defer,,,,Shelter comes first. Keep the house crew available.
+surplus,East Orchard,438,3,home,Thyme,,78,Tree cut. Three logs can be collected.
+surplus,East Orchard,457,4,home,Moss,,83,Load delivered to the home.
+surplus,East Orchard,485,5,home,Reed,,90,Home work confirmed.
+surplus,East Orchard,549,6,home,Reed,,93,Load delivered to the home.
+surplus,East Orchard,571,7,home,Quinn,,101,Tree cut. Three logs can be collected.
+surplus,East Orchard,611,8,home,Sage,,106,Load delivered to the home.
+surplus,East Orchard,633,9,home,Kit,,115,Home work confirmed.
+surplus,East Orchard,657,10,home,Thyme,,122,Load delivered to the home.
+surplus,East Orchard,681,11,home,Moss,,129,Home work confirmed.
+surplus,East Orchard,695,12,home,Moss,,133,The home has six logs and all four units of work.
+surplus,East Orchard,695,13,spare,,,,Home and crops are secure. Three separate logs are available.
+surplus,East Orchard,705,14,volunteer,Sage,,138,Spare supplies for the shrine
+surplus,East Orchard,730,15,shrine,Sage,,138,Two spare logs unloaded.
+surplus,East Orchard,741,16,volunteer,Linden,,144,Spare supplies for the shrine
+surplus,East Orchard,767,17,shrine,Linden,,144,The third spare log arrived.
+surplus,East Orchard,781,18,volunteer,Pip,,153,Spare supplies for the shrine
+surplus,East Orchard,805,19,shrine,Pip,,153,Two posts fitted.
+surplus,East Orchard,805,20,volunteer,Pip,,158,Spare supplies for the shrine
+surplus,East Orchard,819,21,shrine,Pip,,158,The roof is in place. The stone clearing stays open.
+surplus,South Meadow,757,1,request,,,,An open shrine needs three spare logs and two work units.
+surplus,South Meadow,757,2,defer,,,,Shelter comes first. Keep the house crew available.
+surplus,South Meadow,769,3,home,Elm,,144,Tree cut. Three logs can be collected.
+surplus,South Meadow,802,4,home,Zinnia,,146,Load delivered to the home.
+surplus,South Meadow,844,5,home,Ash,,150,Home work confirmed.
+surplus,South Meadow,863,6,home,Wren,,155,Load delivered to the home.
+surplus,South Meadow,889,7,home,Una,,161,Tree cut. Three logs can be collected.
+surplus,South Meadow,906,8,home,Una,,167,Load delivered to the home.
+surplus,South Meadow,932,9,home,Yarrow,,172,Home work confirmed.
+surplus,South Meadow,964,10,home,Corin,,177,Load delivered to the home.
+surplus,South Meadow,994,11,home,Yarrow,,187,Home work confirmed.
+surplus,South Meadow,1008,12,home,Yarrow,,193,The home has six logs and all four units of work.
+surplus,South Meadow,1008,13,spare,,,,Home and crops are secure. Three separate logs are available.
+surplus,South Meadow,1008,14,volunteer,Corin,,197,Spare supplies for the shrine
+surplus,South Meadow,1041,15,shrine,Corin,,197,Two spare logs unloaded.
+surplus,South Meadow,1099,16,volunteer,Elm,,207,Spare supplies for the shrine
+surplus,South Meadow,1125,17,shrine,Elm,,207,The third spare log arrived.
+surplus,South Meadow,1132,18,volunteer,Dawn,,218,Spare supplies for the shrine
+surplus,South Meadow,1155,19,shrine,Dawn,,218,Two posts fitted.
+surplus,South Meadow,1163,20,volunteer,Yarrow,,223,Spare supplies for the shrine
+surplus,South Meadow,1185,21,shrine,Yarrow,,223,The roof is in place. The stone clearing stays open.
+surplus,River Bend,1103,1,request,,,,An open shrine needs three spare logs and two work units.
+surplus,River Bend,1103,2,defer,,,,Shelter comes first. Keep the house crew available.
+surplus,River Bend,1127,3,home,Robin,,199,Tree cut. Three logs can be collected.
+surplus,River Bend,1150,4,home,Flint,,203,Load delivered to the home.
+surplus,River Bend,1169,5,home,Olive,,209,Home work confirmed.
+surplus,River Bend,1197,6,home,Hazel,,214,Load delivered to the home.
+surplus,River Bend,1214,7,home,Olive,,221,Tree cut. Three logs can be collected.
+surplus,River Bend,1236,8,home,Maple,,226,Load delivered to the home.
+surplus,River Bend,1257,9,home,Hazel,,232,Home work confirmed.
+surplus,River Bend,1294,10,home,Flint,,238,Load delivered to the home.
+surplus,River Bend,1319,11,home,Hazel,,246,Home work confirmed.
+surplus,River Bend,1338,12,home,Flint,,251,The home has six logs and all four units of work.
+surplus,River Bend,1338,13,spare,,,,Home and crops are secure. Three separate logs are available.
+surplus,River Bend,1379,14,volunteer,Poppy,,258,Spare supplies for the shrine
+surplus,River Bend,1407,15,shrine,Poppy,,258,Two spare logs unloaded.
+surplus,River Bend,1414,16,volunteer,Ivy,,264,Spare supplies for the shrine
+surplus,River Bend,1444,17,shrine,Ivy,,264,The third spare log arrived.
+surplus,River Bend,1444,18,volunteer,Poppy,,274,Spare supplies for the shrine
+surplus,River Bend,1463,19,shrine,Poppy,,274,Two posts fitted.
+surplus,River Bend,1463,20,volunteer,Poppy,,279,Spare supplies for the shrine
+surplus,River Bend,1477,21,shrine,Poppy,,279,The roof is in place. The stone clearing stays open.
+combined,West Ridge,44,1,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+combined,West Ridge,44,2,return,Alder,Juniper,,Both neighbors leave the conversation. No visit is credited.
+combined,West Ridge,44,3,respond,Alder,,11,Emergency delivery
+combined,West Ridge,47,4,wilt,,,12,A crop row needs water and a follow-up visit to the field.
+combined,West Ridge,58,5,water,Alder,,11,Water delivered. A field worker can now tend the row.
+combined,West Ridge,58,6,respond,Dara,,12,Emergency delivery
+combined,West Ridge,61,7,respond,Clover,,15,Tend the watered row
+combined,West Ridge,65,8,request,,,,An open shrine needs three spare logs and two work units.
+combined,West Ridge,65,9,defer,,,,Shelter comes first. Keep the house crew available.
+combined,West Ridge,72,10,tended,Clover,Alder,15,The row has been watered and tended.
+combined,West Ridge,77,11,water,Dara,,12,Water delivered. A field worker can now tend the row.
+combined,West Ridge,79,12,respond,Holly,,21,Tend the watered row
+combined,West Ridge,97,13,tended,Holly,Dara,21,The row has been watered and tended.
+combined,West Ridge,107,14,home,Fern,,19,Tree cut. Three logs can be collected.
+combined,West Ridge,111,15,bridge,Fern,,31,Bridge closed at pickup. Keep both logs and take the upper ford.
+combined,West Ridge,127,16,home,Fern,,31,Load delivered to the home.
+combined,West Ridge,139,17,stop,Elio,,34,A support slips. Five ticks of work are saved and the site closes.
+combined,West Ridge,139,18,wilt,,,37,A crop row needs water and a follow-up visit to the field.
+combined,West Ridge,139,19,respond,Elio,,37,Emergency delivery
+combined,West Ridge,145,20,safe,,,,The site is safe again. Seven ticks of frame work remain.
+combined,West Ridge,147,21,reopen,,,,The crossing is clear. Later loads can use the short route.
+combined,West Ridge,149,22,cover,Gale,Elio,36,A new worker takes the unfinished frame.
+combined,West Ridge,155,23,water,Elio,,37,Water delivered. A field worker can now tend the row.
+combined,West Ridge,157,24,respond,Alder,,45,Tend the watered row
+combined,West Ridge,165,25,home,Gale,,36,The relief worker finished the remaining seven ticks.
+combined,West Ridge,178,26,tended,Alder,Elio,45,The row has been watered and tended.
+combined,West Ridge,221,27,home,Briar,,47,Load delivered to the home.
+combined,West Ridge,221,28,lost,,,53,Tree 302 is off limits. The crew asks for clearance and takes other work.
+combined,West Ridge,281,29,permit,,,53,The supplier cleared tree 302. Request the cut again.
+combined,West Ridge,309,30,home,Dara,,53,Tree cut. Three logs can be collected.
+combined,West Ridge,333,31,home,Elio,,67,Load delivered to the home.
+combined,West Ridge,356,32,home,Dara,,73,Home work confirmed.
+combined,West Ridge,379,33,home,Dara,,81,Load delivered to the home.
+combined,West Ridge,406,34,home,Clover,,85,Home work confirmed.
+combined,West Ridge,423,35,home,Alder,,93,The home has six logs and all four units of work.
+combined,West Ridge,423,36,wilt,,,97,A crop row needs water and a follow-up visit to the field.
+combined,West Ridge,423,37,defer,,,,Save the crops before committing a crew to the shrine.
+combined,West Ridge,423,38,respond,Alder,,97,Emergency delivery
+combined,West Ridge,439,39,water,Alder,,97,Water delivered. A field worker can now tend the row.
+combined,West Ridge,439,40,respond,Gale,,101,Tend the watered row
+combined,West Ridge,452,41,tended,Gale,Alder,101,The row has been watered and tended.
+combined,West Ridge,452,42,spare,,,,Home and crops are secure. Three separate logs are available.
+combined,West Ridge,502,43,volunteer,Iris,,105,Spare supplies for the shrine
+combined,West Ridge,525,44,shrine,Iris,,105,Two spare logs unloaded.
+combined,West Ridge,538,45,volunteer,Dara,,113,Spare supplies for the shrine
+combined,West Ridge,565,46,shrine,Dara,,113,The third spare log arrived.
+combined,West Ridge,572,47,volunteer,Dara,,121,Spare supplies for the shrine
+combined,West Ridge,586,48,shrine,Dara,,121,Two posts fitted.
+combined,West Ridge,594,49,volunteer,Juniper,,126,Spare supplies for the shrine
+combined,West Ridge,612,50,shrine,Juniper,,126,The roof is in place. The stone clearing stays open.
+combined,East Orchard,44,1,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+combined,East Orchard,44,2,return,Nell,Quinn,,Both neighbors leave the conversation. No visit is credited.
+combined,East Orchard,44,3,respond,Quinn,,11,Emergency delivery
+combined,East Orchard,47,4,wilt,,,12,A crop row needs water and a follow-up visit to the field.
+combined,East Orchard,61,5,water,Quinn,,11,Water delivered. A field worker can now tend the row.
+combined,East Orchard,61,6,respond,Kit,,15,Tend the watered row
+combined,East Orchard,61,7,respond,Moss,,12,Emergency delivery
+combined,East Orchard,75,8,water,Moss,,12,Water delivered. A field worker can now tend the row.
+combined,East Orchard,80,9,tended,Kit,Quinn,15,The row has been watered and tended.
+combined,East Orchard,81,10,respond,Nell,,20,Tend the watered row
+combined,East Orchard,101,11,tended,Nell,Moss,20,The row has been watered and tended.
+combined,East Orchard,411,12,request,,,,An open shrine needs three spare logs and two work units.
+combined,East Orchard,411,13,defer,,,,Shelter comes first. Keep the house crew available.
+combined,East Orchard,435,14,home,Kit,,82,Tree cut. Three logs can be collected.
+combined,East Orchard,439,15,bridge,Kit,,87,Bridge closed at pickup. Keep both logs and take the upper ford.
+combined,East Orchard,452,16,home,Kit,,87,Load delivered to the home.
+combined,East Orchard,472,17,stop,Reed,,93,A support slips. Five ticks of work are saved and the site closes.
+combined,East Orchard,472,18,wilt,,,97,A crop row needs water and a follow-up visit to the field.
+combined,East Orchard,472,19,respond,Reed,,97,Emergency delivery
+combined,East Orchard,475,20,reopen,,,,The crossing is clear. Later loads can use the short route.
+combined,East Orchard,478,21,safe,,,,The site is safe again. Seven ticks of frame work remain.
+combined,East Orchard,485,22,cover,Quinn,Reed,96,A new worker takes the unfinished frame.
+combined,East Orchard,490,23,water,Reed,,97,Water delivered. A field worker can now tend the row.
+combined,East Orchard,490,24,respond,Reed,,100,Tend the watered row
+combined,East Orchard,499,25,home,Quinn,,96,The relief worker finished the remaining seven ticks.
+combined,East Orchard,503,26,tended,Reed,Reed,100,The row has been watered and tended.
+combined,East Orchard,550,27,home,Reed,,102,Load delivered to the home.
+combined,East Orchard,550,28,lost,,,108,Tree 302 is off limits. The crew asks for clearance and takes other work.
+combined,East Orchard,610,29,permit,,,108,The supplier cleared tree 302. Request the cut again.
+combined,East Orchard,623,30,home,Pip,,108,Tree cut. Three logs can be collected.
+combined,East Orchard,643,31,home,Moss,,124,Load delivered to the home.
+combined,East Orchard,668,32,home,Thyme,,129,Home work confirmed.
+combined,East Orchard,688,33,home,Thyme,,135,Load delivered to the home.
+combined,East Orchard,707,34,home,Quinn,,141,Home work confirmed.
+combined,East Orchard,742,35,home,Moss,,147,The home has six logs and all four units of work.
+combined,East Orchard,742,36,wilt,,,155,A crop row needs water and a follow-up visit to the field.
+combined,East Orchard,742,37,defer,,,,Save the crops before committing a crew to the shrine.
+combined,East Orchard,742,38,return,Quinn,Sage,,Both neighbors leave the conversation. No visit is credited.
+combined,East Orchard,742,39,respond,Sage,,155,Emergency delivery
+combined,East Orchard,756,40,water,Sage,,155,Water delivered. A field worker can now tend the row.
+combined,East Orchard,760,41,respond,Nell,,159,Tend the watered row
+combined,East Orchard,771,42,tended,Nell,Sage,159,The row has been watered and tended.
+combined,East Orchard,771,43,spare,,,,Home and crops are secure. Three separate logs are available.
+combined,East Orchard,778,44,volunteer,Oren,,161,Spare supplies for the shrine
+combined,East Orchard,805,45,shrine,Oren,,161,Two spare logs unloaded.
+combined,East Orchard,824,46,volunteer,Nell,,165,Spare supplies for the shrine
+combined,East Orchard,859,47,shrine,Nell,,165,The third spare log arrived.
+combined,East Orchard,862,48,volunteer,Pip,,173,Spare supplies for the shrine
+combined,East Orchard,880,49,shrine,Pip,,173,Two posts fitted.
+combined,East Orchard,880,50,volunteer,Pip,,180,Spare supplies for the shrine
+combined,East Orchard,894,51,shrine,Pip,,180,The roof is in place. The stone clearing stays open.
+combined,South Meadow,44,1,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+combined,South Meadow,44,2,respond,Bay,,11,Emergency delivery
+combined,South Meadow,47,3,wilt,,,12,A crop row needs water and a follow-up visit to the field.
+combined,South Meadow,58,4,water,Bay,,11,Water delivered. A field worker can now tend the row.
+combined,South Meadow,58,5,respond,Corin,,12,Emergency delivery
+combined,South Meadow,61,6,respond,Dawn,,14,Tend the watered row
+combined,South Meadow,77,7,water,Corin,,12,Water delivered. A field worker can now tend the row.
+combined,South Meadow,80,8,tended,Dawn,Bay,14,The row has been watered and tended.
+combined,South Meadow,80,9,respond,Wren,,21,Tend the watered row
+combined,South Meadow,99,10,tended,Wren,Corin,21,The row has been watered and tended.
+combined,South Meadow,757,11,request,,,,An open shrine needs three spare logs and two work units.
+combined,South Meadow,757,12,defer,,,,Shelter comes first. Keep the house crew available.
+combined,South Meadow,769,13,home,Elm,,148,Tree cut. Three logs can be collected.
+combined,South Meadow,789,14,bridge,Zinnia,,150,Bridge closed at pickup. Keep both logs and take the upper ford.
+combined,South Meadow,804,15,home,Zinnia,,150,Load delivered to the home.
+combined,South Meadow,815,16,stop,Yarrow,,153,A support slips. Five ticks of work are saved and the site closes.
+combined,South Meadow,815,17,wilt,,,157,A crop row needs water and a follow-up visit to the field.
+combined,South Meadow,817,18,respond,Zinnia,,157,Emergency delivery
+combined,South Meadow,821,19,safe,,,,The site is safe again. Seven ticks of frame work remain.
+combined,South Meadow,825,20,reopen,,,,The crossing is clear. Later loads can use the short route.
+combined,South Meadow,837,21,cover,Vale,Yarrow,156,A new worker takes the unfinished frame.
+combined,South Meadow,838,22,water,Zinnia,,157,Water delivered. A field worker can now tend the row.
+combined,South Meadow,840,23,respond,Ash,,160,Tend the watered row
+combined,South Meadow,851,24,tended,Ash,Zinnia,160,The row has been watered and tended.
+combined,South Meadow,856,25,home,Vale,,156,The relief worker finished the remaining seven ticks.
+combined,South Meadow,877,26,home,Dawn,,165,Load delivered to the home.
+combined,South Meadow,877,27,lost,,,171,Tree 302 is off limits. The crew asks for clearance and takes other work.
+combined,South Meadow,937,28,permit,,,171,The supplier cleared tree 302. Request the cut again.
+combined,South Meadow,958,29,home,Bay,,171,Tree cut. Three logs can be collected.
+combined,South Meadow,973,30,home,Bay,,190,Load delivered to the home.
+combined,South Meadow,993,31,home,Ash,,193,Home work confirmed.
+combined,South Meadow,1019,32,home,Wren,,198,Load delivered to the home.
+combined,South Meadow,1033,33,home,Wren,,205,Home work confirmed.
+combined,South Meadow,1069,34,home,Elm,,210,The home has six logs and all four units of work.
+combined,South Meadow,1069,35,wilt,,,216,A crop row needs water and a follow-up visit to the field.
+combined,South Meadow,1069,36,defer,,,,Save the crops before committing a crew to the shrine.
+combined,South Meadow,1069,37,respond,Elm,,216,Emergency delivery
+combined,South Meadow,1085,38,water,Elm,,216,Water delivered. A field worker can now tend the row.
+combined,South Meadow,1085,39,respond,Elm,,217,Tend the watered row
+combined,South Meadow,1098,40,tended,Elm,Elm,217,The row has been watered and tended.
+combined,South Meadow,1098,41,spare,,,,Home and crops are secure. Three separate logs are available.
+combined,South Meadow,1123,42,volunteer,Una,,218,Spare supplies for the shrine
+combined,South Meadow,1157,43,shrine,Una,,218,Two spare logs unloaded.
+combined,South Meadow,1157,44,volunteer,Zinnia,,230,Spare supplies for the shrine
+combined,South Meadow,1184,45,shrine,Zinnia,,230,The third spare log arrived.
+combined,South Meadow,1191,46,volunteer,Elm,,238,Spare supplies for the shrine
+combined,South Meadow,1211,47,shrine,Elm,,238,Two posts fitted.
+combined,South Meadow,1211,48,volunteer,Vale,,244,Spare supplies for the shrine
+combined,South Meadow,1229,49,shrine,Vale,,244,The roof is in place. The stone clearing stays open.
+combined,River Bend,44,1,wilt,,,10,A crop row needs water and a follow-up visit to the field.
+combined,River Bend,47,2,wilt,,,11,A crop row needs water and a follow-up visit to the field.
+combined,River Bend,52,3,respond,Maple,,10,Emergency delivery
+combined,River Bend,73,4,water,Maple,,10,Water delivered. A field worker can now tend the row.
+combined,River Bend,80,5,respond,Flint,,17,Tend the watered row
+combined,River Bend,81,6,respond,Willow,,11,Emergency delivery
+combined,River Bend,98,7,tended,Flint,Maple,17,The row has been watered and tended.
+combined,River Bend,98,8,water,Willow,,11,Water delivered. A field worker can now tend the row.
+combined,River Bend,98,9,respond,Ivy,,23,Tend the watered row
+combined,River Bend,117,10,tended,Ivy,Willow,23,The row has been watered and tended.
+combined,River Bend,1103,11,request,,,,An open shrine needs three spare logs and two work units.
+combined,River Bend,1103,12,defer,,,,Shelter comes first. Keep the house crew available.
+combined,River Bend,1129,13,home,Robin,,203,Tree cut. Three logs can be collected.
+combined,River Bend,1143,14,bridge,Olive,,207,Bridge closed at pickup. Keep both logs and take the upper ford.
+combined,River Bend,1156,15,home,Olive,,207,Load delivered to the home.
+combined,River Bend,1171,16,stop,Lark,,213,A support slips. Five ticks of work are saved and the site closes.
+combined,River Bend,1171,17,wilt,,,220,A crop row needs water and a follow-up visit to the field.
+combined,River Bend,1177,18,safe,,,,The site is safe again. Seven ticks of frame work remain.
+combined,River Bend,1177,19,cover,Hazel,Lark,219,A new worker takes the unfinished frame.
+combined,River Bend,1179,20,reopen,,,,The crossing is clear. Later loads can use the short route.
+combined,River Bend,1182,21,respond,Robin,,220,Emergency delivery
+combined,River Bend,1194,22,home,Hazel,,219,The relief worker finished the remaining seven ticks.
+combined,River Bend,1204,23,water,Robin,,220,Water delivered. A field worker can now tend the row.
+combined,River Bend,1209,24,respond,Olive,,228,Tend the watered row
+combined,River Bend,1218,25,home,Willow,,226,Load delivered to the home.
+combined,River Bend,1218,26,lost,,,232,Tree 302 is off limits. The crew asks for clearance and takes other work.
+combined,River Bend,1228,27,tended,Olive,Robin,228,The row has been watered and tended.
+combined,River Bend,1278,28,permit,,,232,The supplier cleared tree 302. Request the cut again.
+combined,River Bend,1303,29,home,Ivy,,232,Tree cut. Three logs can be collected.
+combined,River Bend,1319,30,home,Ivy,,252,Load delivered to the home.
+combined,River Bend,1338,31,home,Olive,,256,Home work confirmed.
+combined,River Bend,1394,32,home,Maple,,262,Load delivered to the home.
+combined,River Bend,1425,33,home,Poppy,,267,Home work confirmed.
+combined,River Bend,1439,34,home,Poppy,,274,The home has six logs and all four units of work.
+combined,River Bend,1439,35,wilt,,,277,A crop row needs water and a follow-up visit to the field.
+combined,River Bend,1439,36,defer,,,,Save the crops before committing a crew to the shrine.
+combined,River Bend,1439,37,respond,Flint,,277,Emergency delivery
+combined,River Bend,1454,38,water,Flint,,277,Water delivered. A field worker can now tend the row.
+combined,River Bend,1454,39,respond,Jade,,282,Tend the watered row
+combined,River Bend,1472,40,tended,Jade,Flint,282,The row has been watered and tended.
+combined,River Bend,1472,41,spare,,,,Home and crops are secure. Three separate logs are available.
+combined,River Bend,1487,42,volunteer,Poppy,,287,Spare supplies for the shrine
+combined,River Bend,1508,43,shrine,Poppy,,287,Two spare logs unloaded.
+combined,River Bend,1527,44,volunteer,Olive,,297,Spare supplies for the shrine
+combined,River Bend,1556,45,shrine,Olive,,297,The third spare log arrived.
+combined,River Bend,1570,46,volunteer,Flint,,306,Spare supplies for the shrine
+combined,River Bend,1589,47,shrine,Flint,,306,Two posts fitted.
+combined,River Bend,1602,48,volunteer,Flint,,314,Spare supplies for the shrine
+combined,River Bend,1619,49,shrine,Flint,,314,The roof is in place. The stone clearing stays open.

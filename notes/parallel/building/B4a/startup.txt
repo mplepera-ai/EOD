@@ -1,0 +1,92 @@
+B4 and B4a generated identical default and Village Life logs. One copy of each follows.
+WorkerThreadPool: 9 threads, 2 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://performance/android_launcher.tscn remapped: res://performance/android_launcher.tscn
+Loading resource: res://performance/android_launcher.gd remapped: res://performance/android_launcher.gd
+Completed load for: 'res://performance/android_launcher.gd' remapped 'res://performance/android_launcher.gd' at thread -1
+Completed load for: 'res://performance/android_launcher.tscn' remapped 'res://performance/android_launcher.tscn' at thread -1
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+default: exit=0
+WorkerThreadPool: 9 threads, 2 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://preview/village_life.tscn remapped: res://preview/village_life.tscn
+Loading resource: res://preview/village_life.gd remapped: res://preview/village_life.gd
+Completed load for: 'res://preview/village_life.gd' remapped 'res://preview/village_life.gd' at thread -1
+Loading resource: res://presentation/world/world_root.tscn remapped: res://presentation/world/world_root.tscn
+Loading resource: res://presentation/world/world_root.gd remapped: res://presentation/world/world_root.gd
+Completed load for: 'res://presentation/world/world_root.gd' remapped 'res://presentation/world/world_root.gd' at thread -1
+Loading resource: res://presentation/world/first_miracle_island_shell.tscn remapped: res://presentation/world/first_miracle_island_shell.tscn
+Completed load for: 'res://presentation/world/first_miracle_island_shell.tscn' remapped 'res://presentation/world/first_miracle_island_shell.tscn' at thread -1
+Loading resource: res://presentation/entities/entity_visual_pool.gd remapped: res://presentation/entities/entity_visual_pool.gd
+Loading resource: res://presentation/entities/villager_proxy.tscn remapped: res://presentation/entities/villager_proxy.tscn
+Completed load for: 'res://presentation/entities/villager_proxy.tscn' remapped 'res://presentation/entities/villager_proxy.tscn' at thread -1
+Loading resource: res://presentation/entities/world_object_proxy.tscn remapped: res://presentation/entities/world_object_proxy.tscn
+Completed load for: 'res://presentation/entities/world_object_proxy.tscn' remapped 'res://presentation/entities/world_object_proxy.tscn' at thread -1
+Completed load for: 'res://presentation/entities/entity_visual_pool.gd' remapped 'res://presentation/entities/entity_visual_pool.gd' at thread -1
+Completed load for: 'res://presentation/world/world_root.tscn' remapped 'res://presentation/world/world_root.tscn' at thread -1
+Completed load for: 'res://preview/village_life.tscn' remapped 'res://preview/village_life.tscn' at thread -1
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+village: exit=0
+B4a worksite launches
+b4 680 frames, exit=0
+b4-late 680 frames, exit=0
+b4-partial 680 frames, exit=0
+b4-cancel 680 frames, exit=0
+b4-repair 680 frames, exit=0
+default 2040 frames, exit=0
+b1 440 frames, exit=0
+b2 1400 frames, exit=0
+no-timber 120 frames, exit=0
+five 2040 frames, exit=0
+paused 2040 frames, exit=0
+blocked 2040 frames, exit=0
+zero-need 120 frames, exit=0
+occupied-cell 120 frames, exit=0
+reserved-cell 120 frames, exit=0
+service-route 120 frames, exit=0
+closed-door 120 frames, exit=0
+no-access 120 frames, exit=0
+B4 and B4a village checks, both byte-identical to B4/village.txt
+2495ea991ca9a43aee99c7ba389e0138fb5e453ac938a6e4f1e8c431a4ae1d45  village-before.txt
+2495ea991ca9a43aee99c7ba389e0138fb5e453ac938a6e4f1e8c431a4ae1d45  village.txt
+OFFERS_OK 113 claims=32 homes={ 4: true, 16: true, 28: true, 40: true } delays=[0, 2, 1]
+LOGIC_OK 258
+1e-1b exit=0
+WHY_OK 127
+1e-2 exit=0
+OFFERS_OK 12 write
+12 write exit=0
+OFFERS_OK 12 read
+12 read exit=0
+OFFERS_OK 24 write
+24 write exit=0
+OFFERS_OK 24 read
+24 read exit=0
+OFFERS_OK 96 write
+96 write exit=0
+OFFERS_OK 96 read
+96 read exit=0

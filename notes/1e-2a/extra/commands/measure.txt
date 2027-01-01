@@ -1,0 +1,6 @@
+set -e
+for pair in "film 640x360" "small 640x360" "wide 960x432" "tablet 1024x768" "normal 1280x720" "offers 1280x720" "locks 832x468" "early 832x468" "late 832x468" "water 832x468" "double 832x468";do
+ read -r tag size <<< "$pair"
+ SIZE="$size" $A/probe "cal-$tag" "$PWD/notes/1e-2/inspect.gd" "$tag"
+done
+$A/probe cal-project "$PWD/notes/1e-2/inspect.gd" _ normal

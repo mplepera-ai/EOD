@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willow Bend · Echoes of Divinity</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:dark;--ink:#132425;--paper:#fff4df;--muted:#afc4bb;--line:#48625d;--a:#ffbe65;--b:#83dcca}
+body {margin:0;background:var(--ink);color:var(--paper);font:16px/1.4 system-ui,sans-serif}
+main {width:min(1280px,94vw,calc((100dvh - 205px) * 16 / 9));margin:20px auto}
+header,nav,footer,.switches {display:flex;gap:8px;align-items:center}
+header,footer {justify-content:space-between}
+header {align-items:flex-end;margin-bottom:16px}
+small {color:var(--muted);letter-spacing:.18em;font-weight:650;font-size:11px}
+h1 {font:normal 42px/1.1 Georgia,serif;margin:4px 0 0}
+button {cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--paper);border-radius:6px;font:600 14px system-ui;padding:.75em 1em}
+button:hover {background:#243c39}
+button[aria-pressed=true] {background:var(--paper);border-color:var(--paper);color:var(--ink)}
+button:focus-visible,figure:focus-within {outline:3px solid var(--b);outline-offset:4px}
+figure {position:relative;margin:auto;width:100%;aspect-ratio:16/9;overflow:hidden;isolation:isolate;--split:50%}
+figure.small {max-width:640px}
+img {position:absolute;bottom:0;width:100%;user-select:none;pointer-events:none}
+#left {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#handle {position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--paper);box-shadow:0 0 5px #0007;pointer-events:none}
+#handle::after {position:absolute;content:"‹  ›";font:700 22px/36px system-ui;color:var(--ink);width:42px;text-align:center;line-height:34px;left:1px;top:17%;transform:translate(-50%,-50%);background:var(--paper);border-radius:22px;box-shadow:0 1px 6px #0004}
+input {position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:none}
+footer {margin-top:14px;gap:16px}
+p {color:var(--muted);font-size:13px;margin:0;text-align:right}
+#a {color:var(--a)} #b {color:var(--b)}
+#a[aria-pressed=true] {background:var(--a);color:var(--ink)}
+#b[aria-pressed=true] {background:var(--b);color:var(--ink)}
+@media(max-width:900px),(max-height:610px) {
+ main {width:94vw} header,footer {align-items:flex-start;flex-direction:column;gap:14px}
+ h1 {font-size:34px} button {font-size:13px;padding:10px} p {text-align:left}
+ nav,.switches {width:100%} button {flex:auto;min-height:44px}
+}
+</style>
+<main>
+<header>
+<div><small>ECHOES OF DIVINITY &nbsp; / &nbsp; G1</small><h1>Willow Bend</h1></div>
+<nav aria-label="Camera">
+<button aria-pressed="true">Play view</button>
+<button aria-pressed="false">Close view</button>
+<button aria-pressed="false">640 × 360</button>
+</nav>
+</header>
+<figure aria-label="Two treatments of the same grove">
+<img id="right" alt="Painted landscape with softer foliage and thatched roofs">
+<img id="left" alt="Warm miniature with faceted trees and red shingles">
+<div id="handle"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Percentage of handcrafted miniature visible">
+</figure>
+<footer>
+<div class="switches">
+<button id="a" aria-pressed="false">A · Miniature</button>
+<button id="both" aria-pressed="true">Split</button>
+<button id="b" aria-pressed="false">B · Landscape</button>
+</div>
+<p>Drag across the grove to compare. Use the arrow keys for finer adjustments.</p>
+</footer>
+</main>
+<script>
+const shots = [
+  ["A-play.png","B-play.png"],
+  ["A-close.png","B-close.png"],
+  ["A-play-360.png","B-play-360.png"]
+];
+const frame = document.querySelector('figure');
+const slider = document.querySelector('input');
+const controls = document.querySelectorAll('.switches button');
+const cameras = document.querySelectorAll('nav button');
+function show(index) {
+  document.querySelector('#left').src = shots[index][0];
+  document.querySelector('#right').src = shots[index][1];
+  frame.classList.toggle('small', index===2);
+  cameras.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+}
+function reveal(percent) {
+  slider.value = percent;
+  frame.style.setProperty('--split',slider.value+'%');
+  document.querySelector('#handle').hidden = percent===0 || percent===100;
+  const active = percent===100 ? 0 : percent===0 ? 2 : 1;
+  controls.forEach((button,i)=>button.setAttribute('aria-pressed',i===active));
+}
+cameras.forEach((button,i)=>button.onclick=()=>show(i));
+controls.forEach((button,i)=>button.onclick=()=>reveal(100-i*50));
+slider.oninput=()=>reveal(slider.valueAsNumber);
+show(0);
+</script>
+</html>

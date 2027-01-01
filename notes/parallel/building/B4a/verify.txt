@@ -1,0 +1,82 @@
+Branch prototype/resources-construction
+## prototype/resources-construction...origin/prototype/resources-construction
+f4ff93549fee8f40b0959ac3173e25bae7d7870f
+f4ff93549fee8f40b0959ac3173e25bae7d7870f
+b040932f254cc71837b5727a2545d2b0f24652a3
+41407df64422dfa91e1969985013f86997db2180
+7e74ee336460193df7dd84461250bb95e972b1e1
+7156d5c8ac0216bc169156a94a5b321b247c61db
+1527d5742a5d2b94761619826c233612c98bac5c
+ancestry, code tree, scope and input OK
+4.7.2.stable.official.ed1daf0bf
+8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e
+game/prototypes/eod_build/building_land.gd: OK
+game/prototypes/eod_build/building_plans.gd: OK
+game/prototypes/eod_build/building_probe.gd: OK
+game/prototypes/eod_build/building_run.gd: OK
+game/prototypes/eod_build/building_supply.gd: OK
+game/prototypes/eod_build/building_tasks.gd: OK
+game/prototypes/eod_build/building_workers.gd: OK
+game/prototypes/eod_build/clearing.gd: OK
+game/prototypes/eod_build/cottage.gd: OK
+game/prototypes/eod_build/cottage_plot.gd: OK
+game/prototypes/eod_build/cottage_probe.gd: OK
+game/prototypes/eod_build/cottage_run.gd: OK
+game/prototypes/eod_build/cottage_workers.gd: OK
+game/prototypes/eod_build/first-home.json: OK
+game/prototypes/eod_build/receipt_strip.gd: OK
+game/prototypes/eod_build/scripted_workers.gd: OK
+game/prototypes/eod_build/stockpile.gd: OK
+game/prototypes/eod_build/stone-pad.json: OK
+game/prototypes/eod_build/supply_probe.gd: OK
+game/prototypes/eod_build/supply_route.gd: OK
+game/prototypes/eod_build/supply_run.gd: OK
+game/prototypes/eod_build/supply_workers.gd: OK
+game/prototypes/eod_build/test_building.gd: OK
+game/prototypes/eod_build/test_cottage.gd: OK
+game/prototypes/eod_build/test_supply.gd: OK
+game/prototypes/eod_build/test_timber.gd: OK
+game/prototypes/eod_build/timber_run.gd: OK
+game/prototypes/eod_build/worksite.gd: OK
+game/prototypes/eod_build/worksite.tscn: OK
+game/prototypes/eod_build/yard_art.gd: OK
+game/prototypes/eod_build/yard_playback.gd: OK
+game/prototypes/eod_build/yard_strip.gd: OK
+notes/parallel/building/B4/README.md: OK
+notes/parallel/building/B4/audit.txt: OK
+notes/parallel/building/B4/award.png: OK
+notes/parallel/building/B4/b3-suite.txt: OK
+notes/parallel/building/B4/b4-suite.txt: OK
+notes/parallel/building/B4/boundaries.md: OK
+notes/parallel/building/B4/boundaries.txt: OK
+notes/parallel/building/B4/cancel.jsonl: OK
+notes/parallel/building/B4/cancel.png: OK
+notes/parallel/building/B4/capture.txt: OK
+notes/parallel/building/B4/cottage.png: OK
+notes/parallel/building/B4/damage.png: OK
+notes/parallel/building/B4/development.txt: OK
+notes/parallel/building/B4/inspection.txt: OK
+notes/parallel/building/B4/labor.csv: OK
+notes/parallel/building/B4/late.jsonl: OK
+notes/parallel/building/B4/ledger.png: OK
+notes/parallel/building/B4/materials.csv: OK
+notes/parallel/building/B4/partial.jsonl: OK
+notes/parallel/building/B4/partial.png: OK
+notes/parallel/building/B4/reload.txt: OK
+notes/parallel/building/B4/repair.jsonl: OK
+notes/parallel/building/B4/repair.png: OK
+notes/parallel/building/B4/reproduce.md: OK
+notes/parallel/building/B4/restart.json: OK
+notes/parallel/building/B4/review.md: OK
+notes/parallel/building/B4/salvage.png: OK
+notes/parallel/building/B4/shared-timber.mp4: OK
+notes/parallel/building/B4/shed.png: OK
+notes/parallel/building/B4/shortage.png: OK
+notes/parallel/building/B4/six.jsonl: OK
+notes/parallel/building/B4/staged.png: OK
+notes/parallel/building/B4/startup.txt: OK
+notes/parallel/building/B4/test-building.txt: OK
+notes/parallel/building/B4/test-timber-only.txt: OK
+notes/parallel/building/B4/verify-b3.txt: OK
+notes/parallel/building/B4/village.txt: OK
+notes/parallel/building/HANDOFF.md: OK

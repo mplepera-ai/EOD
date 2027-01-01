@@ -1,0 +1,8 @@
+case,ticks,events,permissions,refusals,receipts,strokes,delivered,blocked_ticks,min_gap_cm,early_work,unreceipted_stock_changes
+supply,72,38,6,0,12,8,6,0,100,0,0
+last_log,74,46,8,1,12,8,6,0,100,0,0
+meal,94,47,8,0,14,8,6,0,100,0,0
+rest,75,41,6,0,13,8,6,0,100,0,0
+shortage,42,21,3,1,6,4,3,0,100,0,0
+blocked,76,40,6,0,12,8,6,4,100,0,0
+relief,76,44,7,0,13,8,6,0,100,0,0

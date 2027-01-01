@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B-SCRIPT-01 tick=17 cargo=["301-3", "302-1"] explicit=finish_carry next={ "revision": 17, "kind": "cancel", "site": 501, "worker": 202 }
+REFUSED { "revision": 17, "kind": "cancel", "site": 501, "worker": 202 } reason=finish_carry
+FAIL policy repeated unchanged=true digest=75f90363f3a97750edcdc1b39841b639bb194c2c7e6b3e723e858291510d7dfd
+FAIL receipt 18 delivers both pieces
+FAIL diverted worker finishes the home
+B-SCRIPT-01 delivered=false stopped=false tick=17 shelter=0 digest=75f90363f3a97750edcdc1b39841b639bb194c2c7e6b3e723e858291510d7dfd
+B-SCRIPT-01 tick=17 cargo=["301-3", "302-1"] explicit=finish_carry next={ "revision": 17, "kind": "cancel", "site": 501, "worker": 202 }
+REFUSED { "revision": 17, "kind": "cancel", "site": 501, "worker": 202 } reason=finish_carry
+FAIL policy repeated unchanged=true digest=75f90363f3a97750edcdc1b39841b639bb194c2c7e6b3e723e858291510d7dfd
+FAIL receipt 18 delivers both pieces
+FAIL diverted worker finishes the home
+B-SCRIPT-01 delivered=false stopped=false tick=17 shelter=0 digest=75f90363f3a97750edcdc1b39841b639bb194c2c7e6b3e723e858291510d7dfd
+B4a checks=116 failures=6
+exit=1

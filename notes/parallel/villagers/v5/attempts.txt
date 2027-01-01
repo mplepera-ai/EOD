@@ -1,0 +1,31 @@
+V5 development and controls
+Tested code 19d94fece295d2b8470a777f132fb940a70c0191
+
+The first independent visit audit flagged Quiet, East Orchard at the 1,800
+cutoff. Linden and Thyme had booked a visit from 1,796 through 1,810. The
+audit counted the booking as a finished visit while the scheduler had
+correctly withheld credit. The audit now checks matching reservations for
+both people but compares only finished visits with the contact history.
+
+The initial premature-shrine control moved its posting time from 452 to
+423. The queue check caught the resulting unexplained time before the
+supply check could identify the reason for the invalid start. The audit
+now checks the supply sequence before the wait intervals. A separate
+mutation at 221 checks missing wait evidence. All six single-fault controls
+must match both the reason and the first observable tick in controls.csv.
+
+The first movie script used the older day viewer's cursor field. Corrected
+it to check the V5 playhead before running the final capture. The complete
+740-frame recording passed playback assertions and a full decode.
+
+The pilot, rehearsal and final runs are separate. Only the tested revision
+supplies the published probe, audit, comparison, controls, video and logs.
+The raw full trace and generated reports matched the pre-push run. The
+second fresh process deliberately reversed all incoming work bids and
+produced identical results.
+
+No unexpected failure was observed in the final V5 scenarios. No owner
+acceptance, live supplier, shared-path navigation, persistence or clearing
+approval is implied. The inherited launcher failure remains in P1A3. It
+compares the main scene setting, outside simulated time. All PASS, FAIL,
+SUMMARY and EXIT lines matched V4.

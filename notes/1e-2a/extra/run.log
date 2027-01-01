@@ -1,0 +1,232 @@
+Preparing worktree (detached HEAD 76e07b0)
+Updating files:  74% (1935/2581)Updating files:  75% (1936/2581)Updating files:  76% (1962/2581)Updating files:  77% (1988/2581)Updating files:  78% (2014/2581)Updating files:  79% (2039/2581)Updating files:  80% (2065/2581)Updating files:  81% (2091/2581)Updating files:  82% (2117/2581)Updating files:  83% (2143/2581)Updating files:  84% (2169/2581)Updating files:  85% (2194/2581)Updating files:  86% (2220/2581)Updating files:  87% (2246/2581)Updating files:  88% (2272/2581)Updating files:  89% (2298/2581)Updating files:  90% (2323/2581)Updating files:  91% (2349/2581)Updating files:  92% (2375/2581)Updating files:  93% (2401/2581)Updating files:  94% (2427/2581)Updating files:  95% (2452/2581)Updating files:  96% (2478/2581)Updating files:  97% (2504/2581)Updating files:  98% (2530/2581)Updating files:  99% (2556/2581)Updating files: 100% (2581/2581)Updating files: 100% (2581/2581), done.
+HEAD is now at 76e07b0 Retain independent parent and candidate regression transcripts and launch checks
+smoke exit 0
+smoke-port exit 0
+before-sacred_focus-Fast exit 0
+before-sacred_focus-Pause exit 0
+before-touch_discovery-Fast exit 0
+before-touch_discovery-Pause exit 0
+final-sacred_focus-Fast exit 0
+final-sacred_focus-Pause exit 0
+final-touch_discovery-Fast exit 0
+final-touch_discovery-Pause exit 0
+reference exit 0
+clock exit 0
+edges exit 0
+profiles exit 0
+actions exit 0
+normal exit 0
+normal-restart exit 0
+small exit 0
+tablet exit 0
+wide exit 0
+orbit exit 0
+quiet exit 0
+reduced exit 0
+grow exit 0
+silence exit 0
+late exit 0
+checkpoints exit 0
+meaning exit 0
+paired exit 0
+inherited-worker exit 0
+shutdown exit 0
+fast exit 0
+desktop exit 0
+actions DISCOVERY_OK actions checks=14082
+normal DISCOVERY_OK normal checks=3039
+normal-restart DISCOVERY_OK restart checks=896
+small DISCOVERY_OK small checks=4287
+tablet DISCOVERY_OK tablet checks=3210
+wide DISCOVERY_OK wide checks=3850
+orbit DISCOVERY_OK orbit checks=3291
+quiet DISCOVERY_OK quiet checks=2832
+reduced DISCOVERY_OK reduced checks=2831
+grow DISCOVERY_OK grow checks=3038
+silence DISCOVERY_OK silence checks=225
+late DISCOVERY_OK late checks=2994
+fast 108 ticks, 118 draws, 27.434638s, worst gap 629365us, 2 gaps >=500ms, 0 catch-up frames, peak queue 0.985427s, stop debt 1.802735s
+desktop 1800 ticks, 12333 draws, 1800.229006s, worst gap 617858us, 4 gaps >=500ms, 0 catch-up frames, peak queue 0.999958s, stop debt 0.280506s
+VIEW_ROUTES_OK
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence 7 parent hashes and 6 continuation pairs matched
+parent D1_OK 1367 focused, 5177 history, known launcher only
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence 7 parent hashes and 6 continuation pairs matched
+port D1_OK 1367 focused, 5179 history, known launcher only
+restart-1c1 4 identical
+restart-1c2 5 identical
+restart-1d1 5 identical
+restart-1d2 5 identical
+restart-1d3 6 identical
+INHERITED_OK
+PORT_VERIFIED
+smoke exit 0
+smoke-port exit 0
+before-sacred_focus-Fast exit 0
+before-sacred_focus-Pause exit 0
+before-touch_discovery-Fast exit 0
+before-touch_discovery-Pause exit 0
+final-sacred_focus-Fast exit 0
+final-sacred_focus-Pause exit 0
+final-touch_discovery-Fast exit 0
+final-touch_discovery-Pause exit 0
+reference exit 0
+clock exit 0
+edges exit 0
+profiles exit 0
+actions exit 0
+normal exit 0
+normal-restart exit 0
+small exit 0
+tablet exit 0
+wide exit 0
+orbit exit 0
+quiet exit 0
+reduced exit 0
+grow exit 0
+silence exit 0
+late exit 0
+checkpoints exit 0
+meaning exit 0
+paired exit 0
+inherited-worker exit 0
+shutdown exit 0
+fast exit 0
+desktop exit 0
+actions DISCOVERY_OK actions checks=14082
+normal DISCOVERY_OK normal checks=3039
+normal-restart DISCOVERY_OK restart checks=896
+small DISCOVERY_OK small checks=4287
+tablet DISCOVERY_OK tablet checks=3210
+wide DISCOVERY_OK wide checks=3850
+orbit DISCOVERY_OK orbit checks=3291
+quiet DISCOVERY_OK quiet checks=2832
+reduced DISCOVERY_OK reduced checks=2831
+grow DISCOVERY_OK grow checks=3038
+silence DISCOVERY_OK silence checks=225
+late DISCOVERY_OK late checks=2994
+fast 108 ticks, 182 draws, 27.240429s, worst gap 319043us, 0 gaps >=500ms, 0 catch-up frames, peak queue 0.998714s, stop debt 1.003106s
+desktop 1800 ticks, 11292 draws, 1800.364751s, worst gap 813035us, 27 gaps >=500ms, 0 catch-up frames, peak queue 0.999953s, stop debt 0.351651s
+VIEW_ROUTES_OK
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence 7 parent hashes and 6 continuation pairs matched
+parent D1_OK 1367 focused, 5177 history, known launcher only
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence 7 parent hashes and 6 continuation pairs matched
+port D1_OK 1367 focused, 5179 history, known launcher only
+restart-1c1 4 identical
+restart-1c2 5 identical
+restart-1d1 5 identical
+restart-1d2 5 identical
+restart-1d3 6 identical
+INHERITED_OK
+PORT_VERIFIED
+activity exit 0
+activity-village exit 0
+first-final exit 0
+logic2 exit 0
+regular exit 0
+stripped exit 0
+parent-rain exit 0
+village-rain exit 0
+rain-inspect-Fast exit 0
+rain-inspect-1x exit 0
+rain-plain-Fast exit 0
+rain-write exit 0
+rain-read exit 0
+rain-limit exit 0
+parent-silence exit 0
+village-silence exit 0
+silence-inspect-Fast exit 0
+silence-inspect-1x exit 0
+silence-plain-Fast exit 0
+silence-write exit 0
+silence-read exit 0
+silence-limit exit 0
+village-repeat exit 0
+render-normal exit 0
+render-small exit 0
+render-tablet exit 0
+render-interrupt exit 0
+render-power exit 0
+render-actions exit 0
+close exit 0
+life-desktop exit 0
+life-fast exit 0
+after exit 0
+prior exit 0
+parent-silence [(9.2292, 8.3542, 25), (8.0625, 7.125, 17), (8.2958, 7.2521, 12), (8.2958, 7.2917, 25), (9.1875, 8.3125, 23)]
+parent-rain [(10.9583, 10.0208, 27), (9.2292, 8.3229, 22), (9.5687, 8.5188, 14), (9.5708, 8.5667, 27), (10.875, 9.9375, 24)]
+village-silence moving segments / distinct 25012 1240
+village-silence [(62.0, 58.7292, 40), (59.0052, 53.9792, 40), (59.6562, 54.5833, 40), (59.6389, 54.6986, 40), (61.6458, 58.375, 40)]
+village-rain moving segments / distinct 25566 1290
+village-rain [(62.4792, 59.25, 40), (59.1146, 54.0521, 40), (60.7167, 55.6229, 40), (60.4069, 55.4458, 40), (62.0833, 58.8542, 40)]
+village-repeat moving segments / distinct 24964 1244
+village-repeat [(61.9375, 58.5833, 40), (58.4115, 53.3542, 40), (59.5458, 54.4062, 40), (59.4028, 54.4042, 40), (61.5417, 58.1875, 40)]
+rain three matched view runs, 13 exact restorations and continuations SAVE 1800 14736911 508831 LIMIT_OK 2160 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. continued=2172
+life-desktop committed 1800 draws 12667 last commit us 1800173399 elapsed us 1800325728 admitted us 1800085034 stop ['1800315978', '0.315978', 'active_us=1800315978', 'paused_us=1468881'] worst gap us 724984 gaps >=500 ms 3 max pending 0.999976
+silence three matched view runs, 13 exact restorations and continuations SAVE 1800 14314431 486043 LIMIT_OK 2160 History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. continued=2172
+life-fast committed 108 draws 150 last commit us 27099328 elapsed us 27309211 admitted us 108071965 stop ['109291277', '1.291277', 'active_us=27351200', 'paused_us=2518606'] worst gap us 374723 gaps >=500 ms 0 max pending 0.997721
+FIRST_OK 122
+LOGIC_OK 258
+VILLAGE_VERIFIED
+No errors detected in compressed data of /workspace/e2a-qa/suite.MXAXPD/fresh/play.zip.
+WHY_OK 127
+FIT_OK 439531 pages 2481
+NAV_OK 9153
+Offers 12/24/96, 15 pages + missing and incomplete traces before and after reload, ranking isolation
+Two casts without construction through 1800 on parent and candidate
+base silence no offer / one / multiple [1404, 4060, 0]
+revised silence no offer / one / multiple [1404, 4060, 0]
+silence saved 2123 16722827 refused 2124 16804223 backup preserved, continued 2136 7d664a87566a80ab541cc6ac8ee8aed7f506e27e94823751cb9267b6e8787215
+base rain no offer / one / multiple [1396, 4113, 1]
+revised rain no offer / one / multiple [1396, 4113, 1]
+rain saved 2063 16757927 refused 2064 16841730 backup preserved, continued 2076 e7056bac4736ff505c9117568c0568fd77e3ad78f981c1404605bc0596a89646
+focus saved 4223 16774119 refused 4224 16827571 backup preserved, continued 4236 cccd78b4431431a1bdd4898cd230500979250dd448aa79bc9d6b77813d67db8b
+rain parent and 4 variants match at [0, 7, 20, 24, 28, 34, 56, 108, 109, 110, 111, 300, 600, 1800] decoded endpoint 14736911
+desktop draws 11687 commit 1800 last commit us 1800186852 draw us 1800340555 credit us 1800090288 max pending 0.999978 deadline ['11686', '1800078950', '1799', '0.954568'] stop ['1800349410', '0.34941', 'active_us=1800349410', 'paused_us=1697223']
+closed n 10032 p50/p95/max us 141345 235064 686296 >=500ms 6 >=1s 0
+open n 1655 p50/p95/max us 139499 221663 464321 >=500ms 0 >=1s 0
+input incl checks n 30 p50/p95/max us 8652 101682 131378 >=500ms 0 >=1s 0
+to next draw n 30 p50/p95/max us 148340 253031 277915 >=500ms 0 >=1s 0
+silence parent and 4 variants match at [0, 7, 20, 24, 28, 34, 56, 108, 109, 110, 111, 300, 600, 1800] decoded endpoint 14314431
+fast draws 142 commit 108 last commit us 27225520 draw us 27376111 credit us 108463493 max pending 0.995045 deadline ['141', '27103826', '107', '0.834153'] stop ['109549733', '1.549733', 'active_us=27414182', 'paused_us=2014961']
+closed n 49 p50/p95/max us 172797 234083 272285 >=500ms 0 >=1s 0
+open n 93 p50/p95/max us 201237 288621 354931 >=500ms 0 >=1s 0
+input incl checks n 18 p50/p95/max us 4009 10251 10251 >=500ms 0 >=1s 0
+to next draw n 18 p50/p95/max us 189561 348527 348527 >=500ms 0 >=1s 0
+package draws 170 commit 108 last commit us 27154260 draw us 27305098 credit us 108407997 max pending 0.995521 deadline ['169', '27088646', '107', '0.898877'] stop ['109266893', '1.266893', 'active_us=27340949', 'paused_us=1831911']
+closed n 54 p50/p95/max us 161685 214169 233497 >=500ms 0 >=1s 0
+open n 116 p50/p95/max us 158363 212123 267940 >=500ms 0 >=1s 0
+input incl checks n 18 p50/p95/max us 4106 7823 7823 >=500ms 0 >=1s 0
+to next draw n 18 p50/p95/max us 151175 211244 211244 >=500ms 0 >=1s 0
+Extracted ZIP startup, normal and rendered offers match
+Uncut captures 356 frames, 89.0 seconds
+Viewport tours and endpoints verified
+D1 recovery, rollback, forgeries, readback, clock, faults and storage verified
+inherited PORT_VERIFIED
+candidate PORT_VERIFIED
+FAST_CONTROLS_OK accepted=8 refused=48 live=3 FAST_CONTROLS_OK accepted=8 refused=48 live=3
+FAST_CONTROLS_OK accepted=5 refused=45 live=0
+VILLAGE_VERIFIED 258, 26 checkpoint pairs, continuation and size parity
+WHY_VERIFIED
+ACCEPT intact copies
+REJECT missing refused write exit 1 boundary
+REJECT different restored state exit 1 continuation
+REJECT missing terminal exit 1 revised-focus-write
+REJECT historical denial exit 1 (24, 'PAGE')
+REJECT wrong fit count exit 1 fit
+REJECT duplicate exit exit 1 proof
+REJECT engine warning exit 1 navigation
+ACCEPT restored copies
+CONTROLS_OK accepted=2 refused=7

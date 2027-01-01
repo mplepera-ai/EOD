@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+M1_HAND detached transfer fixture | first-home + one previously harvested log
+M1_GRID 120 cells | accepted=88 refused=32
+M1_HAND checks=353 failures=0
+exit=0

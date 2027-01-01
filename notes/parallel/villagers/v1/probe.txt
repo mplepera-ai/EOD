@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CLEAR actual carrier path after Move 6078.7959068579 cm
+MOVE 66 accepted (-1300,0), guarded ford refused, clear lip and table corner verified
+FIXTURE simultaneous release 1, blocked 3..5 at (137, 0), resumed 6, arrival 12, home 21
+FIXTURE interruption at 2, no arrival, home 3, corner interpolation verified
+MATCH quiet [1, 32] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH quiet [1, 144] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH quiet [4, 32] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+MATCH quiet [4, 144] {"authority":"6452842b23863857ea928eb651d2aab154de388f97d0a258e4b9dd6c2fcef1ef","motion":"a819a6a48323108babccb27f9abb9eafda6e9e93150000059680cb2c172ce8ee","reservations":"f6c019f4fccee1ba6807629584cd79a6002adaeefc27a8fac5280e1b11b6b768","rng":"f18409e7c14d848c2acd6530fa45c89c26f70ba2a3b261f91fe449fae5a9aea5","through":156}
+CLEAN quiet snapshot, RNG and ordered ledger match
+MATCH rain [1, 32] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+MATCH rain [1, 144] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+MATCH rain [4, 32] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+MATCH rain [4, 144] {"authority":"5481157182518990a35e74dd839784550daa9130c5d77ab9561bf5a77e9b9317","motion":"02173702b7415b0237ef0968b7666aa19e494180cc3a4663758631dd2e16dfca","reservations":"b5ed7da628ec592730a0412e96ea1f0473bccc6c880174078796aa803ddf2e95","rng":"eece83688adc6c9d354e591dda06bc9a22db355762fdffeeecd679e5f68775a9","through":170}
+CLEAN rain snapshot, RNG and ordered ledger match
+V1_PROBE_OK

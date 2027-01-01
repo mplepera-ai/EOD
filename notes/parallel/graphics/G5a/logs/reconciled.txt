@@ -1,0 +1,33 @@
+G5a pre-publication reference comparison after reviewing the Foundation change.
+Historical reference checker still reports drift. Scope limited to graphics.
+main c2b8cde81c5af8ab3cbfb8c7553b5f61913314e3
+develop 7156d5c8ac0216bc169156a94a5b321b247c61db
+docs/1b-gameplay-prompts 1527d5742a5d2b94761619826c233612c98bac5c
+fix/1e2a-villager-explanations 340fc72723a1998ed83f7101782ff086976d102b
+prototype/visual-upgrade a6b572268b086b66fc91b65cf66ed0f44bd17e63
+prototype/living-village-ai 6aac170f87b72d141ebd61ed99a39e4f45848502
+prototype/resources-construction adecbcff1a30cb2ae6173cb767bed275b6385053
+design/divine-economy d42823504fb9f0737d4942b4e7d57dc3818b40cd
+prototype/divine-powers e1e153f2490752aff02026a1befeeaa60ff80b59
+audit/parallel-2026-12-30 6c11be6833adac03f60130ecb3b6d6d1881c86c5
+Foundation changes since 36ddb053698e93b224ce7e014f23e75e3357449f
+340fc72723a1998ed83f7101782ff086976d102b Record targeted IV verification and update the reviewed game pin
+f7600d3dd3d25ce100b10fa9632949a0543f7e28 Guard notebook evidence and reject misattributed or incomplete verification records (IV-01–04)
+game/presentation/read_models/village_book.gd
+notes/1e-2a/Claude_Audit.md
+notes/1e-2a/README.md
+notes/1e-2a/SHA256SUMS
+notes/1e-2a/anchors.gd
+notes/1e-2a/challenge.py
+notes/1e-2a/defensive.gd
+notes/1e-2a/probes.sh
+notes/1e-2a/review.py
+Reviewed source, game tree and shared ancestor
+fix/1e2a-villager-explanations f7600d3dd3d25ce100b10fa9632949a0543f7e28 fd10bb8486f052cfbd3868e63f1f4c4b68dea23f 7156d5c8ac0216bc169156a94a5b321b247c61db
+prototype/visual-upgrade 0794958f06a615293008110e5837a96c6fb299c3 402f0d247cf4e78d6c73323fbbe8b9a004eb45d4 7156d5c8ac0216bc169156a94a5b321b247c61db
+prototype/living-village-ai 8b9e45a1afb458a4ffd258de5107d405a62a8873 0fcd8b6d21414ca137561323063c0f2b67d8f52f 7156d5c8ac0216bc169156a94a5b321b247c61db
+prototype/resources-construction d052bbf554dd19ab0c156d2d9ced28a2f634bcc3 229c8b3d2526bfe704450617fa1a278fdd9d18b2 7156d5c8ac0216bc169156a94a5b321b247c61db
+design/divine-economy a096ef1ab613e94ee4a60a845a3d7e40ac93c35c ece162075f7c2b0af82dd29674770b2ef3a06f54 7156d5c8ac0216bc169156a94a5b321b247c61db
+prototype/divine-powers bada627b9533d1f4f20b3b61cf4ee6c88fbffaa8 54226ac28d74bec5c977d65a7b571aa241058633 7156d5c8ac0216bc169156a94a5b321b247c61db
+All five fixture copies match f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff
+No graphics input overlap. No sibling code was imported or tested with G5a.

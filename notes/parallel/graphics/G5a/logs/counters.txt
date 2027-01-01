@@ -1,0 +1,5 @@
+compact-720.csv 480 records match Revision including pass, index, zoom, draws, primitives and materials
+previous-360.csv 480 records match Revision including pass, index, zoom, draws, primitives and materials
+previous-720.csv 480 records match Revision including pass, index, zoom, draws, primitives and materials
+revised-360.csv 480 records match Revision including pass, index, zoom, draws, primitives and materials
+revised-720.csv 480 records match Revision including pass, index, zoom, draws, primitives and materials

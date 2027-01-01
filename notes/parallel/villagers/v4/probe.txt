@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+VISIT_GUARDS_OK either participant, both thresholds, future pulse, off shift, helping, immediate repeat
+DAY quiet West Ridge through 1800 home 319 delivered water 38 work 325 visits 39
+DAY quiet East Orchard through 1800 home 695 delivered water 38 work 329 visits 42
+DAY quiet South Meadow through 1800 home 1008 delivered water 38 work 332 visits 45
+DAY quiet River Bend through 1800 home 1338 delivered water 38 work 332 visits 40
+DAY rain West Ridge through 1800 home 297 delivered water 28 work 316 visits 39
+DAY rain East Orchard through 1800 home 672 delivered water 28 work 318 visits 45
+DAY rain South Meadow through 1800 home 1069 delivered water 27 work 322 visits 41
+DAY rain River Bend through 1800 home 1342 delivered water 27 work 322 visits 43
+DAYS_OK two routes, four households, 40 villagers, source state intact

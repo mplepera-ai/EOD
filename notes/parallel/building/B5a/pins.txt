@@ -1,0 +1,41 @@
+mplepera-ai/EOD  prototype/resources-construction  draft #18
+develop 7156d5c8ac0216bc169156a94a5b321b247c61db
+docs/1b-gameplay-prompts 1527d5742a5d2b94761619826c233612c98bac5c
+design/divine-economy d42823504fb9f0737d4942b4e7d57dc3818b40cd
+commit 2711ebe0c07b4e90a15041ac6c41fb99f15d7856
+parent b25a82bcaa8c89303bd5f9fcc4f017ee325c9e66
+root 304a1fd3059da0dcc45ad9e9b68fe5e8da416432
+docs(build): hand off B4a withdrawal and carrying checks for independent verification
+game 5827b4e2a4788a9e40f610aeedd25cb4c8ad7d03
+prototype dbb68e1acb93b6705616a386cd7355a75b2f11fd
+commit 70506c83c8c6b0232002a381bc871cddda9b4ad5
+parent 2711ebe0c07b4e90a15041ac6c41fb99f15d7856
+root e271626f7fe6eb7df6963370f5cfd57625de21be
+feat(build): put a volunteer-built temple and housing first through the B4 work system (B5)
+game 051e61562d73709bd50c9e4ef823df832d60eb2d
+prototype 08b23349e78015f5ba2b5e4ed011b108d5666ddd
+commit 207a43f6226d5f2e9fb63720731d258ec6379e28
+parent 70506c83c8c6b0232002a381bc871cddda9b4ad5
+root c9ae91e61f34354f77d5493e6384d2636a27530a
+docs(build): hand off B5 temple histories, visual comparison and restart proofs
+game 051e61562d73709bd50c9e4ef823df832d60eb2d
+prototype 08b23349e78015f5ba2b5e4ed011b108d5666ddd
+commit 5f3b93022d7ec51ac2af7f85bf026403a355d325
+parent 207a43f6226d5f2e9fb63720731d258ec6379e28
+root 3b4539d725841f402588cbc1b825e71a6572f704
+fix(build): handle one tap, record paid labor and show the next construction step (B5a)
+game 229c8b3d2526bfe704450617fa1a278fdd9d18b2
+prototype 22b6e2b43ed0df88cd14f0d6af7cf65947c945a1
+commit d052bbf554dd19ab0c156d2d9ced28a2f634bcc3
+parent 207a43f6226d5f2e9fb63720731d258ec6379e28
+root 3b4539d725841f402588cbc1b825e71a6572f704
+fix(build): handle one tap, record paid labor and show the next construction step (B5a)
+game 229c8b3d2526bfe704450617fa1a278fdd9d18b2
+prototype 22b6e2b43ed0df88cd14f0d6af7cf65947c945a1
+Godot 4.7.2.stable.official.ed1daf0bf with assertions
+binary SHA256 8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e
+Python 3.12.16
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+OS Debian GNU/Linux 13 (trixie) x86_64
+Vulkan Mobile on X11, Xvfb, Mesa llvmpipe. Synthetic input. Disposable XDG profiles.
+seed 104, eod.b5.detached.v1

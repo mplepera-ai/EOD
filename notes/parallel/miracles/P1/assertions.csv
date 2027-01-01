@@ -1,0 +1,3 @@
+file,original_line,classification,original_statement
+game/prototypes/eod_miracles/grove/grove_fixture.gd,220,Conservation diagnostic,assert(balanced())
+game/prototypes/eod_miracles/hand_fixture.gd,78,Conservation diagnostic,assert(conserved())

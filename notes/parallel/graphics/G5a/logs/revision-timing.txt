@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Traversal 0 pass 1 done
+Traversal 0 pass 2 done
+Traversal 1 pass 1 done
+Traversal 1 pass 2 done
+G4_CAPTURE_OK profile (640, 360) frames=480
+timing.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    43.05    74.30   127.72   384.42    39-46   105500-109780      6
+wide     2 120    41.13    56.62    89.88    94.13    39-46   105500-109780      6
+wide  both 240    41.96    66.59   124.11   384.42    39-46   105500-109780      6
+repeat counter differences 0
+close    1 120    29.50    44.48    52.49    53.51    29-41     54895-89597      6
+close    2 120    26.93    37.40    40.84    48.48    29-41     54895-89597      6
+close both 240    28.15    39.00    48.48    53.51    29-41     54895-89597      6
+repeat counter differences 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Traversal 0 pass 1 done
+Traversal 0 pass 2 done
+Traversal 1 pass 1 done
+Traversal 1 pass 2 done
+G4_CAPTURE_OK profile (640, 360) frames=480
+timing.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    39.73    49.78    96.18   105.37    39-46   134763-140933      6
+wide     2 120    40.18    51.50    84.88    91.09    39-46   134763-140933      6
+wide  both 240    39.87    50.83    91.09   105.37    39-46   134763-140933      6
+repeat counter differences 0
+close    1 120    22.93    31.40    35.32    38.14    29-41     70774-96909      6
+close    2 120    24.14    33.30    37.40    37.86    29-41     70774-96909      6
+close both 240    23.47    31.62    37.40    38.14    29-41     70774-96909      6
+repeat counter differences 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Traversal 0 pass 1 done
+Traversal 0 pass 2 done
+Traversal 1 pass 1 done
+Traversal 1 pass 2 done
+G4_CAPTURE_OK profile (1280, 720) frames=480
+timing.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    60.82    99.45   114.65   122.62    39-46   134763-140933      6
+wide     2 120    57.60    75.67   118.49   139.44    39-46   134763-140933      6
+wide  both 240    58.95    97.35   118.49   139.44    39-46   134763-140933      6
+repeat counter differences 0
+close    1 120    40.47    55.15   118.33   138.01    29-41     70774-96909      6
+close    2 120    39.98    49.99    81.92   105.97    29-41     70774-96909      6
+close both 240    40.21    54.76   105.97   138.01    29-41     70774-96909      6
+repeat counter differences 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Traversal 0 pass 1 done
+Traversal 0 pass 2 done
+Traversal 1 pass 1 done
+Traversal 1 pass 2 done
+G4_CAPTURE_OK profile (1280, 720) frames=480
+timing.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    64.56    85.72    93.52   120.11    39-46   105500-109780      6
+wide     2 120    67.43    94.64   152.88   188.76    39-46   105500-109780      6
+wide  both 240    65.83    89.73   141.80   188.76    39-46   105500-109780      6
+repeat counter differences 0
+close    1 120    47.02    59.82    70.26    89.14    29-41     54895-89597      6
+close    2 120    46.19    60.62   119.65   173.67    29-41     54895-89597      6
+close both 240    46.54    60.61    94.84   173.67    29-41     54895-89597      6
+repeat counter differences 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Traversal 0 pass 1 done
+Traversal 0 pass 2 done
+Traversal 1 pass 1 done
+Traversal 1 pass 2 done
+G4_CAPTURE_OK profile (1280, 720) frames=480
+timing.csv post-draw intervals in ms
+zoom  pass   n      p50      p95      p99      max    draws    primitives   3D materials
+wide     1 120    50.55    67.78    90.46    94.48    39-46   105500-109780      6
+wide     2 120    50.29    65.75    74.49   115.40    39-46   105500-109780      6
+wide  both 240    50.37    65.81    90.46   115.40    39-46   105500-109780      6
+repeat counter differences 0
+close    1 120    43.61    73.48   110.45   118.37    29-41     54895-89597      6
+close    2 120    41.40    57.23    74.78    86.62    29-41     54895-89597      6
+close both 240    42.34    67.47    86.62   118.37    29-41     54895-89597      6
+repeat counter differences 0
+REVISION_TIMING_OK

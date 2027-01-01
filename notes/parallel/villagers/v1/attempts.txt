@@ -1,0 +1,22 @@
+Pre-checkpoint diagnostics, superseded by the V1 probe and capture.
+First display setup, before sandbox implementation
+ERROR: X11 Display is not available
+Replaced the unavailable desktop display with an authenticated disposable virtual display.
+
+First draft of probe.gd
+SCRIPT ERROR: Parse Error: Cannot find member "size" in base "Callable".
+          at: GDScript::reload (res://prototypes/eod_agents/probe.gd:66)
+SCRIPT ERROR: Parse Error: Function "size()" not found in base Callable.
+Changed the local reference field name to source_jobs to avoid a RefCounted method collision.
+
+Second development run
+SCRIPT ERROR: Trying to assign an array of type "Array" to a variable of type "Array[Vector2i]".
+SCRIPT ERROR: Assertion failed: Frame-rate divergence: quiet[1, 144]
+Typed the synthetic fixture return by assigning the array into the existing typed path.
+Quarter-second samples cannot all align at 30 fps. The comparison now uses 32 and 144 fps at both rates.
+All committed tick paths and 4 matching subframe positions per simulated second are hashed.
+
+Later inspection
+Overlapping arrivals in the draft led to the occupied-destination wait.
+Inspection of the water return found a skipped age-11 bend. The final probe checks the 60.79 m round trip.
+All final traces and captures were regenerated after the fixes.

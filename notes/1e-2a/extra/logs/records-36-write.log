@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REAL [[6,46],{"chapter":"Northwest household","copy":"Invited to chat with Briar\nThere was a chance for company.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",6,0],"why":["why",6,320]},"title":"Alder"},{"chapter":"Earlier · 0 s","copy":"Only task offered · Set another place\nNo meal was offered.\nSet a place at 7 s. Holly used it at 20 s. No meal for setting it.\nHunger then · low.","links":{"follow":["why",13,117]},"title":"Alder"}]
+REAL [[26,219],{"chapter":"Northeast household","copy":"Invited to chat with Thyme\nThere was a chance for company.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",26,0],"why":["why",26,336]},"title":"Sage"},{"chapter":"Earlier · 24 s","copy":"At home\nNo task was offered. No recorded cause.","links":{"older":["why",26,127]},"title":"Sage"}]
+REAL [[15,211],{"chapter":"Northwest household","copy":"Meal table next\nA meal was offered.\nHealth good · Hunger low\nFatigue low · Company need low","links":{"beliefs":["beliefs",15,0],"why":["why",15,328]},"title":"Juniper"},{"chapter":"Earlier · 24 s","copy":"Only task offered · Fetch water\nSaw wilting crops at West Ridge. Water was available for dry crops.\nPicked up water at 28 s. Watered 3 beds at 34 s. Back home at 36 s.\nHunger then · low.","links":{"older":["why",15,119]},"title":"Juniper"}]
+RECORDS_OK 36 write
+EXIT 0

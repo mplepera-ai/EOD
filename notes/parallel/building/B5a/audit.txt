@@ -1,0 +1,12 @@
+blocked receipts 2 IDs 12 work 0 places 0 homes 0 PASS
+declined receipts 3 IDs 12 work 0 places 0 homes 0 PASS
+divided receipts 1 IDs 12 work 0 places 0 homes 0 PASS
+hall receipts 81 IDs 12 work 8 places 6 homes 0 PASS
+home receipts 35 IDs 12 work 4 places 0 homes 1 PASS
+inspection receipts 81 IDs 12 work 7 places 0 homes 0 PASS
+interrupted receipts 8 IDs 12 work 0 places 0 homes 0 PASS
+quiet receipts 1 IDs 12 work 0 places 0 homes 0 PASS
+shortage receipts 2 IDs 10 work 0 places 0 homes 0 PASS
+skeptical receipts 1 IDs 12 work 0 places 0 homes 0 PASS
+withdrawn receipts 15 IDs 12 work 1 places 0 homes 0 PASS
+MATCH 230 receipts, 11 cases, anchored at Village Life event 511

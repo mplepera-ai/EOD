@@ -1,0 +1,1109 @@
+route,mode,decision,actor,name,action,start,release,depart,arrival,elapsed_s,end,lease,home,outbound_m,laden_m,total_m,wait_ticks,result
+quiet,original,46,6,Alder,set_table,0,,0,4,4,12,early,11,28.762,0.0,57.525,0,round trip
+quiet,original,48,8,Clover,rest,0,,2,6,4,12,early,12,14.668,0.0,29.337,0,round trip
+quiet,original,49,9,Dara,eat,0,,0,4,4,12,early,12,12.58,0.0,25.161,0,round trip
+quiet,original,50,10,Elio,eat,0,,1,5,4,12,early,12,10.9,0.0,21.801,0,round trip
+quiet,original,51,11,Fern,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,52,12,Gale,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,53,13,Holly,socialize,0,,1,3,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,54,14,Iris,socialize,0,,1,3,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,56,18,Kit,eat,0,,2,6,4,12,early,12,8.101,0.0,16.202,0,round trip
+quiet,original,57,19,Linden,eat,0,,0,4,4,12,early,12,15.565,0.0,31.13,0,round trip
+quiet,original,58,20,Moss,rest,0,,1,5,4,12,early,12,16.462,0.0,32.923,0,round trip
+quiet,original,59,21,Nell,set_table,0,,1,5,4,12,early,12,23.948,0.0,47.897,0,round trip
+quiet,original,61,23,Pip,socialize,0,,0,2,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,62,24,Quinn,socialize,0,,0,2,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,63,25,Reed,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,64,26,Sage,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+quiet,original,66,30,Una,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,original,67,31,Vale,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,original,68,32,Wren,socialize,0,,1,3,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,original,69,33,Yarrow,socialize,0,,1,3,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,original,72,36,Bay,set_table,0,,1,5,4,12,early,12,23.948,0.0,47.897,0,round trip
+quiet,original,73,37,Corin,rest,0,,2,6,4,12,early,12,14.668,0.0,29.337,0,round trip
+quiet,original,74,38,Dawn,eat,0,,0,4,4,12,early,12,15.286,0.0,30.572,0,round trip
+quiet,original,75,39,Elm,eat,0,,1,5,4,12,early,12,8.117,0.0,16.234,0,round trip
+quiet,original,76,42,Flint,socialize,0,,0,2,2,12,early,11,1.4,0.0,2.8,0,round trip
+quiet,original,77,43,Hazel,socialize,0,,0,2,2,12,early,11,1.4,0.0,2.8,0,round trip
+quiet,original,78,44,Ivy,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,original,79,45,Jade,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,original,81,47,Maple,eat,0,,2,6,4,12,early,12,10.807,0.0,21.613,0,round trip
+quiet,original,82,48,Olive,eat,0,,0,4,4,12,early,12,12.782,0.0,25.563,0,round trip
+quiet,original,83,49,Poppy,rest,0,,1,5,4,12,early,12,16.462,0.0,32.923,0,round trip
+quiet,original,85,51,Willow,set_table,0,,0,4,4,12,early,11,28.762,0.0,57.525,0,round trip
+quiet,original,111,7,Briar,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,112,8,Clover,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,113,9,Dara,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+quiet,original,114,10,Elio,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+quiet,original,115,11,Fern,eat,12,,12,16,4,24,early,23,30.703,0.0,61.406,0,round trip
+quiet,original,116,12,Gale,eat,12,,13,17,4,24,early,24,24.976,0.0,49.951,0,round trip
+quiet,original,117,13,Holly,eat,12,,14,18,4,24,early,24,19.35,0.0,38.699,0,round trip
+quiet,original,118,14,Iris,socialize,12,,14,16,2,24,early,24,2.953,0.0,5.906,0,round trip
+quiet,original,119,15,Juniper,socialize,12,,14,16,2,24,early,24,2.953,0.0,5.906,0,round trip
+quiet,original,120,18,Kit,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,121,19,Linden,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,122,20,Moss,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+quiet,original,123,21,Nell,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+quiet,original,125,24,Quinn,eat,12,,12,16,4,24,early,23,16.08,0.0,32.16,0,round trip
+quiet,original,126,25,Reed,eat,12,,13,17,4,24,early,24,18.001,0.0,36.003,0,round trip
+quiet,original,127,26,Sage,eat,12,,13,17,4,24,early,24,26.324,0.0,52.648,0,round trip
+quiet,original,128,30,Una,eat,12,,13,17,4,24,early,24,27.935,0.0,55.87,0,round trip
+quiet,original,129,31,Vale,eat,12,,12,16,4,24,early,23,25.703,0.0,51.406,0,round trip
+quiet,original,130,32,Wren,eat,12,,13,17,4,24,early,24,19.35,0.0,38.699,0,round trip
+quiet,original,131,33,Yarrow,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,132,34,Zinnia,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,133,35,Ash,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,134,36,Bay,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,135,37,Corin,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+quiet,original,136,38,Dawn,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+quiet,original,140,44,Ivy,eat,12,,12,16,4,24,early,23,18.001,0.0,36.003,0,round trip
+quiet,original,141,45,Jade,eat,12,,13,17,4,24,early,24,25.703,0.0,51.406,0,round trip
+quiet,original,142,46,Lark,eat,12,,13,17,4,24,early,24,29.283,0.0,58.566,0,round trip
+quiet,original,143,47,Maple,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,144,48,Olive,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,145,49,Poppy,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,146,50,Robin,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+quiet,original,202,6,Alder,eat,24,,25,29,4,36,early,36,27.306,0.0,54.613,0,round trip
+quiet,original,203,7,Briar,eat,24,,24,28,4,36,early,35,25.414,0.0,50.828,0,round trip
+quiet,original,204,8,Clover,rest,24,,25,29,4,36,early,36,14.668,0.0,29.337,0,round trip
+quiet,original,205,9,Dara,set_table,24,,26,30,4,36,early,36,14.934,0.0,29.867,0,round trip
+quiet,original,214,20,Moss,rest,24,,24,28,4,36,early,35,16.462,0.0,32.923,0,round trip
+quiet,original,215,21,Nell,eat,24,,25,29,4,36,early,36,22.306,0.0,44.613,0,round trip
+quiet,original,216,22,Oren,set_table,24,,25,29,4,36,early,36,28.762,0.0,57.525,0,round trip
+quiet,original,217,24,Quinn,socialize,24,,25,27,2,36,early,36,2.953,0.0,5.906,0,round trip
+quiet,original,218,25,Reed,socialize,24,,25,27,2,36,early,36,2.953,0.0,5.906,0,round trip
+quiet,original,220,27,Thyme,eat,24,,25,29,4,36,early,36,27.935,0.0,55.87,0,round trip
+quiet,original,222,31,Vale,socialize,24,,24,26,2,36,early,35,1.4,0.0,2.8,0,round trip
+quiet,original,223,32,Wren,socialize,24,,24,26,2,36,early,35,1.4,0.0,2.8,0,round trip
+quiet,original,224,33,Yarrow,eat,24,,24,28,4,36,early,35,13.312,0.0,26.624,0,round trip
+quiet,original,225,34,Zinnia,eat,24,,25,29,4,36,early,36,11.724,0.0,23.448,0,round trip
+quiet,original,226,35,Ash,set_table,24,,25,29,4,36,early,36,28.762,0.0,57.525,0,round trip
+quiet,original,228,37,Corin,rest,24,,25,29,4,36,early,36,14.668,0.0,29.337,0,round trip
+quiet,original,229,38,Dawn,socialize,24,,25,27,2,36,early,35,1.4,0.0,2.8,0,round trip
+quiet,original,230,39,Elm,socialize,24,,25,27,2,36,early,35,1.4,0.0,2.8,0,round trip
+quiet,original,231,42,Flint,set_table,24,,26,30,4,36,early,36,9.303,0.0,18.607,0,round trip
+quiet,original,232,43,Hazel,socialize,24,,25,27,2,36,early,36,1.4,0.0,2.8,0,round trip
+quiet,original,233,44,Ivy,socialize,24,,25,27,2,36,early,36,1.4,0.0,2.8,0,round trip
+quiet,original,234,45,Jade,socialize,24,,24,26,2,36,early,34,1.4,0.0,2.8,0,round trip
+quiet,original,235,46,Lark,socialize,24,,24,26,2,36,early,34,1.4,0.0,2.8,0,round trip
+quiet,original,238,49,Poppy,rest,24,,24,28,4,36,early,35,16.462,0.0,32.923,0,round trip
+quiet,original,239,50,Robin,eat,24,,25,29,4,36,early,36,25.012,0.0,50.024,0,round trip
+quiet,original,240,51,Willow,eat,24,,25,29,4,36,early,36,27.631,0.0,55.262,0,round trip
+quiet,original,211,15,Juniper,fetch_water,24,,24,33,9,36,early,36,41.503,17.002,60.788,0,round trip
+quiet,original,320,6,Alder,socialize,36,,36,38,2,48,early,46,1.4,0.0,2.8,0,round trip
+quiet,original,321,7,Briar,socialize,36,,36,38,2,48,early,46,1.4,0.0,2.8,0,round trip
+quiet,original,322,8,Clover,eat,36,,38,42,4,48,early,48,17.353,0.0,34.707,0,round trip
+quiet,original,323,9,Dara,eat,36,,36,40,4,48,early,47,15.565,0.0,31.13,0,round trip
+quiet,original,325,12,Gale,socialize,36,,36,38,2,48,early,47,2.953,0.0,5.906,0,round trip
+quiet,original,326,13,Holly,socialize,36,,36,38,2,48,early,47,2.953,0.0,5.906,0,round trip
+quiet,original,328,15,Juniper,eat,36,,36,40,4,48,early,48,10.304,0.0,20.607,0,round trip
+quiet,original,329,18,Kit,eat,36,,38,42,4,48,early,48,8.101,0.0,16.202,0,round trip
+quiet,original,332,22,Oren,eat,36,,36,40,4,48,early,48,30.414,0.0,60.828,0,round trip
+quiet,original,333,23,Pip,eat,36,,37,41,4,48,early,48,10.304,0.0,20.607,0,round trip
+quiet,original,336,26,Sage,socialize,36,,36,38,2,48,early,47,2.953,0.0,5.906,0,round trip
+quiet,original,337,27,Thyme,socialize,36,,36,38,2,48,early,47,2.953,0.0,5.906,0,round trip
+quiet,original,338,30,Una,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,339,31,Vale,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,340,32,Wren,socialize,36,,37,39,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,341,33,Yarrow,socialize,36,,37,39,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,343,35,Ash,eat,36,,36,40,4,48,early,48,30.012,0.0,60.024,0,round trip
+quiet,original,344,36,Bay,eat,36,,37,41,4,48,early,48,22.631,0.0,45.262,0,round trip
+quiet,original,345,37,Corin,eat,36,,38,42,4,48,early,48,19.462,0.0,38.924,0,round trip
+quiet,original,348,42,Flint,eat,36,,36,40,4,48,early,48,8.955,0.0,17.911,0,round trip
+quiet,original,349,43,Hazel,eat,36,,37,41,4,48,early,48,16.08,0.0,32.16,0,round trip
+quiet,original,350,44,Ivy,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,351,45,Jade,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,353,49,Poppy,eat,36,,37,41,4,48,early,48,19.462,0.0,38.924,0,round trip
+quiet,original,354,50,Robin,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,355,51,Willow,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+quiet,original,327,14,Iris,tend_crops,36,,36,38,2,48,early,48,2.9,0.0,5.8,0,round trip
+quiet,original,334,24,Quinn,fetch_water,36,,36,45,9,48,early,48,90.503,39.002,106.103,0,round trip
+quiet,original,408,7,Briar,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,409,8,Clover,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,410,9,Dara,rest,48,,49,53,4,60,early,60,10.181,0.0,20.362,0,round trip
+quiet,original,411,10,Elio,eat,48,,50,54,4,60,early,60,8.101,0.0,16.202,0,round trip
+quiet,original,412,11,Fern,socialize,48,,50,52,2,60,early,60,2.953,0.0,5.906,0,round trip
+quiet,original,413,12,Gale,socialize,48,,50,52,2,60,early,60,2.953,0.0,5.906,0,round trip
+quiet,original,415,14,Iris,eat,48,,48,52,4,60,early,60,13.312,0.0,26.624,0,round trip
+quiet,original,417,18,Kit,rest,48,,48,52,4,60,early,59,7.762,0.0,15.523,0,round trip
+quiet,original,418,20,Moss,eat,48,,50,54,4,60,early,60,17.353,0.0,34.707,0,round trip
+quiet,original,419,21,Nell,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,420,22,Oren,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,429,33,Yarrow,socialize,48,,50,52,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,430,34,Zinnia,socialize,48,,50,52,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,431,35,Ash,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,432,36,Bay,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,434,38,Dawn,eat,48,,49,53,4,60,early,60,15.286,0.0,30.572,0,round trip
+quiet,original,435,39,Elm,eat,48,,50,54,4,60,early,60,8.117,0.0,16.234,0,round trip
+quiet,original,436,42,Flint,socialize,48,,48,50,2,60,early,59,1.4,0.0,2.8,0,round trip
+quiet,original,437,43,Hazel,socialize,48,,48,50,2,60,early,59,1.4,0.0,2.8,0,round trip
+quiet,original,440,47,Maple,rest,48,,48,52,4,60,early,59,7.762,0.0,15.523,0,round trip
+quiet,original,441,49,Poppy,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,442,50,Robin,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+quiet,original,425,27,Thyme,tend_crops,48,,48,50,2,60,early,60,17.701,0.0,35.403,0,round trip
+quiet,original,484,8,Clover,socialize,60,,62,64,2,72,early,72,1.4,0.0,2.8,0,round trip
+quiet,original,485,9,Dara,socialize,60,,62,64,2,72,early,72,1.4,0.0,2.8,0,round trip
+quiet,original,486,10,Elio,rest,60,,60,64,4,72,early,71,8.05,0.0,16.1,0,round trip
+quiet,original,489,14,Iris,socialize,60,,62,64,2,72,early,72,2.953,0.0,5.906,0,round trip
+quiet,original,490,15,Juniper,socialize,60,,62,64,2,72,early,72,2.953,0.0,5.906,0,round trip
+quiet,original,492,19,Linden,eat,60,,62,66,4,72,early,72,12.58,0.0,25.161,0,round trip
+quiet,original,493,20,Moss,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+quiet,original,494,21,Nell,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+quiet,original,497,24,Quinn,socialize,60,,61,63,2,72,early,72,2.953,0.0,5.906,0,round trip
+quiet,original,498,25,Reed,socialize,60,,61,63,2,72,early,72,2.953,0.0,5.906,0,round trip
+quiet,original,501,31,Vale,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+quiet,original,502,32,Wren,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+quiet,original,506,36,Bay,socialize,60,,62,64,2,72,early,72,1.4,0.0,2.8,0,round trip
+quiet,original,507,37,Corin,socialize,60,,62,64,2,72,early,72,1.4,0.0,2.8,0,round trip
+quiet,original,508,38,Dawn,rest,60,,62,66,4,72,early,72,10.181,0.0,20.362,0,round trip
+quiet,original,509,39,Elm,rest,60,,60,64,4,72,early,71,7.771,0.0,15.541,0,round trip
+quiet,original,511,43,Hazel,socialize,60,,61,63,2,72,early,72,1.4,0.0,2.8,0,round trip
+quiet,original,512,44,Ivy,socialize,60,,61,63,2,72,early,72,1.4,0.0,2.8,0,round trip
+quiet,original,513,45,Jade,socialize,60,,60,62,2,72,early,70,1.4,0.0,2.8,0,round trip
+quiet,original,514,46,Lark,socialize,60,,60,62,2,72,early,70,1.4,0.0,2.8,0,round trip
+quiet,original,515,47,Maple,eat,60,,61,65,4,72,early,72,10.807,0.0,21.613,0,round trip
+quiet,original,516,48,Olive,eat,60,,62,66,4,72,early,72,12.782,0.0,25.563,0,round trip
+quiet,original,547,6,Alder,eat,72,,72,76,4,84,early,83,27.306,0.0,54.613,0,round trip
+quiet,original,549,9,Dara,socialize,72,,72,74,2,84,early,83,1.4,0.0,2.8,0,round trip
+quiet,original,550,10,Elio,socialize,72,,72,74,2,84,early,83,1.4,0.0,2.8,0,round trip
+quiet,original,551,11,Fern,eat,72,,73,77,4,84,early,84,27.935,0.0,55.87,0,round trip
+quiet,original,554,14,Iris,rest,72,,74,78,4,84,early,84,8.919,0.0,17.837,0,round trip
+quiet,original,555,15,Juniper,rest,72,,72,76,4,84,early,83,6.558,0.0,13.115,0,round trip
+quiet,original,556,19,Linden,rest,72,,72,76,4,84,early,83,11.83,0.0,23.66,0,round trip
+quiet,original,558,21,Nell,rest,72,,73,77,4,84,early,84,19.85,0.0,39.7,0,round trip
+quiet,original,559,23,Pip,set_table,72,,73,77,4,84,early,84,9.303,0.0,18.607,0,round trip
+quiet,original,560,24,Quinn,eat,72,,74,78,4,84,early,84,16.08,0.0,32.16,0,round trip
+quiet,original,561,25,Reed,eat,72,,72,76,4,84,early,83,18.001,0.0,36.003,0,round trip
+quiet,original,562,26,Sage,socialize,72,,72,74,2,84,early,83,2.953,0.0,5.906,0,round trip
+quiet,original,563,27,Thyme,socialize,72,,72,74,2,84,early,83,2.953,0.0,5.906,0,round trip
+quiet,original,564,30,Una,eat,72,,73,77,4,84,early,84,27.935,0.0,55.87,0,round trip
+quiet,original,565,31,Vale,eat,72,,73,77,4,84,early,84,25.703,0.0,51.406,0,round trip
+quiet,original,566,32,Wren,socialize,72,,73,75,2,84,early,84,1.4,0.0,2.8,0,round trip
+quiet,original,567,33,Yarrow,socialize,72,,73,75,2,84,early,84,1.4,0.0,2.8,0,round trip
+quiet,original,570,38,Dawn,socialize,72,,73,75,2,84,early,83,1.4,0.0,2.8,0,round trip
+quiet,original,571,39,Elm,socialize,72,,73,75,2,84,early,83,1.4,0.0,2.8,0,round trip
+quiet,original,574,44,Ivy,eat,72,,74,78,4,84,early,84,18.001,0.0,36.003,0,round trip
+quiet,original,575,45,Jade,eat,72,,72,76,4,84,early,83,25.703,0.0,51.406,0,round trip
+quiet,original,576,46,Lark,set_table,72,,73,77,4,84,early,84,28.283,0.0,56.565,0,round trip
+quiet,original,578,48,Olive,rest,72,,72,76,4,84,early,83,11.83,0.0,23.66,0,round trip
+quiet,original,607,7,Briar,rest,84,,85,89,4,96,early,96,19.441,0.0,38.883,0,round trip
+quiet,original,609,10,Elio,set_table,84,,86,90,4,96,early,96,11.222,0.0,22.445,0,round trip
+quiet,original,610,11,Fern,rest,84,,84,88,4,96,early,95,24.809,0.0,49.618,0,round trip
+quiet,original,611,12,Gale,eat,84,,85,89,4,96,early,96,27.744,0.0,55.488,0,round trip
+quiet,original,614,15,Juniper,eat,84,,85,89,4,96,early,96,8.955,0.0,17.911,0,round trip
+quiet,original,615,18,Kit,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,616,19,Linden,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,617,21,Nell,eat,84,,84,88,4,96,early,95,22.306,0.0,44.613,0,round trip
+quiet,original,618,22,Oren,rest,84,,85,89,4,96,early,96,26.296,0.0,52.592,0,round trip
+quiet,original,621,25,Reed,rest,84,,85,89,4,96,early,96,13.284,0.0,26.567,0,round trip
+quiet,original,622,26,Sage,eat,84,,85,89,4,96,early,96,24.976,0.0,49.951,0,round trip
+quiet,original,623,27,Thyme,eat,84,,84,88,4,96,early,95,29.283,0.0,58.566,0,round trip
+quiet,original,624,30,Una,rest,84,,85,89,4,96,early,96,22.909,0.0,45.818,0,round trip
+quiet,original,625,31,Vale,rest,84,,84,88,4,96,early,95,19.809,0.0,39.618,0,round trip
+quiet,original,626,32,Wren,eat,84,,85,89,4,96,early,96,18.001,0.0,36.003,0,round trip
+quiet,original,627,33,Yarrow,eat,84,,86,90,4,96,early,96,16.08,0.0,32.16,0,round trip
+quiet,original,628,34,Zinnia,set_table,84,,84,88,4,96,early,95,9.303,0.0,18.607,0,round trip
+quiet,original,629,35,Ash,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,630,36,Bay,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,631,37,Corin,socialize,84,,84,86,2,96,early,95,1.4,0.0,2.8,0,round trip
+quiet,original,632,38,Dawn,socialize,84,,84,86,2,96,early,95,1.4,0.0,2.8,0,round trip
+quiet,original,634,42,Flint,rest,84,,85,89,4,96,early,96,6.558,0.0,13.115,0,round trip
+quiet,original,635,43,Hazel,rest,84,,86,90,4,96,early,96,8.919,0.0,17.837,0,round trip
+quiet,original,636,44,Ivy,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,637,45,Jade,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,638,46,Lark,eat,84,,85,89,4,96,early,96,27.935,0.0,55.87,0,round trip
+quiet,original,639,47,Maple,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,640,48,Olive,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+quiet,original,641,50,Robin,eat,84,,84,88,4,96,early,95,22.631,0.0,45.262,0,round trip
+quiet,original,642,51,Willow,eat,84,,85,89,4,96,early,96,29.453,0.0,58.906,0,round trip
+quiet,original,676,6,Alder,rest,96,,97,101,4,108,early,108,24.396,0.0,48.792,0,round trip
+quiet,original,677,7,Briar,eat,96,,96,100,4,108,early,107,22.306,0.0,44.613,0,round trip
+quiet,original,678,8,Clover,rest,96,,97,101,4,108,early,108,16.815,0.0,33.631,0,round trip
+quiet,original,679,9,Dara,eat,96,,98,102,4,108,early,108,15.565,0.0,31.13,0,round trip
+quiet,original,684,14,Iris,eat,96,,97,101,4,108,early,108,14.66,0.0,29.32,0,round trip
+quiet,original,686,18,Kit,set_table,96,,97,101,4,108,early,108,11.222,0.0,22.445,0,round trip
+quiet,original,688,20,Moss,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+quiet,original,689,21,Nell,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+quiet,original,690,22,Oren,eat,96,,97,101,4,108,early,108,27.306,0.0,54.613,0,round trip
+quiet,original,691,23,Pip,eat,96,,96,100,4,108,early,107,8.955,0.0,17.911,0,round trip
+quiet,original,692,24,Quinn,socialize,96,,97,99,2,108,early,108,2.953,0.0,5.906,0,round trip
+quiet,original,693,25,Reed,socialize,96,,97,99,2,108,early,108,2.953,0.0,5.906,0,round trip
+quiet,original,694,26,Sage,rest,96,,96,100,4,108,early,107,21.85,0.0,43.7,0,round trip
+quiet,original,695,27,Thyme,rest,96,,97,101,4,108,early,108,22.909,0.0,45.818,0,round trip
+quiet,original,696,30,Una,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+quiet,original,697,31,Vale,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+quiet,original,698,32,Wren,rest,96,,98,102,4,108,early,108,13.284,0.0,26.567,0,round trip
+quiet,original,699,33,Yarrow,rest,96,,96,100,4,108,early,107,10.518,0.0,21.036,0,round trip
+quiet,original,700,34,Zinnia,eat,96,,97,101,4,108,early,108,8.955,0.0,17.911,0,round trip
+quiet,original,701,35,Ash,eat,96,,97,101,4,108,early,108,27.631,0.0,55.262,0,round trip
+quiet,original,702,36,Bay,eat,96,,96,100,4,108,early,107,24.453,0.0,48.906,0,round trip
+quiet,original,705,42,Flint,eat,96,,98,102,4,108,early,108,8.955,0.0,17.911,0,round trip
+quiet,original,706,43,Hazel,eat,96,,96,100,4,108,early,107,16.08,0.0,32.16,0,round trip
+quiet,original,708,45,Jade,rest,96,,97,101,4,108,early,108,19.809,0.0,39.618,0,round trip
+quiet,original,709,46,Lark,rest,96,,96,100,4,108,early,107,22.909,0.0,45.818,0,round trip
+quiet,original,710,47,Maple,set_table,96,,97,101,4,108,early,108,11.222,0.0,22.445,0,round trip
+quiet,original,711,48,Olive,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+quiet,original,712,49,Poppy,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+quiet,original,713,50,Robin,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+quiet,original,714,51,Willow,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+quiet,original,744,6,Alder,socialize,108,,108,110,2,120,early,118,1.4,0.0,2.8,0,round trip
+quiet,original,745,7,Briar,socialize,108,,108,110,2,120,early,118,1.4,0.0,2.8,0,round trip
+quiet,original,746,8,Clover,eat,108,,110,114,4,120,early,120,17.353,0.0,34.707,0,round trip
+quiet,original,748,10,Elio,eat,108,,109,113,4,120,early,120,10.9,0.0,21.801,0,round trip
+quiet,original,749,12,Gale,rest,108,,108,112,4,120,early,119,19.95,0.0,39.9,0,round trip
+quiet,original,750,13,Holly,rest,108,,109,113,4,120,early,120,15.04,0.0,30.08,0,round trip
+quiet,original,751,14,Iris,socialize,108,,110,112,2,120,early,120,2.953,0.0,5.906,0,round trip
+quiet,original,752,15,Juniper,socialize,108,,110,112,2,120,early,120,2.953,0.0,5.906,0,round trip
+quiet,original,753,18,Kit,eat,108,,110,114,4,120,early,120,8.101,0.0,16.202,0,round trip
+quiet,original,754,19,Linden,eat,108,,108,112,4,120,early,119,15.565,0.0,31.13,0,round trip
+quiet,original,755,20,Moss,eat,108,,109,113,4,120,early,120,19.462,0.0,38.924,0,round trip
+quiet,original,756,21,Nell,socialize,108,,109,111,2,120,early,120,1.4,0.0,2.8,0,round trip
+quiet,original,757,22,Oren,socialize,108,,109,111,2,120,early,120,1.4,0.0,2.8,0,round trip
+quiet,original,765,32,Wren,socialize,108,,109,111,2,120,early,120,1.4,0.0,2.8,0,round trip
+quiet,original,766,33,Yarrow,socialize,108,,109,111,2,120,early,120,1.4,0.0,2.8,0,round trip
+quiet,original,767,34,Zinnia,rest,108,,110,114,4,120,early,120,6.85,0.0,13.7,0,round trip
+quiet,original,768,35,Ash,rest,108,,108,112,4,120,early,119,26.726,0.0,53.452,0,round trip
+quiet,original,770,37,Corin,eat,108,,110,114,4,120,early,120,20.059,0.0,40.118,0,round trip
+quiet,original,771,38,Dawn,eat,108,,108,112,4,120,early,119,12.782,0.0,25.563,0,round trip
+quiet,original,772,39,Elm,set_table,108,,109,113,4,120,early,120,11.222,0.0,22.445,0,round trip
+quiet,original,773,42,Flint,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+quiet,original,774,43,Hazel,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+quiet,original,775,45,Jade,socialize,108,,108,110,2,120,early,118,1.4,0.0,2.8,0,round trip
+quiet,original,776,46,Lark,socialize,108,,108,110,2,120,early,118,1.4,0.0,2.8,0,round trip
+quiet,original,777,47,Maple,eat,108,,110,114,4,120,early,120,10.807,0.0,21.613,0,round trip
+quiet,original,778,48,Olive,eat,108,,108,112,4,120,early,119,12.782,0.0,25.563,0,round trip
+quiet,original,779,49,Poppy,eat,108,,109,113,4,120,early,120,19.462,0.0,38.924,0,round trip
+quiet,original,780,50,Robin,rest,108,,109,113,4,120,early,120,21.296,0.0,42.592,0,round trip
+quiet,original,781,51,Willow,rest,108,,108,112,4,120,early,119,24.826,0.0,49.652,0,round trip
+quiet,walking,46,6,Alder,set_table,0,0,0,23,23,12,late,49,30.509,0.0,61.018,0,round trip
+quiet,walking,48,8,Clover,rest,0,7,7,21,14,12,late,37,14.668,0.0,29.337,0,round trip
+quiet,walking,49,9,Dara,eat,0,2,2,12,10,12,boundary,26,12.58,0.0,25.161,0,round trip
+quiet,walking,50,10,Elio,eat,0,9,9,17,8,12,late,28,10.901,0.0,21.801,0,round trip
+quiet,walking,51,11,Fern,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+quiet,walking,52,12,Gale,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+quiet,walking,53,13,Holly,socialize,0,6,6,9,3,12,early,19,2.953,0.0,5.906,0,round trip
+quiet,walking,54,14,Iris,socialize,0,6,6,8,2,12,early,17,2.953,0.0,5.906,0,round trip
+quiet,walking,56,18,Kit,eat,0,10,10,17,7,12,late,26,8.101,0.0,16.202,0,round trip
+quiet,walking,57,19,Linden,eat,0,5,5,17,12,12,late,33,15.565,0.0,31.13,0,round trip
+quiet,walking,58,20,Moss,rest,0,0,0,11,11,12,early,25,16.462,0.0,32.924,0,round trip
+quiet,walking,59,21,Nell,set_table,0,7,7,30,23,12,late,56,25.695,0.0,51.39,0,round trip
+quiet,walking,61,23,Pip,socialize,0,9,9,11,2,12,early,21,2.953,0.0,5.906,0,round trip
+quiet,walking,62,24,Quinn,socialize,0,9,9,12,3,12,boundary,23,2.953,0.0,5.906,0,round trip
+quiet,walking,63,25,Reed,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+quiet,walking,64,26,Sage,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+quiet,walking,66,30,Una,socialize,0,3,3,5,2,12,early,13,1.4,0.0,2.8,0,round trip
+quiet,walking,67,31,Vale,socialize,0,3,3,5,2,12,early,13,1.4,0.0,2.8,0,round trip
+quiet,walking,68,32,Wren,socialize,0,10,10,11,1,12,early,19,1.4,0.0,2.8,0,round trip
+quiet,walking,69,33,Yarrow,socialize,0,10,10,12,2,12,boundary,21,1.4,0.0,2.8,0,round trip
+quiet,walking,72,36,Bay,set_table,0,2,2,19,17,12,late,39,25.695,0.0,51.39,0,round trip
+quiet,walking,73,37,Corin,rest,0,9,9,23,14,12,late,39,14.668,0.0,29.337,0,round trip
+quiet,walking,74,38,Dawn,eat,0,4,4,17,13,12,late,34,15.286,0.0,30.572,0,round trip
+quiet,walking,75,39,Elm,eat,0,11,11,17,6,12,late,26,8.117,0.0,16.234,0,round trip
+quiet,walking,76,42,Flint,socialize,0,1,1,2,1,12,early,10,1.4,0.0,2.8,0,round trip
+quiet,walking,77,43,Hazel,socialize,0,1,1,3,2,12,early,12,1.4,0.0,2.8,0,round trip
+quiet,walking,78,44,Ivy,socialize,0,3,3,5,2,12,early,13,1.4,0.0,2.8,0,round trip
+quiet,walking,79,45,Jade,socialize,0,3,3,4,1,12,early,11,1.4,0.0,2.8,0,round trip
+quiet,walking,81,47,Maple,eat,0,0,0,9,9,12,early,20,10.807,0.0,21.614,0,round trip
+quiet,walking,82,48,Olive,eat,0,0,0,10,10,12,early,24,12.782,0.0,25.563,0,round trip
+quiet,walking,83,49,Poppy,rest,0,7,7,18,11,12,late,32,16.462,0.0,32.924,0,round trip
+quiet,walking,85,51,Willow,set_table,0,9,9,33,24,12,late,60,30.509,0.0,61.018,0,round trip
+quiet,walking,111,7,Briar,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,112,8,Clover,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,113,9,Dara,socialize,12,19,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,114,10,Elio,socialize,12,19,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,115,11,Fern,eat,12,21,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,116,12,Gale,eat,12,16,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,117,13,Holly,eat,12,23,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,118,14,Iris,socialize,12,18,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,119,15,Juniper,socialize,12,18,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,120,18,Kit,socialize,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,121,19,Linden,socialize,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,122,20,Moss,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,123,21,Nell,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,125,24,Quinn,eat,12,14,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,126,25,Reed,eat,12,21,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,127,26,Sage,eat,12,16,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,128,30,Una,eat,12,20,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,129,31,Vale,eat,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,130,32,Wren,eat,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,131,33,Yarrow,socialize,12,22,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,132,34,Zinnia,socialize,12,22,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,133,35,Ash,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,134,36,Bay,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,135,37,Corin,socialize,12,14,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,136,38,Dawn,socialize,12,14,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,140,44,Ivy,eat,12,20,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,141,45,Jade,eat,12,15,15,33,18,24,late,54,25.703,0.0,51.407,0,round trip
+quiet,walking,142,46,Lark,eat,12,22,22,50,28,24,late,81,29.283,0.0,58.566,0,round trip
+quiet,walking,143,47,Maple,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,144,48,Olive,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,145,49,Poppy,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,146,50,Robin,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,202,6,Alder,eat,24,34,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,203,7,Briar,eat,24,29,29,46,17,36,late,66,25.414,0.0,50.829,0,round trip
+quiet,walking,204,8,Clover,rest,24,29,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,205,9,Dara,set_table,24,24,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,214,20,Moss,rest,24,34,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,215,21,Nell,eat,24,29,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,216,22,Oren,set_table,24,24,24,48,24,36,late,75,30.509,0.0,61.018,0,round trip
+quiet,walking,217,24,Quinn,socialize,24,31,31,34,3,36,early,-1,2.953,0.0,2.953,0,recalled for fetch_water
+quiet,walking,218,25,Reed,socialize,24,31,31,34,3,36,early,44,2.953,0.0,5.906,0,round trip
+quiet,walking,220,27,Thyme,eat,24,28,28,47,19,36,late,-1,27.935,0.0,27.935,0,recalled for tend_crops
+quiet,walking,222,31,Vale,socialize,24,32,32,34,2,36,early,43,1.4,0.0,2.8,0,round trip
+quiet,walking,223,32,Wren,socialize,24,32,32,33,1,36,early,41,1.4,0.0,2.8,0,round trip
+quiet,walking,224,33,Yarrow,eat,24,27,27,41,14,36,late,58,13.313,0.0,26.624,0,round trip
+quiet,walking,225,34,Zinnia,eat,24,34,34,44,10,36,late,57,11.724,0.0,23.448,0,round trip
+quiet,walking,226,35,Ash,set_table,24,29,29,52,23,36,late,78,30.509,0.0,61.018,0,round trip
+quiet,walking,228,37,Corin,rest,24,31,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,229,38,Dawn,socialize,24,26,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,230,39,Elm,socialize,24,26,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,231,42,Flint,set_table,24,35,35,42,7,36,late,51,10.58,0.0,21.16,0,round trip
+quiet,walking,232,43,Hazel,socialize,24,30,30,32,2,36,early,41,1.4,0.0,2.8,0,round trip
+quiet,walking,233,44,Ivy,socialize,24,30,30,32,2,36,early,41,1.4,0.0,2.8,0,round trip
+quiet,walking,234,45,Jade,socialize,24,32,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,235,46,Lark,socialize,24,32,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,238,49,Poppy,rest,24,29,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,239,50,Robin,eat,24,24,24,47,23,36,late,73,25.012,0.0,50.025,0,round trip
+quiet,walking,240,51,Willow,eat,24,31,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,211,15,Juniper,fetch_water,24,24,24,69,45,36,late,89,41.503,17.002,60.788,0,round trip
+quiet,walking,320,6,Alder,socialize,36,39,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,321,7,Briar,socialize,36,39,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,322,8,Clover,eat,36,46,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,323,9,Dara,eat,36,41,41,54,13,48,late,70,15.565,0.0,31.13,0,round trip
+quiet,walking,325,12,Gale,socialize,36,38,38,41,3,48,early,51,2.953,0.0,5.906,0,round trip
+quiet,walking,326,13,Holly,socialize,36,38,38,41,3,48,early,51,2.953,0.0,5.906,0,round trip
+quiet,walking,328,15,Juniper,eat,36,47,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,329,18,Kit,eat,36,37,37,44,7,48,early,53,8.101,0.0,16.202,0,round trip
+quiet,walking,332,22,Oren,eat,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,333,23,Pip,eat,36,36,36,43,7,48,early,53,10.304,0.0,20.607,0,round trip
+quiet,walking,336,26,Sage,socialize,36,38,-1,-1,,48,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,337,27,Thyme,socialize,36,38,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,338,30,Una,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,339,31,Vale,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,340,32,Wren,socialize,36,37,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,341,33,Yarrow,socialize,36,37,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,343,35,Ash,eat,36,46,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,344,36,Bay,eat,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,345,37,Corin,eat,36,36,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,348,42,Flint,eat,36,40,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,349,43,Hazel,eat,36,47,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,350,44,Ivy,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,351,45,Jade,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,353,49,Poppy,eat,36,46,46,59,13,48,late,75,19.462,0.0,38.924,0,round trip
+quiet,walking,354,50,Robin,socialize,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,355,51,Willow,socialize,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,327,14,Iris,tend_crops,36,36,36,38,2,48,early,41,2.9,0.0,5.8,0,round trip
+quiet,walking,334,24,Quinn,fetch_water,36,36,36,140,104,48,late,156,93.456,39.002,109.056,0,round trip
+quiet,walking,408,7,Briar,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,409,8,Clover,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,410,9,Dara,rest,48,58,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,411,10,Elio,eat,48,53,53,59,6,60,early,67,8.101,0.0,16.202,0,round trip
+quiet,walking,412,11,Fern,socialize,48,48,-1,-1,,60,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,413,12,Gale,socialize,48,48,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,415,14,Iris,eat,48,57,57,66,9,60,late,79,13.312,0.0,26.624,0,round trip
+quiet,walking,417,18,Kit,rest,48,54,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,418,20,Moss,eat,48,56,56,68,12,60,late,82,17.353,0.0,34.707,0,round trip
+quiet,walking,419,21,Nell,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,420,22,Oren,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,429,33,Yarrow,socialize,48,49,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,430,34,Zinnia,socialize,48,49,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,431,35,Ash,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,432,36,Bay,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,434,38,Dawn,eat,48,48,48,61,13,60,late,77,15.286,0.0,30.572,0,round trip
+quiet,walking,435,39,Elm,eat,48,55,55,61,6,60,late,69,8.117,0.0,16.234,0,round trip
+quiet,walking,436,42,Flint,socialize,48,57,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,437,43,Hazel,socialize,48,57,-1,-1,,60,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,440,47,Maple,rest,48,56,56,63,7,60,late,73,7.762,0.0,15.524,0,round trip
+quiet,walking,441,49,Poppy,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,442,50,Robin,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,425,27,Thyme,tend_crops,48,48,48,78,30,60,late,91,45.637,0.0,63.338,0,round trip
+quiet,walking,484,8,Clover,socialize,60,68,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,485,9,Dara,socialize,60,68,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,486,10,Elio,rest,60,70,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,489,14,Iris,socialize,60,62,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,490,15,Juniper,socialize,60,62,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,492,19,Linden,eat,60,66,66,75,9,72,late,86,12.58,0.0,25.161,0,round trip
+quiet,walking,493,20,Moss,socialize,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,494,21,Nell,socialize,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,497,24,Quinn,socialize,60,70,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,498,25,Reed,socialize,60,70,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,501,31,Vale,socialize,60,71,71,73,2,72,late,82,1.4,0.0,2.8,0,round trip
+quiet,walking,502,32,Wren,socialize,60,71,71,72,1,72,boundary,80,1.4,0.0,2.8,0,round trip
+quiet,walking,506,36,Bay,socialize,60,63,63,64,1,72,early,71,1.4,0.0,2.8,0,round trip
+quiet,walking,507,37,Corin,socialize,60,63,63,65,2,72,early,73,1.4,0.0,2.8,0,round trip
+quiet,walking,508,38,Dawn,rest,60,65,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,509,39,Elm,rest,60,60,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,511,43,Hazel,socialize,60,69,69,71,2,72,early,80,1.4,0.0,2.8,0,round trip
+quiet,walking,512,44,Ivy,socialize,60,69,69,71,2,72,early,80,1.4,0.0,2.8,0,round trip
+quiet,walking,513,45,Jade,socialize,60,71,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,514,46,Lark,socialize,60,71,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,515,47,Maple,eat,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,516,48,Olive,eat,60,61,61,71,10,72,early,83,12.782,0.0,25.563,0,round trip
+quiet,walking,547,6,Alder,eat,72,78,78,98,20,84,late,121,27.306,0.0,54.613,0,round trip
+quiet,walking,549,9,Dara,socialize,72,80,80,82,2,84,early,91,1.4,0.0,2.8,0,round trip
+quiet,walking,550,10,Elio,socialize,72,80,80,81,1,84,early,89,1.4,0.0,2.8,0,round trip
+quiet,walking,551,11,Fern,eat,72,82,82,111,29,84,late,143,27.936,0.0,55.871,0,round trip
+quiet,walking,554,14,Iris,rest,72,79,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,555,15,Juniper,rest,72,74,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,556,19,Linden,rest,72,83,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,558,21,Nell,rest,72,73,73,91,18,84,late,112,19.85,0.0,39.7,0,round trip
+quiet,walking,559,23,Pip,set_table,72,75,75,83,8,84,early,94,10.58,0.0,21.16,0,round trip
+quiet,walking,560,24,Quinn,eat,72,75,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,561,25,Reed,eat,72,82,82,97,15,84,late,115,18.001,0.0,36.003,0,round trip
+quiet,walking,562,26,Sage,socialize,72,77,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,563,27,Thyme,socialize,72,77,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,564,30,Una,eat,72,81,81,111,30,84,late,140,27.935,0.0,55.87,4,round trip
+quiet,walking,565,31,Vale,eat,72,76,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,566,32,Wren,socialize,72,76,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,567,33,Yarrow,socialize,72,76,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,570,38,Dawn,socialize,72,82,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,571,39,Elm,socialize,72,82,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,574,44,Ivy,eat,72,81,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,575,45,Jade,eat,72,76,76,94,18,84,late,115,25.703,0.0,51.407,0,round trip
+quiet,walking,576,46,Lark,set_table,72,83,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,578,48,Olive,rest,72,78,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,607,7,Briar,rest,84,90,90,103,13,96,late,119,19.441,0.0,38.883,0,round trip
+quiet,walking,609,10,Elio,set_table,84,92,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,610,11,Fern,rest,84,87,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,611,12,Gale,eat,84,94,94,118,24,96,late,145,27.744,0.0,55.488,0,round trip
+quiet,walking,614,15,Juniper,eat,84,91,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,615,18,Kit,socialize,84,93,-1,-1,,96,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,616,19,Linden,socialize,84,93,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,617,21,Nell,eat,84,90,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,618,22,Oren,rest,84,85,85,106,21,96,late,130,26.296,0.0,52.593,0,round trip
+quiet,walking,621,25,Reed,rest,84,87,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,622,26,Sage,eat,84,94,94,113,19,96,late,135,24.976,0.0,49.951,0,round trip
+quiet,walking,623,27,Thyme,eat,84,89,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,624,30,Una,rest,84,86,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,625,31,Vale,rest,84,93,93,109,16,96,late,128,19.809,0.0,39.619,0,round trip
+quiet,walking,626,32,Wren,eat,84,93,93,106,13,96,late,122,18.001,0.0,36.003,0,round trip
+quiet,walking,627,33,Yarrow,eat,84,88,88,105,17,96,late,124,16.081,0.0,32.162,0,round trip
+quiet,walking,628,34,Zinnia,set_table,84,95,95,104,9,96,late,116,10.58,0.0,21.16,0,round trip
+quiet,walking,629,35,Ash,socialize,84,90,90,92,2,96,early,101,1.4,0.0,2.8,0,round trip
+quiet,walking,630,36,Bay,socialize,84,90,90,91,1,96,early,99,1.4,0.0,2.8,0,round trip
+quiet,walking,631,37,Corin,socialize,84,92,92,94,2,96,early,103,1.4,0.0,2.8,0,round trip
+quiet,walking,632,38,Dawn,socialize,84,92,92,94,2,96,early,103,1.4,0.0,2.8,0,round trip
+quiet,walking,634,42,Flint,rest,84,84,84,89,5,96,early,97,6.558,0.0,13.116,0,round trip
+quiet,walking,635,43,Hazel,rest,84,91,91,99,8,96,late,109,8.919,0.0,17.837,0,round trip
+quiet,walking,636,44,Ivy,socialize,84,86,-1,-1,,96,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,637,45,Jade,socialize,84,86,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,638,46,Lark,eat,84,88,88,115,27,96,late,145,27.935,0.0,55.87,0,round trip
+quiet,walking,639,47,Maple,socialize,84,95,95,97,2,96,late,105,1.4,0.0,2.8,0,round trip
+quiet,walking,640,48,Olive,socialize,84,95,95,97,2,96,late,105,1.4,0.0,2.8,0,round trip
+quiet,walking,641,50,Robin,eat,84,85,85,106,21,96,late,130,22.631,0.0,45.262,0,round trip
+quiet,walking,642,51,Willow,eat,84,92,92,115,23,96,late,141,29.453,0.0,58.907,0,round trip
+quiet,walking,676,6,Alder,rest,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,677,7,Briar,eat,96,107,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,678,8,Clover,rest,96,107,107,123,16,108,late,142,16.816,0.0,33.631,0,round trip
+quiet,walking,679,9,Dara,eat,96,102,102,117,15,108,late,132,15.565,0.0,31.13,2,round trip
+quiet,walking,684,14,Iris,eat,96,101,101,111,10,108,late,124,14.66,0.0,29.32,0,round trip
+quiet,walking,686,18,Kit,set_table,96,98,98,109,11,108,late,123,12.969,0.0,25.938,0,round trip
+quiet,walking,688,20,Moss,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,689,21,Nell,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,690,22,Oren,eat,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,691,23,Pip,eat,96,97,97,104,7,108,early,114,8.956,0.0,17.911,0,round trip
+quiet,walking,692,24,Quinn,socialize,96,97,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,693,25,Reed,socialize,96,97,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,694,26,Sage,rest,96,99,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,695,27,Thyme,rest,96,106,106,121,15,108,late,139,22.909,0.0,45.818,0,round trip
+quiet,walking,696,30,Una,socialize,96,103,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,697,31,Vale,socialize,96,103,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,698,32,Wren,rest,96,98,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,699,33,Yarrow,rest,96,105,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,700,34,Zinnia,eat,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,701,35,Ash,eat,96,107,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,702,36,Bay,eat,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,705,42,Flint,eat,96,101,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,706,43,Hazel,eat,96,96,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,708,45,Jade,rest,96,98,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,709,46,Lark,rest,96,105,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,710,47,Maple,set_table,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,711,48,Olive,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,712,49,Poppy,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,713,50,Robin,socialize,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,714,51,Willow,socialize,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,744,6,Alder,socialize,108,117,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,745,7,Briar,socialize,108,117,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,746,8,Clover,eat,108,112,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,748,10,Elio,eat,108,114,114,122,8,120,late,133,10.901,0.0,21.801,0,round trip
+quiet,walking,749,12,Gale,rest,108,116,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,750,13,Holly,rest,108,111,111,128,17,120,late,143,15.04,0.0,30.08,5,round trip
+quiet,walking,751,14,Iris,socialize,108,118,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,752,15,Juniper,socialize,108,118,-1,-1,,120,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,753,18,Kit,eat,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,754,19,Linden,eat,108,110,110,122,12,120,late,137,15.565,0.0,31.13,0,round trip
+quiet,walking,755,20,Moss,eat,108,117,117,130,13,120,late,146,19.463,0.0,38.925,0,round trip
+quiet,walking,756,21,Nell,socialize,108,112,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,757,22,Oren,socialize,108,112,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,765,32,Wren,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,766,33,Yarrow,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,767,34,Zinnia,rest,108,117,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,768,35,Ash,rest,108,112,112,132,20,120,late,155,26.726,0.0,53.453,0,round trip
+quiet,walking,770,37,Corin,eat,108,114,114,133,19,120,late,154,20.059,0.0,40.119,0,round trip
+quiet,walking,771,38,Dawn,eat,108,109,109,120,11,120,boundary,134,12.782,0.0,25.563,0,round trip
+quiet,walking,772,39,Elm,set_table,108,116,116,126,10,120,late,139,12.969,0.0,25.938,0,round trip
+quiet,walking,773,42,Flint,socialize,108,118,-1,-1,,120,no arrival,-1,,0.0,0.0,0,partner away
+quiet,walking,774,43,Hazel,socialize,108,118,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,775,45,Jade,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,776,46,Lark,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,777,47,Maple,eat,108,117,117,126,9,120,late,137,10.807,0.0,21.614,0,round trip
+quiet,walking,778,48,Olive,eat,108,117,117,127,10,120,late,140,12.782,0.0,25.563,0,round trip
+quiet,walking,779,49,Poppy,eat,108,112,112,125,13,120,late,141,19.462,0.0,38.924,0,round trip
+quiet,walking,780,50,Robin,rest,108,119,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+quiet,walking,781,51,Willow,rest,108,114,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,original,46,6,Alder,set_table,0,,0,4,4,12,early,11,28.762,0.0,57.525,0,round trip
+rain,original,48,8,Clover,rest,0,,2,6,4,12,early,12,14.668,0.0,29.337,0,round trip
+rain,original,49,9,Dara,eat,0,,0,4,4,12,early,12,12.58,0.0,25.161,0,round trip
+rain,original,50,10,Elio,eat,0,,1,5,4,12,early,12,10.9,0.0,21.801,0,round trip
+rain,original,51,11,Fern,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,52,12,Gale,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,53,13,Holly,socialize,0,,1,3,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,54,14,Iris,socialize,0,,1,3,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,56,18,Kit,eat,0,,2,6,4,12,early,12,8.101,0.0,16.202,0,round trip
+rain,original,57,19,Linden,eat,0,,0,4,4,12,early,12,15.565,0.0,31.13,0,round trip
+rain,original,58,20,Moss,rest,0,,1,5,4,12,early,12,16.462,0.0,32.923,0,round trip
+rain,original,59,21,Nell,set_table,0,,1,5,4,12,early,12,23.948,0.0,47.897,0,round trip
+rain,original,61,23,Pip,socialize,0,,0,2,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,62,24,Quinn,socialize,0,,0,2,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,63,25,Reed,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,64,26,Sage,socialize,0,,2,4,2,12,early,12,2.953,0.0,5.906,0,round trip
+rain,original,66,30,Una,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,original,67,31,Vale,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,original,68,32,Wren,socialize,0,,1,3,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,original,69,33,Yarrow,socialize,0,,1,3,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,original,72,36,Bay,set_table,0,,1,5,4,12,early,12,23.948,0.0,47.897,0,round trip
+rain,original,73,37,Corin,rest,0,,2,6,4,12,early,12,14.668,0.0,29.337,0,round trip
+rain,original,74,38,Dawn,eat,0,,0,4,4,12,early,12,15.286,0.0,30.572,0,round trip
+rain,original,75,39,Elm,eat,0,,1,5,4,12,early,12,8.117,0.0,16.234,0,round trip
+rain,original,76,42,Flint,socialize,0,,0,2,2,12,early,11,1.4,0.0,2.8,0,round trip
+rain,original,77,43,Hazel,socialize,0,,0,2,2,12,early,11,1.4,0.0,2.8,0,round trip
+rain,original,78,44,Ivy,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,original,79,45,Jade,socialize,0,,2,4,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,original,81,47,Maple,eat,0,,2,6,4,12,early,12,10.807,0.0,21.613,0,round trip
+rain,original,82,48,Olive,eat,0,,0,4,4,12,early,12,12.782,0.0,25.563,0,round trip
+rain,original,83,49,Poppy,rest,0,,1,5,4,12,early,12,16.462,0.0,32.923,0,round trip
+rain,original,85,51,Willow,set_table,0,,0,4,4,12,early,11,28.762,0.0,57.525,0,round trip
+rain,original,111,7,Briar,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,112,8,Clover,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,113,9,Dara,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+rain,original,114,10,Elio,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+rain,original,115,11,Fern,eat,12,,12,16,4,24,early,23,30.703,0.0,61.406,0,round trip
+rain,original,116,12,Gale,eat,12,,13,17,4,24,early,24,24.976,0.0,49.951,0,round trip
+rain,original,117,13,Holly,eat,12,,14,18,4,24,early,24,19.35,0.0,38.699,0,round trip
+rain,original,118,14,Iris,socialize,12,,14,16,2,24,early,24,2.953,0.0,5.906,0,round trip
+rain,original,119,15,Juniper,socialize,12,,14,16,2,24,early,24,2.953,0.0,5.906,0,round trip
+rain,original,120,18,Kit,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,121,19,Linden,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,122,20,Moss,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+rain,original,123,21,Nell,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+rain,original,125,24,Quinn,eat,12,,12,16,4,24,early,23,16.08,0.0,32.16,0,round trip
+rain,original,126,25,Reed,eat,12,,13,17,4,24,early,24,18.001,0.0,36.003,0,round trip
+rain,original,127,26,Sage,eat,12,,13,17,4,24,early,24,26.324,0.0,52.648,0,round trip
+rain,original,128,30,Una,eat,12,,13,17,4,24,early,24,27.935,0.0,55.87,0,round trip
+rain,original,129,31,Vale,eat,12,,12,16,4,24,early,23,25.703,0.0,51.406,0,round trip
+rain,original,130,32,Wren,eat,12,,13,17,4,24,early,24,19.35,0.0,38.699,0,round trip
+rain,original,131,33,Yarrow,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,132,34,Zinnia,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,133,35,Ash,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,134,36,Bay,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,135,37,Corin,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+rain,original,136,38,Dawn,socialize,12,,12,14,2,24,early,23,1.4,0.0,2.8,0,round trip
+rain,original,140,44,Ivy,eat,12,,12,16,4,24,early,23,18.001,0.0,36.003,0,round trip
+rain,original,141,45,Jade,eat,12,,13,17,4,24,early,24,25.703,0.0,51.406,0,round trip
+rain,original,142,46,Lark,eat,12,,13,17,4,24,early,24,29.283,0.0,58.566,0,round trip
+rain,original,143,47,Maple,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,144,48,Olive,socialize,12,,14,16,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,145,49,Poppy,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,146,50,Robin,socialize,12,,13,15,2,24,early,24,1.4,0.0,2.8,0,round trip
+rain,original,246,10,Elio,eat,24,,24,28,4,36,early,35,8.101,0.0,16.202,0,round trip
+rain,original,248,12,Gale,socialize,24,,24,26,2,36,early,35,2.953,0.0,5.906,0,round trip
+rain,original,249,13,Holly,socialize,24,,24,26,2,36,early,35,2.953,0.0,5.906,0,round trip
+rain,original,251,15,Juniper,eat,24,,26,30,4,36,early,36,8.955,0.0,17.911,0,round trip
+rain,original,254,20,Moss,rest,24,,24,28,4,36,early,35,16.462,0.0,32.923,0,round trip
+rain,original,255,21,Nell,eat,24,,25,29,4,36,early,36,22.306,0.0,44.613,0,round trip
+rain,original,256,22,Oren,set_table,24,,25,29,4,36,early,36,28.762,0.0,57.525,0,round trip
+rain,original,257,24,Quinn,socialize,24,,25,27,2,36,early,36,2.953,0.0,5.906,0,round trip
+rain,original,258,25,Reed,socialize,24,,25,27,2,36,early,36,2.953,0.0,5.906,0,round trip
+rain,original,260,27,Thyme,eat,24,,25,29,4,36,early,36,27.935,0.0,55.87,0,round trip
+rain,original,262,31,Vale,socialize,24,,24,26,2,36,early,35,1.4,0.0,2.8,0,round trip
+rain,original,263,32,Wren,socialize,24,,24,26,2,36,early,35,1.4,0.0,2.8,0,round trip
+rain,original,264,33,Yarrow,eat,24,,24,28,4,36,early,35,13.312,0.0,26.624,0,round trip
+rain,original,265,34,Zinnia,eat,24,,25,29,4,36,early,36,11.724,0.0,23.448,0,round trip
+rain,original,266,35,Ash,set_table,24,,25,29,4,36,early,36,28.762,0.0,57.525,0,round trip
+rain,original,268,37,Corin,rest,24,,25,29,4,36,early,36,14.668,0.0,29.337,0,round trip
+rain,original,269,38,Dawn,socialize,24,,25,27,2,36,early,35,1.4,0.0,2.8,0,round trip
+rain,original,270,39,Elm,socialize,24,,25,27,2,36,early,35,1.4,0.0,2.8,0,round trip
+rain,original,271,42,Flint,set_table,24,,26,30,4,36,early,36,9.303,0.0,18.607,0,round trip
+rain,original,272,43,Hazel,socialize,24,,25,27,2,36,early,36,1.4,0.0,2.8,0,round trip
+rain,original,273,44,Ivy,socialize,24,,25,27,2,36,early,36,1.4,0.0,2.8,0,round trip
+rain,original,274,45,Jade,socialize,24,,24,26,2,36,early,34,1.4,0.0,2.8,0,round trip
+rain,original,275,46,Lark,socialize,24,,24,26,2,36,early,34,1.4,0.0,2.8,0,round trip
+rain,original,278,49,Poppy,rest,24,,24,28,4,36,early,35,16.462,0.0,32.923,0,round trip
+rain,original,279,50,Robin,eat,24,,25,29,4,36,early,36,25.012,0.0,50.024,0,round trip
+rain,original,280,51,Willow,eat,24,,25,29,4,36,early,36,27.631,0.0,55.262,0,round trip
+rain,original,250,14,Iris,tend_crops,24,,24,26,2,36,early,36,2.9,0.0,5.8,0,No eligible beds
+rain,original,372,6,Alder,eat,36,,36,40,4,48,early,48,27.306,0.0,54.613,0,round trip
+rain,original,373,7,Briar,eat,36,,37,41,4,48,early,48,25.414,0.0,50.828,0,round trip
+rain,original,374,8,Clover,rest,36,,38,42,4,48,early,48,14.668,0.0,29.337,0,round trip
+rain,original,375,9,Dara,set_table,36,,36,40,4,48,early,47,14.934,0.0,29.867,0,round trip
+rain,original,377,11,Fern,socialize,36,,38,40,2,48,early,48,2.953,0.0,5.906,0,round trip
+rain,original,378,12,Gale,socialize,36,,38,40,2,48,early,48,2.953,0.0,5.906,0,round trip
+rain,original,382,20,Moss,eat,36,,37,41,4,48,early,48,17.353,0.0,34.707,0,round trip
+rain,original,384,22,Oren,eat,36,,36,40,4,48,early,48,30.414,0.0,60.828,0,round trip
+rain,original,385,23,Pip,eat,36,,37,41,4,48,early,48,10.304,0.0,20.607,0,round trip
+rain,original,388,26,Sage,socialize,36,,36,38,2,48,early,47,2.953,0.0,5.906,0,round trip
+rain,original,389,27,Thyme,socialize,36,,36,38,2,48,early,47,2.953,0.0,5.906,0,round trip
+rain,original,390,30,Una,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,391,31,Vale,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,392,32,Wren,socialize,36,,37,39,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,393,33,Yarrow,socialize,36,,37,39,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,395,35,Ash,eat,36,,36,40,4,48,early,48,30.012,0.0,60.024,0,round trip
+rain,original,396,36,Bay,eat,36,,37,41,4,48,early,48,22.631,0.0,45.262,0,round trip
+rain,original,397,37,Corin,eat,36,,38,42,4,48,early,48,19.462,0.0,38.924,0,round trip
+rain,original,400,42,Flint,eat,36,,36,40,4,48,early,48,8.955,0.0,17.911,0,round trip
+rain,original,401,43,Hazel,eat,36,,37,41,4,48,early,48,16.08,0.0,32.16,0,round trip
+rain,original,402,44,Ivy,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,403,45,Jade,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,405,49,Poppy,eat,36,,37,41,4,48,early,48,19.462,0.0,38.924,0,round trip
+rain,original,406,50,Robin,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,407,51,Willow,socialize,36,,38,40,2,48,early,48,1.4,0.0,2.8,0,round trip
+rain,original,386,24,Quinn,fetch_water,36,,36,45,9,48,early,48,90.503,39.002,106.103,0,round trip
+rain,original,451,8,Clover,eat,48,,48,52,4,60,early,59,17.353,0.0,34.707,0,round trip
+rain,original,452,9,Dara,eat,48,,49,53,4,60,early,60,15.565,0.0,31.13,0,round trip
+rain,original,457,18,Kit,rest,48,,48,52,4,60,early,59,7.762,0.0,15.523,0,round trip
+rain,original,459,21,Nell,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+rain,original,460,22,Oren,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+rain,original,470,35,Ash,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+rain,original,471,36,Bay,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+rain,original,473,38,Dawn,eat,48,,49,53,4,60,early,60,15.286,0.0,30.572,0,round trip
+rain,original,474,39,Elm,eat,48,,50,54,4,60,early,60,8.117,0.0,16.234,0,round trip
+rain,original,475,42,Flint,socialize,48,,48,50,2,60,early,59,1.4,0.0,2.8,0,round trip
+rain,original,476,43,Hazel,socialize,48,,48,50,2,60,early,59,1.4,0.0,2.8,0,round trip
+rain,original,479,49,Poppy,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+rain,original,480,50,Robin,socialize,48,,49,51,2,60,early,60,1.4,0.0,2.8,0,round trip
+rain,original,465,27,Thyme,tend_crops,48,,48,50,2,60,early,60,17.701,0.0,35.403,0,round trip
+rain,original,449,6,Alder,construct_sacred_focus,48,,49,54,5,60,early,59,26.294,0.0,52.587,0,round trip
+rain,original,453,11,Fern,construct_sacred_focus,48,,48,54,6,60,early,60,20.437,0.0,40.874,0,round trip
+rain,original,455,14,Iris,construct_sacred_focus,48,,48,54,6,60,early,60,41.236,0.0,82.472,0,round trip
+rain,original,518,6,Alder,socialize,60,,60,62,2,72,early,70,1.4,0.0,2.8,0,round trip
+rain,original,519,7,Briar,socialize,60,,60,62,2,72,early,70,1.4,0.0,2.8,0,round trip
+rain,original,521,9,Dara,rest,60,,62,66,4,72,early,72,10.181,0.0,20.362,0,round trip
+rain,original,522,10,Elio,rest,60,,60,64,4,72,early,71,7.771,0.0,15.541,0,round trip
+rain,original,524,12,Gale,socialize,60,,60,62,2,72,early,71,2.953,0.0,5.906,0,round trip
+rain,original,525,13,Holly,socialize,60,,60,62,2,72,early,71,2.953,0.0,5.906,0,round trip
+rain,original,526,14,Iris,eat,60,,61,65,4,72,early,72,16.08,0.0,32.16,0,round trip
+rain,original,527,18,Kit,eat,60,,61,65,4,72,early,72,8.101,0.0,16.202,0,round trip
+rain,original,528,19,Linden,eat,60,,62,66,4,72,early,72,15.565,0.0,31.13,0,round trip
+rain,original,529,20,Moss,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+rain,original,530,21,Nell,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+rain,original,533,24,Quinn,socialize,60,,61,63,2,72,early,72,2.953,0.0,5.906,0,round trip
+rain,original,534,25,Reed,socialize,60,,61,63,2,72,early,72,2.953,0.0,5.906,0,round trip
+rain,original,537,31,Vale,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+rain,original,538,32,Wren,socialize,60,,60,62,2,72,early,71,1.4,0.0,2.8,0,round trip
+rain,original,542,36,Bay,socialize,60,,62,64,2,72,early,72,1.4,0.0,2.8,0,round trip
+rain,original,543,37,Corin,socialize,60,,62,64,2,72,early,72,1.4,0.0,2.8,0,round trip
+rain,original,544,38,Dawn,rest,60,,62,66,4,72,early,72,10.181,0.0,20.362,0,round trip
+rain,original,545,39,Elm,rest,60,,60,64,4,72,early,71,7.771,0.0,15.541,0,round trip
+rain,original,547,43,Hazel,socialize,60,,61,63,2,72,early,72,1.4,0.0,2.8,0,round trip
+rain,original,548,44,Ivy,socialize,60,,61,63,2,72,early,72,1.4,0.0,2.8,0,round trip
+rain,original,549,45,Jade,socialize,60,,60,62,2,72,early,70,1.4,0.0,2.8,0,round trip
+rain,original,550,46,Lark,socialize,60,,60,62,2,72,early,70,1.4,0.0,2.8,0,round trip
+rain,original,551,47,Maple,eat,60,,61,65,4,72,early,72,10.807,0.0,21.613,0,round trip
+rain,original,552,48,Olive,eat,60,,62,66,4,72,early,72,12.782,0.0,25.563,0,round trip
+rain,original,592,7,Briar,eat,72,,73,77,4,84,early,84,22.306,0.0,44.613,0,round trip
+rain,original,593,8,Clover,socialize,72,,74,76,2,84,early,84,1.4,0.0,2.8,0,round trip
+rain,original,594,9,Dara,socialize,72,,74,76,2,84,early,84,1.4,0.0,2.8,0,round trip
+rain,original,598,13,Holly,eat,72,,73,77,4,84,early,84,18.001,0.0,36.003,0,round trip
+rain,original,600,15,Juniper,eat,72,,72,76,4,84,early,83,10.304,0.0,20.607,0,round trip
+rain,original,602,19,Linden,rest,72,,72,76,4,84,early,83,11.83,0.0,23.66,0,round trip
+rain,original,604,21,Nell,rest,72,,73,77,4,84,early,84,19.85,0.0,39.7,0,round trip
+rain,original,605,23,Pip,set_table,72,,73,77,4,84,early,84,9.303,0.0,18.607,0,round trip
+rain,original,606,24,Quinn,eat,72,,74,78,4,84,early,84,16.08,0.0,32.16,0,round trip
+rain,original,607,25,Reed,eat,72,,72,76,4,84,early,83,18.001,0.0,36.003,0,round trip
+rain,original,608,26,Sage,socialize,72,,72,74,2,84,early,83,2.953,0.0,5.906,0,round trip
+rain,original,609,27,Thyme,socialize,72,,72,74,2,84,early,83,2.953,0.0,5.906,0,round trip
+rain,original,610,30,Una,eat,72,,73,77,4,84,early,84,27.935,0.0,55.87,0,round trip
+rain,original,611,31,Vale,eat,72,,73,77,4,84,early,84,25.703,0.0,51.406,0,round trip
+rain,original,612,32,Wren,socialize,72,,73,75,2,84,early,84,1.4,0.0,2.8,0,round trip
+rain,original,613,33,Yarrow,socialize,72,,73,75,2,84,early,84,1.4,0.0,2.8,0,round trip
+rain,original,614,34,Zinnia,rest,72,,74,78,4,84,early,84,6.85,0.0,13.7,0,round trip
+rain,original,617,38,Dawn,socialize,72,,73,75,2,84,early,83,1.4,0.0,2.8,0,round trip
+rain,original,618,39,Elm,socialize,72,,73,75,2,84,early,83,1.4,0.0,2.8,0,round trip
+rain,original,621,44,Ivy,eat,72,,74,78,4,84,early,84,18.001,0.0,36.003,0,round trip
+rain,original,622,45,Jade,eat,72,,72,76,4,84,early,83,25.703,0.0,51.406,0,round trip
+rain,original,624,47,Maple,rest,72,,74,78,4,84,early,84,7.762,0.0,15.523,0,round trip
+rain,original,625,48,Olive,rest,72,,72,76,4,84,early,83,10.305,0.0,20.611,0,round trip
+rain,original,626,50,Robin,set_table,72,,73,77,4,84,early,84,23.948,0.0,47.897,0,round trip
+rain,original,599,14,Iris,fetch_water,72,,72,81,9,84,early,84,46.503,17.002,62.103,0,round trip
+rain,original,591,6,Alder,attend_focus,72,,73,78,5,84,early,83,26.294,0.0,52.587,0,round trip
+rain,original,666,6,Alder,set_table,84,,85,89,4,96,early,96,28.762,0.0,57.525,0,round trip
+rain,original,667,7,Briar,rest,84,,85,89,4,96,early,96,19.441,0.0,38.883,0,round trip
+rain,original,670,10,Elio,eat,84,,86,90,4,96,early,96,8.101,0.0,16.202,0,round trip
+rain,original,671,11,Fern,rest,84,,84,88,4,96,early,95,24.809,0.0,49.618,0,round trip
+rain,original,672,12,Gale,eat,84,,85,89,4,96,early,96,24.976,0.0,49.951,0,round trip
+rain,original,676,18,Kit,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,677,19,Linden,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,678,21,Nell,eat,84,,84,88,4,96,early,95,22.306,0.0,44.613,0,round trip
+rain,original,679,22,Oren,rest,84,,85,89,4,96,early,96,26.296,0.0,52.592,0,round trip
+rain,original,680,23,Pip,rest,84,,86,90,4,96,early,96,6.85,0.0,13.7,0,round trip
+rain,original,683,26,Sage,eat,84,,85,89,4,96,early,96,24.976,0.0,49.951,0,round trip
+rain,original,684,27,Thyme,eat,84,,84,88,4,96,early,95,29.283,0.0,58.566,0,round trip
+rain,original,685,30,Una,rest,84,,85,89,4,96,early,96,22.909,0.0,45.818,0,round trip
+rain,original,686,31,Vale,rest,84,,84,88,4,96,early,95,19.809,0.0,39.618,0,round trip
+rain,original,687,32,Wren,eat,84,,85,89,4,96,early,96,18.001,0.0,36.003,0,round trip
+rain,original,688,33,Yarrow,eat,84,,86,90,4,96,early,96,16.08,0.0,32.16,0,round trip
+rain,original,689,34,Zinnia,set_table,84,,84,88,4,96,early,95,9.303,0.0,18.607,0,round trip
+rain,original,690,35,Ash,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,691,36,Bay,socialize,84,,85,87,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,692,37,Corin,socialize,84,,84,86,2,96,early,95,1.4,0.0,2.8,0,round trip
+rain,original,693,38,Dawn,socialize,84,,84,86,2,96,early,95,1.4,0.0,2.8,0,round trip
+rain,original,695,42,Flint,rest,84,,85,89,4,96,early,96,6.558,0.0,13.115,0,round trip
+rain,original,696,43,Hazel,rest,84,,86,90,4,96,early,96,8.919,0.0,17.837,0,round trip
+rain,original,697,44,Ivy,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,698,45,Jade,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,699,46,Lark,eat,84,,85,89,4,96,early,96,27.935,0.0,55.87,0,round trip
+rain,original,700,47,Maple,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,701,48,Olive,socialize,84,,86,88,2,96,early,96,1.4,0.0,2.8,0,round trip
+rain,original,702,50,Robin,eat,84,,84,88,4,96,early,95,22.631,0.0,45.262,0,round trip
+rain,original,703,51,Willow,eat,84,,85,89,4,96,early,96,29.453,0.0,58.906,0,round trip
+rain,original,746,6,Alder,eat,96,,97,101,4,108,early,108,27.306,0.0,54.613,0,round trip
+rain,original,747,7,Briar,socialize,96,,97,99,2,108,early,108,1.4,0.0,2.8,0,round trip
+rain,original,748,8,Clover,socialize,96,,97,99,2,108,early,108,1.4,0.0,2.8,0,round trip
+rain,original,749,9,Dara,eat,96,,98,102,4,108,early,108,15.565,0.0,31.13,0,round trip
+rain,original,753,13,Holly,rest,96,,96,100,4,108,early,107,13.284,0.0,26.567,0,round trip
+rain,original,754,14,Iris,eat,96,,97,101,4,108,early,108,14.66,0.0,29.32,0,round trip
+rain,original,755,15,Juniper,rest,96,,98,102,4,108,early,108,6.558,0.0,13.115,0,round trip
+rain,original,756,18,Kit,set_table,96,,97,101,4,108,early,108,11.222,0.0,22.445,0,round trip
+rain,original,758,20,Moss,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+rain,original,759,21,Nell,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+rain,original,760,22,Oren,eat,96,,97,101,4,108,early,108,27.306,0.0,54.613,0,round trip
+rain,original,761,23,Pip,eat,96,,96,100,4,108,early,107,8.955,0.0,17.911,0,round trip
+rain,original,762,25,Reed,rest,96,,98,102,4,108,early,108,15.04,0.0,30.08,0,round trip
+rain,original,763,26,Sage,rest,96,,96,100,4,108,early,107,19.95,0.0,39.9,0,round trip
+rain,original,765,30,Una,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+rain,original,766,31,Vale,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+rain,original,767,32,Wren,rest,96,,98,102,4,108,early,108,13.284,0.0,26.567,0,round trip
+rain,original,768,33,Yarrow,rest,96,,96,100,4,108,early,107,10.518,0.0,21.036,0,round trip
+rain,original,769,34,Zinnia,eat,96,,97,101,4,108,early,108,8.955,0.0,17.911,0,round trip
+rain,original,770,35,Ash,eat,96,,97,101,4,108,early,108,27.631,0.0,55.262,0,round trip
+rain,original,771,36,Bay,eat,96,,96,100,4,108,early,107,24.453,0.0,48.906,0,round trip
+rain,original,774,42,Flint,eat,96,,98,102,4,108,early,108,8.955,0.0,17.911,0,round trip
+rain,original,775,43,Hazel,eat,96,,96,100,4,108,early,107,16.08,0.0,32.16,0,round trip
+rain,original,777,45,Jade,rest,96,,97,101,4,108,early,108,19.809,0.0,39.618,0,round trip
+rain,original,778,46,Lark,rest,96,,96,100,4,108,early,107,22.909,0.0,45.818,0,round trip
+rain,original,779,47,Maple,set_table,96,,97,101,4,108,early,108,11.222,0.0,22.445,0,round trip
+rain,original,780,48,Olive,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+rain,original,781,49,Poppy,socialize,96,,96,98,2,108,early,107,1.4,0.0,2.8,0,round trip
+rain,original,782,50,Robin,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+rain,original,783,51,Willow,socialize,96,,98,100,2,108,early,108,1.4,0.0,2.8,0,round trip
+rain,original,814,6,Alder,rest,108,,108,112,4,120,early,119,24.396,0.0,48.792,0,round trip
+rain,original,816,8,Clover,eat,108,,110,114,4,120,early,120,17.353,0.0,34.707,0,round trip
+rain,original,817,9,Dara,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+rain,original,818,10,Elio,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+rain,original,819,11,Fern,eat,108,,109,113,4,120,early,120,27.935,0.0,55.87,0,round trip
+rain,original,820,12,Gale,rest,108,,108,112,4,120,early,119,21.85,0.0,43.7,0,round trip
+rain,original,824,18,Kit,eat,108,,110,114,4,120,early,120,8.101,0.0,16.202,0,round trip
+rain,original,825,19,Linden,eat,108,,108,112,4,120,early,119,15.565,0.0,31.13,0,round trip
+rain,original,826,20,Moss,eat,108,,109,113,4,120,early,120,19.462,0.0,38.924,0,round trip
+rain,original,827,21,Nell,socialize,108,,109,111,2,120,early,120,1.4,0.0,2.8,0,round trip
+rain,original,828,22,Oren,socialize,108,,109,111,2,120,early,120,1.4,0.0,2.8,0,round trip
+rain,original,830,24,Quinn,rest,108,,110,114,4,120,early,120,10.518,0.0,21.036,0,round trip
+rain,original,831,25,Reed,socialize,108,,110,112,2,120,early,120,2.953,0.0,5.906,0,round trip
+rain,original,832,26,Sage,socialize,108,,110,112,2,120,early,120,2.953,0.0,5.906,0,round trip
+rain,original,833,27,Thyme,rest,108,,109,113,4,120,early,120,22.909,0.0,45.818,0,round trip
+rain,original,835,31,Vale,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+rain,original,836,32,Wren,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+rain,original,837,33,Yarrow,socialize,108,,110,112,2,120,early,120,1.4,0.0,2.8,0,round trip
+rain,original,838,34,Zinnia,socialize,108,,110,112,2,120,early,120,1.4,0.0,2.8,0,round trip
+rain,original,839,35,Ash,rest,108,,108,112,4,120,early,119,24.396,0.0,48.792,0,round trip
+rain,original,840,36,Bay,rest,108,,109,113,4,120,early,120,21.726,0.0,43.452,0,round trip
+rain,original,841,37,Corin,eat,108,,110,114,4,120,early,120,20.059,0.0,40.118,0,round trip
+rain,original,842,38,Dawn,eat,108,,108,112,4,120,early,119,12.782,0.0,25.563,0,round trip
+rain,original,843,39,Elm,set_table,108,,109,113,4,120,early,120,11.222,0.0,22.445,0,round trip
+rain,original,844,42,Flint,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+rain,original,845,43,Hazel,socialize,108,,108,110,2,120,early,119,1.4,0.0,2.8,0,round trip
+rain,original,846,45,Jade,socialize,108,,108,110,2,120,early,118,1.4,0.0,2.8,0,round trip
+rain,original,847,46,Lark,socialize,108,,108,110,2,120,early,118,1.4,0.0,2.8,0,round trip
+rain,original,848,47,Maple,eat,108,,110,114,4,120,early,120,10.807,0.0,21.613,0,round trip
+rain,original,849,48,Olive,eat,108,,108,112,4,120,early,119,12.782,0.0,25.563,0,round trip
+rain,original,850,49,Poppy,eat,108,,109,113,4,120,early,120,19.462,0.0,38.924,0,round trip
+rain,original,851,50,Robin,rest,108,,109,113,4,120,early,120,21.296,0.0,42.592,0,round trip
+rain,original,852,51,Willow,rest,108,,108,112,4,120,early,119,24.826,0.0,49.652,0,round trip
+rain,walking,46,6,Alder,set_table,0,0,0,23,23,12,late,49,30.509,0.0,61.018,0,round trip
+rain,walking,48,8,Clover,rest,0,7,7,21,14,12,late,37,14.668,0.0,29.337,0,round trip
+rain,walking,49,9,Dara,eat,0,2,2,12,10,12,boundary,26,12.58,0.0,25.161,0,round trip
+rain,walking,50,10,Elio,eat,0,9,9,17,8,12,late,28,10.901,0.0,21.801,0,round trip
+rain,walking,51,11,Fern,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+rain,walking,52,12,Gale,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+rain,walking,53,13,Holly,socialize,0,6,6,9,3,12,early,19,2.953,0.0,5.906,0,round trip
+rain,walking,54,14,Iris,socialize,0,6,6,8,2,12,early,17,2.953,0.0,5.906,0,round trip
+rain,walking,56,18,Kit,eat,0,10,10,17,7,12,late,26,8.101,0.0,16.202,0,round trip
+rain,walking,57,19,Linden,eat,0,5,5,17,12,12,late,33,15.565,0.0,31.13,0,round trip
+rain,walking,58,20,Moss,rest,0,0,0,11,11,12,early,25,16.462,0.0,32.924,0,round trip
+rain,walking,59,21,Nell,set_table,0,7,7,30,23,12,late,56,25.695,0.0,51.39,0,round trip
+rain,walking,61,23,Pip,socialize,0,9,9,11,2,12,early,21,2.953,0.0,5.906,0,round trip
+rain,walking,62,24,Quinn,socialize,0,9,9,12,3,12,boundary,23,2.953,0.0,5.906,0,round trip
+rain,walking,63,25,Reed,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+rain,walking,64,26,Sage,socialize,0,4,4,7,3,12,early,16,2.953,0.0,5.906,0,round trip
+rain,walking,66,30,Una,socialize,0,3,3,5,2,12,early,13,1.4,0.0,2.8,0,round trip
+rain,walking,67,31,Vale,socialize,0,3,3,5,2,12,early,13,1.4,0.0,2.8,0,round trip
+rain,walking,68,32,Wren,socialize,0,10,10,11,1,12,early,19,1.4,0.0,2.8,0,round trip
+rain,walking,69,33,Yarrow,socialize,0,10,10,12,2,12,boundary,21,1.4,0.0,2.8,0,round trip
+rain,walking,72,36,Bay,set_table,0,2,2,19,17,12,late,39,25.695,0.0,51.39,0,round trip
+rain,walking,73,37,Corin,rest,0,9,9,23,14,12,late,39,14.668,0.0,29.337,0,round trip
+rain,walking,74,38,Dawn,eat,0,4,4,17,13,12,late,34,15.286,0.0,30.572,0,round trip
+rain,walking,75,39,Elm,eat,0,11,11,17,6,12,late,26,8.117,0.0,16.234,0,round trip
+rain,walking,76,42,Flint,socialize,0,1,1,2,1,12,early,10,1.4,0.0,2.8,0,round trip
+rain,walking,77,43,Hazel,socialize,0,1,1,3,2,12,early,12,1.4,0.0,2.8,0,round trip
+rain,walking,78,44,Ivy,socialize,0,3,3,5,2,12,early,13,1.4,0.0,2.8,0,round trip
+rain,walking,79,45,Jade,socialize,0,3,3,4,1,12,early,11,1.4,0.0,2.8,0,round trip
+rain,walking,81,47,Maple,eat,0,0,0,9,9,12,early,20,10.807,0.0,21.614,0,round trip
+rain,walking,82,48,Olive,eat,0,0,0,10,10,12,early,24,12.782,0.0,25.563,0,round trip
+rain,walking,83,49,Poppy,rest,0,7,7,18,11,12,late,32,16.462,0.0,32.924,0,round trip
+rain,walking,85,51,Willow,set_table,0,9,9,33,24,12,late,60,30.509,0.0,61.018,0,round trip
+rain,walking,111,7,Briar,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,112,8,Clover,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,113,9,Dara,socialize,12,19,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,114,10,Elio,socialize,12,19,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,115,11,Fern,eat,12,21,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,116,12,Gale,eat,12,16,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,117,13,Holly,eat,12,23,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,118,14,Iris,socialize,12,18,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,119,15,Juniper,socialize,12,18,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,120,18,Kit,socialize,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,121,19,Linden,socialize,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,122,20,Moss,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,123,21,Nell,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,125,24,Quinn,eat,12,14,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,126,25,Reed,eat,12,21,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,127,26,Sage,eat,12,16,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,128,30,Una,eat,12,20,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,129,31,Vale,eat,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,130,32,Wren,eat,12,15,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,131,33,Yarrow,socialize,12,22,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,132,34,Zinnia,socialize,12,22,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,133,35,Ash,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,134,36,Bay,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,135,37,Corin,socialize,12,14,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,136,38,Dawn,socialize,12,14,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,140,44,Ivy,eat,12,20,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,141,45,Jade,eat,12,15,15,33,18,24,late,54,25.703,0.0,51.407,0,round trip
+rain,walking,142,46,Lark,eat,12,22,22,50,28,24,late,81,29.283,0.0,58.566,0,round trip
+rain,walking,143,47,Maple,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,144,48,Olive,socialize,12,17,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,145,49,Poppy,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,146,50,Robin,socialize,12,12,-1,-1,,24,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,246,10,Elio,eat,24,31,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,248,12,Gale,socialize,24,33,33,36,3,36,boundary,46,2.953,0.0,5.906,0,round trip
+rain,walking,249,13,Holly,socialize,24,33,33,36,3,36,boundary,46,2.953,0.0,5.906,0,round trip
+rain,walking,251,15,Juniper,eat,24,30,30,39,9,36,late,50,8.956,0.0,17.911,0,round trip
+rain,walking,254,20,Moss,rest,24,34,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,255,21,Nell,eat,24,29,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,256,22,Oren,set_table,24,24,24,48,24,36,late,75,30.509,0.0,61.018,0,round trip
+rain,walking,257,24,Quinn,socialize,24,31,31,34,3,36,early,-1,2.953,0.0,2.953,0,recalled for fetch_water
+rain,walking,258,25,Reed,socialize,24,31,31,34,3,36,early,44,2.953,0.0,5.906,0,round trip
+rain,walking,260,27,Thyme,eat,24,28,28,47,19,36,late,-1,27.935,0.0,27.935,0,recalled for tend_crops
+rain,walking,262,31,Vale,socialize,24,32,32,34,2,36,early,43,1.4,0.0,2.8,0,round trip
+rain,walking,263,32,Wren,socialize,24,32,32,33,1,36,early,41,1.4,0.0,2.8,0,round trip
+rain,walking,264,33,Yarrow,eat,24,27,27,41,14,36,late,58,13.313,0.0,26.624,0,round trip
+rain,walking,265,34,Zinnia,eat,24,34,34,44,10,36,late,57,11.724,0.0,23.448,0,round trip
+rain,walking,266,35,Ash,set_table,24,29,29,52,23,36,late,78,30.509,0.0,61.018,0,round trip
+rain,walking,268,37,Corin,rest,24,31,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,269,38,Dawn,socialize,24,26,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,270,39,Elm,socialize,24,26,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,271,42,Flint,set_table,24,35,35,42,7,36,late,51,10.58,0.0,21.16,0,round trip
+rain,walking,272,43,Hazel,socialize,24,30,30,32,2,36,early,41,1.4,0.0,2.8,0,round trip
+rain,walking,273,44,Ivy,socialize,24,30,30,32,2,36,early,41,1.4,0.0,2.8,0,round trip
+rain,walking,274,45,Jade,socialize,24,32,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,275,46,Lark,socialize,24,32,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,278,49,Poppy,rest,24,29,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,279,50,Robin,eat,24,24,24,47,23,36,late,73,25.012,0.0,50.025,0,round trip
+rain,walking,280,51,Willow,eat,24,31,-1,-1,,36,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,250,14,Iris,tend_crops,24,24,24,26,2,36,early,28,2.9,0.0,5.8,0,No eligible beds
+rain,walking,372,6,Alder,eat,36,39,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,373,7,Briar,eat,36,46,46,63,17,48,late,83,25.414,0.0,50.829,0,round trip
+rain,walking,374,8,Clover,rest,36,46,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,375,9,Dara,set_table,36,41,41,55,14,48,late,72,16.68,0.0,33.36,0,round trip
+rain,walking,377,11,Fern,socialize,36,43,-1,-1,,48,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,378,12,Gale,socialize,36,43,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,382,20,Moss,eat,36,39,39,51,12,48,late,66,17.353,0.0,34.707,0,round trip
+rain,walking,384,22,Oren,eat,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,385,23,Pip,eat,36,36,36,43,7,48,early,53,10.304,0.0,20.607,0,round trip
+rain,walking,388,26,Sage,socialize,36,38,-1,-1,,48,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,389,27,Thyme,socialize,36,38,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,390,30,Una,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,391,31,Vale,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,392,32,Wren,socialize,36,37,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,393,33,Yarrow,socialize,36,37,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,395,35,Ash,eat,36,46,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,396,36,Bay,eat,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,397,37,Corin,eat,36,36,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,400,42,Flint,eat,36,40,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,401,43,Hazel,eat,36,47,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,402,44,Ivy,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,403,45,Jade,socialize,36,42,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,405,49,Poppy,eat,36,46,46,59,13,48,late,75,19.462,0.0,38.924,0,round trip
+rain,walking,406,50,Robin,socialize,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,407,51,Willow,socialize,36,41,-1,-1,,48,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,386,24,Quinn,fetch_water,36,36,36,140,104,48,late,156,93.456,39.002,109.056,0,round trip
+rain,walking,451,8,Clover,eat,48,51,51,67,16,60,late,86,17.353,0.0,34.707,0,round trip
+rain,walking,452,9,Dara,eat,48,58,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,457,18,Kit,rest,48,54,54,61,7,60,late,71,7.762,0.0,15.523,0,round trip
+rain,walking,459,21,Nell,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,460,22,Oren,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,470,35,Ash,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,471,36,Bay,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,473,38,Dawn,eat,48,48,48,61,13,60,late,77,15.286,0.0,30.572,0,round trip
+rain,walking,474,39,Elm,eat,48,55,55,61,6,60,late,69,8.117,0.0,16.234,0,round trip
+rain,walking,475,42,Flint,socialize,48,57,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,476,43,Hazel,socialize,48,57,-1,-1,,60,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,479,49,Poppy,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,480,50,Robin,socialize,48,51,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,465,27,Thyme,tend_crops,48,48,48,78,30,60,late,91,45.637,0.0,63.338,0,round trip
+rain,walking,449,6,Alder,construct_sacred_focus,48,56,-1,-1,,60,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,453,11,Fern,construct_sacred_focus,48,48,48,69,21,60,late,92,20.437,0.0,40.874,0,round trip
+rain,walking,455,14,Iris,construct_sacred_focus,48,57,57,-1,,60,no arrival,-1,,0.0,22.65,0,recalled for fetch_water
+rain,walking,518,6,Alder,socialize,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,519,7,Briar,socialize,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,521,9,Dara,rest,60,63,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,522,10,Elio,rest,60,70,70,76,6,72,late,85,7.771,0.0,15.541,0,round trip
+rain,walking,524,12,Gale,socialize,60,60,60,63,3,72,early,73,2.953,0.0,5.906,0,round trip
+rain,walking,525,13,Holly,socialize,60,60,60,63,3,72,early,73,2.953,0.0,5.906,0,round trip
+rain,walking,526,14,Iris,eat,60,62,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,527,18,Kit,eat,60,71,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,528,19,Linden,eat,60,66,66,78,12,72,late,92,15.565,0.0,31.13,0,round trip
+rain,walking,529,20,Moss,socialize,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,530,21,Nell,socialize,60,61,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,533,24,Quinn,socialize,60,70,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,534,25,Reed,socialize,60,70,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,537,31,Vale,socialize,60,71,71,73,2,72,late,82,1.4,0.0,2.8,0,round trip
+rain,walking,538,32,Wren,socialize,60,71,71,72,1,72,boundary,80,1.4,0.0,2.8,0,round trip
+rain,walking,542,36,Bay,socialize,60,63,63,64,1,72,early,71,1.4,0.0,2.8,0,round trip
+rain,walking,543,37,Corin,socialize,60,63,63,65,2,72,early,73,1.4,0.0,2.8,0,round trip
+rain,walking,544,38,Dawn,rest,60,65,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,545,39,Elm,rest,60,60,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,547,43,Hazel,socialize,60,69,69,71,2,72,early,80,1.4,0.0,2.8,0,round trip
+rain,walking,548,44,Ivy,socialize,60,69,69,71,2,72,early,80,1.4,0.0,2.8,0,round trip
+rain,walking,549,45,Jade,socialize,60,71,-1,-1,,72,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,550,46,Lark,socialize,60,71,-1,-1,,72,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,551,47,Maple,eat,60,61,61,70,9,72,early,82,10.807,0.0,21.614,0,round trip
+rain,walking,552,48,Olive,eat,60,61,61,71,10,72,early,83,12.782,0.0,25.563,0,round trip
+rain,walking,592,7,Briar,eat,72,73,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,593,8,Clover,socialize,72,73,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,594,9,Dara,socialize,72,73,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,598,13,Holly,eat,72,72,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,600,15,Juniper,eat,72,74,74,84,10,84,boundary,97,10.304,0.0,20.607,0,round trip
+rain,walking,602,19,Linden,rest,72,83,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,604,21,Nell,rest,72,73,73,91,18,84,late,112,19.85,0.0,39.7,0,round trip
+rain,walking,605,23,Pip,set_table,72,75,75,83,8,84,early,94,10.58,0.0,21.16,0,round trip
+rain,walking,606,24,Quinn,eat,72,75,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,607,25,Reed,eat,72,82,82,97,15,84,late,115,18.001,0.0,36.003,0,round trip
+rain,walking,608,26,Sage,socialize,72,77,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,609,27,Thyme,socialize,72,77,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,610,30,Una,eat,72,81,81,111,30,84,late,140,27.935,0.0,55.87,4,round trip
+rain,walking,611,31,Vale,eat,72,76,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,612,32,Wren,socialize,72,76,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,613,33,Yarrow,socialize,72,76,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,614,34,Zinnia,rest,72,78,78,84,6,84,boundary,92,6.85,0.0,13.7,0,round trip
+rain,walking,617,38,Dawn,socialize,72,82,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,618,39,Elm,socialize,72,82,-1,-1,,84,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,621,44,Ivy,eat,72,81,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,622,45,Jade,eat,72,76,76,94,18,84,late,115,25.703,0.0,51.407,0,round trip
+rain,walking,624,47,Maple,rest,72,78,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,625,48,Olive,rest,72,78,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,626,50,Robin,set_table,72,80,-1,-1,,84,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,599,14,Iris,fetch_water,72,72,72,123,51,84,late,135,69.153,17.002,84.753,0,round trip
+rain,walking,591,6,Alder,attend_focus,72,78,78,98,20,84,late,120,26.294,0.0,52.587,0,round trip
+rain,walking,666,6,Alder,set_table,84,95,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,667,7,Briar,rest,84,90,90,103,13,96,late,119,19.441,0.0,38.883,0,round trip
+rain,walking,670,10,Elio,eat,84,92,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,671,11,Fern,rest,84,87,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,672,12,Gale,eat,84,94,94,120,26,96,late,145,24.976,0.0,49.951,4,round trip
+rain,walking,676,18,Kit,socialize,84,93,-1,-1,,96,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,677,19,Linden,socialize,84,93,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,678,21,Nell,eat,84,90,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,679,22,Oren,rest,84,85,85,106,21,96,late,130,26.296,0.0,52.593,0,round trip
+rain,walking,680,23,Pip,rest,84,92,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,683,26,Sage,eat,84,94,94,113,19,96,late,135,24.976,0.0,49.951,0,round trip
+rain,walking,684,27,Thyme,eat,84,89,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,685,30,Una,rest,84,86,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,686,31,Vale,rest,84,93,93,109,16,96,late,128,19.809,0.0,39.619,0,round trip
+rain,walking,687,32,Wren,eat,84,93,93,106,13,96,late,122,18.001,0.0,36.003,0,round trip
+rain,walking,688,33,Yarrow,eat,84,88,88,105,17,96,late,124,16.081,0.0,32.162,0,round trip
+rain,walking,689,34,Zinnia,set_table,84,95,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,690,35,Ash,socialize,84,90,90,92,2,96,early,101,1.4,0.0,2.8,0,round trip
+rain,walking,691,36,Bay,socialize,84,90,90,91,1,96,early,99,1.4,0.0,2.8,0,round trip
+rain,walking,692,37,Corin,socialize,84,92,92,94,2,96,early,103,1.4,0.0,2.8,0,round trip
+rain,walking,693,38,Dawn,socialize,84,92,92,94,2,96,early,103,1.4,0.0,2.8,0,round trip
+rain,walking,695,42,Flint,rest,84,84,84,89,5,96,early,97,6.558,0.0,13.116,0,round trip
+rain,walking,696,43,Hazel,rest,84,91,91,99,8,96,late,109,8.919,0.0,17.837,0,round trip
+rain,walking,697,44,Ivy,socialize,84,86,-1,-1,,96,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,698,45,Jade,socialize,84,86,-1,-1,,96,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,699,46,Lark,eat,84,88,88,115,27,96,late,145,27.935,0.0,55.87,0,round trip
+rain,walking,700,47,Maple,socialize,84,95,95,97,2,96,late,105,1.4,0.0,2.8,0,round trip
+rain,walking,701,48,Olive,socialize,84,95,95,97,2,96,late,105,1.4,0.0,2.8,0,round trip
+rain,walking,702,50,Robin,eat,84,85,85,106,21,96,late,130,22.631,0.0,45.262,0,round trip
+rain,walking,703,51,Willow,eat,84,92,92,115,23,96,late,141,29.453,0.0,58.907,0,round trip
+rain,walking,746,6,Alder,eat,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,747,7,Briar,socialize,96,107,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,748,8,Clover,socialize,96,107,-1,-1,,108,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,749,9,Dara,eat,96,102,102,115,13,108,late,130,15.565,0.0,31.13,0,round trip
+rain,walking,753,13,Holly,rest,96,106,106,116,10,108,late,129,13.284,0.0,26.567,0,round trip
+rain,walking,754,14,Iris,eat,96,101,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,755,15,Juniper,rest,96,96,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,756,18,Kit,set_table,96,98,98,109,11,108,late,123,12.969,0.0,25.938,0,round trip
+rain,walking,758,20,Moss,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,759,21,Nell,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,760,22,Oren,eat,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,761,23,Pip,eat,96,97,97,104,7,108,early,114,8.956,0.0,17.911,0,round trip
+rain,walking,762,25,Reed,rest,96,104,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,763,26,Sage,rest,96,99,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,765,30,Una,socialize,96,103,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,766,31,Vale,socialize,96,103,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,767,32,Wren,rest,96,98,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,768,33,Yarrow,rest,96,105,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,769,34,Zinnia,eat,96,100,100,117,17,108,late,128,8.956,0.0,17.911,9,round trip
+rain,walking,770,35,Ash,eat,96,107,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,771,36,Bay,eat,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,774,42,Flint,eat,96,101,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,775,43,Hazel,eat,96,96,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,777,45,Jade,rest,96,98,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,778,46,Lark,rest,96,105,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,779,47,Maple,set_table,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,780,48,Olive,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,781,49,Poppy,socialize,96,100,-1,-1,,108,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,782,50,Robin,socialize,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,783,51,Willow,socialize,96,102,-1,-1,,108,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,814,6,Alder,rest,108,117,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,816,8,Clover,eat,108,112,112,128,16,120,late,146,17.353,0.0,34.707,0,round trip
+rain,walking,817,9,Dara,socialize,108,119,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,818,10,Elio,socialize,108,119,-1,-1,,120,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,819,11,Fern,eat,108,109,109,138,29,120,late,170,27.936,0.0,55.871,0,round trip
+rain,walking,820,12,Gale,rest,108,116,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,824,18,Kit,eat,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,825,19,Linden,eat,108,110,110,122,12,120,late,137,15.565,0.0,31.13,0,round trip
+rain,walking,826,20,Moss,eat,108,117,117,130,13,120,late,146,19.463,0.0,38.925,0,round trip
+rain,walking,827,21,Nell,socialize,108,112,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,828,22,Oren,socialize,108,112,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,830,24,Quinn,rest,108,114,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,831,25,Reed,socialize,108,109,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,832,26,Sage,socialize,108,109,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,833,27,Thyme,rest,108,111,111,126,15,120,late,144,22.909,0.0,45.818,0,round trip
+rain,walking,835,31,Vale,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,836,32,Wren,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,837,33,Yarrow,socialize,108,110,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,838,34,Zinnia,socialize,108,110,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,839,35,Ash,rest,108,112,112,131,19,120,late,153,24.396,0.0,48.793,0,round trip
+rain,walking,840,36,Bay,rest,108,119,119,134,15,120,late,152,21.726,0.0,43.452,0,round trip
+rain,walking,841,37,Corin,eat,108,114,114,133,19,120,late,154,20.059,0.0,40.119,0,round trip
+rain,walking,842,38,Dawn,eat,108,109,109,120,11,120,boundary,134,12.782,0.0,25.563,0,round trip
+rain,walking,843,39,Elm,set_table,108,116,116,126,10,120,late,139,12.969,0.0,25.938,0,round trip
+rain,walking,844,42,Flint,socialize,108,118,-1,-1,,120,no arrival,-1,,0.0,0.0,0,partner away
+rain,walking,845,43,Hazel,socialize,108,118,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,846,45,Jade,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,847,46,Lark,socialize,108,115,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,848,47,Maple,eat,108,117,117,126,9,120,late,137,10.807,0.0,21.614,0,round trip
+rain,walking,849,48,Olive,eat,108,117,117,127,10,120,late,140,12.782,0.0,25.563,0,round trip
+rain,walking,850,49,Poppy,eat,108,112,112,125,13,120,late,141,19.462,0.0,38.924,0,round trip
+rain,walking,851,50,Robin,rest,108,119,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling
+rain,walking,852,51,Willow,rest,108,114,-1,-1,,120,no arrival,-1,,0.0,0.0,0,already travelling

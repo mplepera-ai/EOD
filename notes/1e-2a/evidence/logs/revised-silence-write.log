@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OFFER 110 6 idle 0 1520 false
+OFFER 124 23 idle 0 1520 false
+OFFER 137 39 idle 0 1120 false
+OFFER 138 42 idle 0 1520 false
+OFFER 139 43 idle 0 1520 false
+OFFER 147 51 idle 0 1520 false
+COUNTS [1404, 4060, 0]
+STATE 1800 14314431 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+STATE 2123 16722827 a418bb8e35de341f0f53bfb0b08de44dc8b4b2ca8d1fe1d2d3e40c920e06306f
+STATE 2124 16804223 d673b14bfaab49a80aa4ddbd2b59eb0f47c976cdcef9f367f991e7d9b2def7a2
+REFUSED History exceeds the 16 MiB decoded safety limit. No new checkpoint saved. primary=571549 backup=486035 both unchanged
+END 2136 7d664a87566a80ab541cc6ac8ee8aed7f506e27e94823751cb9267b6e8787215
+ADJACENT_OK silence write
+EXIT 0

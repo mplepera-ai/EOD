@@ -1,0 +1,63 @@
+4.7.2.stable.official.ed1daf0bf
+Startup transcript identical
+SELECTION_ONLY failures=0; verify the actual HUD separately.
+check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G1 checks=1164 failures=0 trees=296
+labor/check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G2 actions=10 samples/action=501 sequence_hz=120 planted_pairs=3354
+Max metres reach=0.00000023126602 grip=0.00000006664002 support=0.00000393209984 boundary=0.00004515137334
+Loop seam under 1e-12 m=true
+G2 checks=76085 failures=0
+construction/check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G3 frames=2065 shots=14 paints=4 mesh_instances=68 distinct_meshes=65 max_support_m=0.00001641849303
+G3 checks=24955 failures=0
+village/check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G4 layout sites=21 paths=39 trees=290 materials=6
+G4 samples=6280 loads=73 bends=572 max_error_m=0.00000381469727 ambiguous=1487 max_group=4 tick=28 index=28 size=(640, 360)
+G4 checks=26114 failures=0
+sanctuary/check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G5 components=15 near_triangles_all_variants=13644 distant_substitutions=6 trees=296
+G5 checks=7486 failures=0
+atelier/check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Revision checks=4685 failures=0
+village/selection_check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CYCLE (640, 360) 1.0 direct [38, 36, 39, 37, 38]
+CYCLE (640, 360) 1.0 mouse [38, 36, 39, 37, 38]
+CYCLE (640, 360) 1.0 touch [38, 36, 39, 37, 38]
+CYCLE (640, 360) 1.0 jitter [38, 36, 39, 37, 38]
+CYCLE (640, 360) 0.75 direct [38, 36, 39, 37, 38]
+CYCLE (640, 360) 0.75 mouse [38, 36, 39, 37, 38]
+CYCLE (640, 360) 0.75 touch [38, 36, 39, 37, 38]
+CYCLE (640, 360) 0.75 jitter [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 1.0 direct [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 1.0 mouse [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 1.0 touch [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 1.0 jitter [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 0.75 direct [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 0.75 mouse [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 0.75 touch [38, 36, 39, 37, 38]
+CYCLE (1280, 720) 0.75 jitter [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 1.0 direct [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 1.0 mouse [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 1.0 touch [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 1.0 jitter [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 0.75 direct [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 0.75 mouse [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 0.75 touch [38, 36, 39, 37, 38]
+CYCLE (2400, 1080) 0.75 jitter [38, 36, 39, 37, 38]
+G5A_INPUT checks=307 failures=0
+SUITES_OK

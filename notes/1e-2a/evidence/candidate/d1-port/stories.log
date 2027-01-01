@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TRACE 104 island.rain [55] -> [] parents=[86, 90, 91, 95, 96, 97, 101, 102, 103]  {  }
+TRACE 114 human.observation [7] -> [] parents=[104]  {  }
+TRACE 115 human.interpretation [7] -> [] parents=[114] unsure {  }
+TRACE 116 human.memory_created [7] -> [60] parents=[114, 115]  {  }
+TRACE 146 human.decision [6] -> [7] parents=[]  {  }
+TRACE 147 human.decision [7] -> [6] parents=[]  {  }
+TRACE 150 human.claim_shared [7] -> [6] parents=[116, 146, 147]  {  }
+TRACE 151 human.observation [6] -> [] parents=[150]  {  }
+TRACE 152 human.interpretation [6] -> [] parents=[151] possible_keeper {  }
+TRACE 153 human.memory_created [6] -> [69] parents=[151, 152]  {  }
+TRACE 154 human.belief_updated [6] -> [56] parents=[152, 153]  { "recognition_bps": 210, "devotion_bps": 0, "trust_bps": 0, "fear_bps": 0, "reverence_bps": 0, "dependence_bps": 0 }
+CARD 7 { "title": "Saw · Rain at West Ridge", "line": "Told Villager 6" }
+CARD 6 { "title": "Heard from 7", "line": "Rain at West Ridge" }
+CARD 9 { "title": "Saw · Rain at West Ridge", "line": "Heard from 8 · Rain at West Ridge" }
+CARD 25 { "title": "No story yet", "line": "I haven’t seen or heard anything." }
+DISTANCE 599 heard=1
+DISTANCE 600 heard=1
+DISTANCE 601 heard=0
+Rejected malformed claims, mismatched anchors, cycles and re-signed changes
+PRIVATE soil T20 vs T21 scores 816d577d91b70e7781b8ddfb074d6569cc8e8bacd19481d7bd39baa1a39f19cb 816d577d91b70e7781b8ddfb074d6569cc8e8bacd19481d7bd39baa1a39f19cb
+DENSE 40 villagers, windows={ 24: 2, 36: 2, 48: 2 } origins={ 95: 3, 272: 3 } max recipients=1 depth=1
+STORIES checks=91 failures=0
+EXIT 0

@@ -1,0 +1,93 @@
+route,mode,measure,bin,count
+quiet,original,departure modulo 12,0,97
+quiet,original,departure modulo 12,1,109
+quiet,original,departure modulo 12,2,70
+quiet,original,departure modulo 12,3,0
+quiet,original,departure modulo 12,4,0
+quiet,original,departure modulo 12,5,0
+quiet,original,departure modulo 12,6,0
+quiet,original,departure modulo 12,7,0
+quiet,original,departure modulo 12,8,0
+quiet,original,departure modulo 12,9,0
+quiet,original,departure modulo 12,10,0
+quiet,original,departure modulo 12,11,0
+quiet,original,m/s,(0 0.75],451
+quiet,original,m/s,(0.75 1],0
+quiet,original,m/s,(1 1.2],0
+quiet,original,m/s,(1.2 1.4],112
+quiet,original,m/s,(1.4 1.6],117
+quiet,original,m/s,(1.6 2],14
+quiet,original,m/s,(2 4],425
+quiet,original,m/s,(4 8],471
+quiet,original,m/s,(8 12],103
+quiet,original,m/s,(12 16],7
+quiet,original,m/s,(16 21],0
+quiet,walking,departure modulo 12,0,13
+quiet,walking,departure modulo 12,1,9
+quiet,walking,departure modulo 12,2,6
+quiet,walking,departure modulo 12,3,10
+quiet,walking,departure modulo 12,4,11
+quiet,walking,departure modulo 12,5,6
+quiet,walking,departure modulo 12,6,12
+quiet,walking,departure modulo 12,7,7
+quiet,walking,departure modulo 12,8,10
+quiet,walking,departure modulo 12,9,14
+quiet,walking,departure modulo 12,10,11
+quiet,walking,departure modulo 12,11,8
+quiet,walking,m/s,(0 0.75],114
+quiet,walking,m/s,(0.75 1],140
+quiet,walking,m/s,(1 1.2],585
+quiet,walking,m/s,(1.2 1.4],653
+quiet,walking,m/s,(1.4 1.6],548
+quiet,walking,m/s,(1.6 2],0
+quiet,walking,m/s,(2 4],0
+quiet,walking,m/s,(4 8],0
+quiet,walking,m/s,(8 12],0
+quiet,walking,m/s,(12 16],0
+quiet,walking,m/s,(16 21],0
+rain,original,departure modulo 12,0,100
+rain,original,departure modulo 12,1,108
+rain,original,departure modulo 12,2,70
+rain,original,departure modulo 12,3,0
+rain,original,departure modulo 12,4,0
+rain,original,departure modulo 12,5,0
+rain,original,departure modulo 12,6,0
+rain,original,departure modulo 12,7,0
+rain,original,departure modulo 12,8,0
+rain,original,departure modulo 12,9,0
+rain,original,departure modulo 12,10,0
+rain,original,departure modulo 12,11,0
+rain,original,m/s,(0 0.75],447
+rain,original,m/s,(0.75 1],0
+rain,original,m/s,(1 1.2],6
+rain,original,m/s,(1.2 1.4],110
+rain,original,m/s,(1.4 1.6],115
+rain,original,m/s,(1.6 2],12
+rain,original,m/s,(2 4],425
+rain,original,m/s,(4 8],504
+rain,original,m/s,(8 12],105
+rain,original,m/s,(12 16],7
+rain,original,m/s,(16 21],5
+rain,walking,departure modulo 12,0,16
+rain,walking,departure modulo 12,1,10
+rain,walking,departure modulo 12,2,5
+rain,walking,departure modulo 12,3,12
+rain,walking,departure modulo 12,4,13
+rain,walking,departure modulo 12,5,3
+rain,walking,departure modulo 12,6,14
+rain,walking,departure modulo 12,7,7
+rain,walking,departure modulo 12,8,6
+rain,walking,departure modulo 12,9,16
+rain,walking,departure modulo 12,10,12
+rain,walking,departure modulo 12,11,7
+rain,walking,m/s,(0 0.75],125
+rain,walking,m/s,(0.75 1],138
+rain,walking,m/s,(1 1.2],618
+rain,walking,m/s,(1.2 1.4],658
+rain,walking,m/s,(1.4 1.6],562
+rain,walking,m/s,(1.6 2],0
+rain,walking,m/s,(2 4],0
+rain,walking,m/s,(4 8],0
+rain,walking,m/s,(8 12],0
+rain,walking,m/s,(12 16],0
+rain,walking,m/s,(16 21],0

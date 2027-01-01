@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.260 - Forward Mobile - Using Device #0: AMD - AMD Radeon (TM) Graphics
+
+M3_WEATHER detached grass, mock cottage, trial costs
+M3_WINDOW (1440, 810)
+M3_STILL opening frame=0 tick=0 lit=0 heat=0 reserve=5
+M3_STILL wet frame=14 tick=0 lit=0 heat=0 reserve=5
+M3_STILL damp frame=36 tick=0 lit=0 heat=0 reserve=5
+M3_STILL before frame=57 tick=0 lit=0 heat=0 reserve=5
+M3_STILL east frame=91 tick=1 lit=2 heat=0 reserve=4
+M3_STILL exposed frame=127 tick=4 lit=6 heat=1 reserve=4
+M3_STILL after frame=139 tick=5 lit=8 heat=2 reserve=4
+M3_STILL gust frame=158 tick=0 lit=1 heat=0 reserve=4
+M3_STILL north frame=190 tick=1 lit=2 heat=0 reserve=3
+M3_STILL suppress frame=202 tick=2 lit=3 heat=0 reserve=3
+M3_STILL mist frame=218 tick=2 lit=1 heat=0 reserve=2
+M3_STILL strike frame=232 tick=0 lit=0 heat=0 reserve=5
+M3_STILL bolt frame=249 tick=0 lit=1 heat=0 reserve=3
+M3_STILL rain frame=261 tick=1 lit=2 heat=0 reserve=3
+M3_STILL shower frame=278 tick=1 lit=0 heat=0 reserve=1
+M3_STILL contained frame=311 tick=7 lit=0 heat=0 reserve=1
+M3_CAPTURE frames=331 fps=12 mode=film
+M3_WEATHER checks=355 failures=0
+exit=0

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+. /workspace/e2a-qa/env
+cd /workspace/e2a
+tag=$1
+shift
+log="$A/$tag.txt"
+test ! -e "$log"
+printf '%s START %s %s %s\n' "$(date -u +%FT%TZ)" "$tag" "$(git rev-parse HEAD)" "$(printf '%q ' "$@")" >>"$A/progress.txt"
+rc=0
+"$@" >"$log" 2>&1 || rc=$?
+printf '%s END %s exit=%s %s\n' "$(date -u +%FT%TZ)" "$tag" "$rc" "$(sha256sum "$log")" >>"$A/progress.txt"
+tail -4 "$log"|cut -c1-140
+exit "$rc"

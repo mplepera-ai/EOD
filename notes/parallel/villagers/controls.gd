@@ -1,0 +1,46 @@
+extends SceneTree
+## Exercise the direct scene and its controls with no real-time dependency.
+const Scene = preload("res://prototypes/eod_agents/people_demo.tscn")
+
+func _initialize() -> void:
+	call_deferred("check_scene")
+
+func check_scene() -> void:
+	var scene := Scene.instantiate()
+	root.add_child(scene)
+	scene.set_process(false)
+	assert(scene.actors.size() == 40 and scene.mode == "walking")
+	var panel: CanvasLayer = scene.hud
+	panel.pause.pressed.emit()
+	scene.play.spend(5000000)
+	assert(scene.play.seconds() == 0)
+	panel.speed.pressed.emit()
+	panel.pause.pressed.emit()
+	scene.play.spend(1000000)
+	scene.show_frame()
+	assert(scene.play.seconds() == 4)
+	var at: Vector3 = scene.actors[6].body.position
+	var source: Dictionary = scene.play.source.session.snapshot()
+	panel.compare.pressed.emit()
+	scene.show_frame()
+	assert(scene.actors[6].body.position != at)
+	panel.compare.pressed.emit()
+	panel.follow.pressed.emit()
+	panel.next_person(-1)
+	assert(scene.selected == 51)
+	panel.next_person(1)
+	scene.show_frame()
+	assert(scene.follow and scene.actors[6].body.position == at)
+	assert(scene.play.source.session.snapshot() == source)
+	panel.weather.pressed.emit()
+	assert(scene.rain and scene.play.seconds() == 0)
+	scene.play.spend(20000000)
+	scene.show_frame()
+	assert(scene.valley.showers.size() == 1)
+	scene.play.spend(100000000)
+	scene.show_frame()
+	assert(scene.play.seconds() == 120 and scene.play.rate == 0)
+	panel.pause.pressed.emit()
+	assert(scene.play.seconds() == 0 and scene.play.rate == 1)
+	print("CONTROLS_OK 40, pause, 4x, compare, follow, cycle, Rain, end, replay")
+	quit()

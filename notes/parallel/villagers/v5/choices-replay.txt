@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+REFERENCE quiet [1404, 4060, 0] 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+REFERENCE rain [1396, 4113, 1] 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+LEGACY_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHOICE_UI_OK 3 scenarios, reset, hold, idle, tie, neighbor, no lookahead, freeze, resume
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAIR forester fell -> eat | curiosity -> fell | late hold -> fell unawarded
+PAIR carrier haul -> rest | curiosity -> haul | late hold -> haul unawarded
+PAIR fern socialize -> pray | curiosity -> socialize | late hold -> socialize unawarded
+CONTROLS missing, duplicate and incomplete inputs remain unknown
+SWEEP_OK 30003 inputs, one change per pair
+CHOICES_OK 40 cases
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SURVEY quiet eligible service records 2068 paired choices 766 changed 744 mutual participants 732 ties 13 state 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+SURVEY rain eligible service records 2070 paired choices 708 changed 677 mutual participants 658 ties 18 state 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+VISITS_OK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PAIR forester fell -> eat | curiosity -> fell | late hold -> fell unawarded
+PAIR carrier haul -> rest | curiosity -> haul | late hold -> haul unawarded
+PAIR fern socialize -> pray | curiosity -> socialize | late hold -> socialize unawarded
+CONTROLS missing, duplicate and incomplete inputs remain unknown
+SWEEP_OK 30003 inputs, one change per pair
+CHOICES_OK 40 cases
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SURVEY quiet eligible service records 2068 paired choices 766 changed 744 mutual participants 732 ties 13 state 26f59b6d6fa1b5353122948d051bc93e367bac8ea998a98076acb4e8681001af
+SURVEY rain eligible service records 2070 paired choices 708 changed 677 mutual participants 658 ties 18 state 0bc2fec6a6748613e3eda2c07ffa534df4d11a5a711d307cba0c68980c4f8ca9
+VISITS_OK
+quiet excluded {'No eligible match': 1230, 'Visit limit reached': 72}
+quiet service -> talk {('rest', False): 1, ('eat', False): 21, ('rest', True): 305, ('eat', True): 439}
+rain excluded {'No eligible match': 1308, 'Visit limit reached': 54}
+rain service -> talk {('rest', False): 1, ('eat', False): 30, ('rest', True): 282, ('eat', True): 395}
+COMPARISON_OK
+route,decisions,zero,single,multiple,meal_or_rest_reviewed,new_two_offer_decisions,total_multiple_in_preview,new_ties,prefer_visit,mutual_pairs,one_sided
+quiet,5464,1404,4060,0,2068,766,766,13,744,366,12
+rain,5510,1396,4113,1,2070,708,709,18,677,329,19
+V2_REPLAY_OK

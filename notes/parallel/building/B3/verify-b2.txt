@@ -1,0 +1,74 @@
+34ef94982f449b53dccd06015328d0449b51a3fc
+12fc995adfd32ede2b6f146e4cae4d594e5c5123
+b11e2e47144ae6d8ff06a96cb5a29fc7fc6d2d1a
+verified B2 ancestry exit=0
+B2 code vs handoff game diff exit=0
+game/prototypes/eod_build/clearing.gd: OK
+game/prototypes/eod_build/first-home.json: OK
+game/prototypes/eod_build/receipt_strip.gd: OK
+game/prototypes/eod_build/scripted_workers.gd: OK
+game/prototypes/eod_build/supply_probe.gd: OK
+game/prototypes/eod_build/supply_route.gd: OK
+game/prototypes/eod_build/supply_run.gd: OK
+game/prototypes/eod_build/supply_workers.gd: OK
+game/prototypes/eod_build/test_supply.gd: OK
+game/prototypes/eod_build/test_timber.gd: OK
+game/prototypes/eod_build/timber_run.gd: OK
+game/prototypes/eod_build/worksite.gd: OK
+game/prototypes/eod_build/worksite.tscn: OK
+notes/parallel/building/B2/README.md: OK
+notes/parallel/building/B2/b1-suite.txt: OK
+notes/parallel/building/B2/b2-suite.txt: OK
+notes/parallel/building/B2/blocked-haul.png: OK
+notes/parallel/building/B2/boundaries.md: OK
+notes/parallel/building/B2/capture.txt: OK
+notes/parallel/building/B2/continuous.jsonl: OK
+notes/parallel/building/B2/receipts.jsonl: OK
+notes/parallel/building/B2/restart.json: OK
+notes/parallel/building/B2/restart.txt: OK
+notes/parallel/building/B2/restarted.jsonl: OK
+notes/parallel/building/B2/site-supply.mp4: OK
+notes/parallel/building/B2/startup.txt: OK
+notes/parallel/building/B2/tasks.jsonl: OK
+notes/parallel/building/B2/test-supply.txt: OK
+notes/parallel/building/B2/timber.csv: OK
+notes/parallel/building/B2/verify-b1.txt: OK
+notes/parallel/building/B2/village.txt: OK
+notes/parallel/building/HANDOFF.md: OK
+shared input cmp exit=0
+f1bb618e5cd0612e55966877cf5faf371fb3266eeb70cc542e1423b2cb5689ff  game/prototypes/eod_build/first-home.json
+B2 before development
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+pass 1 matches pinned samples
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+pass 2 matches pinned samples
+Repeat outputs match
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restart boundaries=100 matched later ticks=4950
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+
+B3 code 466ecf999197423dbd54e8a7111ee2ef491be6a9
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+pass 1 matches pinned samples
+B1 checks=427 failures=0
+B2 checks=1992 failures=0
+B2 continuous tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+B2 restarted tick=133 deliveries=["301-1", "301-2", "301-3", "302-1", "302-2", "302-3"] receipts=39 sha256=bd44540ff55997fa323ee1a76e2a11e9c688878a588176b3999ae8150d8b0bb8
+pass 2 matches pinned samples
+Repeat outputs match
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+B2 restart boundaries=100 matched later ticks=4950
+B2 injected interruptions before pickup=56 after pickup=84 all finished
+diff -r precheck postcheck exit=0
+All supply writers, matching readers, B1 and B2 test runs, sweeps and sample comparisons exited 0.

@@ -1,0 +1,5 @@
+six receipts=28 work=4 shelter=1 storage=0 OK
+late receipts=39 work=3 shelter=0 storage=3 OK
+partial receipts=12 work=1 shelter=0 storage=0 OK
+cancel receipts=43 work=5 shelter=0 storage=3 OK
+repair receipts=42 work=4 shelter=0 storage=3 OK

@@ -1,0 +1,5 @@
+REJECT hall receipt 6 logs = ['store-01', 'store-01']
+REJECT hall receipt 13 decision = 0
+REJECT hall receipt 14 event_id = 13
+REJECT hall receipt 14 delivery_receipts = []
+REJECT hall receipt 81 exits_checked = 1

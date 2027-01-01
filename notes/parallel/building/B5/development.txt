@@ -1,0 +1,83 @@
+First draft of test_temple.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "land" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_build/test_temple.gd:71)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "altered" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_build/test_temple.gd:79)
+ERROR: Failed to load script "res://prototypes/eod_build/test_temple.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+First playback, leading script failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "z" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_build/temple_hall.gd:25)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://prototypes/eod_build/temple_art.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://prototypes/eod_build/temple_playback.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://prototypes/eod_build/worksite.gd:0)
+ERROR: Failed to load script "res://prototypes/eod_build/worksite.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+First bounds run, harness compile failure
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "land" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_build/test_temple.gd:71)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "altered" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://prototypes/eod_build/test_temple.gd:79)
+ERROR: Failed to load script "res://prototypes/eod_build/test_temple.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+Hall bounds before correcting the geometry
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ACCESS parcel conflicts=268 exits=2 seats=6
+FAIL outside hall bounds [P: (-4.5, 3.29, -1.13), S: (2.2, 0.18, 0.2)]
+FAIL outside hall bounds [P: (2.3, 3.29, -1.13), S: (2.2, 0.18, 0.2)]
+FAIL outside hall bounds [P: (-4.5, 3.29, 0.93), S: (2.2, 0.18, 0.2)]
+FAIL outside hall bounds [P: (2.3, 3.29, 0.93), S: (2.2, 0.18, 0.2)]
+FAIL outside hall bounds [P: (-3.5, 3.37161, -2.45005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (-1.25, 3.37161, -2.45005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (1.05, 3.37161, -2.45005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (3.3, 3.37161, -2.45005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (-3.5, 3.37161, -0.11005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (-1.25, 3.37161, -0.11005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (1.05, 3.37161, -0.11005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (3.3, 3.37161, -0.11005), S: (0.2, 1.29678, 2.560101)]
+FAIL outside hall bounds [P: (-3.78, 3.563396, -2.429691), S: (7.56, 0.248209, 0.359381)]
+FAIL outside hall bounds [P: (-3.78, 3.563396, 2.070309), S: (7.56, 0.248209, 0.359381)]
+FAIL outside hall bounds [P: (-3.7605, 3.451309, -2.482771), S: (0.245, 1.337381, 2.585542)]
+FAIL outside hall bounds [P: (3.5155, 3.451309, -2.482771), S: (0.245, 1.337381, 2.585542)]
+FAIL outside hall bounds [P: (-3.7605, 3.451309, -0.102771), S: (0.245, 1.337381, 2.585542)]
+FAIL outside hall bounds [P: (3.5155, 3.451309, -0.102771), S: (0.245, 1.337381, 2.585542)]
+MESH parts=170 levels=9 aisle=160cm
+CASE hall ticks=81 installed=12 labor=8 gathering=6 shelter=0 holds=[]
+CASE skeptical ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+CASE home ticks=35 installed=6 labor=4 gathering=0 shelter=1 holds=["timber", "labor"]
+CASE divided ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE shortage ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["timber"]
+CASE declined ticks=3 installed=0 labor=0 gathering=0 shelter=0 holds=["no_volunteer"]
+CASE blocked ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["access"]
+CASE interrupted ticks=8 installed=0 labor=0 gathering=0 shelter=0 holds=["route_closed"]
+CASE withdrawn ticks=15 installed=2 labor=1 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE inspection ticks=81 installed=12 labor=7 gathering=0 shelter=0 holds=["inspector_declined"]
+CASE quiet ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+B5 checks=8466 failures=18
+Hall bounds after correcting the geometry, before adding playback tests
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ACCESS parcel conflicts=268 exits=2 seats=6
+MESH parts=168 levels=9 aisle=160cm
+CASE hall ticks=81 installed=12 labor=8 gathering=6 shelter=0 holds=[]
+CASE skeptical ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+CASE home ticks=35 installed=6 labor=4 gathering=0 shelter=1 holds=["timber", "labor"]
+CASE divided ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE shortage ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["timber"]
+CASE declined ticks=3 installed=0 labor=0 gathering=0 shelter=0 holds=["no_volunteer"]
+CASE blocked ticks=2 installed=0 labor=0 gathering=0 shelter=0 holds=["access"]
+CASE interrupted ticks=8 installed=0 labor=0 gathering=0 shelter=0 holds=["route_closed"]
+CASE withdrawn ticks=15 installed=2 labor=1 gathering=0 shelter=0 holds=["insufficient_support"]
+CASE inspection ticks=81 installed=12 labor=7 gathering=0 shelter=0 holds=["inspector_declined"]
+CASE quiet ticks=1 installed=0 labor=0 gathering=0 shelter=0 holds=["no_request"]
+B5 checks=8470 failures=0

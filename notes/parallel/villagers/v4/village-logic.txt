@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OFFERS_OK 113 claims=32 homes={ 4: true, 16: true, 28: true, 40: true } delays=[0, 2, 1]
+INTERRUPTS_OK 129
+TRANSACTIONS_OK 173 consumed={ 86: true, 94: true, 95: true, 87: true }
+WATER 25 cancelled 2 0
+WATER 29 cancelled 2 0
+WATER -1 completed 1 1
+ENVIRONMENT_OK 209
+STORAGE_OK 258 12 signed mutations x 2 formats
+LOGIC_OK 258

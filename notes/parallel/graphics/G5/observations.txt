@@ -1,0 +1,229 @@
+G5    /    c94b19e77f8964db429e3b71cf68b7a4e91d3d42
+Final commands exited 0. See validation.md for commands, corrections and limits.
+
+SUPPLIED DESIGN   /   d42823504fb9f0737d4942b4e7d57dc3818b40cd
+PASS R3 pinned home 06ac172601d9d3fea402929e01e6d3e397d4e0435aed53a3c4ad9cec70bef350
+PASS R4 pinned home 6d3a41e4febf2026528ac214065840c3a75e9edce418d9b2a19f083e659061e8
+d7754b3a6b37e18a0ad5573635512cdf102898fda60af0a1c7fa598aac657bc7  notes/parallel/belief/R3/B-G.md
+4d90cb06958f1d40f1e0ec3ca8459f3c3e74fb4519d2791c5dd4fe967150ea30  notes/parallel/belief/R4/B-G-V.md
+9fe0c62f14ab85ed0c33eb117f4d6652fe66eeb531eabb63f5a71c5ac81316ba  notes/parallel/belief/R4/layout.py
+
+CLEAN TESTED ARCHIVE   /   default launch, regression suites, control, small capture
+4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G1 checks=1164 failures=0 trees=296
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G2 actions=10 samples/action=501 sequence_hz=120 planted_pairs=3354
+Max metres reach=0.00000023126602 grip=0.00000006664002 support=0.00000393209984 boundary=0.00004515137334
+Loop seam under 1e-12 m=true
+G2 checks=76085 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G3 frames=2065 shots=14 paints=4 mesh_instances=66 distinct_meshes=63 max_support_m=0.00001641849303
+G3 checks=24953 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G4 layout sites=21 paths=39 trees=290 materials=6
+G4 samples=6280 loads=73 bends=572 max_error_m=0.00000381469727 ambiguous=1393 max_group=4 tick=28 index=28 size=(640, 360)
+G4 checks=26114 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+G5 components=15 near_triangles_all_variants=13020 distant_substitutions=6 trees=296
+G5 checks=7486 failures=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+{ "focus": (-10.0, 0.0, -7.0), "yaw": 0.12, "zoom": 66.0, "min_zoom": 19.2, "max_zoom": 208.0, "pan_half": (72.0, 72.0) } camera=[X: (0.992809, 0.0, -0.119712), Y: (-0.09348, 0.624695, -0.775253), Z: (0.074784, 0.780869, 0.620203), O: (18.73093, 300.0, 231.2741)] sun=(-53.0, -28.0, 0.0) draws=1838.0
+Default startup and G1 control reproduced. All tests passed.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+stage-00 draws=21 primitives=60321
+stage-01 draws=23 primitives=61157
+stage-02 draws=25 primitives=61611
+stage-03 draws=26 primitives=62323
+stage-04 draws=23 primitives=61089
+stage-05 draws=23 primitives=61241
+stage-06 draws=25 primitives=61513
+stage-07 draws=25 primitives=64537
+stage-08 draws=26 primitives=64837
+stage-09 draws=28 primitives=67689
+stage-10 draws=29 primitives=68493
+stage-11 draws=29 primitives=68989
+stage-12 draws=30 primitives=73261
+stage-13 draws=30 primitives=69015
+stage-14 draws=30 primitives=69373
+stage-15 draws=30 primitives=68701
+dusk draws=29 primitives=68989
+sky-00 draws=28 primitives=138321
+sky-02 draws=32 primitives=139611
+sky-08 draws=33 primitives=140133
+sky-11 draws=36 primitives=140373
+sky-12 draws=37 primitives=143097
+near-mesh-wide draws=36 primitives=146989
+entry draws=29 primitives=71768
+hud draws=48 primitives=73505
+plan draws=41 primitives=64912
+shrine-plan draws=39 primitives=55502
+history draws=46 primitives=61903
+back-15 draws=30 primitives=68701
+back-14 draws=30 primitives=69373
+back-13 draws=30 primitives=69015
+back-12 draws=30 primitives=73261
+back-11 draws=29 primitives=68989
+back-10 draws=29 primitives=68493
+back-09 draws=28 primitives=67689
+back-08 draws=26 primitives=64837
+back-07 draws=25 primitives=64537
+back-06 draws=25 primitives=61513
+back-05 draws=23 primitives=61241
+back-04 draws=23 primitives=61089
+back-03 draws=26 primitives=62323
+back-02 draws=25 primitives=61611
+back-01 draws=23 primitives=61157
+back-00 draws=21 primitives=60321
+restore-shrine draws=23 primitives=61157
+restore-hall draws=26 primitives=64837
+G5 matched 16 reverse frames and two fresh restores
+G5_CAPTURE_OK stills (640, 360) frames=46
+All 46 G5 images match from a clean archive.
+
+G4 COMPATIBILITY   /   byte-identical 640 × 360 PNGs
+766149a58272185f2b8c66a458bcfa84dd289d5bf4400b0cf5e45d44185de86e  access.png
+1376b1bc7d2ec04d25517a2f8d1707ae880fad1c99424e3a0fec35b402628fc7  before-close.png
+166a714d912086b4e9ef931317fa2d0df1890eb884bb998692f3d1a21a9f66ee  before-wide.png
+913f61bc01cddcc219b581a3c9739750f2af6346a5b19d69c84ebfc346f5a669  crowd-1.png
+a092315d09af84ac4eb864dd4ffa2163a2a27d555b66f82c7c9903d4e481e815  crowd-2.png
+a8b5ab503998a77e3b544728ce7ad7d904dfa8386fdee6c1de87aabfb51df0d4  day-close.png
+572ace058e39efc32b3c819c37c03a2e738159907a959347f35f0b67f25c33db  day-wide.png
+6bed13d47bf8d9aef72c4f52a284e7d88e9686ccd05df1bae8c6086b0cae0b63  dusk-close.png
+e7b2c88df17bbd112301ab70ae454a48ad7594e45ae0d4a8eca82b7f8c432e16  dusk-wide.png
+1f09d0907076123bafbb43774a3f1cb69d5d77e107e60f6d205f791150d7d479  mill.png
+926e32ec0e26582394e936a49882f9355bb6da1e33aaa05036a724669fc96be1  rain.png
+2b6433bce6b84d322f3872a4d4d029a966fe8854f481ccc33eb0aecec6322d5f  roof.png
+036099f537fbc556055702e610e65aaea556a5096b7619174a99e907cf3ac46a  selected.png
+77d77a1b63e43e519ebdd369a9afda391a3a17d03c8dcb5cb054a6308a7b8187  water-run.png
+5449bab0857fa951398faf3dddce74102d0bfb9a4b2995e1b06a9457bea0b18f  water.png
+
+640 × 360 TIMING   /   separate sequential passes, HUD visible
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Traversal 0 pass 1 done
+Traversal 0 pass 2 done
+Traversal 1 pass 1 done
+Traversal 1 pass 2 done
+G5_CAPTURE_OK profile (640, 360) frames=384
+close 1 n 96 p50/p95/p99/max 25.54 46.75 77.57 77.57 draws 46–48 primitives 68703–76203
+close 2 n 96 p50/p95/p99/max 23.4 45.74 95.48 95.48 draws 46–48 primitives 68703–76203
+close both n 192 p50/p95/p99/max 24.08 45.74 77.57 95.48 draws 46–48 primitives 68703–76203
+Counter mismatches 0
+wide 1 n 96 p50/p95/p99/max 57.67 121.69 187.88 187.88 draws 54–54 primitives 138755–141745
+wide 2 n 96 p50/p95/p99/max 54.31 85.25 153.63 153.63 draws 54–54 primitives 138755–141745
+wide both n 192 p50/p95/p99/max 55.82 113.52 153.63 187.88 draws 54–54 primitives 138755–141745
+Counter mismatches 0
+
+CAPTURE   /   large
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+stage-00 draws=21 primitives=60321
+stage-01 draws=23 primitives=61157
+stage-02 draws=25 primitives=61611
+stage-03 draws=26 primitives=62323
+stage-04 draws=23 primitives=61089
+stage-05 draws=23 primitives=61241
+stage-06 draws=25 primitives=61513
+stage-07 draws=25 primitives=64537
+stage-08 draws=26 primitives=64837
+stage-09 draws=28 primitives=67689
+stage-10 draws=29 primitives=68493
+stage-11 draws=29 primitives=68989
+stage-12 draws=30 primitives=73261
+stage-13 draws=30 primitives=69015
+stage-14 draws=30 primitives=69373
+stage-15 draws=30 primitives=68701
+dusk draws=29 primitives=68989
+sky-00 draws=28 primitives=138321
+sky-02 draws=32 primitives=139611
+sky-08 draws=33 primitives=140133
+sky-11 draws=36 primitives=140373
+sky-12 draws=37 primitives=143097
+near-mesh-wide draws=36 primitives=146989
+entry draws=29 primitives=71768
+hud draws=48 primitives=73505
+plan draws=41 primitives=64912
+shrine-plan draws=39 primitives=55502
+history draws=46 primitives=61903
+back-15 draws=30 primitives=68701
+back-14 draws=30 primitives=69373
+back-13 draws=30 primitives=69015
+back-12 draws=30 primitives=73261
+back-11 draws=29 primitives=68989
+back-10 draws=29 primitives=68493
+back-09 draws=28 primitives=67689
+back-08 draws=26 primitives=64837
+back-07 draws=25 primitives=64537
+back-06 draws=25 primitives=61513
+back-05 draws=23 primitives=61241
+back-04 draws=23 primitives=61089
+back-03 draws=26 primitives=62323
+back-02 draws=25 primitives=61611
+back-01 draws=23 primitives=61157
+back-00 draws=21 primitives=60321
+restore-shrine draws=23 primitives=61157
+restore-hall draws=26 primitives=64837
+G5 matched 16 reverse frames and two fresh restores
+G5_CAPTURE_OK stills (1280, 720) frames=46
+
+CAPTURE   /   details
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+shrine-00 draws=18 primitives=51575
+shrine-02 draws=22 primitives=52865
+shrine-03 draws=23 primitives=53577
+hall-08 draws=25 primitives=61011
+hall-10 draws=28 primitives=64667
+hall-11 draws=28 primitives=65163
+hall-12 draws=29 primitives=69435
+hall-15 draws=29 primitives=64875
+loads draws=21 primitives=50268
+aisle draws=25 primitives=63367
+G5_CAPTURE_OK details (1280, 720) frames=10
+
+CAPTURE   /   frames
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Gallery shot 0 total 48
+Gallery shot 1 total 72
+Gallery shot 2 total 120
+Gallery shot 3 total 156
+Gallery shot 4 total 180
+Gallery shot 5 total 204
+Gallery shot 6 total 228
+Gallery shot 7 total 258
+Gallery shot 8 total 294
+Gallery shot 9 total 318
+Gallery shot 10 total 342
+Gallery shot 11 total 390
+Gallery shot 12 total 462
+Gallery shot 11 total 528
+G5_CAPTURE_OK film (960, 540) frames=528
+[STREAM]
+codec_name=h264
+width=960
+height=540
+r_frame_rate=24/1
+duration=22.000000
+nb_read_frames=528
+[/STREAM]
+OFFLINE_GALLERY_OK 27 images · 3 sets · buttons, slider, back and keyboard

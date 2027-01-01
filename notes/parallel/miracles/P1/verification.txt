@@ -1,0 +1,178 @@
+P1 on e7cf20db95c552d785e83121683d4843fcc7a989
+ASSERTIONS_OK 171 scripts
+
+[scope]
+m game/prototypes/eod_miracles/grove/grove_fixture.gd 1 3 3 ff12f5862d80583b861e9c7693a528a4ac3220ff8f6ed35d3ac09c63988caaa8
+m game/prototypes/eod_miracles/hand_fixture.gd 1 2 2 b159358bfe7baa0e7ba34e210b7c4152d4703f97f93123c9a8244b7b451ee360
+
+[manifests]
+m c3de05446263a7f8f5bd3bdf43801b63c562a424 30 notes/parallel/miracles/M1/checksums.sha256
+m ab5edc06fe2a5ba929ed15da918c9e3518f2e431 49 notes/parallel/miracles/M2/checksums.sha256
+m e1e153f2490752aff02026a1befeeaa60ff80b59 65 notes/parallel/miracles/M3/checksums.sha256
+
+[startups]
+m normal 3 41192d7af8d443a74308f0d2d1e76484a32d15d5c8674ea0d25e75692613e692
+m village 9 9c8c8155dbfa22682fdd368a7a3a488a1c11e86606d84712c41fef15fb4db0bd
+
+[startup.log]
+ASSERTIONS_OK 171 scripts
+working exit 0 STARTUP_OK profiles=8 fallback=1
+h1-working exit 0 H1_DONE
+failure-working exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+clean exit 0 STARTUP_OK profiles=8 fallback=1
+h1-clean exit 0 H1_DONE
+failure-clean exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+suppressed exit 0 STARTUP_OK profiles=8 fallback=1
+h1-suppressed exit 0 H1_DONE
+failure-suppressed exit 0 REFUSAL_OK failed stone 2, no publication, clean retry
+allocator exit 0 ALLOCATOR_OK profiles=8
+cards exit 0 CARDS_OK 4 villagers, cairn, reload, continuation, missing links and unrelated memory
+placement exit 0 PLACEMENT_OK services=5 probes=20 forged=4
+h3 exit 0 H3_DONE
+CORRECTION_OK
+
+[d1.log]
+scenario-write SCENARIO_OK
+scenario-read RESTART_OK drought
+forgeries FORGERIES_OK
+readback READBACK_OK
+clock CLOCK_OK
+faults FAULTS_OK
+storage-write STORAGE_OK
+storage-read RECOVERY_OK
+decision_commit checks=32 failures=0
+drought checks=160 failures=0
+drought_boundaries checks=134 failures=0
+dry_spell checks=115 failures=0
+power_input checks=9 failures=0
+powers checks=372 failures=0
+sacred_focus checks=122 failures=0
+settlement checks=157 failures=0
+stories checks=91 failures=0
+witnesses checks=149 failures=0
+test_miracle checks=26 failures=0
+benchmark SUMMARY groups=56 checks=5179 failures=1
+history SUMMARY groups=56 checks=5179 failures=0
+focus_rain20-write MATRIX_OK focus_rain20 write
+focus_rain20-read MATRIX_OK focus_rain20 read
+focus_rain20 7 parent hashes and 6 continuation pairs matched
+focus_silence-write MATRIX_OK focus_silence write
+focus_silence-read MATRIX_OK focus_silence read
+focus_silence 7 parent hashes and 6 continuation pairs matched
+drought_rain20-write MATRIX_OK drought_rain20 write
+drought_rain20-read MATRIX_OK drought_rain20 read
+drought_rain20 7 parent hashes and 6 continuation pairs matched
+drought_silence-write MATRIX_OK drought_silence write
+drought_silence-read MATRIX_OK drought_silence read
+drought_silence 7 parent hashes and 6 continuation pairs matched
+limit-write HORIZON_OK write
+limit-read HORIZON_OK read
+D1_VERIFIED 4.7.2.stable.official.ed1daf0bf
+
+[restart-1c1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1c2.log]
+expiry exit 0 matches uninterrupted run
+
+[restart-1d1.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d2.log]
+after exit 0 matches uninterrupted run
+
+[restart-1d3.log]
+built exit 0 matches uninterrupted run
+
+[m-M1]
+hand exit=0 M1_HAND checks=353 failures=0
+stone exit=0 M1_STONE production control checks=18 failures=0
+lab exit=0 M1_LAB checks=88 failures=0
+lab-repeat exit=0 M1_LAB checks=88 failures=0
+Fresh-process traces match
+test_miracle exit=0 FIRST_MIRACLE checks=26 failures=0
+dry_spell exit=0 DRY_SPELL checks=115 failures=0
+decision_commit exit=0 DECISION_COMMIT checks=32 failures=0
+powers exit=0 DIVINE_POWERS checks=372 failures=0
+power_input exit=0 POWER_INPUT checks=9 failures=0
+witnesses exit=0 WITNESSES checks=149 failures=0
+village exit=0 LOGIC_OK 258
+book exit=0 WHY_OK 127
+offers-12-write exit=0 OFFERS_OK 12 write
+offers-12-read exit=0 OFFERS_OK 12 read
+offers-24-write exit=0 OFFERS_OK 24 write
+offers-24-read exit=0 OFFERS_OK 24 read
+offers-96-write exit=0 OFFERS_OK 96 write
+offers-96-read exit=0 OFFERS_OK 96 read
+film exit=0 M1_LAB checks=198 failures=0
+
+[m-M2]
+model exit=0 M2_GROVE checks=712 failures=0
+write-a exit=0 M2_REPLAY write checks=251 failures=0
+read-a exit=0 M2_REPLAY read checks=5410 failures=0
+scene-a exit=0 M2_SEASON checks=190 failures=0
+write-b exit=0 M2_REPLAY write checks=251 failures=0
+read-b exit=0 M2_REPLAY read checks=5410 failures=0
+scene-b exit=0 M2_SEASON checks=190 failures=0
+MATCH tape-?/grove.tape 32A23C3D153231796F74960450BCA442B7B29FC52C4DCA19D2CF743FCBD63B56
+MATCH write-?.txt 273FC152FDAA887FD0DED0B2D1D1B8B263A9B7004E238085C2CE59902160C3E1
+MATCH read-?.txt 53E53BA40D4F0A6132E7A6F5331699094916D6EE940AB61CD5B0C320A568F44B
+MATCH scene-?.txt D38EAF4CF2D3339241AE44EB3E1877AB88CF0B304DE4C2296A74136976A52E73
+small exit=0 M2_SEASON checks=20 failures=0
+film exit=0 M2_SEASON checks=383 failures=0
+
+[m-M3]
+model exit=0 M3_STORM checks=5000 failures=0
+routes-a exit=0 M3_ROUTES checks=4044 failures=0
+scene-a exit=0 M3_WEATHER checks=696 failures=0
+routes-b exit=0 M3_ROUTES checks=4044 failures=0
+scene-b exit=0 M3_WEATHER checks=696 failures=0
+MATCH export-?/routes.csv A1562220CFCE177B3F7BE5A1260D39F729FFB30534CFEA7D73AAB535373DB531
+MATCH export-?/trace.json A3DAF4A6F80B11ACC29995E77CD9262810592A439292AFCDE0BC07DEB4753A12
+MATCH export-?/exposure.json 0F443FC89074A50CD94095C268CEA0E0F9D4D12F88E6E84257985AACDE753A67
+MATCH routes-?.txt CCED1242CBFBAD33AB447DA88A468D6F6227B1BBBA107F342DF4C3F39D2A7058
+MATCH scene-?.txt 121D40A5D5905F30C6E7446333C2A0E954B4CB67A476D527C3B9C8C28450E059
+crosswind ticks=17 fuel=51 heat=3 reserve=3 events=74 draws=29
+damp ticks=17 fuel=33 heat=3 reserve=4 events=48 draws=18
+damp_bolt ticks=17 fuel=33 heat=3 reserve=3 events=48 draws=18
+dry ticks=17 fuel=54 heat=3 reserve=4 events=76 draws=28
+edge ticks=17 fuel=3 heat=0 reserve=4 events=5 draws=0
+failed_cast ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+lightning ticks=17 fuel=54 heat=3 reserve=3 events=76 draws=28
+no_fuel ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+quiet ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+rain_after ticks=17 fuel=1 heat=0 reserve=2 events=13 draws=1
+suppression ticks=17 fuel=1 heat=0 reserve=3 events=9 draws=1
+wet ticks=17 fuel=0 heat=0 reserve=5 events=0 draws=0
+PASS 204 boundaries, paired ignition streams, 79 G/V samples, 73 visible outdoors, 0 indoors or distant
+small exit=0 M3_WEATHER checks=24 failures=0
+film exit=0 M3_WEATHER checks=355 failures=0
+
+[mcompare]
+bytes archive/M1/hand 8c47cbd1e4d1f300686846c53399bc9453c470e072eca9971c107a8edfb9baba
+bytes archive/M1/stone 8d4ab25aef1b321cfef1d537d281dd7297bd49e25929595432fad4ef9ef41c7f
+bytes archive/M1/lab d01ae5b9fcbb5121052d0d013bf40de4dcdff1c6972e68b934869d4aa8aa4c0f
+bytes archive/M1/lab-repeat d01ae5b9fcbb5121052d0d013bf40de4dcdff1c6972e68b934869d4aa8aa4c0f
+bytes archive/M2/model 34fb2192d52f69b470a477bbb54c43b5f6264897cab157b91f3a7be5425bb796
+bytes archive/M2/read-a 53e53ba40d4f0a6132e7a6f5331699094916d6ee940ab61cd5b0c320a568f44b
+bytes archive/M2/read-b 53e53ba40d4f0a6132e7a6f5331699094916d6ee940ab61cd5b0c320a568f44b
+bytes archive/M2/write-a 273fc152fdaa887fd0ded0b2d1d1b8b263a9b7004e238085c2ce59902160c3e1
+bytes archive/M2/write-b 273fc152fdaa887fd0ded0b2d1d1b8b263a9b7004e238085c2ce59902160c3e1
+bytes archive/M2/scene-a d38eaf4cf2d3339241ae44eb3e1877ab88cf0b304de4c2296a74136976a52e73
+bytes archive/M2/scene-b d38eaf4cf2d3339241ae44eb3e1877ab88cf0b304de4c2296a74136976a52e73
+bytes archive/M3/model 871379617b587424e24f9c8ec613e4630f15418d6ece3838681853c3a215ddb7
+bytes archive/M3/routes-a cced1242cbfbad33ab447da88a468d6f6227b1bbba107f342df4c3f39d2a7058
+bytes archive/M3/routes-b cced1242cbfbad33ab447da88a468d6f6227b1bbba107f342df4c3f39d2a7058
+bytes archive/M3/scene-a 121d40a5d5905f30c6e7446333c2a0e954b4cb67a476d527c3b9c8c28450e059
+bytes archive/M3/scene-b 121d40a5d5905f30c6e7446333c2a0e954b4cb67a476d527c3b9c8c28450e059
+bytes archive/water.csv 6a4b4fb973a7c430fafb9a6d065699c9050d2576e9981bc5e0d564d3ed61c15c
+bytes archive/exchange.json fbc227e691c80bf137627b40e86cfbc1dd644c4de8447f2565d3ae375779583b
+bytes tape-a/grove.tape 32a23c3d153231796f74960450bca442b7b29fc52c4dca19d2cf743fcbd63b56
+bytes archive/export-a/exposure.json 0f443fc89074a50cd94095c268cea0e0f9d4d12f88e6e84257985aacde753a67
+bytes archive/export-a/routes.csv a1562220cfce177b3f7be5a1260d39f729ffb30534cfea7d73aab535373db531
+bytes archive/export-a/trace.json a3daf4a6f80b11acc29995e77cd9262810592a439292afcde0bc07deb4753a12
+bytes tape-b/grove.tape 32a23c3d153231796f74960450bca442b7b29fc52c4dca19d2cf743fcbd63b56
+bytes archive/export-b/exposure.json 0f443fc89074a50cd94095c268cea0e0f9d4d12f88e6e84257985aacde753a67
+bytes archive/export-b/routes.csv a1562220cfce177b3f7be5a1260d39f729ffb30534cfea7d73aab535373db531
+bytes archive/export-b/trace.json a3daf4a6f80b11acc29995e77cd9262810592a439292afcde0bc07deb4753a12
+M_CHECKS_OK

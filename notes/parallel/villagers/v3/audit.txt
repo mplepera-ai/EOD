@@ -1,0 +1,2 @@
+V2_MATCH {'rest': 1891, 'protected': 1421, 'eat': 2247} displaced 0
+AUDIT_OK all observed changes match fixed responses and every receipt follows arrival
